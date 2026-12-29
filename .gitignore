@@ -1,0 +1,17 @@
+/target
+**/*.rs.bk
+.idea/
+.vscode/
+*.swp
+*.pcap
+*.pcapng
+# the 3GPP specifications are NOT vendored; only the ASN.1 extracted from them is committed (specs/asn1)
+/specs/*
+!/specs/asn1/
+/specs-text/
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+/fuzz/Cargo.lock
+/captures/
+__pycache__/
