@@ -1,0 +1,21 @@
+[package]
+name = "slpp-types"
+description = "GENERATED from TS 38.355: the SLPP types and their encoding"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+uper = { path = "../uper" }
+
+[dev-dependencies]
+asn1-codegen = { path = "../asn1-codegen" }
+
+[lints]
+workspace = true

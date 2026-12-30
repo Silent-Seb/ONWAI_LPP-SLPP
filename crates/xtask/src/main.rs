@@ -84,7 +84,10 @@ fn extract_asn(specs: Option<PathBuf>, no_verify: bool) -> Result<()> {
 }
 
 /// Specification key in `spec-source.toml`, types crate, and name in the documentation.
-const TARGETS: [(&str, &str, &str); 1] = [("lpp", "lpp-types", "TS 37.355 (LPP)")];
+const TARGETS: [(&str, &str, &str); 2] = [
+    ("lpp", "lpp-types", "TS 37.355 (LPP)"),
+    ("slpp", "slpp-types", "TS 38.355 (SLPP)"),
+];
 
 fn sources(root: &Path) -> Result<Vec<SpecSource>> {
     let pins = root.join("codegen/spec-source.toml");

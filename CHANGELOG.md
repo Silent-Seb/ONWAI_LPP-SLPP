@@ -6,3 +6,4 @@
 - `uper`: unaligned PER (X.691), checked against the examples of its Annex A (step 2).
 - `asn1-codegen`: parser and model; every definition of both specifications parses and resolves (step 3).
 - `lpp-types`: every LPP type generated, with its encoding; `cargo xtask gen | check` (step 4).
+- `slpp-types`: every SLPP type generated (step 5).
