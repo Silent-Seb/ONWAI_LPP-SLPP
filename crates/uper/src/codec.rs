@@ -70,10 +70,16 @@ pub trait Codec: Sized {
 
     /// Decode a complete encoding; only its padding may follow the value.
     fn from_uper(data: &[u8]) -> std::result::Result<Self, Fault> {
+        Self::from_uper_noting(data).map(|(v, _)| v)
+    }
+
+    /// As [`Codec::from_uper`], also giving the places where something of a later version was received: an extension
+    /// addition, `CHOICE` alternative or `ENUMERATED` value that this version does not define.
+    fn from_uper_noting(data: &[u8]) -> std::result::Result<(Self, Vec<Vec<Segment>>), Fault> {
         let mut r = Reader::new(data);
         match Self::decode(&mut r) {
-            Ok(v) => match r.finish() {
-                Ok(()) => Ok(v),
+            Ok(v) => match r.clone().finish() {
+                Ok(()) => Ok((v, r.unknown)),
                 Err(error) => Err(Fault {
                     error,
                     path: Vec::new(),
@@ -146,6 +152,14 @@ impl<'a> Reader<'a> {
         self.path.pop();
     }
 
+    /// Record that what is at the current path is not defined in this version.
+    pub fn note_unknown(&mut self) {
+        // hostile input can repeat this without end; the first ones are enough
+        if self.unknown.len() < 256 {
+            self.unknown.push(self.path.clone());
+        }
+    }
+
     /// The path to what is being read.
     pub fn path(&self) -> &[Segment] {
         &self.path
@@ -157,6 +171,9 @@ impl<'a> Reader<'a> {
         let mut unknown = Vec::new();
         for (i, _) in present.iter().enumerate().skip(known).filter(|(_, p)| **p) {
             unknown.push((i, self.open_type_octets()?));
+        }
+        if !unknown.is_empty() {
+            self.note_unknown();
         }
         Ok(Extensions {
             bitmap_len: present.len(),

@@ -8,3 +8,4 @@
 - `lpp-types`: every LPP type generated, with its encoding; `cargo xtask gen | check` (step 4).
 - `slpp-types`: every SLPP type generated (step 5).
 - Sampled vectors, comparison with `asn1tools` and `tshark`; empty extension groups, default values and named bit lists are now sent as X.691 requires (step 6).
+- Facade: `decode` and `encode` with field paths in errors, places of unknown extensions, decoding of contained types (step 7).

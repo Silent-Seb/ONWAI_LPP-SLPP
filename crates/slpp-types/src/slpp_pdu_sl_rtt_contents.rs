@@ -1566,10 +1566,13 @@ impl Codec for SLPRSRxTxTimeDiffMeasResult {
                 Self::MultipleSLPRSRxTxTimeDiff(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -2202,7 +2205,10 @@ impl Codec for SLRTTLocationInformationError {
             Index::Root(1) => Self::AssistanceDataMissing,
             Index::Root(2) => Self::NotAllRequestedMeasurementsPossible,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }

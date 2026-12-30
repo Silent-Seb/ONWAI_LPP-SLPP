@@ -51,7 +51,7 @@ pub struct SLAoAProvideCapabilities {
     /// `velocityTypes`
     pub velocity_types: Option<VelocityTypes>,
     /// `sl-AoA-CapabilityBandList`
-    pub sl_ao_a_capability_band_list: Vec<SLAoACapabilityPerBand>,
+    pub sl_aoa_capability_band_list: Vec<SLAoACapabilityPerBand>,
     /// Additions of a later version, as received.
     pub unknown_extensions: Extensions,
 }
@@ -98,7 +98,7 @@ impl Codec for SLAoAProvideCapabilities {
             w.leave();
         }
         {
-            let v = &self.sl_ao_a_capability_band_list;
+            let v = &self.sl_aoa_capability_band_list;
             w.enter(Segment::Field("sl-AoA-CapabilityBandList"));
             w.sized(Size::range(1, 1024), v.len(), |w, i| {
                 w.enter(Segment::Item(i));
@@ -179,7 +179,7 @@ impl Codec for SLAoAProvideCapabilities {
         } else {
             None
         };
-        let sl_ao_a_capability_band_list = {
+        let sl_aoa_capability_band_list = {
             r.enter(Segment::Field("sl-AoA-CapabilityBandList"));
             let v = {
                 let mut items = Vec::new();
@@ -206,7 +206,7 @@ impl Codec for SLAoAProvideCapabilities {
             scheduled_location_request_supported,
             location_coordinate_types,
             velocity_types,
-            sl_ao_a_capability_band_list,
+            sl_aoa_capability_band_list,
             unknown_extensions,
         })
     }
@@ -216,7 +216,7 @@ impl Codec for SLAoAProvideCapabilities {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SLAoACapabilityPerBand {
     /// `sl-AoA-Meas; bits gcs(0), lcsWithTranslation(1), lcsWithoutTranslation(2)`
-    pub sl_ao_a_meas: Option<BitString>,
+    pub sl_aoa_meas: Option<BitString>,
     /// `dummy`
     pub dummy: Option<SLAoACapabilityPerBandDummy>,
     /// `[[ measurementsForMultipleARP-IDs-Rx ]]`
@@ -235,9 +235,9 @@ impl Codec for SLAoACapabilityPerBand {
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
-        w.bit(self.sl_ao_a_meas.is_some());
+        w.bit(self.sl_aoa_meas.is_some());
         w.bit(self.dummy.is_some());
-        if let Some(v) = &self.sl_ao_a_meas {
+        if let Some(v) = &self.sl_aoa_meas {
             w.enter(Segment::Field("sl-AoA-Meas"));
             w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
@@ -272,9 +272,9 @@ impl Codec for SLAoACapabilityPerBand {
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let extended = r.bit()?;
-        let has_sl_ao_a_meas = r.bit()?;
+        let has_sl_aoa_meas = r.bit()?;
         let has_dummy = r.bit()?;
-        let sl_ao_a_meas = if has_sl_ao_a_meas {
+        let sl_aoa_meas = if has_sl_aoa_meas {
             Some({
                 r.enter(Segment::Field("sl-AoA-Meas"));
                 let v = r.bit_string(Size::range(1, 8))?;
@@ -312,7 +312,7 @@ impl Codec for SLAoACapabilityPerBand {
             unknown_extensions = r.unknown_extensions(&present, 2)?;
         }
         Ok(Self {
-            sl_ao_a_meas,
+            sl_aoa_meas,
             dummy,
             group1,
             group2,
@@ -468,7 +468,7 @@ impl Codec for SLAoACapabilityPerBandGroup1MeasurementsForMultipleARPIDsRx {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SLAoARequestAssistanceData {
     /// `expectedSL-ElevationAoA-AndUncertainty`
-    pub expected_sl_elevation_ao_a_and_uncertainty:
+    pub expected_sl_elevation_aoa_and_uncertainty:
         Option<SLAoARequestAssistanceDataExpectedSLElevationAoAAndUncertainty>,
     /// Additions of a later version, as received.
     pub unknown_extensions: Extensions,
@@ -479,8 +479,8 @@ impl Codec for SLAoARequestAssistanceData {
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
-        w.bit(self.expected_sl_elevation_ao_a_and_uncertainty.is_some());
-        if let Some(v) = &self.expected_sl_elevation_ao_a_and_uncertainty {
+        w.bit(self.expected_sl_elevation_aoa_and_uncertainty.is_some());
+        if let Some(v) = &self.expected_sl_elevation_aoa_and_uncertainty {
             w.enter(Segment::Field("expectedSL-ElevationAoA-AndUncertainty"));
             v.encode(w)?;
             w.leave();
@@ -494,9 +494,9 @@ impl Codec for SLAoARequestAssistanceData {
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let extended = r.bit()?;
-        let has_expected_sl_elevation_ao_a_and_uncertainty = r.bit()?;
-        let expected_sl_elevation_ao_a_and_uncertainty =
-            if has_expected_sl_elevation_ao_a_and_uncertainty {
+        let has_expected_sl_elevation_aoa_and_uncertainty = r.bit()?;
+        let expected_sl_elevation_aoa_and_uncertainty =
+            if has_expected_sl_elevation_aoa_and_uncertainty {
                 Some({
                     r.enter(Segment::Field("expectedSL-ElevationAoA-AndUncertainty"));
                     let v =
@@ -513,7 +513,7 @@ impl Codec for SLAoARequestAssistanceData {
             unknown_extensions = r.unknown_extensions(&present, 0)?;
         }
         Ok(Self {
-            expected_sl_elevation_ao_a_and_uncertainty,
+            expected_sl_elevation_aoa_and_uncertainty,
             unknown_extensions,
         })
     }
@@ -547,9 +547,9 @@ impl Codec for SLAoARequestAssistanceDataExpectedSLElevationAoAAndUncertainty {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SLAoAProvideAssistanceData {
     /// `sl-AoA-AssistanceDataInfo`
-    pub sl_ao_a_assistance_data_info: Option<Vec<SLAoAAssistanceData>>,
+    pub sl_aoa_assistance_data_info: Option<Vec<SLAoAAssistanceData>>,
     /// `sl-AoA-Error`
-    pub sl_ao_a_error: Option<SLAoAAssistanceDataError>,
+    pub sl_aoa_error: Option<SLAoAAssistanceDataError>,
     /// Additions of a later version, as received.
     pub unknown_extensions: Extensions,
 }
@@ -559,9 +559,9 @@ impl Codec for SLAoAProvideAssistanceData {
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
-        w.bit(self.sl_ao_a_assistance_data_info.is_some());
-        w.bit(self.sl_ao_a_error.is_some());
-        if let Some(v) = &self.sl_ao_a_assistance_data_info {
+        w.bit(self.sl_aoa_assistance_data_info.is_some());
+        w.bit(self.sl_aoa_error.is_some());
+        if let Some(v) = &self.sl_aoa_assistance_data_info {
             w.enter(Segment::Field("sl-AoA-AssistanceDataInfo"));
             w.sized(Size::range(1, 256), v.len(), |w, i| {
                 w.enter(Segment::Item(i));
@@ -572,7 +572,7 @@ impl Codec for SLAoAProvideAssistanceData {
             })?;
             w.leave();
         }
-        if let Some(v) = &self.sl_ao_a_error {
+        if let Some(v) = &self.sl_aoa_error {
             w.enter(Segment::Field("sl-AoA-Error"));
             v.encode(w)?;
             w.leave();
@@ -586,9 +586,9 @@ impl Codec for SLAoAProvideAssistanceData {
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let extended = r.bit()?;
-        let has_sl_ao_a_assistance_data_info = r.bit()?;
-        let has_sl_ao_a_error = r.bit()?;
-        let sl_ao_a_assistance_data_info = if has_sl_ao_a_assistance_data_info {
+        let has_sl_aoa_assistance_data_info = r.bit()?;
+        let has_sl_aoa_error = r.bit()?;
+        let sl_aoa_assistance_data_info = if has_sl_aoa_assistance_data_info {
             Some({
                 r.enter(Segment::Field("sl-AoA-AssistanceDataInfo"));
                 let v = {
@@ -607,7 +607,7 @@ impl Codec for SLAoAProvideAssistanceData {
         } else {
             None
         };
-        let sl_ao_a_error = if has_sl_ao_a_error {
+        let sl_aoa_error = if has_sl_aoa_error {
             Some({
                 r.enter(Segment::Field("sl-AoA-Error"));
                 let v = SLAoAAssistanceDataError::decode(r)?;
@@ -623,8 +623,8 @@ impl Codec for SLAoAProvideAssistanceData {
             unknown_extensions = r.unknown_extensions(&present, 0)?;
         }
         Ok(Self {
-            sl_ao_a_assistance_data_info,
-            sl_ao_a_error,
+            sl_aoa_assistance_data_info,
+            sl_aoa_error,
             unknown_extensions,
         })
     }
@@ -636,7 +636,7 @@ pub struct SLAoAAssistanceData {
     /// `applicationLayerID`
     pub application_layer_id: Vec<u8>,
     /// `expectedSL-AoA`
-    pub expected_sl_ao_a: SLAoAAssistanceDataExpectedSLAoA,
+    pub expected_sl_aoa: SLAoAAssistanceDataExpectedSLAoA,
     /// `lcs-GCS-TranslationParameter`
     pub lcs_gcs_translation_parameter: Option<LCSGCSTranslation>,
     /// Additions of a later version, as received.
@@ -656,7 +656,7 @@ impl Codec for SLAoAAssistanceData {
             w.leave();
         }
         {
-            let v = &self.expected_sl_ao_a;
+            let v = &self.expected_sl_aoa;
             w.enter(Segment::Field("expectedSL-AoA"));
             v.encode(w)?;
             w.leave();
@@ -682,7 +682,7 @@ impl Codec for SLAoAAssistanceData {
             r.leave();
             v
         };
-        let expected_sl_ao_a = {
+        let expected_sl_aoa = {
             r.enter(Segment::Field("expectedSL-AoA"));
             let v = SLAoAAssistanceDataExpectedSLAoA::decode(r)?;
             r.leave();
@@ -705,7 +705,7 @@ impl Codec for SLAoAAssistanceData {
         }
         Ok(Self {
             application_layer_id,
-            expected_sl_ao_a,
+            expected_sl_aoa,
             lcs_gcs_translation_parameter,
             unknown_extensions,
         })
@@ -716,37 +716,37 @@ impl Codec for SLAoAAssistanceData {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SLAoAAssistanceDataExpectedSLAoA {
     /// `expectedSL-AzimuthAoA -- expected-SL-AoA-and-Uncertainty`
-    pub expected_sl_azimuth_ao_a: u16,
+    pub expected_sl_azimuth_aoa: u16,
     /// `expectedSL-AzimuthAoA-Uncertainty`
-    pub expected_sl_azimuth_ao_a_uncertainty: Option<u8>,
+    pub expected_sl_azimuth_aoa_uncertainty: Option<u8>,
     /// `expectedSL-ElevationAoA -- expected-SL-AoA-and-Uncertainty`
-    pub expected_sl_elevation_ao_a: Option<u16>,
+    pub expected_sl_elevation_aoa: Option<u16>,
     /// `expectedSL-ElevationAoA-Uncertainty`
-    pub expected_sl_elevation_ao_a_uncertainty: Option<u8>,
+    pub expected_sl_elevation_aoa_uncertainty: Option<u8>,
 }
 
 impl Codec for SLAoAAssistanceDataExpectedSLAoA {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        w.bit(self.expected_sl_azimuth_ao_a_uncertainty.is_some());
-        w.bit(self.expected_sl_elevation_ao_a.is_some());
-        w.bit(self.expected_sl_elevation_ao_a_uncertainty.is_some());
+        w.bit(self.expected_sl_azimuth_aoa_uncertainty.is_some());
+        w.bit(self.expected_sl_elevation_aoa.is_some());
+        w.bit(self.expected_sl_elevation_aoa_uncertainty.is_some());
         {
-            let v = &self.expected_sl_azimuth_ao_a;
+            let v = &self.expected_sl_azimuth_aoa;
             w.enter(Segment::Field("expectedSL-AzimuthAoA"));
             w.constrained(i64::from(*v), 0, 3599)?;
             w.leave();
         }
-        if let Some(v) = &self.expected_sl_azimuth_ao_a_uncertainty {
+        if let Some(v) = &self.expected_sl_azimuth_aoa_uncertainty {
             w.enter(Segment::Field("expectedSL-AzimuthAoA-Uncertainty"));
             w.constrained(i64::from(*v), 0, 60)?;
             w.leave();
         }
-        if let Some(v) = &self.expected_sl_elevation_ao_a {
+        if let Some(v) = &self.expected_sl_elevation_aoa {
             w.enter(Segment::Field("expectedSL-ElevationAoA"));
             w.constrained(i64::from(*v), 0, 1800)?;
             w.leave();
         }
-        if let Some(v) = &self.expected_sl_elevation_ao_a_uncertainty {
+        if let Some(v) = &self.expected_sl_elevation_aoa_uncertainty {
             w.enter(Segment::Field("expectedSL-ElevationAoA-Uncertainty"));
             w.constrained(i64::from(*v), 0, 30)?;
             w.leave();
@@ -755,16 +755,16 @@ impl Codec for SLAoAAssistanceDataExpectedSLAoA {
     }
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
-        let has_expected_sl_azimuth_ao_a_uncertainty = r.bit()?;
-        let has_expected_sl_elevation_ao_a = r.bit()?;
-        let has_expected_sl_elevation_ao_a_uncertainty = r.bit()?;
-        let expected_sl_azimuth_ao_a = {
+        let has_expected_sl_azimuth_aoa_uncertainty = r.bit()?;
+        let has_expected_sl_elevation_aoa = r.bit()?;
+        let has_expected_sl_elevation_aoa_uncertainty = r.bit()?;
+        let expected_sl_azimuth_aoa = {
             r.enter(Segment::Field("expectedSL-AzimuthAoA"));
             let v = r.constrained(0, 3599)? as u16;
             r.leave();
             v
         };
-        let expected_sl_azimuth_ao_a_uncertainty = if has_expected_sl_azimuth_ao_a_uncertainty {
+        let expected_sl_azimuth_aoa_uncertainty = if has_expected_sl_azimuth_aoa_uncertainty {
             Some({
                 r.enter(Segment::Field("expectedSL-AzimuthAoA-Uncertainty"));
                 let v = r.constrained(0, 60)? as u8;
@@ -774,7 +774,7 @@ impl Codec for SLAoAAssistanceDataExpectedSLAoA {
         } else {
             None
         };
-        let expected_sl_elevation_ao_a = if has_expected_sl_elevation_ao_a {
+        let expected_sl_elevation_aoa = if has_expected_sl_elevation_aoa {
             Some({
                 r.enter(Segment::Field("expectedSL-ElevationAoA"));
                 let v = r.constrained(0, 1800)? as u16;
@@ -784,7 +784,7 @@ impl Codec for SLAoAAssistanceDataExpectedSLAoA {
         } else {
             None
         };
-        let expected_sl_elevation_ao_a_uncertainty = if has_expected_sl_elevation_ao_a_uncertainty {
+        let expected_sl_elevation_aoa_uncertainty = if has_expected_sl_elevation_aoa_uncertainty {
             Some({
                 r.enter(Segment::Field("expectedSL-ElevationAoA-Uncertainty"));
                 let v = r.constrained(0, 30)? as u8;
@@ -795,10 +795,10 @@ impl Codec for SLAoAAssistanceDataExpectedSLAoA {
             None
         };
         Ok(Self {
-            expected_sl_azimuth_ao_a,
-            expected_sl_azimuth_ao_a_uncertainty,
-            expected_sl_elevation_ao_a,
-            expected_sl_elevation_ao_a_uncertainty,
+            expected_sl_azimuth_aoa,
+            expected_sl_azimuth_aoa_uncertainty,
+            expected_sl_elevation_aoa,
+            expected_sl_elevation_aoa_uncertainty,
         })
     }
 }
@@ -829,7 +829,10 @@ impl Codec for SLAoAAssistanceDataError {
             Index::Root(0) => Self::Undefined,
             Index::Root(1) => Self::AssistanceDataNotAvailable,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -838,7 +841,7 @@ impl Codec for SLAoAAssistanceDataError {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SLAoARequestLocationInformation {
     /// `sl-AoA-Request`
-    pub sl_ao_a_request: SLAoARequestLocationInformationSlAoARequest,
+    pub sl_aoa_request: SLAoARequestLocationInformationSlAoARequest,
     /// `measurementReportingType`
     pub measurement_reporting_type: Option<SLAoARequestLocationInformationMeasurementReportingType>,
     /// `measurementsForMultipleARP-IDs-Rx`
@@ -873,7 +876,7 @@ impl Codec for SLAoARequestLocationInformation {
         w.bit(self.sl_rsrpp_request.is_some());
         w.bit(self.sl_additional_paths_request.is_some());
         {
-            let v = &self.sl_ao_a_request;
+            let v = &self.sl_aoa_request;
             w.enter(Segment::Field("sl-AoA-Request"));
             v.encode(w)?;
             w.leave();
@@ -929,7 +932,7 @@ impl Codec for SLAoARequestLocationInformation {
         let has_sl_prs_rsrp_request = r.bit()?;
         let has_sl_rsrpp_request = r.bit()?;
         let has_sl_additional_paths_request = r.bit()?;
-        let sl_ao_a_request = {
+        let sl_aoa_request = {
             r.enter(Segment::Field("sl-AoA-Request"));
             let v = SLAoARequestLocationInformationSlAoARequest::decode(r)?;
             r.leave();
@@ -1011,7 +1014,7 @@ impl Codec for SLAoARequestLocationInformation {
             unknown_extensions = r.unknown_extensions(&present, 0)?;
         }
         Ok(Self {
-            sl_ao_a_request,
+            sl_aoa_request,
             measurement_reporting_type,
             measurements_for_multiple_arp_ids_rx,
             sl_arp_info_request,
@@ -1248,9 +1251,9 @@ impl Codec for SLAoARequestLocationInformationSlAdditionalPathsRequest {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SLAoAProvideLocationInformation {
     /// `sl-AoA-SignalMeasurementInformation`
-    pub sl_ao_a_signal_measurement_information: Option<SLAoASignalMeasurementInformation>,
+    pub sl_aoa_signal_measurement_information: Option<SLAoASignalMeasurementInformation>,
     /// `sl-AoA-Error`
-    pub sl_ao_a_error: Option<SLAoALocationInformationError>,
+    pub sl_aoa_error: Option<SLAoALocationInformationError>,
     /// Additions of a later version, as received.
     pub unknown_extensions: Extensions,
 }
@@ -1260,14 +1263,14 @@ impl Codec for SLAoAProvideLocationInformation {
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
-        w.bit(self.sl_ao_a_signal_measurement_information.is_some());
-        w.bit(self.sl_ao_a_error.is_some());
-        if let Some(v) = &self.sl_ao_a_signal_measurement_information {
+        w.bit(self.sl_aoa_signal_measurement_information.is_some());
+        w.bit(self.sl_aoa_error.is_some());
+        if let Some(v) = &self.sl_aoa_signal_measurement_information {
             w.enter(Segment::Field("sl-AoA-SignalMeasurementInformation"));
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.sl_ao_a_error {
+        if let Some(v) = &self.sl_aoa_error {
             w.enter(Segment::Field("sl-AoA-Error"));
             v.encode(w)?;
             w.leave();
@@ -1281,9 +1284,9 @@ impl Codec for SLAoAProvideLocationInformation {
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let extended = r.bit()?;
-        let has_sl_ao_a_signal_measurement_information = r.bit()?;
-        let has_sl_ao_a_error = r.bit()?;
-        let sl_ao_a_signal_measurement_information = if has_sl_ao_a_signal_measurement_information {
+        let has_sl_aoa_signal_measurement_information = r.bit()?;
+        let has_sl_aoa_error = r.bit()?;
+        let sl_aoa_signal_measurement_information = if has_sl_aoa_signal_measurement_information {
             Some({
                 r.enter(Segment::Field("sl-AoA-SignalMeasurementInformation"));
                 let v = SLAoASignalMeasurementInformation::decode(r)?;
@@ -1293,7 +1296,7 @@ impl Codec for SLAoAProvideLocationInformation {
         } else {
             None
         };
-        let sl_ao_a_error = if has_sl_ao_a_error {
+        let sl_aoa_error = if has_sl_aoa_error {
             Some({
                 r.enter(Segment::Field("sl-AoA-Error"));
                 let v = SLAoALocationInformationError::decode(r)?;
@@ -1309,8 +1312,8 @@ impl Codec for SLAoAProvideLocationInformation {
             unknown_extensions = r.unknown_extensions(&present, 0)?;
         }
         Ok(Self {
-            sl_ao_a_signal_measurement_information,
-            sl_ao_a_error,
+            sl_aoa_signal_measurement_information,
+            sl_aoa_error,
             unknown_extensions,
         })
     }
@@ -1320,7 +1323,7 @@ impl Codec for SLAoAProvideLocationInformation {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SLAoASignalMeasurementInformation {
     /// `sl-AoA-MeasList`
-    pub sl_ao_a_meas_list: Vec<SLAoAMeasElementPerARPIDRx>,
+    pub sl_aoa_meas_list: Vec<SLAoAMeasElementPerARPIDRx>,
     /// Additions of a later version, as received.
     pub unknown_extensions: Extensions,
 }
@@ -1331,7 +1334,7 @@ impl Codec for SLAoASignalMeasurementInformation {
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
-            let v = &self.sl_ao_a_meas_list;
+            let v = &self.sl_aoa_meas_list;
             w.enter(Segment::Field("sl-AoA-MeasList"));
             w.sized(Size::range(1, 256), v.len(), |w, i| {
                 w.enter(Segment::Item(i));
@@ -1357,7 +1360,7 @@ impl Codec for SLAoASignalMeasurementInformation {
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let extended = r.bit()?;
-        let sl_ao_a_meas_list = {
+        let sl_aoa_meas_list = {
             r.enter(Segment::Field("sl-AoA-MeasList"));
             let v = {
                 let mut items = Vec::new();
@@ -1387,7 +1390,7 @@ impl Codec for SLAoASignalMeasurementInformation {
             unknown_extensions = r.unknown_extensions(&present, 0)?;
         }
         Ok(Self {
-            sl_ao_a_meas_list,
+            sl_aoa_meas_list,
             unknown_extensions,
         })
     }
@@ -1408,9 +1411,9 @@ pub struct SLAoAMeasElement {
     /// `sl-AngleQuality -- sl-AngleQuality`
     pub sl_angle_quality: Option<MeasurementAngleQuality>,
     /// `sl-AoA-AdditionalPathList`
-    pub sl_ao_a_additional_path_list: Option<SLAoAAdditionalPathList>,
+    pub sl_aoa_additional_path_list: Option<SLAoAAdditionalPathList>,
     /// `sl-AzimuthAoA-Result -- sl-PRS-AoA`
-    pub sl_azimuth_ao_a_result: Option<u16>,
+    pub sl_azimuth_aoa_result: Option<u16>,
     /// `sl-POS-ARP-ID-Rx -- sl-pos-arpID-Rx`
     pub sl_pos_arp_id_rx: Option<u8>,
     /// `sl-PRS-ResourceId -- sl-PRS-ResourceId`
@@ -1422,7 +1425,7 @@ pub struct SLAoAMeasElement {
     /// `sl-TimeStamp -- sl-Timestamp`
     pub sl_time_stamp: Option<SLTimeStamp>,
     /// `sl-ElevationAoA-Result -- sl-PRS-AoA`
-    pub sl_elevation_ao_a_result: Option<u16>,
+    pub sl_elevation_aoa_result: Option<u16>,
     /// Additions of a later version, as received.
     pub unknown_extensions: Extensions,
 }
@@ -1436,14 +1439,14 @@ impl Codec for SLAoAMeasElement {
         w.bit(self.sl_lcs_gcs_translation.is_some());
         w.bit(self.los_nlos_indicator.is_some());
         w.bit(self.sl_angle_quality.is_some());
-        w.bit(self.sl_ao_a_additional_path_list.is_some());
-        w.bit(self.sl_azimuth_ao_a_result.is_some());
+        w.bit(self.sl_aoa_additional_path_list.is_some());
+        w.bit(self.sl_azimuth_aoa_result.is_some());
         w.bit(self.sl_pos_arp_id_rx.is_some());
         w.bit(self.sl_prs_resource_id.is_some());
         w.bit(self.sl_prs_rsrp_result.is_some());
         w.bit(self.sl_prs_rsrpp_result.is_some());
         w.bit(self.sl_time_stamp.is_some());
-        w.bit(self.sl_elevation_ao_a_result.is_some());
+        w.bit(self.sl_elevation_aoa_result.is_some());
         if let Some(v) = &self.application_layer_id {
             w.enter(Segment::Field("applicationLayerID"));
             w.octet_string(Size::ANY, v)?;
@@ -1464,7 +1467,7 @@ impl Codec for SLAoAMeasElement {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.sl_ao_a_additional_path_list {
+        if let Some(v) = &self.sl_aoa_additional_path_list {
             w.enter(Segment::Field("sl-AoA-AdditionalPathList"));
             w.sized(Size::range(1, 2), v.len(), |w, i| {
                 w.enter(Segment::Item(i));
@@ -1475,7 +1478,7 @@ impl Codec for SLAoAMeasElement {
             })?;
             w.leave();
         }
-        if let Some(v) = &self.sl_azimuth_ao_a_result {
+        if let Some(v) = &self.sl_azimuth_aoa_result {
             w.enter(Segment::Field("sl-AzimuthAoA-Result"));
             w.constrained(i64::from(*v), 0, 3599)?;
             w.leave();
@@ -1505,7 +1508,7 @@ impl Codec for SLAoAMeasElement {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.sl_elevation_ao_a_result {
+        if let Some(v) = &self.sl_elevation_aoa_result {
             w.enter(Segment::Field("sl-ElevationAoA-Result"));
             w.constrained(i64::from(*v), 0, 1800)?;
             w.leave();
@@ -1523,14 +1526,14 @@ impl Codec for SLAoAMeasElement {
         let has_sl_lcs_gcs_translation = r.bit()?;
         let has_los_nlos_indicator = r.bit()?;
         let has_sl_angle_quality = r.bit()?;
-        let has_sl_ao_a_additional_path_list = r.bit()?;
-        let has_sl_azimuth_ao_a_result = r.bit()?;
+        let has_sl_aoa_additional_path_list = r.bit()?;
+        let has_sl_azimuth_aoa_result = r.bit()?;
         let has_sl_pos_arp_id_rx = r.bit()?;
         let has_sl_prs_resource_id = r.bit()?;
         let has_sl_prs_rsrp_result = r.bit()?;
         let has_sl_prs_rsrpp_result = r.bit()?;
         let has_sl_time_stamp = r.bit()?;
-        let has_sl_elevation_ao_a_result = r.bit()?;
+        let has_sl_elevation_aoa_result = r.bit()?;
         let application_layer_id = if has_application_layer_id {
             Some({
                 r.enter(Segment::Field("applicationLayerID"));
@@ -1571,7 +1574,7 @@ impl Codec for SLAoAMeasElement {
         } else {
             None
         };
-        let sl_ao_a_additional_path_list = if has_sl_ao_a_additional_path_list {
+        let sl_aoa_additional_path_list = if has_sl_aoa_additional_path_list {
             Some({
                 r.enter(Segment::Field("sl-AoA-AdditionalPathList"));
                 let v = {
@@ -1590,7 +1593,7 @@ impl Codec for SLAoAMeasElement {
         } else {
             None
         };
-        let sl_azimuth_ao_a_result = if has_sl_azimuth_ao_a_result {
+        let sl_azimuth_aoa_result = if has_sl_azimuth_aoa_result {
             Some({
                 r.enter(Segment::Field("sl-AzimuthAoA-Result"));
                 let v = r.constrained(0, 3599)? as u16;
@@ -1650,7 +1653,7 @@ impl Codec for SLAoAMeasElement {
         } else {
             None
         };
-        let sl_elevation_ao_a_result = if has_sl_elevation_ao_a_result {
+        let sl_elevation_aoa_result = if has_sl_elevation_aoa_result {
             Some({
                 r.enter(Segment::Field("sl-ElevationAoA-Result"));
                 let v = r.constrained(0, 1800)? as u16;
@@ -1670,14 +1673,14 @@ impl Codec for SLAoAMeasElement {
             sl_lcs_gcs_translation,
             los_nlos_indicator,
             sl_angle_quality,
-            sl_ao_a_additional_path_list,
-            sl_azimuth_ao_a_result,
+            sl_aoa_additional_path_list,
+            sl_azimuth_aoa_result,
             sl_pos_arp_id_rx,
             sl_prs_resource_id,
             sl_prs_rsrp_result,
             sl_prs_rsrpp_result,
             sl_time_stamp,
-            sl_elevation_ao_a_result,
+            sl_elevation_aoa_result,
             unknown_extensions,
         })
     }
@@ -1692,9 +1695,9 @@ pub struct SLAoAAdditionalPath {
     /// `sl-AngleQuality -- sl-AngleQuality`
     pub sl_angle_quality: Option<MeasurementAngleQuality>,
     /// `sl-AzimuthAoA-AdditionalPathResult -- additionalPath-SL-PRS-AoA`
-    pub sl_azimuth_ao_a_additional_path_result: Option<u16>,
+    pub sl_azimuth_aoa_additional_path_result: Option<u16>,
     /// `sl-ElevationAoA-AdditionalPathResult -- additionalPath-SL-PRS-AoA`
-    pub sl_elevation_ao_a_additional_path_result: Option<u16>,
+    pub sl_elevation_aoa_additional_path_result: Option<u16>,
     /// `sl-PRS-AdditionalPathRSRPP-Result -- additionalPath-SL-PRS-RSRPP`
     pub sl_prs_additional_path_rsrpp_result: Option<u8>,
     /// Additions of a later version, as received.
@@ -1707,20 +1710,20 @@ impl Codec for SLAoAAdditionalPath {
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.sl_angle_quality.is_some());
-        w.bit(self.sl_azimuth_ao_a_additional_path_result.is_some());
-        w.bit(self.sl_elevation_ao_a_additional_path_result.is_some());
+        w.bit(self.sl_azimuth_aoa_additional_path_result.is_some());
+        w.bit(self.sl_elevation_aoa_additional_path_result.is_some());
         w.bit(self.sl_prs_additional_path_rsrpp_result.is_some());
         if let Some(v) = &self.sl_angle_quality {
             w.enter(Segment::Field("sl-AngleQuality"));
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.sl_azimuth_ao_a_additional_path_result {
+        if let Some(v) = &self.sl_azimuth_aoa_additional_path_result {
             w.enter(Segment::Field("sl-AzimuthAoA-AdditionalPathResult"));
             w.constrained(i64::from(*v), 0, 3599)?;
             w.leave();
         }
-        if let Some(v) = &self.sl_elevation_ao_a_additional_path_result {
+        if let Some(v) = &self.sl_elevation_aoa_additional_path_result {
             w.enter(Segment::Field("sl-ElevationAoA-AdditionalPathResult"));
             w.constrained(i64::from(*v), 0, 1800)?;
             w.leave();
@@ -1740,8 +1743,8 @@ impl Codec for SLAoAAdditionalPath {
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let extended = r.bit()?;
         let has_sl_angle_quality = r.bit()?;
-        let has_sl_azimuth_ao_a_additional_path_result = r.bit()?;
-        let has_sl_elevation_ao_a_additional_path_result = r.bit()?;
+        let has_sl_azimuth_aoa_additional_path_result = r.bit()?;
+        let has_sl_elevation_aoa_additional_path_result = r.bit()?;
         let has_sl_prs_additional_path_rsrpp_result = r.bit()?;
         let sl_angle_quality = if has_sl_angle_quality {
             Some({
@@ -1753,7 +1756,7 @@ impl Codec for SLAoAAdditionalPath {
         } else {
             None
         };
-        let sl_azimuth_ao_a_additional_path_result = if has_sl_azimuth_ao_a_additional_path_result {
+        let sl_azimuth_aoa_additional_path_result = if has_sl_azimuth_aoa_additional_path_result {
             Some({
                 r.enter(Segment::Field("sl-AzimuthAoA-AdditionalPathResult"));
                 let v = r.constrained(0, 3599)? as u16;
@@ -1763,17 +1766,17 @@ impl Codec for SLAoAAdditionalPath {
         } else {
             None
         };
-        let sl_elevation_ao_a_additional_path_result =
-            if has_sl_elevation_ao_a_additional_path_result {
-                Some({
-                    r.enter(Segment::Field("sl-ElevationAoA-AdditionalPathResult"));
-                    let v = r.constrained(0, 1800)? as u16;
-                    r.leave();
-                    v
-                })
-            } else {
-                None
-            };
+        let sl_elevation_aoa_additional_path_result = if has_sl_elevation_aoa_additional_path_result
+        {
+            Some({
+                r.enter(Segment::Field("sl-ElevationAoA-AdditionalPathResult"));
+                let v = r.constrained(0, 1800)? as u16;
+                r.leave();
+                v
+            })
+        } else {
+            None
+        };
         let sl_prs_additional_path_rsrpp_result = if has_sl_prs_additional_path_rsrpp_result {
             Some({
                 r.enter(Segment::Field("sl-PRS-AdditionalPathRSRPP-Result"));
@@ -1791,8 +1794,8 @@ impl Codec for SLAoAAdditionalPath {
         }
         Ok(Self {
             sl_angle_quality,
-            sl_azimuth_ao_a_additional_path_result,
-            sl_elevation_ao_a_additional_path_result,
+            sl_azimuth_aoa_additional_path_result,
+            sl_elevation_aoa_additional_path_result,
             sl_prs_additional_path_rsrpp_result,
             unknown_extensions,
         })
@@ -1880,7 +1883,10 @@ impl Codec for SLAoALocationInformationError {
             Index::Root(1) => Self::AssistanceDataMissing,
             Index::Root(2) => Self::NotAllRequestedMeasurementsPossible,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }

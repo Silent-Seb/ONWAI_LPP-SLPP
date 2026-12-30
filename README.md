@@ -52,19 +52,19 @@ ONWAI_LPP-SLPP/
 Today there are `specs/asn1`, `codegen/`, `tools/`, `uper`, `asn1-codegen` (extraction and parser), `lpp-types`, `slpp-types`, `xtask` and
 `onwai-lpp-slpp` (empty).
 
-## Planned use
+## Use
 
-The names may change while implementing; none of this works yet.
+```rust
+use onwai_lpp_slpp::lpp;
 
-```text
-let msg = onwai_lpp_slpp::lpp::decode(&bytes)?;          // LPP-Message
-let report = onwai_lpp_slpp::lpp::check(&msg);           // findings, clause by clause
-let wire = msg.encode()?;
-
-onwai-lpp decode  --lpp|--slpp <hex>
-onwai-lpp check   --lpp|--slpp <hex>
-onwai-lpp encode  --lpp|--slpp <file>
+let bytes = [0x90, 0x02, 0x00, 0x00];                // request capabilities
+let msg = lpp::decode(&bytes)?;                       // LPPMessage
+assert_eq!(lpp::encode(&msg)?, bytes);
 ```
+
+`slpp::decode` and `slpp::encode` do the same for SLPP; its `*_contents` methods decode what the message carries inside octet
+strings. An error names the field (`unexpected end of input at transactionID.initiator`), and `decode_noting` also tells
+where something of a later version was received.
 
 ## Design
 
@@ -99,7 +99,7 @@ One commit each; nothing is pushed unless asked.
 - [x] 4 Emitter and `lpp-types`.
 - [x] 5 `slpp-types`.
 - [x] 6 Comparison with `asn1tools` and `tshark`; committed vectors.
-- [ ] 7 Facade: decode and encode with field paths in errors; unknown extensions kept.
+- [x] 7 Facade: decode and encode with field paths in errors; unknown extensions kept.
 - [ ] 8 Checks: presence conditions, header fields, clause 5.4 error rules.
 - [ ] 9 LPP segmentation (4.3.5): splitting marks and reassembly of a given list of segments, without timers.
 - [ ] 10 `onwai-lpp` command line.

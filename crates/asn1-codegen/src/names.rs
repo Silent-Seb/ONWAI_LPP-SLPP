@@ -19,6 +19,11 @@ pub(crate) fn type_name(asn: &str) -> String {
 
 /// `nr-DL-PRS-Info-r16` -> `nr_dl_prs_info_r16`.
 pub(crate) fn field_name(asn: &str) -> String {
+    // angle and time of arrival and departure are one word each
+    let mut asn = asn.to_owned();
+    for (from, to) in [("AoA", "Aoa"), ("AoD", "Aod"), ("ToA", "Toa")] {
+        asn = asn.replace(from, to);
+    }
     let chars: Vec<char> = asn.chars().collect();
     let mut out = String::new();
     for (i, &c) in chars.iter().enumerate() {
@@ -62,6 +67,7 @@ mod tests {
         assert_eq!(type_name("v-1"), "V_1");
         assert_eq!(field_name("nr-DL-PRS-Info-r16"), "nr_dl_prs_info_r16");
         assert_eq!(field_name("svID"), "sv_id");
+        assert_eq!(field_name("sl-AoA-Request"), "sl_aoa_request");
         assert_eq!(field_name("commonIEsRequest"), "common_ies_request");
         assert_eq!(field_name("GNSSSignal"), "gnss_signal");
         assert_eq!(field_name("type"), "r#type");

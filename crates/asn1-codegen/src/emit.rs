@@ -488,6 +488,8 @@ impl<'a> Emitter<'a> {
             names.join(", ")
         )?;
 
+        self.contents(name, root_members)?;
+
         // the groups: sequences without extension marker
         for (child, desc, group) in pending_groups {
             if group.iter().all(|m| m.optional || m.default.is_some()) {
@@ -502,6 +504,53 @@ impl<'a> Emitter<'a> {
                 )?;
             }
             self.sequence(&child, &desc, group, false, &[])?;
+        }
+        Ok(())
+    }
+
+    /// For each `OCTET STRING` marked `-- Containing X`, a method that decodes it.
+    fn contents(&mut self, name: &str, root: &'a [Member]) -> Result<()> {
+        let mut methods = String::new();
+        for m in root {
+            let Some(contained) = m
+                .comment
+                .as_deref()
+                .and_then(|c| c.strip_prefix("Containing "))
+            else {
+                continue;
+            };
+            ensure!(
+                matches!(self.family.resolve(&m.ty)?, Type::OctetString(_)),
+                "{}: only an OCTET STRING can contain a type",
+                m.name
+            );
+            let contained = contained.trim();
+            ensure!(
+                matches!(self.family.get(contained), Some(Definition::Type(t)) if is_constructed(t)),
+                "{}: unknown contained type {contained}",
+                m.name
+            );
+            let (field, ty) = (field_name(&m.name), type_name(contained));
+            let method = format!("{}_contents", field.trim_start_matches("r#"));
+            write!(
+                methods,
+                "/// Decode the `{contained}` carried in `{}`.\n",
+                m.name
+            )?;
+            if m.optional {
+                write!(
+                    methods,
+                    "pub fn {method}(&self) -> Option<Result<{ty}, Fault>> {{\nself.{field}.as_deref().map({ty}::from_uper)\n}}\n\n"
+                )?;
+            } else {
+                write!(
+                    methods,
+                    "pub fn {method}(&self) -> Result<{ty}, Fault> {{\n{ty}::from_uper(&self.{field})\n}}\n\n"
+                )?;
+            }
+        }
+        if !methods.is_empty() {
+            write!(self.out, "impl {name} {{\n{methods}}}\n\n")?;
         }
         Ok(())
     }
@@ -597,7 +646,7 @@ impl<'a> Emitter<'a> {
                 enc,
                 "w.index(Index::Extension(*index), {root_count}, true)?;\nw.open_type_octets(encoding)?;\n}}\n"
             )?;
-            dec.push_str("Index::Extension(index) => Self::Unrecognized {\nindex,\nencoding: r.open_type_octets()?,\n},\n");
+            dec.push_str("Index::Extension(index) => {\nr.note_unknown();\nSelf::Unrecognized {\nindex,\nencoding: r.open_type_octets()?,\n}\n}\n");
         } else {
             dec.push_str("Index::Extension(_) => return Err(uper::Error::OutOfRange),\n");
         }
@@ -649,7 +698,7 @@ impl<'a> Emitter<'a> {
                     additions.len()
                 )?;
             }
-            dec.push_str("Index::Extension(i) => Self::Unrecognized(i),\n");
+            dec.push_str("Index::Extension(i) => {\nr.note_unknown();\nSelf::Unrecognized(i)\n}\n");
         } else {
             dec.push_str("Index::Extension(_) => return Err(uper::Error::OutOfRange),\n");
         }
@@ -739,6 +788,7 @@ pub fn emit(family: &Family, spec: &str) -> Result<Vec<GeneratedFile>> {
             "BitString",
             "Codec",
             "Extensions",
+            "Fault",
             "Index",
             "Reader",
             "Segment",
@@ -753,6 +803,8 @@ pub fn emit(family: &Family, spec: &str) -> Result<Vec<GeneratedFile>> {
             "Index" => e.out.contains("Index::"),
             "Segment" => e.out.contains("Segment::"),
             "Size" => e.out.contains("Size::"),
+            // `Fault` is also the name of a value in LPP
+            "Fault" => e.out.contains(", Fault>>"),
             other => mentions(&e.out, other),
         })
         .collect();

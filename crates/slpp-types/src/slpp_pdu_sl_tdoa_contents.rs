@@ -689,7 +689,10 @@ impl Codec for SLTDOAAssistanceDataError {
             Index::Root(0) => Self::Undefined,
             Index::Root(1) => Self::AssistanceDataNotAvailable,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -2238,7 +2241,10 @@ impl Codec for SLTDOALocationInformationError {
             Index::Root(1) => Self::AssistanceDataMissing,
             Index::Root(2) => Self::NotAllRequestedMeasurementsPossible,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }

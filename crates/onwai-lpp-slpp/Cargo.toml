@@ -13,3 +13,8 @@ categories.workspace = true
 
 [lints]
 workspace = true
+
+[dependencies]
+lpp-types = { path = "../lpp-types" }
+slpp-types = { path = "../slpp-types" }
+uper = { path = "../uper" }

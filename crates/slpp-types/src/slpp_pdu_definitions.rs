@@ -3,7 +3,7 @@
 
 #[allow(unused_imports)]
 use crate::*;
-use uper::{BitString, Codec, Index, Reader, Segment, Size, Writer};
+use uper::{BitString, Codec, Fault, Index, Reader, Segment, Size, Writer};
 
 /// `SLPP-Message`
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -590,7 +590,7 @@ pub struct RequestCapabilitiesIEs {
     /// `commonSL-PRS-MethodsIEsRequestCapabilities -- Containing CommonSL-PRS-MethodsIEsRequestCapabilities`
     pub common_sl_prs_methods_ies_request_capabilities: Option<Vec<u8>>,
     /// `sl-AoA-RequestCapabilities -- Containing SL-AoA-RequestCapabilities`
-    pub sl_ao_a_request_capabilities: Option<Vec<u8>>,
+    pub sl_aoa_request_capabilities: Option<Vec<u8>>,
     /// `sl-RTT-RequestCapabilities -- Containing SL-RTT-RequestCapabilities`
     pub sl_rtt_request_capabilities: Option<Vec<u8>>,
     /// `sl-TDOA-RequestCapabilities -- Containing SL-TDOA-RequestCapabilities`
@@ -610,7 +610,7 @@ impl Codec for RequestCapabilitiesIEs {
             self.common_sl_prs_methods_ies_request_capabilities
                 .is_some(),
         );
-        w.bit(self.sl_ao_a_request_capabilities.is_some());
+        w.bit(self.sl_aoa_request_capabilities.is_some());
         w.bit(self.sl_rtt_request_capabilities.is_some());
         w.bit(self.sl_tdoa_request_capabilities.is_some());
         w.bit(self.sl_toa_request_capabilities.is_some());
@@ -626,7 +626,7 @@ impl Codec for RequestCapabilitiesIEs {
             w.octet_string(Size::ANY, v)?;
             w.leave();
         }
-        if let Some(v) = &self.sl_ao_a_request_capabilities {
+        if let Some(v) = &self.sl_aoa_request_capabilities {
             w.enter(Segment::Field("sl-AoA-RequestCapabilities"));
             w.octet_string(Size::ANY, v)?;
             w.leave();
@@ -662,7 +662,7 @@ impl Codec for RequestCapabilitiesIEs {
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_common_ies_request_capabilities = r.bit()?;
         let has_common_sl_prs_methods_ies_request_capabilities = r.bit()?;
-        let has_sl_ao_a_request_capabilities = r.bit()?;
+        let has_sl_aoa_request_capabilities = r.bit()?;
         let has_sl_rtt_request_capabilities = r.bit()?;
         let has_sl_tdoa_request_capabilities = r.bit()?;
         let has_sl_toa_request_capabilities = r.bit()?;
@@ -689,7 +689,7 @@ impl Codec for RequestCapabilitiesIEs {
             } else {
                 None
             };
-        let sl_ao_a_request_capabilities = if has_sl_ao_a_request_capabilities {
+        let sl_aoa_request_capabilities = if has_sl_aoa_request_capabilities {
             Some({
                 r.enter(Segment::Field("sl-AoA-RequestCapabilities"));
                 let v = r.octet_string(Size::ANY)?;
@@ -752,13 +752,69 @@ impl Codec for RequestCapabilitiesIEs {
         Ok(Self {
             common_ies_request_capabilities,
             common_sl_prs_methods_ies_request_capabilities,
-            sl_ao_a_request_capabilities,
+            sl_aoa_request_capabilities,
             sl_rtt_request_capabilities,
             sl_tdoa_request_capabilities,
             sl_toa_request_capabilities,
             late_non_critical_extension,
             non_critical_extension,
         })
+    }
+}
+
+impl RequestCapabilitiesIEs {
+    /// Decode the `CommonIEsRequestCapabilities` carried in `commonIEsRequestCapabilities`.
+    pub fn common_ies_request_capabilities_contents(
+        &self,
+    ) -> Option<Result<CommonIEsRequestCapabilities, Fault>> {
+        self.common_ies_request_capabilities
+            .as_deref()
+            .map(CommonIEsRequestCapabilities::from_uper)
+    }
+
+    /// Decode the `CommonSL-PRS-MethodsIEsRequestCapabilities` carried in `commonSL-PRS-MethodsIEsRequestCapabilities`.
+    pub fn common_sl_prs_methods_ies_request_capabilities_contents(
+        &self,
+    ) -> Option<Result<CommonSLPRSMethodsIEsRequestCapabilities, Fault>> {
+        self.common_sl_prs_methods_ies_request_capabilities
+            .as_deref()
+            .map(CommonSLPRSMethodsIEsRequestCapabilities::from_uper)
+    }
+
+    /// Decode the `SL-AoA-RequestCapabilities` carried in `sl-AoA-RequestCapabilities`.
+    pub fn sl_aoa_request_capabilities_contents(
+        &self,
+    ) -> Option<Result<SLAoARequestCapabilities, Fault>> {
+        self.sl_aoa_request_capabilities
+            .as_deref()
+            .map(SLAoARequestCapabilities::from_uper)
+    }
+
+    /// Decode the `SL-RTT-RequestCapabilities` carried in `sl-RTT-RequestCapabilities`.
+    pub fn sl_rtt_request_capabilities_contents(
+        &self,
+    ) -> Option<Result<SLRTTRequestCapabilities, Fault>> {
+        self.sl_rtt_request_capabilities
+            .as_deref()
+            .map(SLRTTRequestCapabilities::from_uper)
+    }
+
+    /// Decode the `SL-TDOA-RequestCapabilities` carried in `sl-TDOA-RequestCapabilities`.
+    pub fn sl_tdoa_request_capabilities_contents(
+        &self,
+    ) -> Option<Result<SLTDOARequestCapabilities, Fault>> {
+        self.sl_tdoa_request_capabilities
+            .as_deref()
+            .map(SLTDOARequestCapabilities::from_uper)
+    }
+
+    /// Decode the `SL-TOA-RequestCapabilities` carried in `sl-TOA-RequestCapabilities`.
+    pub fn sl_toa_request_capabilities_contents(
+        &self,
+    ) -> Option<Result<SLTOARequestCapabilities, Fault>> {
+        self.sl_toa_request_capabilities
+            .as_deref()
+            .map(SLTOARequestCapabilities::from_uper)
     }
 }
 
@@ -877,7 +933,7 @@ pub struct ProvideCapabilitiesIEs {
     /// `commonSL-PRS-MethodsIEsProvideCapabilities -- Containing CommonSL-PRS-MethodsIEsProvideCapabilities`
     pub common_sl_prs_methods_ies_provide_capabilities: Option<Vec<u8>>,
     /// `sl-AoA-ProvideCapabilities -- Containing SL-AoA-ProvideCapabilities`
-    pub sl_ao_a_provide_capabilities: Option<Vec<u8>>,
+    pub sl_aoa_provide_capabilities: Option<Vec<u8>>,
     /// `sl-RTT-ProvideCapabilities -- Containing SL-RTT-ProvideCapabilities`
     pub sl_rtt_provide_capabilities: Option<Vec<u8>>,
     /// `sl-TDOA-ProvideCapabilities -- Containing SL-TDOA-ProvideCapabilities`
@@ -897,7 +953,7 @@ impl Codec for ProvideCapabilitiesIEs {
             self.common_sl_prs_methods_ies_provide_capabilities
                 .is_some(),
         );
-        w.bit(self.sl_ao_a_provide_capabilities.is_some());
+        w.bit(self.sl_aoa_provide_capabilities.is_some());
         w.bit(self.sl_rtt_provide_capabilities.is_some());
         w.bit(self.sl_tdoa_provide_capabilities.is_some());
         w.bit(self.sl_toa_provide_capabilities.is_some());
@@ -913,7 +969,7 @@ impl Codec for ProvideCapabilitiesIEs {
             w.octet_string(Size::ANY, v)?;
             w.leave();
         }
-        if let Some(v) = &self.sl_ao_a_provide_capabilities {
+        if let Some(v) = &self.sl_aoa_provide_capabilities {
             w.enter(Segment::Field("sl-AoA-ProvideCapabilities"));
             w.octet_string(Size::ANY, v)?;
             w.leave();
@@ -949,7 +1005,7 @@ impl Codec for ProvideCapabilitiesIEs {
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_common_ies_provide_capabilities = r.bit()?;
         let has_common_sl_prs_methods_ies_provide_capabilities = r.bit()?;
-        let has_sl_ao_a_provide_capabilities = r.bit()?;
+        let has_sl_aoa_provide_capabilities = r.bit()?;
         let has_sl_rtt_provide_capabilities = r.bit()?;
         let has_sl_tdoa_provide_capabilities = r.bit()?;
         let has_sl_toa_provide_capabilities = r.bit()?;
@@ -976,7 +1032,7 @@ impl Codec for ProvideCapabilitiesIEs {
             } else {
                 None
             };
-        let sl_ao_a_provide_capabilities = if has_sl_ao_a_provide_capabilities {
+        let sl_aoa_provide_capabilities = if has_sl_aoa_provide_capabilities {
             Some({
                 r.enter(Segment::Field("sl-AoA-ProvideCapabilities"));
                 let v = r.octet_string(Size::ANY)?;
@@ -1039,13 +1095,69 @@ impl Codec for ProvideCapabilitiesIEs {
         Ok(Self {
             common_ies_provide_capabilities,
             common_sl_prs_methods_ies_provide_capabilities,
-            sl_ao_a_provide_capabilities,
+            sl_aoa_provide_capabilities,
             sl_rtt_provide_capabilities,
             sl_tdoa_provide_capabilities,
             sl_toa_provide_capabilities,
             late_non_critical_extension,
             non_critical_extension,
         })
+    }
+}
+
+impl ProvideCapabilitiesIEs {
+    /// Decode the `CommonIEsProvideCapabilities` carried in `commonIEsProvideCapabilities`.
+    pub fn common_ies_provide_capabilities_contents(
+        &self,
+    ) -> Option<Result<CommonIEsProvideCapabilities, Fault>> {
+        self.common_ies_provide_capabilities
+            .as_deref()
+            .map(CommonIEsProvideCapabilities::from_uper)
+    }
+
+    /// Decode the `CommonSL-PRS-MethodsIEsProvideCapabilities` carried in `commonSL-PRS-MethodsIEsProvideCapabilities`.
+    pub fn common_sl_prs_methods_ies_provide_capabilities_contents(
+        &self,
+    ) -> Option<Result<CommonSLPRSMethodsIEsProvideCapabilities, Fault>> {
+        self.common_sl_prs_methods_ies_provide_capabilities
+            .as_deref()
+            .map(CommonSLPRSMethodsIEsProvideCapabilities::from_uper)
+    }
+
+    /// Decode the `SL-AoA-ProvideCapabilities` carried in `sl-AoA-ProvideCapabilities`.
+    pub fn sl_aoa_provide_capabilities_contents(
+        &self,
+    ) -> Option<Result<SLAoAProvideCapabilities, Fault>> {
+        self.sl_aoa_provide_capabilities
+            .as_deref()
+            .map(SLAoAProvideCapabilities::from_uper)
+    }
+
+    /// Decode the `SL-RTT-ProvideCapabilities` carried in `sl-RTT-ProvideCapabilities`.
+    pub fn sl_rtt_provide_capabilities_contents(
+        &self,
+    ) -> Option<Result<SLRTTProvideCapabilities, Fault>> {
+        self.sl_rtt_provide_capabilities
+            .as_deref()
+            .map(SLRTTProvideCapabilities::from_uper)
+    }
+
+    /// Decode the `SL-TDOA-ProvideCapabilities` carried in `sl-TDOA-ProvideCapabilities`.
+    pub fn sl_tdoa_provide_capabilities_contents(
+        &self,
+    ) -> Option<Result<SLTDOAProvideCapabilities, Fault>> {
+        self.sl_tdoa_provide_capabilities
+            .as_deref()
+            .map(SLTDOAProvideCapabilities::from_uper)
+    }
+
+    /// Decode the `SL-TOA-ProvideCapabilities` carried in `sl-TOA-ProvideCapabilities`.
+    pub fn sl_toa_provide_capabilities_contents(
+        &self,
+    ) -> Option<Result<SLTOAProvideCapabilities, Fault>> {
+        self.sl_toa_provide_capabilities
+            .as_deref()
+            .map(SLTOAProvideCapabilities::from_uper)
     }
 }
 
@@ -1164,7 +1276,7 @@ pub struct RequestAssistanceDataIEs {
     /// `commonSL-PRS-MethodsIEsRequestAssistanceData -- Containing CommonSL-PRS-MethodsIEsRequestAssistanceData`
     pub common_sl_prs_methods_ies_request_assistance_data: Option<Vec<u8>>,
     /// `sl-AoA-RequestAssistanceData -- Containing SL-AoA-RequestAssistanceData`
-    pub sl_ao_a_request_assistance_data: Option<Vec<u8>>,
+    pub sl_aoa_request_assistance_data: Option<Vec<u8>>,
     /// `sl-RTT-RequestAssistanceData -- Containing SL-RTT-RequestAssistanceData`
     pub sl_rtt_request_assistance_data: Option<Vec<u8>>,
     /// `sl-TDOA-RequestAssistanceData -- Containing SL-TDOA-RequestAssistanceData`
@@ -1184,7 +1296,7 @@ impl Codec for RequestAssistanceDataIEs {
             self.common_sl_prs_methods_ies_request_assistance_data
                 .is_some(),
         );
-        w.bit(self.sl_ao_a_request_assistance_data.is_some());
+        w.bit(self.sl_aoa_request_assistance_data.is_some());
         w.bit(self.sl_rtt_request_assistance_data.is_some());
         w.bit(self.sl_tdoa_request_assistance_data.is_some());
         w.bit(self.sl_toa_request_assistance_data.is_some());
@@ -1202,7 +1314,7 @@ impl Codec for RequestAssistanceDataIEs {
             w.octet_string(Size::ANY, v)?;
             w.leave();
         }
-        if let Some(v) = &self.sl_ao_a_request_assistance_data {
+        if let Some(v) = &self.sl_aoa_request_assistance_data {
             w.enter(Segment::Field("sl-AoA-RequestAssistanceData"));
             w.octet_string(Size::ANY, v)?;
             w.leave();
@@ -1238,7 +1350,7 @@ impl Codec for RequestAssistanceDataIEs {
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_common_ies_request_assistance_data = r.bit()?;
         let has_common_sl_prs_methods_ies_request_assistance_data = r.bit()?;
-        let has_sl_ao_a_request_assistance_data = r.bit()?;
+        let has_sl_aoa_request_assistance_data = r.bit()?;
         let has_sl_rtt_request_assistance_data = r.bit()?;
         let has_sl_tdoa_request_assistance_data = r.bit()?;
         let has_sl_toa_request_assistance_data = r.bit()?;
@@ -1267,7 +1379,7 @@ impl Codec for RequestAssistanceDataIEs {
             } else {
                 None
             };
-        let sl_ao_a_request_assistance_data = if has_sl_ao_a_request_assistance_data {
+        let sl_aoa_request_assistance_data = if has_sl_aoa_request_assistance_data {
             Some({
                 r.enter(Segment::Field("sl-AoA-RequestAssistanceData"));
                 let v = r.octet_string(Size::ANY)?;
@@ -1330,13 +1442,69 @@ impl Codec for RequestAssistanceDataIEs {
         Ok(Self {
             common_ies_request_assistance_data,
             common_sl_prs_methods_ies_request_assistance_data,
-            sl_ao_a_request_assistance_data,
+            sl_aoa_request_assistance_data,
             sl_rtt_request_assistance_data,
             sl_tdoa_request_assistance_data,
             sl_toa_request_assistance_data,
             late_non_critical_extension,
             non_critical_extension,
         })
+    }
+}
+
+impl RequestAssistanceDataIEs {
+    /// Decode the `CommonIEsRequestAssistanceData` carried in `commonIEsRequestAssistanceData`.
+    pub fn common_ies_request_assistance_data_contents(
+        &self,
+    ) -> Option<Result<CommonIEsRequestAssistanceData, Fault>> {
+        self.common_ies_request_assistance_data
+            .as_deref()
+            .map(CommonIEsRequestAssistanceData::from_uper)
+    }
+
+    /// Decode the `CommonSL-PRS-MethodsIEsRequestAssistanceData` carried in `commonSL-PRS-MethodsIEsRequestAssistanceData`.
+    pub fn common_sl_prs_methods_ies_request_assistance_data_contents(
+        &self,
+    ) -> Option<Result<CommonSLPRSMethodsIEsRequestAssistanceData, Fault>> {
+        self.common_sl_prs_methods_ies_request_assistance_data
+            .as_deref()
+            .map(CommonSLPRSMethodsIEsRequestAssistanceData::from_uper)
+    }
+
+    /// Decode the `SL-AoA-RequestAssistanceData` carried in `sl-AoA-RequestAssistanceData`.
+    pub fn sl_aoa_request_assistance_data_contents(
+        &self,
+    ) -> Option<Result<SLAoARequestAssistanceData, Fault>> {
+        self.sl_aoa_request_assistance_data
+            .as_deref()
+            .map(SLAoARequestAssistanceData::from_uper)
+    }
+
+    /// Decode the `SL-RTT-RequestAssistanceData` carried in `sl-RTT-RequestAssistanceData`.
+    pub fn sl_rtt_request_assistance_data_contents(
+        &self,
+    ) -> Option<Result<SLRTTRequestAssistanceData, Fault>> {
+        self.sl_rtt_request_assistance_data
+            .as_deref()
+            .map(SLRTTRequestAssistanceData::from_uper)
+    }
+
+    /// Decode the `SL-TDOA-RequestAssistanceData` carried in `sl-TDOA-RequestAssistanceData`.
+    pub fn sl_tdoa_request_assistance_data_contents(
+        &self,
+    ) -> Option<Result<SLTDOARequestAssistanceData, Fault>> {
+        self.sl_tdoa_request_assistance_data
+            .as_deref()
+            .map(SLTDOARequestAssistanceData::from_uper)
+    }
+
+    /// Decode the `SL-TOA-RequestAssistanceData` carried in `sl-TOA-RequestAssistanceData`.
+    pub fn sl_toa_request_assistance_data_contents(
+        &self,
+    ) -> Option<Result<SLTOARequestAssistanceData, Fault>> {
+        self.sl_toa_request_assistance_data
+            .as_deref()
+            .map(SLTOARequestAssistanceData::from_uper)
     }
 }
 
@@ -1455,7 +1623,7 @@ pub struct ProvideAssistanceDataIEs {
     /// `commonSL-PRS-MethodsIEsProvideAssistanceData -- Containing CommonSL-PRS-MethodsIEsProvideAssistanceData`
     pub common_sl_prs_methods_ies_provide_assistance_data: Option<Vec<u8>>,
     /// `sl-AoA-ProvideAssistanceData -- Containing SL-AoA-ProvideAssistanceData`
-    pub sl_ao_a_provide_assistance_data: Option<Vec<u8>>,
+    pub sl_aoa_provide_assistance_data: Option<Vec<u8>>,
     /// `sl-RTT-ProvideAssistanceData -- Containing SL-RTT-ProvideAssistanceData`
     pub sl_rtt_provide_assistance_data: Option<Vec<u8>>,
     /// `sl-TDOA-ProvideAssistanceData -- Containing SL-TDOA-ProvideAssistanceData`
@@ -1475,7 +1643,7 @@ impl Codec for ProvideAssistanceDataIEs {
             self.common_sl_prs_methods_ies_provide_assistance_data
                 .is_some(),
         );
-        w.bit(self.sl_ao_a_provide_assistance_data.is_some());
+        w.bit(self.sl_aoa_provide_assistance_data.is_some());
         w.bit(self.sl_rtt_provide_assistance_data.is_some());
         w.bit(self.sl_tdoa_provide_assistance_data.is_some());
         w.bit(self.sl_toa_provide_assistance_data.is_some());
@@ -1493,7 +1661,7 @@ impl Codec for ProvideAssistanceDataIEs {
             w.octet_string(Size::ANY, v)?;
             w.leave();
         }
-        if let Some(v) = &self.sl_ao_a_provide_assistance_data {
+        if let Some(v) = &self.sl_aoa_provide_assistance_data {
             w.enter(Segment::Field("sl-AoA-ProvideAssistanceData"));
             w.octet_string(Size::ANY, v)?;
             w.leave();
@@ -1529,7 +1697,7 @@ impl Codec for ProvideAssistanceDataIEs {
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_common_ies_provide_assistance_data = r.bit()?;
         let has_common_sl_prs_methods_ies_provide_assistance_data = r.bit()?;
-        let has_sl_ao_a_provide_assistance_data = r.bit()?;
+        let has_sl_aoa_provide_assistance_data = r.bit()?;
         let has_sl_rtt_provide_assistance_data = r.bit()?;
         let has_sl_tdoa_provide_assistance_data = r.bit()?;
         let has_sl_toa_provide_assistance_data = r.bit()?;
@@ -1558,7 +1726,7 @@ impl Codec for ProvideAssistanceDataIEs {
             } else {
                 None
             };
-        let sl_ao_a_provide_assistance_data = if has_sl_ao_a_provide_assistance_data {
+        let sl_aoa_provide_assistance_data = if has_sl_aoa_provide_assistance_data {
             Some({
                 r.enter(Segment::Field("sl-AoA-ProvideAssistanceData"));
                 let v = r.octet_string(Size::ANY)?;
@@ -1621,13 +1789,69 @@ impl Codec for ProvideAssistanceDataIEs {
         Ok(Self {
             common_ies_provide_assistance_data,
             common_sl_prs_methods_ies_provide_assistance_data,
-            sl_ao_a_provide_assistance_data,
+            sl_aoa_provide_assistance_data,
             sl_rtt_provide_assistance_data,
             sl_tdoa_provide_assistance_data,
             sl_toa_provide_assistance_data,
             late_non_critical_extension,
             non_critical_extension,
         })
+    }
+}
+
+impl ProvideAssistanceDataIEs {
+    /// Decode the `CommonIEsProvideAssistanceData` carried in `commonIEsProvideAssistanceData`.
+    pub fn common_ies_provide_assistance_data_contents(
+        &self,
+    ) -> Option<Result<CommonIEsProvideAssistanceData, Fault>> {
+        self.common_ies_provide_assistance_data
+            .as_deref()
+            .map(CommonIEsProvideAssistanceData::from_uper)
+    }
+
+    /// Decode the `CommonSL-PRS-MethodsIEsProvideAssistanceData` carried in `commonSL-PRS-MethodsIEsProvideAssistanceData`.
+    pub fn common_sl_prs_methods_ies_provide_assistance_data_contents(
+        &self,
+    ) -> Option<Result<CommonSLPRSMethodsIEsProvideAssistanceData, Fault>> {
+        self.common_sl_prs_methods_ies_provide_assistance_data
+            .as_deref()
+            .map(CommonSLPRSMethodsIEsProvideAssistanceData::from_uper)
+    }
+
+    /// Decode the `SL-AoA-ProvideAssistanceData` carried in `sl-AoA-ProvideAssistanceData`.
+    pub fn sl_aoa_provide_assistance_data_contents(
+        &self,
+    ) -> Option<Result<SLAoAProvideAssistanceData, Fault>> {
+        self.sl_aoa_provide_assistance_data
+            .as_deref()
+            .map(SLAoAProvideAssistanceData::from_uper)
+    }
+
+    /// Decode the `SL-RTT-ProvideAssistanceData` carried in `sl-RTT-ProvideAssistanceData`.
+    pub fn sl_rtt_provide_assistance_data_contents(
+        &self,
+    ) -> Option<Result<SLRTTProvideAssistanceData, Fault>> {
+        self.sl_rtt_provide_assistance_data
+            .as_deref()
+            .map(SLRTTProvideAssistanceData::from_uper)
+    }
+
+    /// Decode the `SL-TDOA-ProvideAssistanceData` carried in `sl-TDOA-ProvideAssistanceData`.
+    pub fn sl_tdoa_provide_assistance_data_contents(
+        &self,
+    ) -> Option<Result<SLTDOAProvideAssistanceData, Fault>> {
+        self.sl_tdoa_provide_assistance_data
+            .as_deref()
+            .map(SLTDOAProvideAssistanceData::from_uper)
+    }
+
+    /// Decode the `SL-TOA-ProvideAssistanceData` carried in `sl-TOA-ProvideAssistanceData`.
+    pub fn sl_toa_provide_assistance_data_contents(
+        &self,
+    ) -> Option<Result<SLTOAProvideAssistanceData, Fault>> {
+        self.sl_toa_provide_assistance_data
+            .as_deref()
+            .map(SLTOAProvideAssistanceData::from_uper)
     }
 }
 
@@ -1749,7 +1973,7 @@ pub struct RequestLocationInformationIEs {
     /// `commonSL-PRS-MethodsIEsRequestLocationInformation -- Containing CommonSL-PRS-MethodsIEsRequestLocationInformation`
     pub common_sl_prs_methods_ies_request_location_information: Option<Vec<u8>>,
     /// `sl-AoA-RequestLocationInformation -- Containing SL-AoA-RequestLocationInformation`
-    pub sl_ao_a_request_location_information: Option<Vec<u8>>,
+    pub sl_aoa_request_location_information: Option<Vec<u8>>,
     /// `sl-RTT-RequestLocationInformation -- Containing SL-RTT-RequestLocationInformation`
     pub sl_rtt_request_location_information: Option<Vec<u8>>,
     /// `sl-TDOA-RequestLocationInformation -- Containing SL-TDOA-RequestLocationInformation`
@@ -1769,7 +1993,7 @@ impl Codec for RequestLocationInformationIEs {
             self.common_sl_prs_methods_ies_request_location_information
                 .is_some(),
         );
-        w.bit(self.sl_ao_a_request_location_information.is_some());
+        w.bit(self.sl_aoa_request_location_information.is_some());
         w.bit(self.sl_rtt_request_location_information.is_some());
         w.bit(self.sl_tdoa_request_location_information.is_some());
         w.bit(self.sl_toa_request_location_information.is_some());
@@ -1787,7 +2011,7 @@ impl Codec for RequestLocationInformationIEs {
             w.octet_string(Size::ANY, v)?;
             w.leave();
         }
-        if let Some(v) = &self.sl_ao_a_request_location_information {
+        if let Some(v) = &self.sl_aoa_request_location_information {
             w.enter(Segment::Field("sl-AoA-RequestLocationInformation"));
             w.octet_string(Size::ANY, v)?;
             w.leave();
@@ -1823,7 +2047,7 @@ impl Codec for RequestLocationInformationIEs {
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_common_ies_request_location_information = r.bit()?;
         let has_common_sl_prs_methods_ies_request_location_information = r.bit()?;
-        let has_sl_ao_a_request_location_information = r.bit()?;
+        let has_sl_aoa_request_location_information = r.bit()?;
         let has_sl_rtt_request_location_information = r.bit()?;
         let has_sl_tdoa_request_location_information = r.bit()?;
         let has_sl_toa_request_location_information = r.bit()?;
@@ -1853,7 +2077,7 @@ impl Codec for RequestLocationInformationIEs {
             } else {
                 None
             };
-        let sl_ao_a_request_location_information = if has_sl_ao_a_request_location_information {
+        let sl_aoa_request_location_information = if has_sl_aoa_request_location_information {
             Some({
                 r.enter(Segment::Field("sl-AoA-RequestLocationInformation"));
                 let v = r.octet_string(Size::ANY)?;
@@ -1916,13 +2140,69 @@ impl Codec for RequestLocationInformationIEs {
         Ok(Self {
             common_ies_request_location_information,
             common_sl_prs_methods_ies_request_location_information,
-            sl_ao_a_request_location_information,
+            sl_aoa_request_location_information,
             sl_rtt_request_location_information,
             sl_tdoa_request_location_information,
             sl_toa_request_location_information,
             late_non_critical_extension,
             non_critical_extension,
         })
+    }
+}
+
+impl RequestLocationInformationIEs {
+    /// Decode the `CommonIEsRequestLocationInformation` carried in `commonIEsRequestLocationInformation`.
+    pub fn common_ies_request_location_information_contents(
+        &self,
+    ) -> Option<Result<CommonIEsRequestLocationInformation, Fault>> {
+        self.common_ies_request_location_information
+            .as_deref()
+            .map(CommonIEsRequestLocationInformation::from_uper)
+    }
+
+    /// Decode the `CommonSL-PRS-MethodsIEsRequestLocationInformation` carried in `commonSL-PRS-MethodsIEsRequestLocationInformation`.
+    pub fn common_sl_prs_methods_ies_request_location_information_contents(
+        &self,
+    ) -> Option<Result<CommonSLPRSMethodsIEsRequestLocationInformation, Fault>> {
+        self.common_sl_prs_methods_ies_request_location_information
+            .as_deref()
+            .map(CommonSLPRSMethodsIEsRequestLocationInformation::from_uper)
+    }
+
+    /// Decode the `SL-AoA-RequestLocationInformation` carried in `sl-AoA-RequestLocationInformation`.
+    pub fn sl_aoa_request_location_information_contents(
+        &self,
+    ) -> Option<Result<SLAoARequestLocationInformation, Fault>> {
+        self.sl_aoa_request_location_information
+            .as_deref()
+            .map(SLAoARequestLocationInformation::from_uper)
+    }
+
+    /// Decode the `SL-RTT-RequestLocationInformation` carried in `sl-RTT-RequestLocationInformation`.
+    pub fn sl_rtt_request_location_information_contents(
+        &self,
+    ) -> Option<Result<SLRTTRequestLocationInformation, Fault>> {
+        self.sl_rtt_request_location_information
+            .as_deref()
+            .map(SLRTTRequestLocationInformation::from_uper)
+    }
+
+    /// Decode the `SL-TDOA-RequestLocationInformation` carried in `sl-TDOA-RequestLocationInformation`.
+    pub fn sl_tdoa_request_location_information_contents(
+        &self,
+    ) -> Option<Result<SLTDOARequestLocationInformation, Fault>> {
+        self.sl_tdoa_request_location_information
+            .as_deref()
+            .map(SLTDOARequestLocationInformation::from_uper)
+    }
+
+    /// Decode the `SL-TOA-RequestLocationInformation` carried in `sl-TOA-RequestLocationInformation`.
+    pub fn sl_toa_request_location_information_contents(
+        &self,
+    ) -> Option<Result<SLTOARequestLocationInformation, Fault>> {
+        self.sl_toa_request_location_information
+            .as_deref()
+            .map(SLTOARequestLocationInformation::from_uper)
     }
 }
 
@@ -2044,7 +2324,7 @@ pub struct ProvideLocationInformationIEs {
     /// `commonSL-PRS-MethodsIEsProvideLocationInformation -- Containing CommonSL-PRS-MethodsIEsProvideLocationInformation`
     pub common_sl_prs_methods_ies_provide_location_information: Option<Vec<u8>>,
     /// `sl-AoA-ProvideLocationInformation -- Containing SL-AoA-ProvideLocationInformation`
-    pub sl_ao_a_provide_location_information: Option<Vec<u8>>,
+    pub sl_aoa_provide_location_information: Option<Vec<u8>>,
     /// `sl-RTT-ProvideLocationInformation -- Containing SL-RTT-ProvideLocationInformation`
     pub sl_rtt_provide_location_information: Option<Vec<u8>>,
     /// `sl-TDOA-ProvideLocationInformation -- Containing SL-TDOA-ProvideLocationInformation`
@@ -2064,7 +2344,7 @@ impl Codec for ProvideLocationInformationIEs {
             self.common_sl_prs_methods_ies_provide_location_information
                 .is_some(),
         );
-        w.bit(self.sl_ao_a_provide_location_information.is_some());
+        w.bit(self.sl_aoa_provide_location_information.is_some());
         w.bit(self.sl_rtt_provide_location_information.is_some());
         w.bit(self.sl_tdoa_provide_location_information.is_some());
         w.bit(self.sl_toa_provide_location_information.is_some());
@@ -2082,7 +2362,7 @@ impl Codec for ProvideLocationInformationIEs {
             w.octet_string(Size::ANY, v)?;
             w.leave();
         }
-        if let Some(v) = &self.sl_ao_a_provide_location_information {
+        if let Some(v) = &self.sl_aoa_provide_location_information {
             w.enter(Segment::Field("sl-AoA-ProvideLocationInformation"));
             w.octet_string(Size::ANY, v)?;
             w.leave();
@@ -2118,7 +2398,7 @@ impl Codec for ProvideLocationInformationIEs {
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_common_ies_provide_location_information = r.bit()?;
         let has_common_sl_prs_methods_ies_provide_location_information = r.bit()?;
-        let has_sl_ao_a_provide_location_information = r.bit()?;
+        let has_sl_aoa_provide_location_information = r.bit()?;
         let has_sl_rtt_provide_location_information = r.bit()?;
         let has_sl_tdoa_provide_location_information = r.bit()?;
         let has_sl_toa_provide_location_information = r.bit()?;
@@ -2148,7 +2428,7 @@ impl Codec for ProvideLocationInformationIEs {
             } else {
                 None
             };
-        let sl_ao_a_provide_location_information = if has_sl_ao_a_provide_location_information {
+        let sl_aoa_provide_location_information = if has_sl_aoa_provide_location_information {
             Some({
                 r.enter(Segment::Field("sl-AoA-ProvideLocationInformation"));
                 let v = r.octet_string(Size::ANY)?;
@@ -2211,13 +2491,69 @@ impl Codec for ProvideLocationInformationIEs {
         Ok(Self {
             common_ies_provide_location_information,
             common_sl_prs_methods_ies_provide_location_information,
-            sl_ao_a_provide_location_information,
+            sl_aoa_provide_location_information,
             sl_rtt_provide_location_information,
             sl_tdoa_provide_location_information,
             sl_toa_provide_location_information,
             late_non_critical_extension,
             non_critical_extension,
         })
+    }
+}
+
+impl ProvideLocationInformationIEs {
+    /// Decode the `CommonIEsProvideLocationInformation` carried in `commonIEsProvideLocationInformation`.
+    pub fn common_ies_provide_location_information_contents(
+        &self,
+    ) -> Option<Result<CommonIEsProvideLocationInformation, Fault>> {
+        self.common_ies_provide_location_information
+            .as_deref()
+            .map(CommonIEsProvideLocationInformation::from_uper)
+    }
+
+    /// Decode the `CommonSL-PRS-MethodsIEsProvideLocationInformation` carried in `commonSL-PRS-MethodsIEsProvideLocationInformation`.
+    pub fn common_sl_prs_methods_ies_provide_location_information_contents(
+        &self,
+    ) -> Option<Result<CommonSLPRSMethodsIEsProvideLocationInformation, Fault>> {
+        self.common_sl_prs_methods_ies_provide_location_information
+            .as_deref()
+            .map(CommonSLPRSMethodsIEsProvideLocationInformation::from_uper)
+    }
+
+    /// Decode the `SL-AoA-ProvideLocationInformation` carried in `sl-AoA-ProvideLocationInformation`.
+    pub fn sl_aoa_provide_location_information_contents(
+        &self,
+    ) -> Option<Result<SLAoAProvideLocationInformation, Fault>> {
+        self.sl_aoa_provide_location_information
+            .as_deref()
+            .map(SLAoAProvideLocationInformation::from_uper)
+    }
+
+    /// Decode the `SL-RTT-ProvideLocationInformation` carried in `sl-RTT-ProvideLocationInformation`.
+    pub fn sl_rtt_provide_location_information_contents(
+        &self,
+    ) -> Option<Result<SLRTTProvideLocationInformation, Fault>> {
+        self.sl_rtt_provide_location_information
+            .as_deref()
+            .map(SLRTTProvideLocationInformation::from_uper)
+    }
+
+    /// Decode the `SL-TDOA-ProvideLocationInformation` carried in `sl-TDOA-ProvideLocationInformation`.
+    pub fn sl_tdoa_provide_location_information_contents(
+        &self,
+    ) -> Option<Result<SLTDOAProvideLocationInformation, Fault>> {
+        self.sl_tdoa_provide_location_information
+            .as_deref()
+            .map(SLTDOAProvideLocationInformation::from_uper)
+    }
+
+    /// Decode the `SL-TOA-ProvideLocationInformation` carried in `sl-TOA-ProvideLocationInformation`.
+    pub fn sl_toa_provide_location_information_contents(
+        &self,
+    ) -> Option<Result<SLTOAProvideLocationInformation, Fault>> {
+        self.sl_toa_provide_location_information
+            .as_deref()
+            .map(SLTOAProvideLocationInformation::from_uper)
     }
 }
 

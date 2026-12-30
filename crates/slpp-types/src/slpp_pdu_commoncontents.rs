@@ -2235,10 +2235,13 @@ impl Codec for RelativeLocationCoordinates {
                 Self::Relative3DLocationWithUncertaintyEllipsoid(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -4619,7 +4622,10 @@ impl Codec for RelativeVelocityWithUncertaintyRadialVelocityComponentUnitsRadial
             Index::Root(0) => Self::MPerS,
             Index::Root(1) => Self::CmPerS,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -4650,7 +4656,10 @@ impl Codec for RelativeVelocityWithUncertaintyTransverseVelocityComponentUnitsTr
             Index::Root(0) => Self::DegPerSec1,
             Index::Root(1) => Self::DegPerSec0_1,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }

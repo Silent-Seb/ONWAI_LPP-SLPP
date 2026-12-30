@@ -500,7 +500,10 @@ impl Codec for Initiator {
             Index::Root(0) => Self::LocationServer,
             Index::Root(1) => Self::TargetDevice,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -966,7 +969,7 @@ impl RequestCapabilitiesR9IEsGroup2 {
     pub fn is_empty(&self) -> bool {
         self.nr_ecid_request_capabilities_r16.is_none()
             && self.nr_multi_rtt_request_capabilities_r16.is_none()
-            && self.nr_dl_ao_d_request_capabilities_r16.is_none()
+            && self.nr_dl_aod_request_capabilities_r16.is_none()
             && self.nr_dl_tdoa_request_capabilities_r16.is_none()
             && self.nr_ul_request_capabilities_r16.is_none()
     }
@@ -980,7 +983,7 @@ pub struct RequestCapabilitiesR9IEsGroup2 {
     /// `nr-Multi-RTT-RequestCapabilities-r16 -- Need ON`
     pub nr_multi_rtt_request_capabilities_r16: Option<NRMultiRTTRequestCapabilitiesR16>,
     /// `nr-DL-AoD-RequestCapabilities-r16 -- Need ON`
-    pub nr_dl_ao_d_request_capabilities_r16: Option<NRDLAoDRequestCapabilitiesR16>,
+    pub nr_dl_aod_request_capabilities_r16: Option<NRDLAoDRequestCapabilitiesR16>,
     /// `nr-DL-TDOA-RequestCapabilities-r16 -- Need ON`
     pub nr_dl_tdoa_request_capabilities_r16: Option<NRDLTDOARequestCapabilitiesR16>,
     /// `nr-UL-RequestCapabilities-r16 -- Need ON`
@@ -991,7 +994,7 @@ impl Codec for RequestCapabilitiesR9IEsGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         w.bit(self.nr_ecid_request_capabilities_r16.is_some());
         w.bit(self.nr_multi_rtt_request_capabilities_r16.is_some());
-        w.bit(self.nr_dl_ao_d_request_capabilities_r16.is_some());
+        w.bit(self.nr_dl_aod_request_capabilities_r16.is_some());
         w.bit(self.nr_dl_tdoa_request_capabilities_r16.is_some());
         w.bit(self.nr_ul_request_capabilities_r16.is_some());
         if let Some(v) = &self.nr_ecid_request_capabilities_r16 {
@@ -1004,7 +1007,7 @@ impl Codec for RequestCapabilitiesR9IEsGroup2 {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_ao_d_request_capabilities_r16 {
+        if let Some(v) = &self.nr_dl_aod_request_capabilities_r16 {
             w.enter(Segment::Field("nr-DL-AoD-RequestCapabilities-r16"));
             v.encode(w)?;
             w.leave();
@@ -1025,7 +1028,7 @@ impl Codec for RequestCapabilitiesR9IEsGroup2 {
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_nr_ecid_request_capabilities_r16 = r.bit()?;
         let has_nr_multi_rtt_request_capabilities_r16 = r.bit()?;
-        let has_nr_dl_ao_d_request_capabilities_r16 = r.bit()?;
+        let has_nr_dl_aod_request_capabilities_r16 = r.bit()?;
         let has_nr_dl_tdoa_request_capabilities_r16 = r.bit()?;
         let has_nr_ul_request_capabilities_r16 = r.bit()?;
         let nr_ecid_request_capabilities_r16 = if has_nr_ecid_request_capabilities_r16 {
@@ -1048,7 +1051,7 @@ impl Codec for RequestCapabilitiesR9IEsGroup2 {
         } else {
             None
         };
-        let nr_dl_ao_d_request_capabilities_r16 = if has_nr_dl_ao_d_request_capabilities_r16 {
+        let nr_dl_aod_request_capabilities_r16 = if has_nr_dl_aod_request_capabilities_r16 {
             Some({
                 r.enter(Segment::Field("nr-DL-AoD-RequestCapabilities-r16"));
                 let v = NRDLAoDRequestCapabilitiesR16::decode(r)?;
@@ -1081,7 +1084,7 @@ impl Codec for RequestCapabilitiesR9IEsGroup2 {
         Ok(Self {
             nr_ecid_request_capabilities_r16,
             nr_multi_rtt_request_capabilities_r16,
-            nr_dl_ao_d_request_capabilities_r16,
+            nr_dl_aod_request_capabilities_r16,
             nr_dl_tdoa_request_capabilities_r16,
             nr_ul_request_capabilities_r16,
         })
@@ -1589,7 +1592,7 @@ impl ProvideCapabilitiesR9IEsGroup2 {
     pub fn is_empty(&self) -> bool {
         self.nr_ecid_provide_capabilities_r16.is_none()
             && self.nr_multi_rtt_provide_capabilities_r16.is_none()
-            && self.nr_dl_ao_d_provide_capabilities_r16.is_none()
+            && self.nr_dl_aod_provide_capabilities_r16.is_none()
             && self.nr_dl_tdoa_provide_capabilities_r16.is_none()
             && self.nr_ul_provide_capabilities_r16.is_none()
     }
@@ -1603,7 +1606,7 @@ pub struct ProvideCapabilitiesR9IEsGroup2 {
     /// `nr-Multi-RTT-ProvideCapabilities-r16`
     pub nr_multi_rtt_provide_capabilities_r16: Option<NRMultiRTTProvideCapabilitiesR16>,
     /// `nr-DL-AoD-ProvideCapabilities-r16`
-    pub nr_dl_ao_d_provide_capabilities_r16: Option<NRDLAoDProvideCapabilitiesR16>,
+    pub nr_dl_aod_provide_capabilities_r16: Option<NRDLAoDProvideCapabilitiesR16>,
     /// `nr-DL-TDOA-ProvideCapabilities-r16`
     pub nr_dl_tdoa_provide_capabilities_r16: Option<NRDLTDOAProvideCapabilitiesR16>,
     /// `nr-UL-ProvideCapabilities-r16`
@@ -1614,7 +1617,7 @@ impl Codec for ProvideCapabilitiesR9IEsGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         w.bit(self.nr_ecid_provide_capabilities_r16.is_some());
         w.bit(self.nr_multi_rtt_provide_capabilities_r16.is_some());
-        w.bit(self.nr_dl_ao_d_provide_capabilities_r16.is_some());
+        w.bit(self.nr_dl_aod_provide_capabilities_r16.is_some());
         w.bit(self.nr_dl_tdoa_provide_capabilities_r16.is_some());
         w.bit(self.nr_ul_provide_capabilities_r16.is_some());
         if let Some(v) = &self.nr_ecid_provide_capabilities_r16 {
@@ -1627,7 +1630,7 @@ impl Codec for ProvideCapabilitiesR9IEsGroup2 {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_ao_d_provide_capabilities_r16 {
+        if let Some(v) = &self.nr_dl_aod_provide_capabilities_r16 {
             w.enter(Segment::Field("nr-DL-AoD-ProvideCapabilities-r16"));
             v.encode(w)?;
             w.leave();
@@ -1648,7 +1651,7 @@ impl Codec for ProvideCapabilitiesR9IEsGroup2 {
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_nr_ecid_provide_capabilities_r16 = r.bit()?;
         let has_nr_multi_rtt_provide_capabilities_r16 = r.bit()?;
-        let has_nr_dl_ao_d_provide_capabilities_r16 = r.bit()?;
+        let has_nr_dl_aod_provide_capabilities_r16 = r.bit()?;
         let has_nr_dl_tdoa_provide_capabilities_r16 = r.bit()?;
         let has_nr_ul_provide_capabilities_r16 = r.bit()?;
         let nr_ecid_provide_capabilities_r16 = if has_nr_ecid_provide_capabilities_r16 {
@@ -1671,7 +1674,7 @@ impl Codec for ProvideCapabilitiesR9IEsGroup2 {
         } else {
             None
         };
-        let nr_dl_ao_d_provide_capabilities_r16 = if has_nr_dl_ao_d_provide_capabilities_r16 {
+        let nr_dl_aod_provide_capabilities_r16 = if has_nr_dl_aod_provide_capabilities_r16 {
             Some({
                 r.enter(Segment::Field("nr-DL-AoD-ProvideCapabilities-r16"));
                 let v = NRDLAoDProvideCapabilitiesR16::decode(r)?;
@@ -1704,7 +1707,7 @@ impl Codec for ProvideCapabilitiesR9IEsGroup2 {
         Ok(Self {
             nr_ecid_provide_capabilities_r16,
             nr_multi_rtt_provide_capabilities_r16,
-            nr_dl_ao_d_provide_capabilities_r16,
+            nr_dl_aod_provide_capabilities_r16,
             nr_dl_tdoa_provide_capabilities_r16,
             nr_ul_provide_capabilities_r16,
         })
@@ -2188,7 +2191,7 @@ impl RequestAssistanceDataR9IEsGroup2 {
     /// Whether no component is there; such a group is not sent.
     pub fn is_empty(&self) -> bool {
         self.nr_multi_rtt_request_assistance_data_r16.is_none()
-            && self.nr_dl_ao_d_request_assistance_data_r16.is_none()
+            && self.nr_dl_aod_request_assistance_data_r16.is_none()
             && self.nr_dl_tdoa_request_assistance_data_r16.is_none()
     }
 }
@@ -2199,7 +2202,7 @@ pub struct RequestAssistanceDataR9IEsGroup2 {
     /// `nr-Multi-RTT-RequestAssistanceData-r16`
     pub nr_multi_rtt_request_assistance_data_r16: Option<NRMultiRTTRequestAssistanceDataR16>,
     /// `nr-DL-AoD-RequestAssistanceData-r16`
-    pub nr_dl_ao_d_request_assistance_data_r16: Option<NRDLAoDRequestAssistanceDataR16>,
+    pub nr_dl_aod_request_assistance_data_r16: Option<NRDLAoDRequestAssistanceDataR16>,
     /// `nr-DL-TDOA-RequestAssistanceData-r16`
     pub nr_dl_tdoa_request_assistance_data_r16: Option<NRDLTDOARequestAssistanceDataR16>,
 }
@@ -2207,14 +2210,14 @@ pub struct RequestAssistanceDataR9IEsGroup2 {
 impl Codec for RequestAssistanceDataR9IEsGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         w.bit(self.nr_multi_rtt_request_assistance_data_r16.is_some());
-        w.bit(self.nr_dl_ao_d_request_assistance_data_r16.is_some());
+        w.bit(self.nr_dl_aod_request_assistance_data_r16.is_some());
         w.bit(self.nr_dl_tdoa_request_assistance_data_r16.is_some());
         if let Some(v) = &self.nr_multi_rtt_request_assistance_data_r16 {
             w.enter(Segment::Field("nr-Multi-RTT-RequestAssistanceData-r16"));
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_ao_d_request_assistance_data_r16 {
+        if let Some(v) = &self.nr_dl_aod_request_assistance_data_r16 {
             w.enter(Segment::Field("nr-DL-AoD-RequestAssistanceData-r16"));
             v.encode(w)?;
             w.leave();
@@ -2229,7 +2232,7 @@ impl Codec for RequestAssistanceDataR9IEsGroup2 {
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_nr_multi_rtt_request_assistance_data_r16 = r.bit()?;
-        let has_nr_dl_ao_d_request_assistance_data_r16 = r.bit()?;
+        let has_nr_dl_aod_request_assistance_data_r16 = r.bit()?;
         let has_nr_dl_tdoa_request_assistance_data_r16 = r.bit()?;
         let nr_multi_rtt_request_assistance_data_r16 =
             if has_nr_multi_rtt_request_assistance_data_r16 {
@@ -2242,7 +2245,7 @@ impl Codec for RequestAssistanceDataR9IEsGroup2 {
             } else {
                 None
             };
-        let nr_dl_ao_d_request_assistance_data_r16 = if has_nr_dl_ao_d_request_assistance_data_r16 {
+        let nr_dl_aod_request_assistance_data_r16 = if has_nr_dl_aod_request_assistance_data_r16 {
             Some({
                 r.enter(Segment::Field("nr-DL-AoD-RequestAssistanceData-r16"));
                 let v = NRDLAoDRequestAssistanceDataR16::decode(r)?;
@@ -2264,7 +2267,7 @@ impl Codec for RequestAssistanceDataR9IEsGroup2 {
         };
         Ok(Self {
             nr_multi_rtt_request_assistance_data_r16,
-            nr_dl_ao_d_request_assistance_data_r16,
+            nr_dl_aod_request_assistance_data_r16,
             nr_dl_tdoa_request_assistance_data_r16,
         })
     }
@@ -2790,7 +2793,7 @@ impl ProvideAssistanceDataR9IEsGroup2 {
     /// Whether no component is there; such a group is not sent.
     pub fn is_empty(&self) -> bool {
         self.nr_multi_rtt_provide_assistance_data_r16.is_none()
-            && self.nr_dl_ao_d_provide_assistance_data_r16.is_none()
+            && self.nr_dl_aod_provide_assistance_data_r16.is_none()
             && self.nr_dl_tdoa_provide_assistance_data_r16.is_none()
     }
 }
@@ -2801,7 +2804,7 @@ pub struct ProvideAssistanceDataR9IEsGroup2 {
     /// `nr-Multi-RTT-ProvideAssistanceData-r16 -- Need ON`
     pub nr_multi_rtt_provide_assistance_data_r16: Option<NRMultiRTTProvideAssistanceDataR16>,
     /// `nr-DL-AoD-ProvideAssistanceData-r16 -- Need ON`
-    pub nr_dl_ao_d_provide_assistance_data_r16: Option<NRDLAoDProvideAssistanceDataR16>,
+    pub nr_dl_aod_provide_assistance_data_r16: Option<NRDLAoDProvideAssistanceDataR16>,
     /// `nr-DL-TDOA-ProvideAssistanceData-r16 -- Need ON`
     pub nr_dl_tdoa_provide_assistance_data_r16: Option<NRDLTDOAProvideAssistanceDataR16>,
 }
@@ -2809,14 +2812,14 @@ pub struct ProvideAssistanceDataR9IEsGroup2 {
 impl Codec for ProvideAssistanceDataR9IEsGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         w.bit(self.nr_multi_rtt_provide_assistance_data_r16.is_some());
-        w.bit(self.nr_dl_ao_d_provide_assistance_data_r16.is_some());
+        w.bit(self.nr_dl_aod_provide_assistance_data_r16.is_some());
         w.bit(self.nr_dl_tdoa_provide_assistance_data_r16.is_some());
         if let Some(v) = &self.nr_multi_rtt_provide_assistance_data_r16 {
             w.enter(Segment::Field("nr-Multi-RTT-ProvideAssistanceData-r16"));
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_ao_d_provide_assistance_data_r16 {
+        if let Some(v) = &self.nr_dl_aod_provide_assistance_data_r16 {
             w.enter(Segment::Field("nr-DL-AoD-ProvideAssistanceData-r16"));
             v.encode(w)?;
             w.leave();
@@ -2831,7 +2834,7 @@ impl Codec for ProvideAssistanceDataR9IEsGroup2 {
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_nr_multi_rtt_provide_assistance_data_r16 = r.bit()?;
-        let has_nr_dl_ao_d_provide_assistance_data_r16 = r.bit()?;
+        let has_nr_dl_aod_provide_assistance_data_r16 = r.bit()?;
         let has_nr_dl_tdoa_provide_assistance_data_r16 = r.bit()?;
         let nr_multi_rtt_provide_assistance_data_r16 =
             if has_nr_multi_rtt_provide_assistance_data_r16 {
@@ -2844,7 +2847,7 @@ impl Codec for ProvideAssistanceDataR9IEsGroup2 {
             } else {
                 None
             };
-        let nr_dl_ao_d_provide_assistance_data_r16 = if has_nr_dl_ao_d_provide_assistance_data_r16 {
+        let nr_dl_aod_provide_assistance_data_r16 = if has_nr_dl_aod_provide_assistance_data_r16 {
             Some({
                 r.enter(Segment::Field("nr-DL-AoD-ProvideAssistanceData-r16"));
                 let v = NRDLAoDProvideAssistanceDataR16::decode(r)?;
@@ -2866,7 +2869,7 @@ impl Codec for ProvideAssistanceDataR9IEsGroup2 {
         };
         Ok(Self {
             nr_multi_rtt_provide_assistance_data_r16,
-            nr_dl_ao_d_provide_assistance_data_r16,
+            nr_dl_aod_provide_assistance_data_r16,
             nr_dl_tdoa_provide_assistance_data_r16,
         })
     }
@@ -3424,7 +3427,7 @@ impl RequestLocationInformationR9IEsGroup2 {
     pub fn is_empty(&self) -> bool {
         self.nr_ecid_request_location_information_r16.is_none()
             && self.nr_multi_rtt_request_location_information_r16.is_none()
-            && self.nr_dl_ao_d_request_location_information_r16.is_none()
+            && self.nr_dl_aod_request_location_information_r16.is_none()
             && self.nr_dl_tdoa_request_location_information_r16.is_none()
     }
 }
@@ -3438,7 +3441,7 @@ pub struct RequestLocationInformationR9IEsGroup2 {
     pub nr_multi_rtt_request_location_information_r16:
         Option<NRMultiRTTRequestLocationInformationR16>,
     /// `nr-DL-AoD-RequestLocationInformation-r16 -- Need ON`
-    pub nr_dl_ao_d_request_location_information_r16: Option<NRDLAoDRequestLocationInformationR16>,
+    pub nr_dl_aod_request_location_information_r16: Option<NRDLAoDRequestLocationInformationR16>,
     /// `nr-DL-TDOA-RequestLocationInformation-r16 -- Need ON`
     pub nr_dl_tdoa_request_location_information_r16: Option<NRDLTDOARequestLocationInformationR16>,
 }
@@ -3447,7 +3450,7 @@ impl Codec for RequestLocationInformationR9IEsGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         w.bit(self.nr_ecid_request_location_information_r16.is_some());
         w.bit(self.nr_multi_rtt_request_location_information_r16.is_some());
-        w.bit(self.nr_dl_ao_d_request_location_information_r16.is_some());
+        w.bit(self.nr_dl_aod_request_location_information_r16.is_some());
         w.bit(self.nr_dl_tdoa_request_location_information_r16.is_some());
         if let Some(v) = &self.nr_ecid_request_location_information_r16 {
             w.enter(Segment::Field("nr-ECID-RequestLocationInformation-r16"));
@@ -3461,7 +3464,7 @@ impl Codec for RequestLocationInformationR9IEsGroup2 {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_ao_d_request_location_information_r16 {
+        if let Some(v) = &self.nr_dl_aod_request_location_information_r16 {
             w.enter(Segment::Field("nr-DL-AoD-RequestLocationInformation-r16"));
             v.encode(w)?;
             w.leave();
@@ -3477,7 +3480,7 @@ impl Codec for RequestLocationInformationR9IEsGroup2 {
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_nr_ecid_request_location_information_r16 = r.bit()?;
         let has_nr_multi_rtt_request_location_information_r16 = r.bit()?;
-        let has_nr_dl_ao_d_request_location_information_r16 = r.bit()?;
+        let has_nr_dl_aod_request_location_information_r16 = r.bit()?;
         let has_nr_dl_tdoa_request_location_information_r16 = r.bit()?;
         let nr_ecid_request_location_information_r16 =
             if has_nr_ecid_request_location_information_r16 {
@@ -3503,8 +3506,8 @@ impl Codec for RequestLocationInformationR9IEsGroup2 {
             } else {
                 None
             };
-        let nr_dl_ao_d_request_location_information_r16 =
-            if has_nr_dl_ao_d_request_location_information_r16 {
+        let nr_dl_aod_request_location_information_r16 =
+            if has_nr_dl_aod_request_location_information_r16 {
                 Some({
                     r.enter(Segment::Field("nr-DL-AoD-RequestLocationInformation-r16"));
                     let v = NRDLAoDRequestLocationInformationR16::decode(r)?;
@@ -3528,7 +3531,7 @@ impl Codec for RequestLocationInformationR9IEsGroup2 {
         Ok(Self {
             nr_ecid_request_location_information_r16,
             nr_multi_rtt_request_location_information_r16,
-            nr_dl_ao_d_request_location_information_r16,
+            nr_dl_aod_request_location_information_r16,
             nr_dl_tdoa_request_location_information_r16,
         })
     }
@@ -4044,7 +4047,7 @@ impl ProvideLocationInformationR9IEsGroup2 {
     pub fn is_empty(&self) -> bool {
         self.nr_ecid_provide_location_information_r16.is_none()
             && self.nr_multi_rtt_provide_location_information_r16.is_none()
-            && self.nr_dl_ao_d_provide_location_information_r16.is_none()
+            && self.nr_dl_aod_provide_location_information_r16.is_none()
             && self.nr_dl_tdoa_provide_location_information_r16.is_none()
     }
 }
@@ -4058,7 +4061,7 @@ pub struct ProvideLocationInformationR9IEsGroup2 {
     pub nr_multi_rtt_provide_location_information_r16:
         Option<NRMultiRTTProvideLocationInformationR16>,
     /// `nr-DL-AoD-ProvideLocationInformation-r16`
-    pub nr_dl_ao_d_provide_location_information_r16: Option<NRDLAoDProvideLocationInformationR16>,
+    pub nr_dl_aod_provide_location_information_r16: Option<NRDLAoDProvideLocationInformationR16>,
     /// `nr-DL-TDOA-ProvideLocationInformation-r16`
     pub nr_dl_tdoa_provide_location_information_r16: Option<NRDLTDOAProvideLocationInformationR16>,
 }
@@ -4067,7 +4070,7 @@ impl Codec for ProvideLocationInformationR9IEsGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         w.bit(self.nr_ecid_provide_location_information_r16.is_some());
         w.bit(self.nr_multi_rtt_provide_location_information_r16.is_some());
-        w.bit(self.nr_dl_ao_d_provide_location_information_r16.is_some());
+        w.bit(self.nr_dl_aod_provide_location_information_r16.is_some());
         w.bit(self.nr_dl_tdoa_provide_location_information_r16.is_some());
         if let Some(v) = &self.nr_ecid_provide_location_information_r16 {
             w.enter(Segment::Field("nr-ECID-ProvideLocationInformation-r16"));
@@ -4081,7 +4084,7 @@ impl Codec for ProvideLocationInformationR9IEsGroup2 {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_ao_d_provide_location_information_r16 {
+        if let Some(v) = &self.nr_dl_aod_provide_location_information_r16 {
             w.enter(Segment::Field("nr-DL-AoD-ProvideLocationInformation-r16"));
             v.encode(w)?;
             w.leave();
@@ -4097,7 +4100,7 @@ impl Codec for ProvideLocationInformationR9IEsGroup2 {
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_nr_ecid_provide_location_information_r16 = r.bit()?;
         let has_nr_multi_rtt_provide_location_information_r16 = r.bit()?;
-        let has_nr_dl_ao_d_provide_location_information_r16 = r.bit()?;
+        let has_nr_dl_aod_provide_location_information_r16 = r.bit()?;
         let has_nr_dl_tdoa_provide_location_information_r16 = r.bit()?;
         let nr_ecid_provide_location_information_r16 =
             if has_nr_ecid_provide_location_information_r16 {
@@ -4123,8 +4126,8 @@ impl Codec for ProvideLocationInformationR9IEsGroup2 {
             } else {
                 None
             };
-        let nr_dl_ao_d_provide_location_information_r16 =
-            if has_nr_dl_ao_d_provide_location_information_r16 {
+        let nr_dl_aod_provide_location_information_r16 =
+            if has_nr_dl_aod_provide_location_information_r16 {
                 Some({
                     r.enter(Segment::Field("nr-DL-AoD-ProvideLocationInformation-r16"));
                     let v = NRDLAoDProvideLocationInformationR16::decode(r)?;
@@ -4148,7 +4151,7 @@ impl Codec for ProvideLocationInformationR9IEsGroup2 {
         Ok(Self {
             nr_ecid_provide_location_information_r16,
             nr_multi_rtt_provide_location_information_r16,
-            nr_dl_ao_d_provide_location_information_r16,
+            nr_dl_aod_provide_location_information_r16,
             nr_dl_tdoa_provide_location_information_r16,
         })
     }
@@ -7315,7 +7318,10 @@ impl Codec for Local2dPointWithUncertaintyEllipseR18CartesianCoordinatesUnitsR18
             Index::Root(2) => Self::Dm,
             Index::Root(3) => Self::M,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -7541,7 +7547,10 @@ impl Codec for Local3dPointWithUncertaintyEllipsoidR18CartesianCoordinatesUnitsR
             Index::Root(2) => Self::Dm,
             Index::Root(3) => Self::M,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -8271,7 +8280,10 @@ impl Codec for PeriodicSessionIDR15PeriodicSessionInitiatorR15 {
             Index::Root(0) => Self::LocationServer,
             Index::Root(1) => Self::TargetDevice,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -8358,7 +8370,10 @@ impl Codec for PeriodicReportingIntervalMsSupportR18MinPeriodicReportingInterval
             Index::Root(1) => Self::Ms10,
             Index::Root(2) => Self::Ms100,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -10416,7 +10431,10 @@ impl Codec for LocationInformationType {
             Index::Root(3) => Self::LocationMeasurementsPreferred,
             Index::Extension(0) => Self::LocationEstimateAndMeasurementsRequiredR18,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -10805,7 +10823,10 @@ impl Codec for AdditionalInformation {
             Index::Root(0) => Self::OnlyReturnInformationRequested,
             Index::Root(1) => Self::MayReturnAdditionalInformation,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -11518,7 +11539,10 @@ impl Codec for ResponseTimeGroup2UnitR15 {
             Index::Root(0) => Self::TenSeconds,
             Index::Extension(0) => Self::TenMilliSecondsV1700,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -11670,7 +11694,10 @@ impl Codec for ResponseTimeNBR14Group1UnitNBR15 {
         Ok(match r.index(1, true)? {
             Index::Root(0) => Self::TenSeconds,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -11705,7 +11732,10 @@ impl Codec for Environment {
             Index::Root(1) => Self::NotBadArea,
             Index::Root(2) => Self::MixedArea,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -11958,10 +11988,13 @@ impl Codec for ScheduledLocationTimeR17NetworkTimeR17 {
                 Self::NrTimeR17(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -12884,10 +12917,13 @@ impl Codec for LocationCoordinates {
                 Self::Local3dPointWithUncertaintyEllipsoidV1800(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -12978,10 +13014,13 @@ impl Codec for Velocity {
                 Self::HorizontalWithVerticalVelocityAndUncertainty(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -13067,7 +13106,10 @@ impl Codec for LocationFailureCause {
             Index::Root(2) => Self::PositionMethodFailure,
             Index::Root(3) => Self::PeriodicLocationMeasurementsNotAvailable,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -13258,7 +13300,10 @@ impl Codec for CommonIEsAbortAbortCause {
             Index::Root(3) => Self::NetworkAbort,
             Index::Extension(0) => Self::StopPeriodicAssistanceDataDeliveryV1510,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -13335,7 +13380,10 @@ impl Codec for CommonIEsErrorErrorCause {
             Index::Root(4) => Self::IncorrectDataValue,
             Index::Extension(0) => Self::LppSegmentationErrorV1450,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -14305,10 +14353,13 @@ impl Codec for NRAdditionalPathR16NrRelativeTimeDifferenceR16 {
                 Self::KMinus1R18(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -14934,7 +14985,7 @@ impl Codec for NRDLPRSAssistanceDataPerTRPR16Group1 {
 impl NRDLPRSAssistanceDataPerTRPR16Group2 {
     /// Whether no component is there; such a group is not sent.
     pub fn is_empty(&self) -> bool {
-        self.nr_dl_prs_expected_ao_d_or_ao_a_r17.is_none()
+        self.nr_dl_prs_expected_aod_or_aoa_r17.is_none()
     }
 }
 
@@ -14942,13 +14993,13 @@ impl NRDLPRSAssistanceDataPerTRPR16Group2 {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLPRSAssistanceDataPerTRPR16Group2 {
     /// `nr-DL-PRS-ExpectedAoD-or-AoA-r17 -- Need ON`
-    pub nr_dl_prs_expected_ao_d_or_ao_a_r17: Option<NRDLPRSExpectedAoDOrAoAR17>,
+    pub nr_dl_prs_expected_aod_or_aoa_r17: Option<NRDLPRSExpectedAoDOrAoAR17>,
 }
 
 impl Codec for NRDLPRSAssistanceDataPerTRPR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        w.bit(self.nr_dl_prs_expected_ao_d_or_ao_a_r17.is_some());
-        if let Some(v) = &self.nr_dl_prs_expected_ao_d_or_ao_a_r17 {
+        w.bit(self.nr_dl_prs_expected_aod_or_aoa_r17.is_some());
+        if let Some(v) = &self.nr_dl_prs_expected_aod_or_aoa_r17 {
             w.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-r17"));
             v.encode(w)?;
             w.leave();
@@ -14957,8 +15008,8 @@ impl Codec for NRDLPRSAssistanceDataPerTRPR16Group2 {
     }
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
-        let has_nr_dl_prs_expected_ao_d_or_ao_a_r17 = r.bit()?;
-        let nr_dl_prs_expected_ao_d_or_ao_a_r17 = if has_nr_dl_prs_expected_ao_d_or_ao_a_r17 {
+        let has_nr_dl_prs_expected_aod_or_aoa_r17 = r.bit()?;
+        let nr_dl_prs_expected_aod_or_aoa_r17 = if has_nr_dl_prs_expected_aod_or_aoa_r17 {
             Some({
                 r.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-r17"));
                 let v = NRDLPRSExpectedAoDOrAoAR17::decode(r)?;
@@ -14969,7 +15020,7 @@ impl Codec for NRDLPRSAssistanceDataPerTRPR16Group2 {
             None
         };
         Ok(Self {
-            nr_dl_prs_expected_ao_d_or_ao_a_r17,
+            nr_dl_prs_expected_aod_or_aoa_r17,
         })
     }
 }
@@ -15154,7 +15205,10 @@ impl Codec for NRDLPRSPositioningFrequencyLayerR16DlPRSSubcarrierSpacingR16 {
             Index::Root(2) => Self::KHz60,
             Index::Root(3) => Self::KHz120,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -15193,7 +15247,10 @@ impl Codec for NRDLPRSPositioningFrequencyLayerR16DlPRSCombSizeNR16 {
             Index::Root(2) => Self::N6,
             Index::Root(3) => Self::N12,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -15224,7 +15281,10 @@ impl Codec for NRDLPRSPositioningFrequencyLayerR16DlPRSCyclicPrefixR16 {
             Index::Root(0) => Self::Normal,
             Index::Root(1) => Self::Extended,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -15343,37 +15403,37 @@ impl Codec for NRDLPRSExpectedAoDOrAoAR17 {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLPRSExpectedAoDOrAoAR17ExpectedAoDR17 {
     /// `expectedDL-AzimuthAoD-r17`
-    pub expected_dl_azimuth_ao_d_r17: u16,
+    pub expected_dl_azimuth_aod_r17: u16,
     /// `expectedDL-AzimuthAoD-Unc-r17 -- Need OP`
-    pub expected_dl_azimuth_ao_d_unc_r17: Option<u8>,
+    pub expected_dl_azimuth_aod_unc_r17: Option<u8>,
     /// `expectedDL-ZenithAoD-r17`
-    pub expected_dl_zenith_ao_d_r17: u8,
+    pub expected_dl_zenith_aod_r17: u8,
     /// `expectedDL-ZenithAoD-Unc-r17 -- Need OP`
-    pub expected_dl_zenith_ao_d_unc_r17: Option<u8>,
+    pub expected_dl_zenith_aod_unc_r17: Option<u8>,
 }
 
 impl Codec for NRDLPRSExpectedAoDOrAoAR17ExpectedAoDR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        w.bit(self.expected_dl_azimuth_ao_d_unc_r17.is_some());
-        w.bit(self.expected_dl_zenith_ao_d_unc_r17.is_some());
+        w.bit(self.expected_dl_azimuth_aod_unc_r17.is_some());
+        w.bit(self.expected_dl_zenith_aod_unc_r17.is_some());
         {
-            let v = &self.expected_dl_azimuth_ao_d_r17;
+            let v = &self.expected_dl_azimuth_aod_r17;
             w.enter(Segment::Field("expectedDL-AzimuthAoD-r17"));
             w.constrained(i64::from(*v), 0, 359)?;
             w.leave();
         }
-        if let Some(v) = &self.expected_dl_azimuth_ao_d_unc_r17 {
+        if let Some(v) = &self.expected_dl_azimuth_aod_unc_r17 {
             w.enter(Segment::Field("expectedDL-AzimuthAoD-Unc-r17"));
             w.constrained(i64::from(*v), 0, 60)?;
             w.leave();
         }
         {
-            let v = &self.expected_dl_zenith_ao_d_r17;
+            let v = &self.expected_dl_zenith_aod_r17;
             w.enter(Segment::Field("expectedDL-ZenithAoD-r17"));
             w.constrained(i64::from(*v), 0, 180)?;
             w.leave();
         }
-        if let Some(v) = &self.expected_dl_zenith_ao_d_unc_r17 {
+        if let Some(v) = &self.expected_dl_zenith_aod_unc_r17 {
             w.enter(Segment::Field("expectedDL-ZenithAoD-Unc-r17"));
             w.constrained(i64::from(*v), 0, 30)?;
             w.leave();
@@ -15382,15 +15442,15 @@ impl Codec for NRDLPRSExpectedAoDOrAoAR17ExpectedAoDR17 {
     }
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
-        let has_expected_dl_azimuth_ao_d_unc_r17 = r.bit()?;
-        let has_expected_dl_zenith_ao_d_unc_r17 = r.bit()?;
-        let expected_dl_azimuth_ao_d_r17 = {
+        let has_expected_dl_azimuth_aod_unc_r17 = r.bit()?;
+        let has_expected_dl_zenith_aod_unc_r17 = r.bit()?;
+        let expected_dl_azimuth_aod_r17 = {
             r.enter(Segment::Field("expectedDL-AzimuthAoD-r17"));
             let v = r.constrained(0, 359)? as u16;
             r.leave();
             v
         };
-        let expected_dl_azimuth_ao_d_unc_r17 = if has_expected_dl_azimuth_ao_d_unc_r17 {
+        let expected_dl_azimuth_aod_unc_r17 = if has_expected_dl_azimuth_aod_unc_r17 {
             Some({
                 r.enter(Segment::Field("expectedDL-AzimuthAoD-Unc-r17"));
                 let v = r.constrained(0, 60)? as u8;
@@ -15400,13 +15460,13 @@ impl Codec for NRDLPRSExpectedAoDOrAoAR17ExpectedAoDR17 {
         } else {
             None
         };
-        let expected_dl_zenith_ao_d_r17 = {
+        let expected_dl_zenith_aod_r17 = {
             r.enter(Segment::Field("expectedDL-ZenithAoD-r17"));
             let v = r.constrained(0, 180)? as u8;
             r.leave();
             v
         };
-        let expected_dl_zenith_ao_d_unc_r17 = if has_expected_dl_zenith_ao_d_unc_r17 {
+        let expected_dl_zenith_aod_unc_r17 = if has_expected_dl_zenith_aod_unc_r17 {
             Some({
                 r.enter(Segment::Field("expectedDL-ZenithAoD-Unc-r17"));
                 let v = r.constrained(0, 30)? as u8;
@@ -15417,10 +15477,10 @@ impl Codec for NRDLPRSExpectedAoDOrAoAR17ExpectedAoDR17 {
             None
         };
         Ok(Self {
-            expected_dl_azimuth_ao_d_r17,
-            expected_dl_azimuth_ao_d_unc_r17,
-            expected_dl_zenith_ao_d_r17,
-            expected_dl_zenith_ao_d_unc_r17,
+            expected_dl_azimuth_aod_r17,
+            expected_dl_azimuth_aod_unc_r17,
+            expected_dl_zenith_aod_r17,
+            expected_dl_zenith_aod_unc_r17,
         })
     }
 }
@@ -15429,37 +15489,37 @@ impl Codec for NRDLPRSExpectedAoDOrAoAR17ExpectedAoDR17 {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLPRSExpectedAoDOrAoAR17ExpectedAoAR17 {
     /// `expectedDL-AzimuthAoA-r17`
-    pub expected_dl_azimuth_ao_a_r17: u16,
+    pub expected_dl_azimuth_aoa_r17: u16,
     /// `expectedDL-AzimuthAoA-Unc-r17 -- Need OP`
-    pub expected_dl_azimuth_ao_a_unc_r17: Option<u8>,
+    pub expected_dl_azimuth_aoa_unc_r17: Option<u8>,
     /// `expectedDL-ZenithAoA-r17`
-    pub expected_dl_zenith_ao_a_r17: u8,
+    pub expected_dl_zenith_aoa_r17: u8,
     /// `expectedDL-ZenithAoA-Unc-r17 -- Need OP`
-    pub expected_dl_zenith_ao_a_unc_r17: Option<u8>,
+    pub expected_dl_zenith_aoa_unc_r17: Option<u8>,
 }
 
 impl Codec for NRDLPRSExpectedAoDOrAoAR17ExpectedAoAR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        w.bit(self.expected_dl_azimuth_ao_a_unc_r17.is_some());
-        w.bit(self.expected_dl_zenith_ao_a_unc_r17.is_some());
+        w.bit(self.expected_dl_azimuth_aoa_unc_r17.is_some());
+        w.bit(self.expected_dl_zenith_aoa_unc_r17.is_some());
         {
-            let v = &self.expected_dl_azimuth_ao_a_r17;
+            let v = &self.expected_dl_azimuth_aoa_r17;
             w.enter(Segment::Field("expectedDL-AzimuthAoA-r17"));
             w.constrained(i64::from(*v), 0, 359)?;
             w.leave();
         }
-        if let Some(v) = &self.expected_dl_azimuth_ao_a_unc_r17 {
+        if let Some(v) = &self.expected_dl_azimuth_aoa_unc_r17 {
             w.enter(Segment::Field("expectedDL-AzimuthAoA-Unc-r17"));
             w.constrained(i64::from(*v), 0, 60)?;
             w.leave();
         }
         {
-            let v = &self.expected_dl_zenith_ao_a_r17;
+            let v = &self.expected_dl_zenith_aoa_r17;
             w.enter(Segment::Field("expectedDL-ZenithAoA-r17"));
             w.constrained(i64::from(*v), 0, 180)?;
             w.leave();
         }
-        if let Some(v) = &self.expected_dl_zenith_ao_a_unc_r17 {
+        if let Some(v) = &self.expected_dl_zenith_aoa_unc_r17 {
             w.enter(Segment::Field("expectedDL-ZenithAoA-Unc-r17"));
             w.constrained(i64::from(*v), 0, 30)?;
             w.leave();
@@ -15468,15 +15528,15 @@ impl Codec for NRDLPRSExpectedAoDOrAoAR17ExpectedAoAR17 {
     }
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
-        let has_expected_dl_azimuth_ao_a_unc_r17 = r.bit()?;
-        let has_expected_dl_zenith_ao_a_unc_r17 = r.bit()?;
-        let expected_dl_azimuth_ao_a_r17 = {
+        let has_expected_dl_azimuth_aoa_unc_r17 = r.bit()?;
+        let has_expected_dl_zenith_aoa_unc_r17 = r.bit()?;
+        let expected_dl_azimuth_aoa_r17 = {
             r.enter(Segment::Field("expectedDL-AzimuthAoA-r17"));
             let v = r.constrained(0, 359)? as u16;
             r.leave();
             v
         };
-        let expected_dl_azimuth_ao_a_unc_r17 = if has_expected_dl_azimuth_ao_a_unc_r17 {
+        let expected_dl_azimuth_aoa_unc_r17 = if has_expected_dl_azimuth_aoa_unc_r17 {
             Some({
                 r.enter(Segment::Field("expectedDL-AzimuthAoA-Unc-r17"));
                 let v = r.constrained(0, 60)? as u8;
@@ -15486,13 +15546,13 @@ impl Codec for NRDLPRSExpectedAoDOrAoAR17ExpectedAoAR17 {
         } else {
             None
         };
-        let expected_dl_zenith_ao_a_r17 = {
+        let expected_dl_zenith_aoa_r17 = {
             r.enter(Segment::Field("expectedDL-ZenithAoA-r17"));
             let v = r.constrained(0, 180)? as u8;
             r.leave();
             v
         };
-        let expected_dl_zenith_ao_a_unc_r17 = if has_expected_dl_zenith_ao_a_unc_r17 {
+        let expected_dl_zenith_aoa_unc_r17 = if has_expected_dl_zenith_aoa_unc_r17 {
             Some({
                 r.enter(Segment::Field("expectedDL-ZenithAoA-Unc-r17"));
                 let v = r.constrained(0, 30)? as u8;
@@ -15503,10 +15563,10 @@ impl Codec for NRDLPRSExpectedAoDOrAoAR17ExpectedAoAR17 {
             None
         };
         Ok(Self {
-            expected_dl_azimuth_ao_a_r17,
-            expected_dl_azimuth_ao_a_unc_r17,
-            expected_dl_zenith_ao_a_r17,
-            expected_dl_zenith_ao_a_unc_r17,
+            expected_dl_azimuth_aoa_r17,
+            expected_dl_azimuth_aoa_unc_r17,
+            expected_dl_zenith_aoa_r17,
+            expected_dl_zenith_aoa_unc_r17,
         })
     }
 }
@@ -16568,7 +16628,10 @@ impl Codec for NRDLPRSResourceSetR16DlPRSResourceRepetitionFactorR16 {
             Index::Root(4) => Self::N16,
             Index::Root(5) => Self::N32,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -16615,7 +16678,10 @@ impl Codec for NRDLPRSResourceSetR16DlPRSResourceTimeGapR16 {
             Index::Root(4) => Self::S16,
             Index::Root(5) => Self::S32,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -16659,7 +16725,10 @@ impl Codec for NRDLPRSResourceSetR16DlPRSNumSymbolsR16 {
             Index::Root(3) => Self::N12,
             Index::Extension(0) => Self::N1V1800,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -16767,7 +16836,10 @@ impl Codec for DLPRSMutingOption1R16DlPrsMutingBitRepetitionFactorR16 {
             Index::Root(2) => Self::N4,
             Index::Root(3) => Self::N8,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -16929,10 +17001,13 @@ impl Codec for NRMutingPatternR16 {
                 Self::Po32R16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -17284,10 +17359,13 @@ impl Codec for NRDLPRSResourceR16DlPRSCombSizeNAndReOffsetR16 {
                 Self::N12R16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -17561,10 +17639,13 @@ impl Codec for NRDLPRSPeriodicityAndResourceSetSlotOffsetR16 {
                 Self::Scs120R16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -17833,10 +17914,13 @@ impl Codec for NRDLPRSPeriodicityAndResourceSetSlotOffsetR16Scs15R16 {
                 Self::N10240R16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -18105,10 +18189,13 @@ impl Codec for NRDLPRSPeriodicityAndResourceSetSlotOffsetR16Scs30R16 {
                 Self::N20480R16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -18377,10 +18464,13 @@ impl Codec for NRDLPRSPeriodicityAndResourceSetSlotOffsetR16Scs60R16 {
                 Self::N40960R16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -18649,10 +18739,13 @@ impl Codec for NRDLPRSPeriodicityAndResourceSetSlotOffsetR16Scs120R16 {
                 Self::N81920R16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -19009,7 +19102,10 @@ impl Codec for NRDLPRSMeasurementTimeWindowsConfigElementR18NrDurationTimeWindow
             Index::Root(5) => Self::N12,
             Index::Root(6) => Self::N16,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -19380,7 +19476,10 @@ impl Codec for NRDLPRSProcessingCapabilityR16Group1Dummy {
             Index::Root(0) => Self::M1,
             Index::Root(1) => Self::M2,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -20482,10 +20581,13 @@ impl Codec for PRSProcessingCapabilityPerBandR16SupportedBandwidthPRSR16 {
                 Self::Fr2(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -20516,7 +20618,10 @@ impl Codec for PRSProcessingCapabilityPerBandR16DlPRSBufferTypeR16 {
             Index::Root(0) => Self::Type1,
             Index::Root(1) => Self::Type2,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -20982,7 +21087,10 @@ impl Codec for PRSProcessingCapabilityPerBandR16Group1DlPRSBufferTypeRRCInactive
             Index::Root(0) => Self::Type1,
             Index::Root(1) => Self::Type2,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -23801,7 +23909,10 @@ impl Codec for PRSProcessingCapabilityOutsideMGinPPWperTypeR17PpwDlPRSBufferType
             Index::Root(0) => Self::Type1,
             Index::Root(1) => Self::Type2,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -27857,7 +27968,10 @@ impl Codec for NRDLPRSResourcesCapabilityR16MaxNrOfTRPAcrossFreqsR16 {
             Index::Root(7) => Self::N256,
             Index::Extension(0) => Self::N24V1690,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -27994,7 +28108,10 @@ impl Codec for DLPRSResourcesCapabilityPerBandR16MaxNrOfDLPRSResourcesPerResourc
             Index::Root(5) => Self::N32,
             Index::Root(6) => Self::N64,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -28055,7 +28172,10 @@ impl Codec
             Index::Root(7) => Self::N512,
             Index::Root(8) => Self::N1024,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -28213,10 +28333,13 @@ impl Codec for DLPRSResourcesBandCombinationR16MaxNrOfDLPRSResourcesAcrossAllFLT
                 Self::Fr1FR2MixR16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -29602,7 +29725,10 @@ impl Codec for NROnDemandDLPRSPerFreqLayerR17DlPrsFrequencyRangeReqR17 {
             Index::Root(0) => Self::Fr1,
             Index::Root(1) => Self::Fr2,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -29718,7 +29844,10 @@ impl Codec for NROnDemandDLPRSPerFreqLayerR17DlPrsResourceSetPeriodicityReqR17 {
             Index::Extension(1) => Self::P256V1760,
             Index::Extension(2) => Self::P512V1760,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -29765,7 +29894,10 @@ impl Codec for NROnDemandDLPRSPerFreqLayerR17DlPrsResourceRepetitionFactorReqR17
             Index::Root(4) => Self::N16,
             Index::Root(5) => Self::N32,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -29809,7 +29941,10 @@ impl Codec for NROnDemandDLPRSPerFreqLayerR17DlPrsNumSymbolsReqR17 {
             Index::Root(3) => Self::N12,
             Index::Extension(0) => Self::N1V1800,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -29848,7 +29983,10 @@ impl Codec for NROnDemandDLPRSPerFreqLayerR17DlPrsCombSizeNReqR17 {
             Index::Root(2) => Self::N6,
             Index::Root(3) => Self::N12,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -32143,7 +32281,7 @@ pub struct NRPRUDLInfoR18 {
     /// `nr-PRU-DL-TDOA-MeasInfo-r18 -- Need ON`
     pub nr_pru_dl_tdoa_meas_info_r18: Option<NRDLTDOASignalMeasurementInformationR16>,
     /// `nr-PRU-DL-AoD-MeasInfo-r18 -- Need ON`
-    pub nr_pru_dl_ao_d_meas_info_r18: Option<NRDLAoDSignalMeasurementInformationR16>,
+    pub nr_pru_dl_aod_meas_info_r18: Option<NRDLAoDSignalMeasurementInformationR16>,
     /// `nr-PRU-RSCP-MeasInfo-r18 -- Need ON`
     pub nr_pru_rscp_meas_info_r18: Option<NRPRURSCPMeasurementInformationR18>,
     /// Additions of a later version, as received.
@@ -32157,7 +32295,7 @@ impl Codec for NRPRUDLInfoR18 {
         w.bit(extended);
         w.bit(self.nr_pru_location_info_r18.is_some());
         w.bit(self.nr_pru_dl_tdoa_meas_info_r18.is_some());
-        w.bit(self.nr_pru_dl_ao_d_meas_info_r18.is_some());
+        w.bit(self.nr_pru_dl_aod_meas_info_r18.is_some());
         w.bit(self.nr_pru_rscp_meas_info_r18.is_some());
         if let Some(v) = &self.nr_pru_location_info_r18 {
             w.enter(Segment::Field("nr-PRU-LocationInfo-r18"));
@@ -32169,7 +32307,7 @@ impl Codec for NRPRUDLInfoR18 {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_pru_dl_ao_d_meas_info_r18 {
+        if let Some(v) = &self.nr_pru_dl_aod_meas_info_r18 {
             w.enter(Segment::Field("nr-PRU-DL-AoD-MeasInfo-r18"));
             v.encode(w)?;
             w.leave();
@@ -32196,7 +32334,7 @@ impl Codec for NRPRUDLInfoR18 {
         let extended = r.bit()?;
         let has_nr_pru_location_info_r18 = r.bit()?;
         let has_nr_pru_dl_tdoa_meas_info_r18 = r.bit()?;
-        let has_nr_pru_dl_ao_d_meas_info_r18 = r.bit()?;
+        let has_nr_pru_dl_aod_meas_info_r18 = r.bit()?;
         let has_nr_pru_rscp_meas_info_r18 = r.bit()?;
         let nr_pru_location_info_r18 = if has_nr_pru_location_info_r18 {
             Some({
@@ -32218,7 +32356,7 @@ impl Codec for NRPRUDLInfoR18 {
         } else {
             None
         };
-        let nr_pru_dl_ao_d_meas_info_r18 = if has_nr_pru_dl_ao_d_meas_info_r18 {
+        let nr_pru_dl_aod_meas_info_r18 = if has_nr_pru_dl_aod_meas_info_r18 {
             Some({
                 r.enter(Segment::Field("nr-PRU-DL-AoD-MeasInfo-r18"));
                 let v = NRDLAoDSignalMeasurementInformationR16::decode(r)?;
@@ -32255,7 +32393,7 @@ impl Codec for NRPRUDLInfoR18 {
         Ok(Self {
             nr_pru_location_info_r18,
             nr_pru_dl_tdoa_meas_info_r18,
-            nr_pru_dl_ao_d_meas_info_r18,
+            nr_pru_dl_aod_meas_info_r18,
             nr_pru_rscp_meas_info_r18,
             unknown_extensions,
         })
@@ -33252,10 +33390,13 @@ impl Codec for ReferenceTRPRTDInfoR16RefTimeR16 {
                 Self::UtcR16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -33574,7 +33715,10 @@ impl Codec for NRIntegrityRTDInfoBoundsR18ResolutionR18 {
             Index::Root(2) => Self::M10,
             Index::Root(3) => Self::M30,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -34061,7 +34205,10 @@ impl Codec for NRSSBConfigR16SsbPeriodicityR16 {
             Index::Root(4) => Self::Ms80,
             Index::Root(5) => Self::Ms160,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -34166,7 +34313,10 @@ impl Codec for NRSSBConfigR16SsbSubcarrierSpacingR16 {
             Index::Root(3) => Self::KHz120,
             Index::Root(4) => Self::KHz240,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -34538,7 +34688,10 @@ impl Codec for NRTimingQualityR16TimingQualityResolutionR16 {
             Index::Root(2) => Self::M10,
             Index::Root(3) => Self::M30,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -35941,7 +36094,10 @@ impl Codec for NRIntegrityLocationBoundsR18UnitsR18 {
             Index::Root(1) => Self::Cm,
             Index::Root(2) => Self::M,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -45739,7 +45895,10 @@ impl Codec for NRPhaseQualityR18PhaseQualityResolutionR18 {
             Index::Root(0) => Self::Mdot1,
             Index::Root(1) => Self::M1,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -45867,10 +46026,13 @@ impl Codec for ReferencePointR16ReferencePointGeographicLocationR16 {
                 Self::LocalOriginV1800(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -46021,7 +46183,10 @@ impl Codec for RelativeCartesianLocationR18CartesianCoordinatesUnitsR18 {
             Index::Root(2) => Self::Dm,
             Index::Root(3) => Self::M,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -46388,7 +46553,10 @@ impl Codec for RelativeLocationR16MilliArcSecondUnitsR16 {
             Index::Root(2) => Self::Mas3,
             Index::Root(3) => Self::Mas30,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -46423,7 +46591,10 @@ impl Codec for RelativeLocationR16HeightUnitsR16 {
             Index::Root(1) => Self::Cm,
             Index::Root(2) => Self::M,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -47621,7 +47792,10 @@ impl Codec for OTDOAReferenceCellInfoAntennaPortConfig {
             Index::Root(0) => Self::Ports1Or_2,
             Index::Root(1) => Self::Ports4,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -47652,7 +47826,10 @@ impl Codec for OTDOAReferenceCellInfoCpLength {
             Index::Root(0) => Self::Normal,
             Index::Root(1) => Self::Extended,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -47683,7 +47860,10 @@ impl Codec for OTDOAReferenceCellInfoGroup2CpLengthCRSR14 {
             Index::Root(0) => Self::Normal,
             Index::Root(1) => Self::Extended,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -47997,7 +48177,10 @@ impl Codec for PRSInfoPrsBandwidth {
             Index::Root(4) => Self::N75,
             Index::Root(5) => Self::N100,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -48041,7 +48224,10 @@ impl Codec for PRSInfoNumDLFrames {
             Index::Root(3) => Self::Sf_6,
             Index::Extension(0) => Self::SfAddV1420,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -48233,10 +48419,13 @@ impl Codec for PRSInfoPrsMutingInfoR9 {
                 Self::Po1024V1420(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -48287,7 +48476,10 @@ impl Codec for PRSInfoGroup1PrsOccGroupLenR14 {
             Index::Root(5) => Self::G64,
             Index::Root(6) => Self::G128,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -49005,7 +49197,10 @@ impl Codec for OTDOANeighbourCellInfoElementCpLength {
             Index::Root(0) => Self::Normal,
             Index::Root(1) => Self::Extended,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -49036,7 +49231,10 @@ impl Codec for OTDOANeighbourCellInfoElementAntennaPortConfig {
             Index::Root(0) => Self::Ports_1Or_2,
             Index::Root(1) => Self::Ports_4,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -49091,7 +49289,10 @@ impl Codec for OTDOANeighbourCellInfoElementGroup2CpLengthCRSR14 {
             Index::Root(0) => Self::Normal,
             Index::Root(1) => Self::Extended,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -50233,10 +50434,13 @@ impl Codec for NPRSInfoR14PartAR14NprsMutingInfoAR14 {
                 Self::Po16R14(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -50280,7 +50484,10 @@ impl Codec for NPRSInfoR14PartBR14NprsPeriodR14 {
             Index::Root(3) => Self::Ms1280,
             Index::Extension(0) => Self::Ms2560V1510,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -50335,7 +50542,10 @@ impl Codec for NPRSInfoR14PartBR14NprsStartSFR14 {
             Index::Root(6) => Self::SixEighths,
             Index::Root(7) => Self::SevenEighths,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -50395,7 +50605,10 @@ impl Codec for NPRSInfoR14PartBR14NprsNumSFR14 {
             Index::Root(7) => Self::Sf1280,
             Index::Extension(0) => Self::Sf2560V1510,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -50482,10 +50695,13 @@ impl Codec for NPRSInfoR14PartBR14NprsMutingInfoBR14 {
                 Self::Po16R14(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -50576,10 +50792,13 @@ impl Codec for NPRSInfoR14Group1PartATDDR15NprsBitmapR15 {
                 Self::SubframePattern40TDDR15(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -50666,10 +50885,13 @@ impl Codec for NPRSInfoR14Group1PartATDDR15NprsMutingInfoAR15 {
                 Self::Po16R15(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -51149,7 +51371,10 @@ impl Codec for OTDOANeighbourCellInfoNBR14EutraNumCRSPortsR14 {
             Index::Root(0) => Self::Ports_1Or_2,
             Index::Root(1) => Self::Ports_4,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -52447,7 +52672,10 @@ impl Codec for MotionTimeSourceR15TimeSourceR15 {
             Index::Root(4) => Self::Other,
             Index::Root(5) => Self::None,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -54144,7 +54372,10 @@ impl Codec for OTDOAProvideCapabilitiesMaxSupportedPrsBandwidthR14 {
             Index::Root(4) => Self::N75,
             Index::Root(5) => Self::N100,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -54319,7 +54550,10 @@ impl Codec for OTDOAProvideCapabilitiesNumberOfRXantennasR14 {
         Ok(match r.index(1, true)? {
             Index::Root(0) => Self::Rx1,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -54531,10 +54765,13 @@ impl Codec for OTDOAError {
                 Self::TargetDeviceErrorCauses(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -54616,7 +54853,10 @@ impl Codec for OTDOALocationServerErrorCausesCause {
             Index::Root(1) => Self::AssistanceDataNotSupportedByServer,
             Index::Root(2) => Self::AssistanceDataSupportedButCurrentlyNotAvailableByServer,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -54706,7 +54946,10 @@ impl Codec for OTDOATargetDeviceErrorCausesCause {
             Index::Root(3) => Self::UnableToMeasureAnyNeighbourCell,
             Index::Root(4) => Self::AttemptedButUnableToMeasureSomeNeighbourCells,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -57453,10 +57696,13 @@ impl Codec for NetworkTimeCellID {
                 Self::NrR15(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -61318,10 +61564,13 @@ impl Codec for ArrayOfGridPointsR18BitmaskOfGridsR18 {
                 Self::Bog256R18(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -62562,10 +62811,13 @@ impl Codec for GNSSClockModel {
                 Self::NavicClockModel2R19(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -62737,10 +62989,13 @@ impl Codec for GNSSOrbitModel {
                 Self::NavicKeplerianSet2R19(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -67580,7 +67835,10 @@ impl Codec for GNSSAcquisitionAssistElementDopplerUncertaintyExtR10 {
             Index::Root(3) => Self::D120,
             Index::Root(4) => Self::NoInformation,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -68052,10 +68310,13 @@ impl Codec for GNSSAlmanacElement {
                 Self::KeplerianNavICAlmanac2R19(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -70143,10 +70404,13 @@ impl Codec for GNSSUTCModel {
                 Self::UtcModel5R12(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -71060,10 +71324,13 @@ impl Codec for GNSSAuxiliaryInformation {
                 Self::GnssIDBDSR16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -73387,7 +73654,10 @@ impl Codec for GNSSSSROrbitCorrectionsR15SatelliteReferenceDatumR15 {
             Index::Root(0) => Self::Itrf,
             Index::Root(1) => Self::Regional,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -78261,7 +78531,10 @@ impl Codec for GNSSSSROrbitCorrectionsSet2R17RefEphR17 {
             Index::Root(0) => Self::B1c,
             Index::Extension(0) => Self::NavicL1V1900,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -78355,7 +78628,10 @@ impl Codec for GNSSSSRClockCorrectionsSet2R17RefEphR17 {
             Index::Root(0) => Self::B1c,
             Index::Extension(0) => Self::NavicL1V1900,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -78449,7 +78725,10 @@ impl Codec for GNSSSSRURASet2R17RefEphR17 {
             Index::Root(0) => Self::B1c,
             Index::Extension(0) => Self::NavicL1V1900,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -81960,10 +82239,13 @@ impl Codec for GNSSNavigationModelReq {
                 Self::ReqNavList(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -84600,7 +84882,10 @@ impl Codec for GNSSSSROrbitCorrectionsSet2ReqR17RefEphReqR17 {
             Index::Root(0) => Self::B1c,
             Index::Extension(0) => Self::NavicL1V1900,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -84700,7 +84985,10 @@ impl Codec for GNSSSSRClockCorrectionsSet2ReqR17RefEphReqR17 {
             Index::Root(0) => Self::B1c,
             Index::Extension(0) => Self::NavicL1V1900,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -84779,7 +85067,10 @@ impl Codec for GNSSSSRURASet2ReqR17RefEphReqR17 {
             Index::Root(0) => Self::B1c,
             Index::Extension(0) => Self::NavicL1V1900,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -85026,7 +85317,10 @@ impl Codec for GNSSLOSNLOSGriddedIndicationsReqR18RelativeLocationInfoR18InsideR
             Index::Root(2) => Self::LowerLeft,
             Index::Root(3) => Self::LowerRight,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -85073,7 +85367,10 @@ impl Codec for GNSSLOSNLOSGriddedIndicationsReqR18RelativeLocationInfoR18Outside
             Index::Root(4) => Self::Above,
             Index::Root(5) => Self::Below,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -85506,10 +85803,13 @@ impl Codec for MeasurementReferenceTimeNetworkTime {
                 Self::NrR15(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -86715,7 +87015,10 @@ impl Codec for GNSSSatMeasElementMpathDet {
             Index::Root(2) => Self::Medium,
             Index::Root(3) => Self::High,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -87023,7 +87326,10 @@ impl Codec for HAGNSSMetricsR17FixTypeR17 {
             Index::Root(0) => Self::CarrierPhaseFloat,
             Index::Root(1) => Self::CarrierPhaseFix,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -92224,10 +92530,13 @@ impl Codec for AGNSSError {
                 Self::TargetDeviceErrorCauses(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -92330,7 +92639,10 @@ Index::Extension(1) => Self::UnconfirmedPeriodicAssistanceDataIsSupportedButCurr
 Index::Extension(2) => Self::UnconfirmedPeriodicAssistanceDataIsPartlyNotSupportedAndPartlyNotAvailableV1510,
 Index::Extension(3) => Self::UndeliveredPeriodicAssistanceDataIsCurrentlyNotAvailableV1510,
 Index::Root(_) => return Err(uper::Error::OutOfRange),
-Index::Extension(i) => Self::Unrecognized(i),
+Index::Extension(i) => {
+r.note_unknown();
+Self::Unrecognized(i)
+}
 })
     }
 }
@@ -92526,7 +92838,10 @@ impl Codec for GNSSTargetDeviceErrorCausesCause {
             Index::Root(2) => Self::AssistanceDataMissing,
             Index::Root(3) => Self::NotAllRequestedMeasurementsPossible,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -92696,7 +93011,10 @@ impl Codec for GNSSIDGnssId {
             Index::Extension(0) => Self::Bds,
             Index::Extension(1) => Self::NavicV1610,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -93466,7 +93784,10 @@ impl Codec for SBASIDSbasId {
             Index::Root(2) => Self::Msas,
             Index::Root(3) => Self::Gagan,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -94713,10 +95034,13 @@ impl Codec for ECIDError {
                 Self::TargetDeviceErrorCauses(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -94790,7 +95114,10 @@ impl Codec for ECIDLocationServerErrorCausesCause {
         Ok(match r.index(1, true)? {
             Index::Root(0) => Self::Undefined,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -94988,7 +95315,10 @@ impl Codec for ECIDTargetDeviceErrorCausesCause {
             Index::Root(1) => Self::RequestedMeasurementNotAvailable,
             Index::Root(2) => Self::NotAllrequestedMeasurementsPossible,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -95887,10 +96217,13 @@ impl Codec for TBSErrorR13 {
                 Self::TargetDeviceErrorCausesR13(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -95977,7 +96310,10 @@ impl Codec for TBSLocationServerErrorCausesR13CauseR13 {
                 Self::AssistanceDataSupportedButCurrentlyNotAvailableByServerV1420
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -96060,7 +96396,10 @@ impl Codec for TBSTargetDeviceErrorCausesR13CauseR13 {
             Index::Root(1) => Self::ThereWereNotEnoughMBSBeaconsReceived,
             Index::Extension(0) => Self::AssistanceDataMissingV1420,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -96537,7 +96876,10 @@ impl Codec for MBSAcquisitionAssistanceR14MbsConfigurationR14 {
             Index::Root(2) => Self::Tb3,
             Index::Root(3) => Self::Tb4,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -97207,10 +97549,13 @@ impl Codec for DisplacementTimeStampR15 {
                 Self::MeasurementSFNR15(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -97269,10 +97614,13 @@ impl Codec for DeltaTimeR15 {
                 Self::DeltaTimeSFNR15(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -98647,10 +98995,13 @@ impl Codec for SensorErrorR13 {
                 Self::TargetDeviceErrorCausesR13(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -98737,7 +99088,10 @@ impl Codec for SensorLocationServerErrorCausesR13CauseR13 {
                 Self::AssistanceDataSupportedButCurrentlyNotAvailableByServerV1420
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -98816,7 +99170,10 @@ impl Codec for SensorTargetDeviceErrorCausesR13CauseR13 {
             Index::Root(0) => Self::Undefined,
             Index::Extension(0) => Self::AssistanceDataMissingV1420,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -99879,7 +100236,10 @@ impl Codec for WLANRTTR13RttUnitsR13 {
             Index::Root(3) => Self::Nanoseconds,
             Index::Root(4) => Self::Tenthsofnanoseconds,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -100392,10 +100752,13 @@ impl Codec for WLANErrorR13 {
                 Self::TargetDeviceErrorCausesR13(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -100534,7 +100897,10 @@ impl Codec for WLANLocationServerErrorCausesR13CauseR13 {
             Index::Extension(0) => Self::RequestedADNotAvailableV1420,
             Index::Extension(1) => Self::NotAllrequestedADAvailableV1420,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -100648,7 +101014,10 @@ impl Codec for WLANTargetDeviceErrorCausesR13CauseR13 {
             Index::Root(1) => Self::RequestedMeasurementsNotAvailable,
             Index::Root(2) => Self::NotAllrequestedMeasurementsPossible,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -101795,7 +102164,7 @@ impl Codec for BTProvideLocationInformationR13 {
 impl BTProvideLocationInformationR13Group1 {
     /// Whether no component is there; such a group is not sent.
     pub fn is_empty(&self) -> bool {
-        self.bt_ao_a_config_r18.is_none()
+        self.bt_aoa_config_r18.is_none()
     }
 }
 
@@ -101803,13 +102172,13 @@ impl BTProvideLocationInformationR13Group1 {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BTProvideLocationInformationR13Group1 {
     /// `bt-AoA-Config-r18`
-    pub bt_ao_a_config_r18: Option<BTAoAConfigR18>,
+    pub bt_aoa_config_r18: Option<BTAoAConfigR18>,
 }
 
 impl Codec for BTProvideLocationInformationR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        w.bit(self.bt_ao_a_config_r18.is_some());
-        if let Some(v) = &self.bt_ao_a_config_r18 {
+        w.bit(self.bt_aoa_config_r18.is_some());
+        if let Some(v) = &self.bt_aoa_config_r18 {
             w.enter(Segment::Field("bt-AoA-Config-r18"));
             v.encode(w)?;
             w.leave();
@@ -101818,8 +102187,8 @@ impl Codec for BTProvideLocationInformationR13Group1 {
     }
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
-        let has_bt_ao_a_config_r18 = r.bit()?;
-        let bt_ao_a_config_r18 = if has_bt_ao_a_config_r18 {
+        let has_bt_aoa_config_r18 = r.bit()?;
+        let bt_aoa_config_r18 = if has_bt_aoa_config_r18 {
             Some({
                 r.enter(Segment::Field("bt-AoA-Config-r18"));
                 let v = BTAoAConfigR18::decode(r)?;
@@ -101829,7 +102198,7 @@ impl Codec for BTProvideLocationInformationR13Group1 {
         } else {
             None
         };
-        Ok(Self { bt_ao_a_config_r18 })
+        Ok(Self { bt_aoa_config_r18 })
     }
 }
 
@@ -102473,7 +102842,7 @@ impl Codec for BTRequestLocationInformationR13 {
 impl BTRequestLocationInformationR13Group1 {
     /// Whether no component is there; such a group is not sent.
     pub fn is_empty(&self) -> bool {
-        self.bt_requested_ao_a_config_r18.is_none() && self.bt_suggested_ao_a_config_r18.is_none()
+        self.bt_requested_aoa_config_r18.is_none() && self.bt_suggested_aoa_config_r18.is_none()
     }
 }
 
@@ -102481,21 +102850,21 @@ impl BTRequestLocationInformationR13Group1 {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BTRequestLocationInformationR13Group1 {
     /// `bt-requestedAoA-Config-r18 -- Need ON; bits aoa-advConfig(0), aoa-cteConfig(1)`
-    pub bt_requested_ao_a_config_r18: Option<BitString>,
+    pub bt_requested_aoa_config_r18: Option<BitString>,
     /// `bt-suggestedAoA-Config-r18 -- Need ON`
-    pub bt_suggested_ao_a_config_r18: Option<BTSuggestedAoAConfigR18>,
+    pub bt_suggested_aoa_config_r18: Option<BTSuggestedAoAConfigR18>,
 }
 
 impl Codec for BTRequestLocationInformationR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        w.bit(self.bt_requested_ao_a_config_r18.is_some());
-        w.bit(self.bt_suggested_ao_a_config_r18.is_some());
-        if let Some(v) = &self.bt_requested_ao_a_config_r18 {
+        w.bit(self.bt_requested_aoa_config_r18.is_some());
+        w.bit(self.bt_suggested_aoa_config_r18.is_some());
+        if let Some(v) = &self.bt_requested_aoa_config_r18 {
             w.enter(Segment::Field("bt-requestedAoA-Config-r18"));
             w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
-        if let Some(v) = &self.bt_suggested_ao_a_config_r18 {
+        if let Some(v) = &self.bt_suggested_aoa_config_r18 {
             w.enter(Segment::Field("bt-suggestedAoA-Config-r18"));
             v.encode(w)?;
             w.leave();
@@ -102504,9 +102873,9 @@ impl Codec for BTRequestLocationInformationR13Group1 {
     }
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
-        let has_bt_requested_ao_a_config_r18 = r.bit()?;
-        let has_bt_suggested_ao_a_config_r18 = r.bit()?;
-        let bt_requested_ao_a_config_r18 = if has_bt_requested_ao_a_config_r18 {
+        let has_bt_requested_aoa_config_r18 = r.bit()?;
+        let has_bt_suggested_aoa_config_r18 = r.bit()?;
+        let bt_requested_aoa_config_r18 = if has_bt_requested_aoa_config_r18 {
             Some({
                 r.enter(Segment::Field("bt-requestedAoA-Config-r18"));
                 let v = r.bit_string(Size::range(1, 8))?;
@@ -102516,7 +102885,7 @@ impl Codec for BTRequestLocationInformationR13Group1 {
         } else {
             None
         };
-        let bt_suggested_ao_a_config_r18 = if has_bt_suggested_ao_a_config_r18 {
+        let bt_suggested_aoa_config_r18 = if has_bt_suggested_aoa_config_r18 {
             Some({
                 r.enter(Segment::Field("bt-suggestedAoA-Config-r18"));
                 let v = BTSuggestedAoAConfigR18::decode(r)?;
@@ -102527,8 +102896,8 @@ impl Codec for BTRequestLocationInformationR13Group1 {
             None
         };
         Ok(Self {
-            bt_requested_ao_a_config_r18,
-            bt_suggested_ao_a_config_r18,
+            bt_requested_aoa_config_r18,
+            bt_suggested_aoa_config_r18,
         })
     }
 }
@@ -102986,7 +103355,7 @@ impl Codec for BTProvideCapabilitiesR13Group2 {
 impl BTProvideCapabilitiesR13Group3 {
     /// Whether no component is there; such a group is not sent.
     pub fn is_empty(&self) -> bool {
-        self.bt_ao_a_r18.is_none() && self.periodic_reporting_interval_ms_support_r18.is_none()
+        self.bt_aoa_r18.is_none() && self.periodic_reporting_interval_ms_support_r18.is_none()
     }
 }
 
@@ -102994,7 +103363,7 @@ impl BTProvideCapabilitiesR13Group3 {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BTProvideCapabilitiesR13Group3 {
     /// `bt-AoA-r18`
-    pub bt_ao_a_r18: Option<BTProvideCapabilitiesR13Group3BtAoAR18>,
+    pub bt_aoa_r18: Option<BTProvideCapabilitiesR13Group3BtAoAR18>,
     /// `periodicReportingIntervalMsSupport-r18`
     pub periodic_reporting_interval_ms_support_r18:
         Option<PeriodicReportingIntervalMsSupportPerModeR18>,
@@ -103002,9 +103371,9 @@ pub struct BTProvideCapabilitiesR13Group3 {
 
 impl Codec for BTProvideCapabilitiesR13Group3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        w.bit(self.bt_ao_a_r18.is_some());
+        w.bit(self.bt_aoa_r18.is_some());
         w.bit(self.periodic_reporting_interval_ms_support_r18.is_some());
-        if let Some(v) = &self.bt_ao_a_r18 {
+        if let Some(v) = &self.bt_aoa_r18 {
             w.enter(Segment::Field("bt-AoA-r18"));
             v.encode(w)?;
             w.leave();
@@ -103018,9 +103387,9 @@ impl Codec for BTProvideCapabilitiesR13Group3 {
     }
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
-        let has_bt_ao_a_r18 = r.bit()?;
+        let has_bt_aoa_r18 = r.bit()?;
         let has_periodic_reporting_interval_ms_support_r18 = r.bit()?;
-        let bt_ao_a_r18 = if has_bt_ao_a_r18 {
+        let bt_aoa_r18 = if has_bt_aoa_r18 {
             Some({
                 r.enter(Segment::Field("bt-AoA-r18"));
                 let v = BTProvideCapabilitiesR13Group3BtAoAR18::decode(r)?;
@@ -103042,7 +103411,7 @@ impl Codec for BTProvideCapabilitiesR13Group3 {
                 None
             };
         Ok(Self {
-            bt_ao_a_r18,
+            bt_aoa_r18,
             periodic_reporting_interval_ms_support_r18,
         })
     }
@@ -103184,10 +103553,13 @@ impl Codec for BTErrorR13 {
                 Self::TargetDeviceErrorCausesR13(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -103278,7 +103650,10 @@ impl Codec for BTLocationServerErrorCausesR13CauseR13 {
             }
             Index::Extension(2) => Self::NotAllrequestedAssistanceDataAvailableByServerV1810,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -103381,7 +103756,10 @@ impl Codec for BTTargetDeviceErrorCausesR13CauseR13 {
             Index::Root(2) => Self::NotAllrequestedMeasurementsPossible,
             Index::Extension(0) => Self::AssistanceDataMissingV1810,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -103546,7 +103924,7 @@ pub struct BTBeaconInfoElementR18 {
     /// `bt-antSwitchingPattern-r18 -- Cond NotSameAsPrev4`
     pub bt_ant_switching_pattern_r18: Option<Vec<BTAntSwitchElementR18>>,
     /// `bt-AoD-TransmConfig-r18 -- Cond NotSameAsPrev5`
-    pub bt_ao_d_transm_config_r18: Option<BTAoDTransmConfigR18>,
+    pub bt_aod_transm_config_r18: Option<BTAoDTransmConfigR18>,
     /// Additions of a later version, as received.
     pub unknown_extensions: Extensions,
 }
@@ -103561,7 +103939,7 @@ impl Codec for BTBeaconInfoElementR18 {
         w.bit(self.bt_ant_array_config_r18.is_some());
         w.bit(self.bt_ant_element_list_r18.is_some());
         w.bit(self.bt_ant_switching_pattern_r18.is_some());
-        w.bit(self.bt_ao_d_transm_config_r18.is_some());
+        w.bit(self.bt_aod_transm_config_r18.is_some());
         {
             let v = &self.bt_addr_r18;
             w.enter(Segment::Field("bt-Addr-r18"));
@@ -103605,7 +103983,7 @@ impl Codec for BTBeaconInfoElementR18 {
             })?;
             w.leave();
         }
-        if let Some(v) = &self.bt_ao_d_transm_config_r18 {
+        if let Some(v) = &self.bt_aod_transm_config_r18 {
             w.enter(Segment::Field("bt-AoD-TransmConfig-r18"));
             v.encode(w)?;
             w.leave();
@@ -103624,7 +104002,7 @@ impl Codec for BTBeaconInfoElementR18 {
         let has_bt_ant_array_config_r18 = r.bit()?;
         let has_bt_ant_element_list_r18 = r.bit()?;
         let has_bt_ant_switching_pattern_r18 = r.bit()?;
-        let has_bt_ao_d_transm_config_r18 = r.bit()?;
+        let has_bt_aod_transm_config_r18 = r.bit()?;
         let bt_addr_r18 = {
             r.enter(Segment::Field("bt-Addr-r18"));
             let v = r.bit_string(Size::fixed(48))?;
@@ -103699,7 +104077,7 @@ impl Codec for BTBeaconInfoElementR18 {
         } else {
             None
         };
-        let bt_ao_d_transm_config_r18 = if has_bt_ao_d_transm_config_r18 {
+        let bt_aod_transm_config_r18 = if has_bt_aod_transm_config_r18 {
             Some({
                 r.enter(Segment::Field("bt-AoD-TransmConfig-r18"));
                 let v = BTAoDTransmConfigR18::decode(r)?;
@@ -103721,7 +104099,7 @@ impl Codec for BTBeaconInfoElementR18 {
             bt_ant_array_config_r18,
             bt_ant_element_list_r18,
             bt_ant_switching_pattern_r18,
-            bt_ao_d_transm_config_r18,
+            bt_aod_transm_config_r18,
             unknown_extensions,
         })
     }
@@ -105628,10 +106006,13 @@ impl Codec for NRECIDErrorR16 {
                 Self::TargetDeviceErrorCausesR16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -105705,7 +106086,10 @@ impl Codec for NRECIDLocationServerErrorCausesR16CauseR16 {
         Ok(match r.index(1, true)? {
             Index::Root(0) => Self::Undefined,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -105909,7 +106293,10 @@ impl Codec for NRECIDTargetDeviceErrorCausesR16CauseR16 {
             Index::Root(1) => Self::RequestedMeasurementNotAvailable,
             Index::Root(2) => Self::NotAllrequestedMeasurementsPossible,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -106384,7 +106771,7 @@ impl NRDLTDOARequestAssistanceDataR16Group1 {
     pub fn is_empty(&self) -> bool {
         self.nr_pos_calc_assistance_request_r17.is_none()
             && self.nr_on_demand_dl_prs_request_r17.is_none()
-            && self.nr_dl_prs_expected_ao_d_or_ao_a_request_r17.is_none()
+            && self.nr_dl_prs_expected_aod_or_aoa_request_r17.is_none()
             && self.pre_configured_assistance_data_request_r17.is_none()
     }
 }
@@ -106397,7 +106784,7 @@ pub struct NRDLTDOARequestAssistanceDataR16Group1 {
     /// `nr-on-demand-DL-PRS-Request-r17`
     pub nr_on_demand_dl_prs_request_r17: Option<NROnDemandDLPRSRequestR17>,
     /// `nr-DL-PRS-ExpectedAoD-or-AoA-Request-r17`
-    pub nr_dl_prs_expected_ao_d_or_ao_a_request_r17:
+    pub nr_dl_prs_expected_aod_or_aoa_request_r17:
         Option<NRDLTDOARequestAssistanceDataR16Group1NrDLPRSExpectedAoDOrAoARequestR17>,
     /// `pre-configured-AssistanceDataRequest-r17`
     pub pre_configured_assistance_data_request_r17:
@@ -106408,7 +106795,7 @@ impl Codec for NRDLTDOARequestAssistanceDataR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         w.bit(self.nr_pos_calc_assistance_request_r17.is_some());
         w.bit(self.nr_on_demand_dl_prs_request_r17.is_some());
-        w.bit(self.nr_dl_prs_expected_ao_d_or_ao_a_request_r17.is_some());
+        w.bit(self.nr_dl_prs_expected_aod_or_aoa_request_r17.is_some());
         w.bit(self.pre_configured_assistance_data_request_r17.is_some());
         if let Some(v) = &self.nr_pos_calc_assistance_request_r17 {
             w.enter(Segment::Field("nr-PosCalcAssistanceRequest-r17"));
@@ -106420,7 +106807,7 @@ impl Codec for NRDLTDOARequestAssistanceDataR16Group1 {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_prs_expected_ao_d_or_ao_a_request_r17 {
+        if let Some(v) = &self.nr_dl_prs_expected_aod_or_aoa_request_r17 {
             w.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Request-r17"));
             v.encode(w)?;
             w.leave();
@@ -106436,7 +106823,7 @@ impl Codec for NRDLTDOARequestAssistanceDataR16Group1 {
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_nr_pos_calc_assistance_request_r17 = r.bit()?;
         let has_nr_on_demand_dl_prs_request_r17 = r.bit()?;
-        let has_nr_dl_prs_expected_ao_d_or_ao_a_request_r17 = r.bit()?;
+        let has_nr_dl_prs_expected_aod_or_aoa_request_r17 = r.bit()?;
         let has_pre_configured_assistance_data_request_r17 = r.bit()?;
         let nr_pos_calc_assistance_request_r17 = if has_nr_pos_calc_assistance_request_r17 {
             Some({
@@ -106458,8 +106845,8 @@ impl Codec for NRDLTDOARequestAssistanceDataR16Group1 {
         } else {
             None
         };
-        let nr_dl_prs_expected_ao_d_or_ao_a_request_r17 =
-            if has_nr_dl_prs_expected_ao_d_or_ao_a_request_r17 {
+        let nr_dl_prs_expected_aod_or_aoa_request_r17 =
+            if has_nr_dl_prs_expected_aod_or_aoa_request_r17 {
                 Some({
                     r.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Request-r17"));
                     let v = NRDLTDOARequestAssistanceDataR16Group1NrDLPRSExpectedAoDOrAoARequestR17::decode(r)?;
@@ -106483,7 +106870,7 @@ impl Codec for NRDLTDOARequestAssistanceDataR16Group1 {
         Ok(Self {
             nr_pos_calc_assistance_request_r17,
             nr_on_demand_dl_prs_request_r17,
-            nr_dl_prs_expected_ao_d_or_ao_a_request_r17,
+            nr_dl_prs_expected_aod_or_aoa_request_r17,
             pre_configured_assistance_data_request_r17,
         })
     }
@@ -107853,10 +108240,13 @@ impl Codec for NRDLTDOAMeasElementR16NrRSTDR16 {
                 Self::KMinus1R18(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -108722,10 +109112,13 @@ impl Codec for NRDLTDOAAdditionalMeasurementElementR16NrRSTDResultDiffR16 {
                 Self::KMinus1R18(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -109065,10 +109458,13 @@ impl Codec for NRDLTDOALocationInformationR16MeasurementReferenceTimeR16 {
                 Self::UtcTimeR16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -110198,7 +110594,10 @@ impl Codec for NRDLTDOAReportConfigR16Group1MeasureSameDLPRSResourceWithDifferen
             Index::Root(4) => Self::N6,
             Index::Root(5) => Self::N8,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -110225,7 +110624,10 @@ impl Codec for NRDLTDOAReportConfigR16Group1ReducedDLPRSProcessingSamplesR17 {
         Ok(match r.index(1, true)? {
             Index::Root(0) => Self::Requested,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -110484,7 +110886,7 @@ impl NRDLTDOAProvideCapabilitiesR16Group1 {
         self.ten_ms_unit_response_time_r17.is_none()
             && self.nr_pos_calc_assistance_support_r17.is_none()
             && self.nr_los_nlos_assistance_data_support_r17.is_none()
-            && self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r17.is_none()
+            && self.nr_dl_prs_expected_aod_or_aoa_sup_r17.is_none()
             && self.nr_dl_tdoa_on_demand_dl_prs_support_r17.is_none()
             && self.nr_los_nlos_indicator_support_r17.is_none()
             && self.additional_paths_ext_support_r17.is_none()
@@ -110506,7 +110908,7 @@ pub struct NRDLTDOAProvideCapabilitiesR16Group1 {
     pub nr_los_nlos_assistance_data_support_r17:
         Option<NRDLTDOAProvideCapabilitiesR16Group1NrLosNlosAssistanceDataSupportR17>,
     /// `nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r17; bits eAoD(0), eAoA(1)`
-    pub nr_dl_prs_expected_ao_d_or_ao_a_sup_r17: Option<BitString>,
+    pub nr_dl_prs_expected_aod_or_aoa_sup_r17: Option<BitString>,
     /// `nr-DL-TDOA-On-Demand-DL-PRS-Support-r17`
     pub nr_dl_tdoa_on_demand_dl_prs_support_r17: Option<NROnDemandDLPRSSupportR17>,
     /// `nr-los-nlos-IndicatorSupport-r17`
@@ -110533,7 +110935,7 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16Group1 {
         w.bit(self.ten_ms_unit_response_time_r17.is_some());
         w.bit(self.nr_pos_calc_assistance_support_r17.is_some());
         w.bit(self.nr_los_nlos_assistance_data_support_r17.is_some());
-        w.bit(self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r17.is_some());
+        w.bit(self.nr_dl_prs_expected_aod_or_aoa_sup_r17.is_some());
         w.bit(self.nr_dl_tdoa_on_demand_dl_prs_support_r17.is_some());
         w.bit(self.nr_los_nlos_indicator_support_r17.is_some());
         w.bit(self.additional_paths_ext_support_r17.is_some());
@@ -110556,7 +110958,7 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16Group1 {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r17 {
+        if let Some(v) = &self.nr_dl_prs_expected_aod_or_aoa_sup_r17 {
             w.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r17"));
             w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
@@ -110603,7 +111005,7 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16Group1 {
         let has_ten_ms_unit_response_time_r17 = r.bit()?;
         let has_nr_pos_calc_assistance_support_r17 = r.bit()?;
         let has_nr_los_nlos_assistance_data_support_r17 = r.bit()?;
-        let has_nr_dl_prs_expected_ao_d_or_ao_a_sup_r17 = r.bit()?;
+        let has_nr_dl_prs_expected_aod_or_aoa_sup_r17 = r.bit()?;
         let has_nr_dl_tdoa_on_demand_dl_prs_support_r17 = r.bit()?;
         let has_nr_los_nlos_indicator_support_r17 = r.bit()?;
         let has_additional_paths_ext_support_r17 = r.bit()?;
@@ -110645,8 +111047,7 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16Group1 {
         } else {
             None
         };
-        let nr_dl_prs_expected_ao_d_or_ao_a_sup_r17 = if has_nr_dl_prs_expected_ao_d_or_ao_a_sup_r17
-        {
+        let nr_dl_prs_expected_aod_or_aoa_sup_r17 = if has_nr_dl_prs_expected_aod_or_aoa_sup_r17 {
             Some({
                 r.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r17"));
                 let v = r.bit_string(Size::range(1, 8))?;
@@ -110738,7 +111139,7 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16Group1 {
             ten_ms_unit_response_time_r17,
             nr_pos_calc_assistance_support_r17,
             nr_los_nlos_assistance_data_support_r17,
-            nr_dl_prs_expected_ao_d_or_ao_a_sup_r17,
+            nr_dl_prs_expected_aod_or_aoa_sup_r17,
             nr_dl_tdoa_on_demand_dl_prs_support_r17,
             nr_los_nlos_indicator_support_r17,
             additional_paths_ext_support_r17,
@@ -112465,10 +112866,13 @@ impl Codec for NRDLTDOAErrorR16 {
                 Self::TargetDeviceErrorCausesR16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -112567,7 +112971,10 @@ impl Codec for NRDLTDOALocationServerErrorCausesR16CauseR16 {
                 Self::OnDemandDlPrsSupportedButCurrentlyNotAvailableByServerV1700
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -112724,7 +113131,10 @@ impl Codec for NRDLTDOATargetDeviceErrorCausesR16CauseR16 {
             Index::Root(4) => Self::ThereWereNotEnoughSignalsReceivedForUeBasedDLTDOA,
             Index::Root(5) => Self::LocationCalculationAssistanceDataMissing,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -112763,7 +113173,7 @@ pub struct NRDLAoDProvideAssistanceDataR16 {
     /// `nr-PositionCalculationAssistance-r16 -- Cond UEB`
     pub nr_position_calculation_assistance_r16: Option<NRPositionCalculationAssistanceR16>,
     /// `nr-DL-AoD-Error-r16 -- Need ON`
-    pub nr_dl_ao_d_error_r16: Option<NRDLAoDErrorR16>,
+    pub nr_dl_aod_error_r16: Option<NRDLAoDErrorR16>,
     /// `[[ nr-DL-PRS-BeamInfo-r17, nr-On-Demand-DL-PRS-Configurations-r17, nr-On-Demand-DL-PRS-Configurations-Selected-IndexList-r17, assistanceDataValidityArea-r17 ]]`
     pub group1: Option<NRDLAoDProvideAssistanceDataR16Group1>,
     /// `[[ nr-PeriodicAssistData-r19 ]]`
@@ -112783,7 +113193,7 @@ impl Codec for NRDLAoDProvideAssistanceDataR16 {
         w.bit(self.nr_dl_prs_assistance_data_r16.is_some());
         w.bit(self.nr_selected_dl_prs_index_list_r16.is_some());
         w.bit(self.nr_position_calculation_assistance_r16.is_some());
-        w.bit(self.nr_dl_ao_d_error_r16.is_some());
+        w.bit(self.nr_dl_aod_error_r16.is_some());
         if let Some(v) = &self.nr_dl_prs_assistance_data_r16 {
             w.enter(Segment::Field("nr-DL-PRS-AssistanceData-r16"));
             v.encode(w)?;
@@ -112805,7 +113215,7 @@ impl Codec for NRDLAoDProvideAssistanceDataR16 {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_ao_d_error_r16 {
+        if let Some(v) = &self.nr_dl_aod_error_r16 {
             w.enter(Segment::Field("nr-DL-AoD-Error-r16"));
             v.encode(w)?;
             w.leave();
@@ -112838,7 +113248,7 @@ impl Codec for NRDLAoDProvideAssistanceDataR16 {
         let has_nr_dl_prs_assistance_data_r16 = r.bit()?;
         let has_nr_selected_dl_prs_index_list_r16 = r.bit()?;
         let has_nr_position_calculation_assistance_r16 = r.bit()?;
-        let has_nr_dl_ao_d_error_r16 = r.bit()?;
+        let has_nr_dl_aod_error_r16 = r.bit()?;
         let nr_dl_prs_assistance_data_r16 = if has_nr_dl_prs_assistance_data_r16 {
             Some({
                 r.enter(Segment::Field("nr-DL-PRS-AssistanceData-r16"));
@@ -112878,7 +113288,7 @@ impl Codec for NRDLAoDProvideAssistanceDataR16 {
         } else {
             None
         };
-        let nr_dl_ao_d_error_r16 = if has_nr_dl_ao_d_error_r16 {
+        let nr_dl_aod_error_r16 = if has_nr_dl_aod_error_r16 {
             Some({
                 r.enter(Segment::Field("nr-DL-AoD-Error-r16"));
                 let v = NRDLAoDErrorR16::decode(r)?;
@@ -112911,7 +113321,7 @@ impl Codec for NRDLAoDProvideAssistanceDataR16 {
             nr_dl_prs_assistance_data_r16,
             nr_selected_dl_prs_index_list_r16,
             nr_position_calculation_assistance_r16,
-            nr_dl_ao_d_error_r16,
+            nr_dl_aod_error_r16,
             group1,
             group2,
             unknown_extensions,
@@ -113249,7 +113659,7 @@ impl NRDLAoDRequestAssistanceDataR16Group1 {
     /// Whether no component is there; such a group is not sent.
     pub fn is_empty(&self) -> bool {
         self.nr_pos_calc_assistance_request_r17.is_none()
-            && self.nr_dl_prs_expected_ao_d_or_ao_a_request_r17.is_none()
+            && self.nr_dl_prs_expected_aod_or_aoa_request_r17.is_none()
             && self.nr_dl_prs_beam_info_request_r17.is_none()
             && self.nr_on_demand_dl_prs_request_r17.is_none()
             && self.pre_configured_assistance_data_request_r17.is_none()
@@ -113263,7 +113673,7 @@ pub struct NRDLAoDRequestAssistanceDataR16Group1 {
     /// `nr-PosCalcAssistanceRequest-r17; bits trpLoc(0), beamInfo(1), rtdInfo(2), beamAntInfo(3), losNlosInfo(4), nr-IntegrityBounds-r18(5)`
     pub nr_pos_calc_assistance_request_r17: Option<BitString>,
     /// `nr-DL-PRS-ExpectedAoD-or-AoA-Request-r17`
-    pub nr_dl_prs_expected_ao_d_or_ao_a_request_r17:
+    pub nr_dl_prs_expected_aod_or_aoa_request_r17:
         Option<NRDLAoDRequestAssistanceDataR16Group1NrDLPRSExpectedAoDOrAoARequestR17>,
     /// `nr-DL-PRS-BeamInfoRequest-r17`
     pub nr_dl_prs_beam_info_request_r17:
@@ -113280,7 +113690,7 @@ pub struct NRDLAoDRequestAssistanceDataR16Group1 {
 impl Codec for NRDLAoDRequestAssistanceDataR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         w.bit(self.nr_pos_calc_assistance_request_r17.is_some());
-        w.bit(self.nr_dl_prs_expected_ao_d_or_ao_a_request_r17.is_some());
+        w.bit(self.nr_dl_prs_expected_aod_or_aoa_request_r17.is_some());
         w.bit(self.nr_dl_prs_beam_info_request_r17.is_some());
         w.bit(self.nr_on_demand_dl_prs_request_r17.is_some());
         w.bit(self.pre_configured_assistance_data_request_r17.is_some());
@@ -113290,7 +113700,7 @@ impl Codec for NRDLAoDRequestAssistanceDataR16Group1 {
             w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_prs_expected_ao_d_or_ao_a_request_r17 {
+        if let Some(v) = &self.nr_dl_prs_expected_aod_or_aoa_request_r17 {
             w.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Request-r17"));
             v.encode(w)?;
             w.leave();
@@ -113320,7 +113730,7 @@ impl Codec for NRDLAoDRequestAssistanceDataR16Group1 {
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_nr_pos_calc_assistance_request_r17 = r.bit()?;
-        let has_nr_dl_prs_expected_ao_d_or_ao_a_request_r17 = r.bit()?;
+        let has_nr_dl_prs_expected_aod_or_aoa_request_r17 = r.bit()?;
         let has_nr_dl_prs_beam_info_request_r17 = r.bit()?;
         let has_nr_on_demand_dl_prs_request_r17 = r.bit()?;
         let has_pre_configured_assistance_data_request_r17 = r.bit()?;
@@ -113335,8 +113745,8 @@ impl Codec for NRDLAoDRequestAssistanceDataR16Group1 {
         } else {
             None
         };
-        let nr_dl_prs_expected_ao_d_or_ao_a_request_r17 =
-            if has_nr_dl_prs_expected_ao_d_or_ao_a_request_r17 {
+        let nr_dl_prs_expected_aod_or_aoa_request_r17 =
+            if has_nr_dl_prs_expected_aod_or_aoa_request_r17 {
                 Some({
                     r.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Request-r17"));
                     let v = NRDLAoDRequestAssistanceDataR16Group1NrDLPRSExpectedAoDOrAoARequestR17::decode(r)?;
@@ -113389,7 +113799,7 @@ impl Codec for NRDLAoDRequestAssistanceDataR16Group1 {
         };
         Ok(Self {
             nr_pos_calc_assistance_request_r17,
-            nr_dl_prs_expected_ao_d_or_ao_a_request_r17,
+            nr_dl_prs_expected_aod_or_aoa_request_r17,
             nr_dl_prs_beam_info_request_r17,
             nr_on_demand_dl_prs_request_r17,
             pre_configured_assistance_data_request_r17,
@@ -113521,12 +113931,12 @@ impl Codec for NRDLAoDRequestAssistanceDataR16Group1PreConfiguredAssistanceDataR
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAoDProvideLocationInformationR16 {
     /// `nr-DL-AoD-SignalMeasurementInformation-r16`
-    pub nr_dl_ao_d_signal_measurement_information_r16:
+    pub nr_dl_aod_signal_measurement_information_r16:
         Option<NRDLAoDSignalMeasurementInformationR16>,
     /// `nr-dl-AoD-LocationInformation-r16`
-    pub nr_dl_ao_d_location_information_r16: Option<NRDLAoDLocationInformationR16>,
+    pub nr_dl_aod_location_information_r16: Option<NRDLAoDLocationInformationR16>,
     /// `nr-DL-AoD-Error-r16`
-    pub nr_dl_ao_d_error_r16: Option<NRDLAoDErrorR16>,
+    pub nr_dl_aod_error_r16: Option<NRDLAoDErrorR16>,
     /// `[[ nr-DL-AoD-SignalMeasurementInstances-r17, nr-DL-AoD-LocationInformationInstances-r17 ]]`
     pub group1: Option<NRDLAoDProvideLocationInformationR16Group1>,
     /// Additions of a later version, as received.
@@ -113538,20 +113948,20 @@ impl Codec for NRDLAoDProvideLocationInformationR16 {
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
-        w.bit(self.nr_dl_ao_d_signal_measurement_information_r16.is_some());
-        w.bit(self.nr_dl_ao_d_location_information_r16.is_some());
-        w.bit(self.nr_dl_ao_d_error_r16.is_some());
-        if let Some(v) = &self.nr_dl_ao_d_signal_measurement_information_r16 {
+        w.bit(self.nr_dl_aod_signal_measurement_information_r16.is_some());
+        w.bit(self.nr_dl_aod_location_information_r16.is_some());
+        w.bit(self.nr_dl_aod_error_r16.is_some());
+        if let Some(v) = &self.nr_dl_aod_signal_measurement_information_r16 {
             w.enter(Segment::Field("nr-DL-AoD-SignalMeasurementInformation-r16"));
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_ao_d_location_information_r16 {
+        if let Some(v) = &self.nr_dl_aod_location_information_r16 {
             w.enter(Segment::Field("nr-dl-AoD-LocationInformation-r16"));
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_ao_d_error_r16 {
+        if let Some(v) = &self.nr_dl_aod_error_r16 {
             w.enter(Segment::Field("nr-DL-AoD-Error-r16"));
             v.encode(w)?;
             w.leave();
@@ -113573,11 +113983,11 @@ impl Codec for NRDLAoDProvideLocationInformationR16 {
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let extended = r.bit()?;
-        let has_nr_dl_ao_d_signal_measurement_information_r16 = r.bit()?;
-        let has_nr_dl_ao_d_location_information_r16 = r.bit()?;
-        let has_nr_dl_ao_d_error_r16 = r.bit()?;
-        let nr_dl_ao_d_signal_measurement_information_r16 =
-            if has_nr_dl_ao_d_signal_measurement_information_r16 {
+        let has_nr_dl_aod_signal_measurement_information_r16 = r.bit()?;
+        let has_nr_dl_aod_location_information_r16 = r.bit()?;
+        let has_nr_dl_aod_error_r16 = r.bit()?;
+        let nr_dl_aod_signal_measurement_information_r16 =
+            if has_nr_dl_aod_signal_measurement_information_r16 {
                 Some({
                     r.enter(Segment::Field("nr-DL-AoD-SignalMeasurementInformation-r16"));
                     let v = NRDLAoDSignalMeasurementInformationR16::decode(r)?;
@@ -113587,7 +113997,7 @@ impl Codec for NRDLAoDProvideLocationInformationR16 {
             } else {
                 None
             };
-        let nr_dl_ao_d_location_information_r16 = if has_nr_dl_ao_d_location_information_r16 {
+        let nr_dl_aod_location_information_r16 = if has_nr_dl_aod_location_information_r16 {
             Some({
                 r.enter(Segment::Field("nr-dl-AoD-LocationInformation-r16"));
                 let v = NRDLAoDLocationInformationR16::decode(r)?;
@@ -113597,7 +114007,7 @@ impl Codec for NRDLAoDProvideLocationInformationR16 {
         } else {
             None
         };
-        let nr_dl_ao_d_error_r16 = if has_nr_dl_ao_d_error_r16 {
+        let nr_dl_aod_error_r16 = if has_nr_dl_aod_error_r16 {
             Some({
                 r.enter(Segment::Field("nr-DL-AoD-Error-r16"));
                 let v = NRDLAoDErrorR16::decode(r)?;
@@ -113622,9 +114032,9 @@ impl Codec for NRDLAoDProvideLocationInformationR16 {
             unknown_extensions = r.unknown_extensions(&present, 1)?;
         }
         Ok(Self {
-            nr_dl_ao_d_signal_measurement_information_r16,
-            nr_dl_ao_d_location_information_r16,
-            nr_dl_ao_d_error_r16,
+            nr_dl_aod_signal_measurement_information_r16,
+            nr_dl_aod_location_information_r16,
+            nr_dl_aod_error_r16,
             group1,
             unknown_extensions,
         })
@@ -113634,8 +114044,8 @@ impl Codec for NRDLAoDProvideLocationInformationR16 {
 impl NRDLAoDProvideLocationInformationR16Group1 {
     /// Whether no component is there; such a group is not sent.
     pub fn is_empty(&self) -> bool {
-        self.nr_dl_ao_d_signal_measurement_instances_r17.is_none()
-            && self.nr_dl_ao_d_location_information_instances_r17.is_none()
+        self.nr_dl_aod_signal_measurement_instances_r17.is_none()
+            && self.nr_dl_aod_location_information_instances_r17.is_none()
     }
 }
 
@@ -113643,17 +114053,17 @@ impl NRDLAoDProvideLocationInformationR16Group1 {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAoDProvideLocationInformationR16Group1 {
     /// `nr-DL-AoD-SignalMeasurementInstances-r17 -- Cond batchUEA`
-    pub nr_dl_ao_d_signal_measurement_instances_r17:
+    pub nr_dl_aod_signal_measurement_instances_r17:
         Option<Vec<NRDLAoDSignalMeasurementInformationR16>>,
     /// `nr-DL-AoD-LocationInformationInstances-r17 -- Cond batchUEB`
-    pub nr_dl_ao_d_location_information_instances_r17: Option<Vec<NRDLAoDLocationInformationR16>>,
+    pub nr_dl_aod_location_information_instances_r17: Option<Vec<NRDLAoDLocationInformationR16>>,
 }
 
 impl Codec for NRDLAoDProvideLocationInformationR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        w.bit(self.nr_dl_ao_d_signal_measurement_instances_r17.is_some());
-        w.bit(self.nr_dl_ao_d_location_information_instances_r17.is_some());
-        if let Some(v) = &self.nr_dl_ao_d_signal_measurement_instances_r17 {
+        w.bit(self.nr_dl_aod_signal_measurement_instances_r17.is_some());
+        w.bit(self.nr_dl_aod_location_information_instances_r17.is_some());
+        if let Some(v) = &self.nr_dl_aod_signal_measurement_instances_r17 {
             w.enter(Segment::Field("nr-DL-AoD-SignalMeasurementInstances-r17"));
             w.sized(Size::range(1, 32), v.len(), |w, i| {
                 w.enter(Segment::Item(i));
@@ -113664,7 +114074,7 @@ impl Codec for NRDLAoDProvideLocationInformationR16Group1 {
             })?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_ao_d_location_information_instances_r17 {
+        if let Some(v) = &self.nr_dl_aod_location_information_instances_r17 {
             w.enter(Segment::Field("nr-DL-AoD-LocationInformationInstances-r17"));
             w.sized(Size::range(1, 32), v.len(), |w, i| {
                 w.enter(Segment::Item(i));
@@ -113679,10 +114089,10 @@ impl Codec for NRDLAoDProvideLocationInformationR16Group1 {
     }
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
-        let has_nr_dl_ao_d_signal_measurement_instances_r17 = r.bit()?;
-        let has_nr_dl_ao_d_location_information_instances_r17 = r.bit()?;
-        let nr_dl_ao_d_signal_measurement_instances_r17 =
-            if has_nr_dl_ao_d_signal_measurement_instances_r17 {
+        let has_nr_dl_aod_signal_measurement_instances_r17 = r.bit()?;
+        let has_nr_dl_aod_location_information_instances_r17 = r.bit()?;
+        let nr_dl_aod_signal_measurement_instances_r17 =
+            if has_nr_dl_aod_signal_measurement_instances_r17 {
                 Some({
                     r.enter(Segment::Field("nr-DL-AoD-SignalMeasurementInstances-r17"));
                     let v = {
@@ -113701,8 +114111,8 @@ impl Codec for NRDLAoDProvideLocationInformationR16Group1 {
             } else {
                 None
             };
-        let nr_dl_ao_d_location_information_instances_r17 =
-            if has_nr_dl_ao_d_location_information_instances_r17 {
+        let nr_dl_aod_location_information_instances_r17 =
+            if has_nr_dl_aod_location_information_instances_r17 {
                 Some({
                     r.enter(Segment::Field("nr-DL-AoD-LocationInformationInstances-r17"));
                     let v = {
@@ -113722,8 +114132,8 @@ impl Codec for NRDLAoDProvideLocationInformationR16Group1 {
                 None
             };
         Ok(Self {
-            nr_dl_ao_d_signal_measurement_instances_r17,
-            nr_dl_ao_d_location_information_instances_r17,
+            nr_dl_aod_signal_measurement_instances_r17,
+            nr_dl_aod_location_information_instances_r17,
         })
     }
 }
@@ -113732,7 +114142,7 @@ impl Codec for NRDLAoDProvideLocationInformationR16Group1 {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAoDSignalMeasurementInformationR16 {
     /// `nr-DL-AoD-MeasList-r16`
-    pub nr_dl_ao_d_meas_list_r16: NRDLAoDMeasListR16,
+    pub nr_dl_aod_meas_list_r16: NRDLAoDMeasListR16,
     /// Additions of a later version, as received.
     pub unknown_extensions: Extensions,
 }
@@ -113743,7 +114153,7 @@ impl Codec for NRDLAoDSignalMeasurementInformationR16 {
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
-            let v = &self.nr_dl_ao_d_meas_list_r16;
+            let v = &self.nr_dl_aod_meas_list_r16;
             w.enter(Segment::Field("nr-DL-AoD-MeasList-r16"));
             w.sized(Size::range(1, 256), v.len(), |w, i| {
                 w.enter(Segment::Item(i));
@@ -113763,7 +114173,7 @@ impl Codec for NRDLAoDSignalMeasurementInformationR16 {
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let extended = r.bit()?;
-        let nr_dl_ao_d_meas_list_r16 = {
+        let nr_dl_aod_meas_list_r16 = {
             r.enter(Segment::Field("nr-DL-AoD-MeasList-r16"));
             let v = {
                 let mut items = Vec::new();
@@ -113784,7 +114194,7 @@ impl Codec for NRDLAoDSignalMeasurementInformationR16 {
             unknown_extensions = r.unknown_extensions(&present, 0)?;
         }
         Ok(Self {
-            nr_dl_ao_d_meas_list_r16,
+            nr_dl_aod_meas_list_r16,
             unknown_extensions,
         })
     }
@@ -113815,7 +114225,7 @@ pub struct NRDLAoDMeasElementR16 {
     /// `nr-DL-PRS-RxBeamIndex-r16`
     pub nr_dl_prs_rx_beam_index_r16: Option<u8>,
     /// `nr-DL-AoD-AdditionalMeasurements-r16`
-    pub nr_dl_ao_d_additional_measurements_r16: Option<NRDLAoDAdditionalMeasurementsR16>,
+    pub nr_dl_aod_additional_measurements_r16: Option<NRDLAoDAdditionalMeasurementsR16>,
     /// `[[ nr-DL-PRS-FirstPathRSRP-Result-r17, nr-los-nlos-Indicator-r17, nr-DL-AoD-AdditionalMeasurementsExt-r17 ]]`
     pub group1: Option<NRDLAoDMeasElementR16Group1>,
     /// `[[ nr-ReportDL-PRS-MeasBasedOnSingleOrMultiHopRx-r18 ]]`
@@ -113838,7 +114248,7 @@ impl Codec for NRDLAoDMeasElementR16 {
         w.bit(self.nr_dl_prs_resource_id_r16.is_some());
         w.bit(self.nr_dl_prs_resource_set_id_r16.is_some());
         w.bit(self.nr_dl_prs_rx_beam_index_r16.is_some());
-        w.bit(self.nr_dl_ao_d_additional_measurements_r16.is_some());
+        w.bit(self.nr_dl_aod_additional_measurements_r16.is_some());
         {
             let v = &self.dl_prs_id_r16;
             w.enter(Segment::Field("dl-PRS-ID-r16"));
@@ -113887,7 +114297,7 @@ impl Codec for NRDLAoDMeasElementR16 {
             w.constrained(i64::from(*v), 1, 8)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_ao_d_additional_measurements_r16 {
+        if let Some(v) = &self.nr_dl_aod_additional_measurements_r16 {
             w.enter(Segment::Field("nr-DL-AoD-AdditionalMeasurements-r16"));
             w.sized(Size::range(1, 7), v.len(), |w, i| {
                 w.enter(Segment::Item(i));
@@ -113929,7 +114339,7 @@ impl Codec for NRDLAoDMeasElementR16 {
         let has_nr_dl_prs_resource_id_r16 = r.bit()?;
         let has_nr_dl_prs_resource_set_id_r16 = r.bit()?;
         let has_nr_dl_prs_rx_beam_index_r16 = r.bit()?;
-        let has_nr_dl_ao_d_additional_measurements_r16 = r.bit()?;
+        let has_nr_dl_aod_additional_measurements_r16 = r.bit()?;
         let dl_prs_id_r16 = {
             r.enter(Segment::Field("dl-PRS-ID-r16"));
             let v = r.constrained(0, 255)? as u8;
@@ -114008,7 +114418,7 @@ impl Codec for NRDLAoDMeasElementR16 {
         } else {
             None
         };
-        let nr_dl_ao_d_additional_measurements_r16 = if has_nr_dl_ao_d_additional_measurements_r16 {
+        let nr_dl_aod_additional_measurements_r16 = if has_nr_dl_aod_additional_measurements_r16 {
             Some({
                 r.enter(Segment::Field("nr-DL-AoD-AdditionalMeasurements-r16"));
                 let v = {
@@ -114054,7 +114464,7 @@ impl Codec for NRDLAoDMeasElementR16 {
             nr_time_stamp_r16,
             nr_dl_prs_rsrp_result_r16,
             nr_dl_prs_rx_beam_index_r16,
-            nr_dl_ao_d_additional_measurements_r16,
+            nr_dl_aod_additional_measurements_r16,
             group1,
             group2,
             unknown_extensions,
@@ -114067,7 +114477,7 @@ impl NRDLAoDMeasElementR16Group1 {
     pub fn is_empty(&self) -> bool {
         self.nr_dl_prs_first_path_rsrp_result_r17.is_none()
             && self.nr_los_nlos_indicator_r17.is_none()
-            && self.nr_dl_ao_d_additional_measurements_ext_r17.is_none()
+            && self.nr_dl_aod_additional_measurements_ext_r17.is_none()
     }
 }
 
@@ -114079,14 +114489,14 @@ pub struct NRDLAoDMeasElementR16Group1 {
     /// `nr-los-nlos-Indicator-r17`
     pub nr_los_nlos_indicator_r17: Option<NRDLAoDMeasElementR16Group1NrLosNlosIndicatorR17>,
     /// `nr-DL-AoD-AdditionalMeasurementsExt-r17`
-    pub nr_dl_ao_d_additional_measurements_ext_r17: Option<NRDLAoDAdditionalMeasurementsExtR17>,
+    pub nr_dl_aod_additional_measurements_ext_r17: Option<NRDLAoDAdditionalMeasurementsExtR17>,
 }
 
 impl Codec for NRDLAoDMeasElementR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         w.bit(self.nr_dl_prs_first_path_rsrp_result_r17.is_some());
         w.bit(self.nr_los_nlos_indicator_r17.is_some());
-        w.bit(self.nr_dl_ao_d_additional_measurements_ext_r17.is_some());
+        w.bit(self.nr_dl_aod_additional_measurements_ext_r17.is_some());
         if let Some(v) = &self.nr_dl_prs_first_path_rsrp_result_r17 {
             w.enter(Segment::Field("nr-DL-PRS-FirstPathRSRP-Result-r17"));
             w.constrained(i64::from(*v), 0, 126)?;
@@ -114097,7 +114507,7 @@ impl Codec for NRDLAoDMeasElementR16Group1 {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_ao_d_additional_measurements_ext_r17 {
+        if let Some(v) = &self.nr_dl_aod_additional_measurements_ext_r17 {
             w.enter(Segment::Field("nr-DL-AoD-AdditionalMeasurementsExt-r17"));
             w.sized(Size::range(1, 23), v.len(), |w, i| {
                 w.enter(Segment::Item(i));
@@ -114114,7 +114524,7 @@ impl Codec for NRDLAoDMeasElementR16Group1 {
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_nr_dl_prs_first_path_rsrp_result_r17 = r.bit()?;
         let has_nr_los_nlos_indicator_r17 = r.bit()?;
-        let has_nr_dl_ao_d_additional_measurements_ext_r17 = r.bit()?;
+        let has_nr_dl_aod_additional_measurements_ext_r17 = r.bit()?;
         let nr_dl_prs_first_path_rsrp_result_r17 = if has_nr_dl_prs_first_path_rsrp_result_r17 {
             Some({
                 r.enter(Segment::Field("nr-DL-PRS-FirstPathRSRP-Result-r17"));
@@ -114135,8 +114545,8 @@ impl Codec for NRDLAoDMeasElementR16Group1 {
         } else {
             None
         };
-        let nr_dl_ao_d_additional_measurements_ext_r17 =
-            if has_nr_dl_ao_d_additional_measurements_ext_r17 {
+        let nr_dl_aod_additional_measurements_ext_r17 =
+            if has_nr_dl_aod_additional_measurements_ext_r17 {
                 Some({
                     r.enter(Segment::Field("nr-DL-AoD-AdditionalMeasurementsExt-r17"));
                     let v = {
@@ -114158,7 +114568,7 @@ impl Codec for NRDLAoDMeasElementR16Group1 {
         Ok(Self {
             nr_dl_prs_first_path_rsrp_result_r17,
             nr_los_nlos_indicator_r17,
-            nr_dl_ao_d_additional_measurements_ext_r17,
+            nr_dl_aod_additional_measurements_ext_r17,
         })
     }
 }
@@ -114880,10 +115290,13 @@ impl Codec for NRDLAoDLocationInformationR16MeasurementReferenceTimeR16 {
                 Self::UtcTimeR16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -114894,7 +115307,7 @@ pub struct NRDLAoDRequestLocationInformationR16 {
     /// `nr-AssistanceAvailability-r16`
     pub nr_assistance_availability_r16: bool,
     /// `nr-DL-AoD-ReportConfig-r16`
-    pub nr_dl_ao_d_report_config_r16: NRDLAoDReportConfigR16,
+    pub nr_dl_aod_report_config_r16: NRDLAoDReportConfigR16,
     /// `[[ multiMeasInSameReport-r17 ]]`
     pub group1: Option<NRDLAoDRequestLocationInformationR16Group1>,
     /// `[[ nr-DL-PRS-RxHoppingRequest-r18 ]]`
@@ -114918,7 +115331,7 @@ impl Codec for NRDLAoDRequestLocationInformationR16 {
             w.leave();
         }
         {
-            let v = &self.nr_dl_ao_d_report_config_r16;
+            let v = &self.nr_dl_aod_report_config_r16;
             w.enter(Segment::Field("nr-DL-AoD-ReportConfig-r16"));
             v.encode(w)?;
             w.leave();
@@ -114954,7 +115367,7 @@ impl Codec for NRDLAoDRequestLocationInformationR16 {
             r.leave();
             v
         };
-        let nr_dl_ao_d_report_config_r16 = {
+        let nr_dl_aod_report_config_r16 = {
             r.enter(Segment::Field("nr-DL-AoD-ReportConfig-r16"));
             let v = NRDLAoDReportConfigR16::decode(r)?;
             r.leave();
@@ -114985,7 +115398,7 @@ impl Codec for NRDLAoDRequestLocationInformationR16 {
         }
         Ok(Self {
             nr_assistance_availability_r16,
-            nr_dl_ao_d_report_config_r16,
+            nr_dl_aod_report_config_r16,
             group1,
             group2,
             unknown_extensions,
@@ -115631,7 +116044,10 @@ impl Codec for NRDLAoDReportConfigR16Group1ReducedDLPRSProcessingSamplesR17 {
         Ok(match r.index(1, true)? {
             Index::Root(0) => Self::Requested,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -115664,11 +116080,11 @@ impl Codec for NRDLAoDReportConfigR16Group1LowerRxBeamSweepingFactorFR2R17 {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAoDProvideCapabilitiesR16 {
     /// `nr-DL-AoD-Mode-r16`
-    pub nr_dl_ao_d_mode_r16: PositioningModes,
+    pub nr_dl_aod_mode_r16: PositioningModes,
     /// `nr-DL-AoD-PRS-Capability-r16`
-    pub nr_dl_ao_d_prs_capability_r16: NRDLPRSResourcesCapabilityR16,
+    pub nr_dl_aod_prs_capability_r16: NRDLPRSResourcesCapabilityR16,
     /// `nr-DL-AoD-MeasurementCapability-r16`
-    pub nr_dl_ao_d_measurement_capability_r16: NRDLAoDMeasurementCapabilityR16,
+    pub nr_dl_aod_measurement_capability_r16: NRDLAoDMeasurementCapabilityR16,
     /// `nr-DL-PRS-QCL-ProcessingCapability-r16`
     pub nr_dl_prs_qcl_processing_capability_r16: NRDLPRSQCLProcessingCapabilityR16,
     /// `nr-DL-PRS-ProcessingCapability-r16`
@@ -115702,19 +116118,19 @@ impl Codec for NRDLAoDProvideCapabilitiesR16 {
         w.bit(extended);
         w.bit(self.periodical_reporting_r16.is_some());
         {
-            let v = &self.nr_dl_ao_d_mode_r16;
+            let v = &self.nr_dl_aod_mode_r16;
             w.enter(Segment::Field("nr-DL-AoD-Mode-r16"));
             v.encode(w)?;
             w.leave();
         }
         {
-            let v = &self.nr_dl_ao_d_prs_capability_r16;
+            let v = &self.nr_dl_aod_prs_capability_r16;
             w.enter(Segment::Field("nr-DL-AoD-PRS-Capability-r16"));
             v.encode(w)?;
             w.leave();
         }
         {
-            let v = &self.nr_dl_ao_d_measurement_capability_r16;
+            let v = &self.nr_dl_aod_measurement_capability_r16;
             w.enter(Segment::Field("nr-DL-AoD-MeasurementCapability-r16"));
             v.encode(w)?;
             w.leave();
@@ -115786,19 +116202,19 @@ impl Codec for NRDLAoDProvideCapabilitiesR16 {
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let extended = r.bit()?;
         let has_periodical_reporting_r16 = r.bit()?;
-        let nr_dl_ao_d_mode_r16 = {
+        let nr_dl_aod_mode_r16 = {
             r.enter(Segment::Field("nr-DL-AoD-Mode-r16"));
             let v = PositioningModes::decode(r)?;
             r.leave();
             v
         };
-        let nr_dl_ao_d_prs_capability_r16 = {
+        let nr_dl_aod_prs_capability_r16 = {
             r.enter(Segment::Field("nr-DL-AoD-PRS-Capability-r16"));
             let v = NRDLPRSResourcesCapabilityR16::decode(r)?;
             r.leave();
             v
         };
-        let nr_dl_ao_d_measurement_capability_r16 = {
+        let nr_dl_aod_measurement_capability_r16 = {
             r.enter(Segment::Field("nr-DL-AoD-MeasurementCapability-r16"));
             let v = NRDLAoDMeasurementCapabilityR16::decode(r)?;
             r.leave();
@@ -115867,9 +116283,9 @@ impl Codec for NRDLAoDProvideCapabilitiesR16 {
             unknown_extensions = r.unknown_extensions(&present, 5)?;
         }
         Ok(Self {
-            nr_dl_ao_d_mode_r16,
-            nr_dl_ao_d_prs_capability_r16,
-            nr_dl_ao_d_measurement_capability_r16,
+            nr_dl_aod_mode_r16,
+            nr_dl_aod_prs_capability_r16,
+            nr_dl_aod_measurement_capability_r16,
             nr_dl_prs_qcl_processing_capability_r16,
             nr_dl_prs_processing_capability_r16,
             periodical_reporting_r16,
@@ -115889,10 +116305,10 @@ impl NRDLAoDProvideCapabilitiesR16Group1 {
         self.ten_ms_unit_response_time_r17.is_none()
             && self.nr_pos_calc_assistance_support_r17.is_none()
             && self.nr_los_nlos_assistance_data_support_r17.is_none()
-            && self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r17.is_none()
+            && self.nr_dl_prs_expected_aod_or_aoa_sup_r17.is_none()
             && self.dl_prs_resource_priority_subset_sup_r17.is_none()
             && self.nr_dl_prs_beam_info_sup_r17.is_none()
-            && self.nr_dl_ao_d_on_demand_dl_prs_support_r17.is_none()
+            && self.nr_dl_aod_on_demand_dl_prs_support_r17.is_none()
             && self.nr_los_nlos_indicator_support_r17.is_none()
             && self.scheduled_location_request_supported_r17.is_none()
             && self.nr_dl_prs_assistance_data_validity_r17.is_none()
@@ -115912,7 +116328,7 @@ pub struct NRDLAoDProvideCapabilitiesR16Group1 {
     pub nr_los_nlos_assistance_data_support_r17:
         Option<NRDLAoDProvideCapabilitiesR16Group1NrLosNlosAssistanceDataSupportR17>,
     /// `nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r17; bits eAoD(0), eAoA(1)`
-    pub nr_dl_prs_expected_ao_d_or_ao_a_sup_r17: Option<BitString>,
+    pub nr_dl_prs_expected_aod_or_aoa_sup_r17: Option<BitString>,
     /// `dl-PRS-ResourcePrioritySubset-Sup-r17`
     pub dl_prs_resource_priority_subset_sup_r17:
         Option<NRDLAoDProvideCapabilitiesR16Group1DlPRSResourcePrioritySubsetSupR17>,
@@ -115920,7 +116336,7 @@ pub struct NRDLAoDProvideCapabilitiesR16Group1 {
     pub nr_dl_prs_beam_info_sup_r17:
         Option<NRDLAoDProvideCapabilitiesR16Group1NrDLPRSBeamInfoSupR17>,
     /// `nr-DL-AoD-On-Demand-DL-PRS-Support-r17`
-    pub nr_dl_ao_d_on_demand_dl_prs_support_r17: Option<NROnDemandDLPRSSupportR17>,
+    pub nr_dl_aod_on_demand_dl_prs_support_r17: Option<NROnDemandDLPRSSupportR17>,
     /// `nr-los-nlos-IndicatorSupport-r17`
     pub nr_los_nlos_indicator_support_r17:
         Option<NRDLAoDProvideCapabilitiesR16Group1NrLosNlosIndicatorSupportR17>,
@@ -115942,10 +116358,10 @@ impl Codec for NRDLAoDProvideCapabilitiesR16Group1 {
         w.bit(self.ten_ms_unit_response_time_r17.is_some());
         w.bit(self.nr_pos_calc_assistance_support_r17.is_some());
         w.bit(self.nr_los_nlos_assistance_data_support_r17.is_some());
-        w.bit(self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r17.is_some());
+        w.bit(self.nr_dl_prs_expected_aod_or_aoa_sup_r17.is_some());
         w.bit(self.dl_prs_resource_priority_subset_sup_r17.is_some());
         w.bit(self.nr_dl_prs_beam_info_sup_r17.is_some());
-        w.bit(self.nr_dl_ao_d_on_demand_dl_prs_support_r17.is_some());
+        w.bit(self.nr_dl_aod_on_demand_dl_prs_support_r17.is_some());
         w.bit(self.nr_los_nlos_indicator_support_r17.is_some());
         w.bit(self.scheduled_location_request_supported_r17.is_some());
         w.bit(self.nr_dl_prs_assistance_data_validity_r17.is_some());
@@ -115966,7 +116382,7 @@ impl Codec for NRDLAoDProvideCapabilitiesR16Group1 {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r17 {
+        if let Some(v) = &self.nr_dl_prs_expected_aod_or_aoa_sup_r17 {
             w.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r17"));
             w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
@@ -115981,7 +116397,7 @@ impl Codec for NRDLAoDProvideCapabilitiesR16Group1 {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_ao_d_on_demand_dl_prs_support_r17 {
+        if let Some(v) = &self.nr_dl_aod_on_demand_dl_prs_support_r17 {
             w.enter(Segment::Field("nr-DL-AoD-On-Demand-DL-PRS-Support-r17"));
             v.encode(w)?;
             w.leave();
@@ -116018,10 +116434,10 @@ impl Codec for NRDLAoDProvideCapabilitiesR16Group1 {
         let has_ten_ms_unit_response_time_r17 = r.bit()?;
         let has_nr_pos_calc_assistance_support_r17 = r.bit()?;
         let has_nr_los_nlos_assistance_data_support_r17 = r.bit()?;
-        let has_nr_dl_prs_expected_ao_d_or_ao_a_sup_r17 = r.bit()?;
+        let has_nr_dl_prs_expected_aod_or_aoa_sup_r17 = r.bit()?;
         let has_dl_prs_resource_priority_subset_sup_r17 = r.bit()?;
         let has_nr_dl_prs_beam_info_sup_r17 = r.bit()?;
-        let has_nr_dl_ao_d_on_demand_dl_prs_support_r17 = r.bit()?;
+        let has_nr_dl_aod_on_demand_dl_prs_support_r17 = r.bit()?;
         let has_nr_los_nlos_indicator_support_r17 = r.bit()?;
         let has_scheduled_location_request_supported_r17 = r.bit()?;
         let has_nr_dl_prs_assistance_data_validity_r17 = r.bit()?;
@@ -116061,8 +116477,7 @@ impl Codec for NRDLAoDProvideCapabilitiesR16Group1 {
         } else {
             None
         };
-        let nr_dl_prs_expected_ao_d_or_ao_a_sup_r17 = if has_nr_dl_prs_expected_ao_d_or_ao_a_sup_r17
-        {
+        let nr_dl_prs_expected_aod_or_aoa_sup_r17 = if has_nr_dl_prs_expected_aod_or_aoa_sup_r17 {
             Some({
                 r.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r17"));
                 let v = r.bit_string(Size::range(1, 8))?;
@@ -116096,8 +116511,7 @@ impl Codec for NRDLAoDProvideCapabilitiesR16Group1 {
         } else {
             None
         };
-        let nr_dl_ao_d_on_demand_dl_prs_support_r17 = if has_nr_dl_ao_d_on_demand_dl_prs_support_r17
-        {
+        let nr_dl_aod_on_demand_dl_prs_support_r17 = if has_nr_dl_aod_on_demand_dl_prs_support_r17 {
             Some({
                 r.enter(Segment::Field("nr-DL-AoD-On-Demand-DL-PRS-Support-r17"));
                 let v = NROnDemandDLPRSSupportR17::decode(r)?;
@@ -116163,10 +116577,10 @@ impl Codec for NRDLAoDProvideCapabilitiesR16Group1 {
             ten_ms_unit_response_time_r17,
             nr_pos_calc_assistance_support_r17,
             nr_los_nlos_assistance_data_support_r17,
-            nr_dl_prs_expected_ao_d_or_ao_a_sup_r17,
+            nr_dl_prs_expected_aod_or_aoa_sup_r17,
             dl_prs_resource_priority_subset_sup_r17,
             nr_dl_prs_beam_info_sup_r17,
-            nr_dl_ao_d_on_demand_dl_prs_support_r17,
+            nr_dl_aod_on_demand_dl_prs_support_r17,
             nr_los_nlos_indicator_support_r17,
             scheduled_location_request_supported_r17,
             nr_dl_prs_assistance_data_validity_r17,
@@ -116734,7 +117148,7 @@ pub struct NRDLAoDMeasurementCapabilityR16 {
     /// `maxDL-PRS-RSRP-MeasurementFR2-r16`
     pub max_dl_prs_rsrp_measurement_fr2_r16: u8,
     /// `dl-AoD-MeasCapabilityBandList-r16`
-    pub dl_ao_d_meas_capability_band_list_r16: Vec<DLAoDMeasCapabilityPerBandR16>,
+    pub dl_aod_meas_capability_band_list_r16: Vec<DLAoDMeasCapabilityPerBandR16>,
     /// `[[ maxDL-PRS-RSRP-MeasurementFR1-v1730, maxDL-PRS-RSRP-MeasurementFR2-v1730 ]]`
     pub group1: Option<NRDLAoDMeasurementCapabilityR16Group1>,
     /// Additions of a later version, as received.
@@ -116759,7 +117173,7 @@ impl Codec for NRDLAoDMeasurementCapabilityR16 {
             w.leave();
         }
         {
-            let v = &self.dl_ao_d_meas_capability_band_list_r16;
+            let v = &self.dl_aod_meas_capability_band_list_r16;
             w.enter(Segment::Field("dl-AoD-MeasCapabilityBandList-r16"));
             w.sized(Size::range(1, 1024), v.len(), |w, i| {
                 w.enter(Segment::Item(i));
@@ -116799,7 +117213,7 @@ impl Codec for NRDLAoDMeasurementCapabilityR16 {
             r.leave();
             v
         };
-        let dl_ao_d_meas_capability_band_list_r16 = {
+        let dl_aod_meas_capability_band_list_r16 = {
             r.enter(Segment::Field("dl-AoD-MeasCapabilityBandList-r16"));
             let v = {
                 let mut items = Vec::new();
@@ -116829,7 +117243,7 @@ impl Codec for NRDLAoDMeasurementCapabilityR16 {
         Ok(Self {
             max_dl_prs_rsrp_measurement_fr1_r16,
             max_dl_prs_rsrp_measurement_fr2_r16,
-            dl_ao_d_meas_capability_band_list_r16,
+            dl_aod_meas_capability_band_list_r16,
             group1,
             unknown_extensions,
         })
@@ -116970,10 +117384,9 @@ pub struct DLAoDMeasCapabilityPerBandR16 {
     /// `freqBandIndicatorNR-r16`
     pub freq_band_indicator_nr_r16: FreqBandIndicatorNRR16,
     /// `simul-NR-DL-AoD-DL-TDOA-r16`
-    pub simul_nr_dl_ao_d_dl_tdoa_r16: Option<DLAoDMeasCapabilityPerBandR16SimulNRDLAoDDLTDOAR16>,
+    pub simul_nr_dl_aod_dl_tdoa_r16: Option<DLAoDMeasCapabilityPerBandR16SimulNRDLAoDDLTDOAR16>,
     /// `simul-NR-DL-AoD-Multi-RTT-r16`
-    pub simul_nr_dl_ao_d_multi_rtt_r16:
-        Option<DLAoDMeasCapabilityPerBandR16SimulNRDLAoDMultiRTTR16>,
+    pub simul_nr_dl_aod_multi_rtt_r16: Option<DLAoDMeasCapabilityPerBandR16SimulNRDLAoDMultiRTTR16>,
     /// `[[ maxDL-PRS-FirstPathRSRP-MeasPerTRP-r17, dl-PRS-MeasRRC-Inactive-r17 ]]`
     pub group1: Option<DLAoDMeasCapabilityPerBandR16Group1>,
     /// `[[ supportOfMeasurementsInTimeWindow-r18, supportOfPRS-MeasurementRRC-Idle-r18 ]]`
@@ -116990,20 +117403,20 @@ impl Codec for DLAoDMeasCapabilityPerBandR16 {
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
-        w.bit(self.simul_nr_dl_ao_d_dl_tdoa_r16.is_some());
-        w.bit(self.simul_nr_dl_ao_d_multi_rtt_r16.is_some());
+        w.bit(self.simul_nr_dl_aod_dl_tdoa_r16.is_some());
+        w.bit(self.simul_nr_dl_aod_multi_rtt_r16.is_some());
         {
             let v = &self.freq_band_indicator_nr_r16;
             w.enter(Segment::Field("freqBandIndicatorNR-r16"));
             w.constrained(i64::from(*v), 1, 1024)?;
             w.leave();
         }
-        if let Some(v) = &self.simul_nr_dl_ao_d_dl_tdoa_r16 {
+        if let Some(v) = &self.simul_nr_dl_aod_dl_tdoa_r16 {
             w.enter(Segment::Field("simul-NR-DL-AoD-DL-TDOA-r16"));
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.simul_nr_dl_ao_d_multi_rtt_r16 {
+        if let Some(v) = &self.simul_nr_dl_aod_multi_rtt_r16 {
             w.enter(Segment::Field("simul-NR-DL-AoD-Multi-RTT-r16"));
             v.encode(w)?;
             w.leave();
@@ -117033,15 +117446,15 @@ impl Codec for DLAoDMeasCapabilityPerBandR16 {
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let extended = r.bit()?;
-        let has_simul_nr_dl_ao_d_dl_tdoa_r16 = r.bit()?;
-        let has_simul_nr_dl_ao_d_multi_rtt_r16 = r.bit()?;
+        let has_simul_nr_dl_aod_dl_tdoa_r16 = r.bit()?;
+        let has_simul_nr_dl_aod_multi_rtt_r16 = r.bit()?;
         let freq_band_indicator_nr_r16 = {
             r.enter(Segment::Field("freqBandIndicatorNR-r16"));
             let v = r.constrained(1, 1024)? as u16;
             r.leave();
             v
         };
-        let simul_nr_dl_ao_d_dl_tdoa_r16 = if has_simul_nr_dl_ao_d_dl_tdoa_r16 {
+        let simul_nr_dl_aod_dl_tdoa_r16 = if has_simul_nr_dl_aod_dl_tdoa_r16 {
             Some({
                 r.enter(Segment::Field("simul-NR-DL-AoD-DL-TDOA-r16"));
                 let v = DLAoDMeasCapabilityPerBandR16SimulNRDLAoDDLTDOAR16::decode(r)?;
@@ -117051,7 +117464,7 @@ impl Codec for DLAoDMeasCapabilityPerBandR16 {
         } else {
             None
         };
-        let simul_nr_dl_ao_d_multi_rtt_r16 = if has_simul_nr_dl_ao_d_multi_rtt_r16 {
+        let simul_nr_dl_aod_multi_rtt_r16 = if has_simul_nr_dl_aod_multi_rtt_r16 {
             Some({
                 r.enter(Segment::Field("simul-NR-DL-AoD-Multi-RTT-r16"));
                 let v = DLAoDMeasCapabilityPerBandR16SimulNRDLAoDMultiRTTR16::decode(r)?;
@@ -117082,8 +117495,8 @@ impl Codec for DLAoDMeasCapabilityPerBandR16 {
         }
         Ok(Self {
             freq_band_indicator_nr_r16,
-            simul_nr_dl_ao_d_dl_tdoa_r16,
-            simul_nr_dl_ao_d_multi_rtt_r16,
+            simul_nr_dl_aod_dl_tdoa_r16,
+            simul_nr_dl_aod_multi_rtt_r16,
             group1,
             group2,
             unknown_extensions,
@@ -117452,10 +117865,13 @@ impl Codec for NRDLAoDErrorR16 {
                 Self::TargetDeviceErrorCausesR16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -117554,7 +117970,10 @@ impl Codec for NRDLAoDLocationServerErrorCausesR16CauseR16 {
                 Self::OnDemandDlPrsSupportedButCurrentlyNotAvailableByServerV1700
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -117710,7 +118129,10 @@ impl Codec for NRDLAoDTargetDeviceErrorCausesR16CauseR16 {
             Index::Root(4) => Self::ThereWereNotEnoughSignalsReceivedForUeBasedDLAoD,
             Index::Root(5) => Self::LocationCalculationAssistanceDataMissing,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -118081,7 +118503,7 @@ impl NRMultiRTTRequestAssistanceDataR16Group1 {
     /// Whether no component is there; such a group is not sent.
     pub fn is_empty(&self) -> bool {
         self.nr_on_demand_dl_prs_request_r17.is_none()
-            && self.nr_dl_prs_expected_ao_d_or_ao_a_request_r17.is_none()
+            && self.nr_dl_prs_expected_aod_or_aoa_request_r17.is_none()
             && self.pre_configured_assistance_data_request_r17.is_none()
     }
 }
@@ -118092,7 +118514,7 @@ pub struct NRMultiRTTRequestAssistanceDataR16Group1 {
     /// `nr-on-demand-DL-PRS-Request-r17`
     pub nr_on_demand_dl_prs_request_r17: Option<NROnDemandDLPRSRequestR17>,
     /// `nr-DL-PRS-ExpectedAoD-or-AoA-Request-r17`
-    pub nr_dl_prs_expected_ao_d_or_ao_a_request_r17:
+    pub nr_dl_prs_expected_aod_or_aoa_request_r17:
         Option<NRMultiRTTRequestAssistanceDataR16Group1NrDLPRSExpectedAoDOrAoARequestR17>,
     /// `pre-configured-AssistanceDataRequest-r17`
     pub pre_configured_assistance_data_request_r17:
@@ -118102,14 +118524,14 @@ pub struct NRMultiRTTRequestAssistanceDataR16Group1 {
 impl Codec for NRMultiRTTRequestAssistanceDataR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         w.bit(self.nr_on_demand_dl_prs_request_r17.is_some());
-        w.bit(self.nr_dl_prs_expected_ao_d_or_ao_a_request_r17.is_some());
+        w.bit(self.nr_dl_prs_expected_aod_or_aoa_request_r17.is_some());
         w.bit(self.pre_configured_assistance_data_request_r17.is_some());
         if let Some(v) = &self.nr_on_demand_dl_prs_request_r17 {
             w.enter(Segment::Field("nr-on-demand-DL-PRS-Request-r17"));
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_prs_expected_ao_d_or_ao_a_request_r17 {
+        if let Some(v) = &self.nr_dl_prs_expected_aod_or_aoa_request_r17 {
             w.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Request-r17"));
             v.encode(w)?;
             w.leave();
@@ -118124,7 +118546,7 @@ impl Codec for NRMultiRTTRequestAssistanceDataR16Group1 {
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_nr_on_demand_dl_prs_request_r17 = r.bit()?;
-        let has_nr_dl_prs_expected_ao_d_or_ao_a_request_r17 = r.bit()?;
+        let has_nr_dl_prs_expected_aod_or_aoa_request_r17 = r.bit()?;
         let has_pre_configured_assistance_data_request_r17 = r.bit()?;
         let nr_on_demand_dl_prs_request_r17 = if has_nr_on_demand_dl_prs_request_r17 {
             Some({
@@ -118136,8 +118558,8 @@ impl Codec for NRMultiRTTRequestAssistanceDataR16Group1 {
         } else {
             None
         };
-        let nr_dl_prs_expected_ao_d_or_ao_a_request_r17 =
-            if has_nr_dl_prs_expected_ao_d_or_ao_a_request_r17 {
+        let nr_dl_prs_expected_aod_or_aoa_request_r17 =
+            if has_nr_dl_prs_expected_aod_or_aoa_request_r17 {
                 Some({
                     r.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Request-r17"));
                     let v = NRMultiRTTRequestAssistanceDataR16Group1NrDLPRSExpectedAoDOrAoARequestR17::decode(r)?;
@@ -118160,7 +118582,7 @@ impl Codec for NRMultiRTTRequestAssistanceDataR16Group1 {
             };
         Ok(Self {
             nr_on_demand_dl_prs_request_r17,
-            nr_dl_prs_expected_ao_d_or_ao_a_request_r17,
+            nr_dl_prs_expected_aod_or_aoa_request_r17,
             pre_configured_assistance_data_request_r17,
         })
     }
@@ -118683,7 +119105,10 @@ impl Codec for NRMultiRTTSignalMeasurementInformationR16NrNTAOffsetR16 {
             Index::Root(2) => Self::NTA3,
             Index::Root(3) => Self::NTA4,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -119602,10 +120027,13 @@ impl Codec for NRMultiRTTMeasElementR16NrUERxTxTimeDiffR16 {
                 Self::KMinus1R18(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -120489,10 +120917,13 @@ impl Codec for NRMultiRTTAdditionalMeasurementElementR16NrUERxTxTimeDiffAddition
                 Self::KMinus1R18(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -120783,10 +121214,13 @@ impl Codec for NRUERxTxTEGInfoR17 {
                 Self::Case3R17(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -121726,7 +122160,10 @@ impl Codec for NRMultiRTTRequestLocationInformationR16Group1NrUERxTxTEGRequestR1
             Index::Root(1) => Self::Case2,
             Index::Root(2) => Self::Case3,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -121774,7 +122211,10 @@ Index::Root(3) => Self::N4,
 Index::Root(4) => Self::N6,
 Index::Root(5) => Self::N8,
 Index::Root(_) => return Err(uper::Error::OutOfRange),
-Index::Extension(i) => Self::Unrecognized(i),
+Index::Extension(i) => {
+r.note_unknown();
+Self::Unrecognized(i)
+}
 })
 }
 }
@@ -121824,7 +122264,10 @@ impl Codec
             Index::Root(4) => Self::N6,
             Index::Root(5) => Self::N8,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -121851,7 +122294,10 @@ impl Codec for NRMultiRTTRequestLocationInformationR16Group1ReducedDLPRSProcessi
         Ok(match r.index(1, true)? {
             Index::Root(0) => Self::Requested,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -122521,7 +122967,7 @@ impl NRMultiRTTProvideCapabilitiesR16Group1 {
     /// Whether no component is there; such a group is not sent.
     pub fn is_empty(&self) -> bool {
         self.ten_ms_unit_response_time_r17.is_none()
-            && self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r17.is_none()
+            && self.nr_dl_prs_expected_aod_or_aoa_sup_r17.is_none()
             && self.nr_multi_rtt_on_demand_dl_prs_support_r17.is_none()
             && self.nr_ue_rx_tx_teg_id_reporting_support_r17.is_none()
             && self.nr_los_nlos_indicator_support_r17.is_none()
@@ -122540,7 +122986,7 @@ pub struct NRMultiRTTProvideCapabilitiesR16Group1 {
     pub ten_ms_unit_response_time_r17:
         Option<NRMultiRTTProvideCapabilitiesR16Group1TenMsUnitResponseTimeR17>,
     /// `nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r17; bits eAoD(0), eAoA(1)`
-    pub nr_dl_prs_expected_ao_d_or_ao_a_sup_r17: Option<BitString>,
+    pub nr_dl_prs_expected_aod_or_aoa_sup_r17: Option<BitString>,
     /// `nr-Multi-RTT-On-Demand-DL-PRS-Support-r17`
     pub nr_multi_rtt_on_demand_dl_prs_support_r17: Option<NROnDemandDLPRSSupportR17>,
     /// `nr-UE-RxTx-TEG-ID-ReportingSupport-r17; bits case1(0), case2(1), case3(2)`
@@ -122567,7 +123013,7 @@ pub struct NRMultiRTTProvideCapabilitiesR16Group1 {
 impl Codec for NRMultiRTTProvideCapabilitiesR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         w.bit(self.ten_ms_unit_response_time_r17.is_some());
-        w.bit(self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r17.is_some());
+        w.bit(self.nr_dl_prs_expected_aod_or_aoa_sup_r17.is_some());
         w.bit(self.nr_multi_rtt_on_demand_dl_prs_support_r17.is_some());
         w.bit(self.nr_ue_rx_tx_teg_id_reporting_support_r17.is_some());
         w.bit(self.nr_los_nlos_indicator_support_r17.is_some());
@@ -122581,7 +123027,7 @@ impl Codec for NRMultiRTTProvideCapabilitiesR16Group1 {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r17 {
+        if let Some(v) = &self.nr_dl_prs_expected_aod_or_aoa_sup_r17 {
             w.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r17"));
             w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
@@ -122631,7 +123077,7 @@ impl Codec for NRMultiRTTProvideCapabilitiesR16Group1 {
 
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let has_ten_ms_unit_response_time_r17 = r.bit()?;
-        let has_nr_dl_prs_expected_ao_d_or_ao_a_sup_r17 = r.bit()?;
+        let has_nr_dl_prs_expected_aod_or_aoa_sup_r17 = r.bit()?;
         let has_nr_multi_rtt_on_demand_dl_prs_support_r17 = r.bit()?;
         let has_nr_ue_rx_tx_teg_id_reporting_support_r17 = r.bit()?;
         let has_nr_los_nlos_indicator_support_r17 = r.bit()?;
@@ -122650,8 +123096,7 @@ impl Codec for NRMultiRTTProvideCapabilitiesR16Group1 {
         } else {
             None
         };
-        let nr_dl_prs_expected_ao_d_or_ao_a_sup_r17 = if has_nr_dl_prs_expected_ao_d_or_ao_a_sup_r17
-        {
+        let nr_dl_prs_expected_aod_or_aoa_sup_r17 = if has_nr_dl_prs_expected_aod_or_aoa_sup_r17 {
             Some({
                 r.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r17"));
                 let v = r.bit_string(Size::range(1, 8))?;
@@ -122752,7 +123197,7 @@ impl Codec for NRMultiRTTProvideCapabilitiesR16Group1 {
         };
         Ok(Self {
             ten_ms_unit_response_time_r17,
-            nr_dl_prs_expected_ao_d_or_ao_a_sup_r17,
+            nr_dl_prs_expected_aod_or_aoa_sup_r17,
             nr_multi_rtt_on_demand_dl_prs_support_r17,
             nr_ue_rx_tx_teg_id_reporting_support_r17,
             nr_los_nlos_indicator_support_r17,
@@ -124244,10 +124689,13 @@ impl Codec for NRMultiRTTErrorR16 {
                 Self::TargetDeviceErrorCausesR16(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -124342,7 +124790,10 @@ impl Codec for NRMultiRTTLocationServerErrorCausesR16CauseR16 {
                 Self::OnDemandDlPrsSupportedButCurrentlyNotAvailableByServerV1700
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -124500,7 +124951,10 @@ impl Codec for NRMultiRTTTargetDeviceErrorCausesR16CauseR16 {
             Index::Root(4) => Self::UlSrsConfigurationMissing,
             Index::Root(5) => Self::UnableToTransmitUlSrs,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -124764,7 +125218,7 @@ pub struct NRDLAIMLRequestAssistanceDataR19 {
     pub nr_dl_prs_assistance_data_req_r19:
         Option<NRDLAIMLRequestAssistanceDataR19NrDLPRSAssistanceDataReqR19>,
     /// `nr-DL-PRS-ExpectedAoD-or-AoA-Req-r19`
-    pub nr_dl_prs_expected_ao_d_or_ao_a_req_r19:
+    pub nr_dl_prs_expected_aod_or_aoa_req_r19:
         Option<NRDLAIMLRequestAssistanceDataR19NrDLPRSExpectedAoDOrAoAReqR19>,
     /// `nr-on-demand-DL-PRS-Req-r19`
     pub nr_on_demand_dl_prs_req_r19: Option<NROnDemandDLPRSRequestR17>,
@@ -124786,7 +125240,7 @@ impl Codec for NRDLAIMLRequestAssistanceDataR19 {
         w.bit(extended);
         w.bit(self.nr_phys_cell_id_r19.is_some());
         w.bit(self.nr_dl_prs_assistance_data_req_r19.is_some());
-        w.bit(self.nr_dl_prs_expected_ao_d_or_ao_a_req_r19.is_some());
+        w.bit(self.nr_dl_prs_expected_aod_or_aoa_req_r19.is_some());
         w.bit(self.nr_on_demand_dl_prs_req_r19.is_some());
         w.bit(self.pre_configured_assistance_data_req_r19.is_some());
         w.bit(self.nr_position_calculation_assistance_req_r19.is_some());
@@ -124801,7 +125255,7 @@ impl Codec for NRDLAIMLRequestAssistanceDataR19 {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_prs_expected_ao_d_or_ao_a_req_r19 {
+        if let Some(v) = &self.nr_dl_prs_expected_aod_or_aoa_req_r19 {
             w.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Req-r19"));
             v.encode(w)?;
             w.leave();
@@ -124837,7 +125291,7 @@ impl Codec for NRDLAIMLRequestAssistanceDataR19 {
         let extended = r.bit()?;
         let has_nr_phys_cell_id_r19 = r.bit()?;
         let has_nr_dl_prs_assistance_data_req_r19 = r.bit()?;
-        let has_nr_dl_prs_expected_ao_d_or_ao_a_req_r19 = r.bit()?;
+        let has_nr_dl_prs_expected_aod_or_aoa_req_r19 = r.bit()?;
         let has_nr_on_demand_dl_prs_req_r19 = r.bit()?;
         let has_pre_configured_assistance_data_req_r19 = r.bit()?;
         let has_nr_position_calculation_assistance_req_r19 = r.bit()?;
@@ -124862,8 +125316,7 @@ impl Codec for NRDLAIMLRequestAssistanceDataR19 {
         } else {
             None
         };
-        let nr_dl_prs_expected_ao_d_or_ao_a_req_r19 = if has_nr_dl_prs_expected_ao_d_or_ao_a_req_r19
-        {
+        let nr_dl_prs_expected_aod_or_aoa_req_r19 = if has_nr_dl_prs_expected_aod_or_aoa_req_r19 {
             Some({
                 r.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Req-r19"));
                 let v = NRDLAIMLRequestAssistanceDataR19NrDLPRSExpectedAoDOrAoAReqR19::decode(r)?;
@@ -124923,7 +125376,7 @@ impl Codec for NRDLAIMLRequestAssistanceDataR19 {
         Ok(Self {
             nr_phys_cell_id_r19,
             nr_dl_prs_assistance_data_req_r19,
-            nr_dl_prs_expected_ao_d_or_ao_a_req_r19,
+            nr_dl_prs_expected_aod_or_aoa_req_r19,
             nr_on_demand_dl_prs_req_r19,
             pre_configured_assistance_data_req_r19,
             nr_position_calculation_assistance_req_r19,
@@ -125268,10 +125721,13 @@ impl Codec for NRDLAIMLLocationInformationR19MeasurementReferenceTimeR19 {
                 Self::UtcTimeR19(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -125389,7 +125845,7 @@ pub struct NRDLAIMLProvideCapabilitiesR19 {
     pub nr_los_nlos_assistance_data_support_r19:
         Option<NRDLAIMLProvideCapabilitiesR19NrLosNlosAssistanceDataSupportR19>,
     /// `nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r19; bits eAoD(0), eAoA(1)`
-    pub nr_dl_prs_expected_ao_d_or_ao_a_sup_r19: Option<BitString>,
+    pub nr_dl_prs_expected_aod_or_aoa_sup_r19: Option<BitString>,
     /// `nr-DL-AIML-On-Demand-DL-PRS-Support-r19`
     pub nr_dl_aiml_on_demand_dl_prs_support_r19: Option<NROnDemandDLPRSSupportR17>,
     /// `nr-DL-AIML-On-Demand-DL-PRS-ForBWA-Support-r19`
@@ -125427,7 +125883,7 @@ impl Codec for NRDLAIMLProvideCapabilitiesR19 {
         w.bit(self.scheduled_location_request_supported_r19.is_some());
         w.bit(self.nr_pos_calc_assistance_support_r19.is_some());
         w.bit(self.nr_los_nlos_assistance_data_support_r19.is_some());
-        w.bit(self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r19.is_some());
+        w.bit(self.nr_dl_prs_expected_aod_or_aoa_sup_r19.is_some());
         w.bit(self.nr_dl_aiml_on_demand_dl_prs_support_r19.is_some());
         w.bit(
             self.nr_dl_aiml_on_demand_dl_prs_for_bwa_support_r19
@@ -125475,7 +125931,7 @@ impl Codec for NRDLAIMLProvideCapabilitiesR19 {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r19 {
+        if let Some(v) = &self.nr_dl_prs_expected_aod_or_aoa_sup_r19 {
             w.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r19"));
             w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
@@ -125552,7 +126008,7 @@ impl Codec for NRDLAIMLProvideCapabilitiesR19 {
         let has_scheduled_location_request_supported_r19 = r.bit()?;
         let has_nr_pos_calc_assistance_support_r19 = r.bit()?;
         let has_nr_los_nlos_assistance_data_support_r19 = r.bit()?;
-        let has_nr_dl_prs_expected_ao_d_or_ao_a_sup_r19 = r.bit()?;
+        let has_nr_dl_prs_expected_aod_or_aoa_sup_r19 = r.bit()?;
         let has_nr_dl_aiml_on_demand_dl_prs_support_r19 = r.bit()?;
         let has_nr_dl_aiml_on_demand_dl_prs_for_bwa_support_r19 = r.bit()?;
         let has_nr_dl_prs_assistance_data_validity_r19 = r.bit()?;
@@ -125632,8 +126088,7 @@ impl Codec for NRDLAIMLProvideCapabilitiesR19 {
         } else {
             None
         };
-        let nr_dl_prs_expected_ao_d_or_ao_a_sup_r19 = if has_nr_dl_prs_expected_ao_d_or_ao_a_sup_r19
-        {
+        let nr_dl_prs_expected_aod_or_aoa_sup_r19 = if has_nr_dl_prs_expected_aod_or_aoa_sup_r19 {
             Some({
                 r.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r19"));
                 let v = r.bit_string(Size::range(1, 8))?;
@@ -125749,7 +126204,7 @@ impl Codec for NRDLAIMLProvideCapabilitiesR19 {
             scheduled_location_request_supported_r19,
             nr_pos_calc_assistance_support_r19,
             nr_los_nlos_assistance_data_support_r19,
-            nr_dl_prs_expected_ao_d_or_ao_a_sup_r19,
+            nr_dl_prs_expected_aod_or_aoa_sup_r19,
             nr_dl_aiml_on_demand_dl_prs_support_r19,
             nr_dl_aiml_on_demand_dl_prs_for_bwa_support_r19,
             nr_dl_prs_assistance_data_validity_r19,
@@ -125982,7 +126437,7 @@ pub struct NRDLAIMLCapabilityPerBandR19 {
     /// `simul-DL-AIML-and-DL-TDOA-r19`
     pub simul_dl_aiml_and_dl_tdoa_r19: Option<NRDLAIMLCapabilityPerBandR19SimulDLAIMLAndDLTDOAR19>,
     /// `simul-DL-AIML-and-DL-AoD-r19`
-    pub simul_dl_aiml_and_dl_ao_d_r19: Option<NRDLAIMLCapabilityPerBandR19SimulDLAIMLAndDLAoDR19>,
+    pub simul_dl_aiml_and_dl_aod_r19: Option<NRDLAIMLCapabilityPerBandR19SimulDLAIMLAndDLAoDR19>,
     /// `supportOfDL-PRS-BWA-RRC-Connected-r19`
     pub support_of_dl_prs_bwa_rrc_connected_r19:
         Option<NRDLAIMLCapabilityPerBandR19SupportOfDLPRSBWARRCConnectedR19>,
@@ -126015,7 +126470,7 @@ impl Codec for NRDLAIMLCapabilityPerBandR19 {
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.simul_dl_aiml_and_dl_tdoa_r19.is_some());
-        w.bit(self.simul_dl_aiml_and_dl_ao_d_r19.is_some());
+        w.bit(self.simul_dl_aiml_and_dl_aod_r19.is_some());
         w.bit(self.support_of_dl_prs_bwa_rrc_connected_r19.is_some());
         w.bit(self.support_of_dl_prs_bwa_rrc_inactive_r19.is_some());
         w.bit(self.support_of_dl_prs_bwa_rrc_idle_r19.is_some());
@@ -126032,7 +126487,7 @@ impl Codec for NRDLAIMLCapabilityPerBandR19 {
             v.encode(w)?;
             w.leave();
         }
-        if let Some(v) = &self.simul_dl_aiml_and_dl_ao_d_r19 {
+        if let Some(v) = &self.simul_dl_aiml_and_dl_aod_r19 {
             w.enter(Segment::Field("simul-DL-AIML-and-DL-AoD-r19"));
             v.encode(w)?;
             w.leave();
@@ -126088,7 +126543,7 @@ impl Codec for NRDLAIMLCapabilityPerBandR19 {
     fn decode(r: &mut Reader<'_>) -> uper::Result<Self> {
         let extended = r.bit()?;
         let has_simul_dl_aiml_and_dl_tdoa_r19 = r.bit()?;
-        let has_simul_dl_aiml_and_dl_ao_d_r19 = r.bit()?;
+        let has_simul_dl_aiml_and_dl_aod_r19 = r.bit()?;
         let has_support_of_dl_prs_bwa_rrc_connected_r19 = r.bit()?;
         let has_support_of_dl_prs_bwa_rrc_inactive_r19 = r.bit()?;
         let has_support_of_dl_prs_bwa_rrc_idle_r19 = r.bit()?;
@@ -126110,7 +126565,7 @@ impl Codec for NRDLAIMLCapabilityPerBandR19 {
         } else {
             None
         };
-        let simul_dl_aiml_and_dl_ao_d_r19 = if has_simul_dl_aiml_and_dl_ao_d_r19 {
+        let simul_dl_aiml_and_dl_aod_r19 = if has_simul_dl_aiml_and_dl_aod_r19 {
             Some({
                 r.enter(Segment::Field("simul-DL-AIML-and-DL-AoD-r19"));
                 let v = NRDLAIMLCapabilityPerBandR19SimulDLAIMLAndDLAoDR19::decode(r)?;
@@ -126192,7 +126647,7 @@ impl Codec for NRDLAIMLCapabilityPerBandR19 {
         Ok(Self {
             freq_band_indicator_nr_r19,
             simul_dl_aiml_and_dl_tdoa_r19,
-            simul_dl_aiml_and_dl_ao_d_r19,
+            simul_dl_aiml_and_dl_aod_r19,
             support_of_dl_prs_bwa_rrc_connected_r19,
             support_of_dl_prs_bwa_rrc_inactive_r19,
             support_of_dl_prs_bwa_rrc_idle_r19,
@@ -127499,10 +127954,13 @@ impl Codec for NRDLAIMLPRSProcessingCapabilityElementR19SupportedBandwidthPRSR19
                 Self::Fr2(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -127533,7 +127991,10 @@ impl Codec for NRDLAIMLPRSProcessingCapabilityElementR19DlPRSBufferTypeR19 {
             Index::Root(0) => Self::Type1,
             Index::Root(1) => Self::Type2,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -128428,7 +128889,10 @@ impl Codec for PRSProcessingCapabilityOutsideMGinPPWperTypeR19PpwDlPRSBufferType
             Index::Root(0) => Self::Type1,
             Index::Root(1) => Self::Type2,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -128725,10 +129189,13 @@ impl Codec for PRSProcessingCapabilityOutsideMGinPPWperTypeR19PpwMaxNumOfDLBandw
                 Self::Fr2(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -131781,7 +132248,10 @@ impl Codec for NRDLAIMLPRSProcessingCapabilityRRCInactiveR19DlPRSBufferTypeRRCIn
             Index::Root(0) => Self::Type1,
             Index::Root(1) => Self::Type2,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -132464,10 +132934,13 @@ impl Codec for NRDLAIMLPositioningErrorR19 {
                 Self::TargetDeviceErrorCausesR19(v)
             }
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(index) => Self::Unrecognized {
-                index,
-                encoding: r.open_type_octets()?,
-            },
+            Index::Extension(index) => {
+                r.note_unknown();
+                Self::Unrecognized {
+                    index,
+                    encoding: r.open_type_octets()?,
+                }
+            }
         })
     }
 }
@@ -132561,7 +133034,10 @@ impl Codec for NRDLAIMLLocationServerErrorCausesR19CauseR19 {
             Index::Root(4) => Self::OnDemandDlPrsNotSupportedByServer,
             Index::Root(5) => Self::OnDemandDlPrsSupportedButCurrentlyNotAvailableByServer,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -132679,7 +133155,10 @@ impl Codec for NRDLAIMLTargetDeviceErrorCausesR19CauseR19 {
             Index::Root(5) => Self::LocationCalculationAssistanceDataMissing,
             Index::Root(6) => Self::DlAimlPositioningNotAvailable,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -132826,7 +133305,7 @@ pub const MAX_NUM_PRIO_RESOURCES_R17: i64 = 24;
 pub const MAX_ADD_MEAS_TDOA_R17: i64 = 31;
 
 /// `maxAddMeasAoD-r17`
-pub const MAX_ADD_MEAS_AO_D_R17: i64 = 23;
+pub const MAX_ADD_MEAS_AOD_R17: i64 = 23;
 
 /// `maxAddMeasRTT-r17`
 pub const MAX_ADD_MEAS_RTT_R17: i64 = 31;

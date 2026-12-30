@@ -6,6 +6,7 @@ pub struct Reader<'a> {
     data: &'a [u8],
     pos: usize,
     pub(crate) path: Vec<Segment>,
+    pub(crate) unknown: Vec<Vec<Segment>>,
 }
 
 impl<'a> Reader<'a> {
@@ -15,6 +16,7 @@ impl<'a> Reader<'a> {
             data,
             pos: 0,
             path: Vec::new(),
+            unknown: Vec::new(),
         }
     }
 
@@ -259,8 +261,10 @@ impl<'a> Reader<'a> {
         let data = self.open_type_octets()?;
         let mut inner = Reader::new(&data);
         inner.path = std::mem::take(&mut self.path);
+        inner.unknown = std::mem::take(&mut self.unknown);
         let result = value(&mut inner);
         self.path = std::mem::take(&mut inner.path);
+        self.unknown = std::mem::take(&mut inner.unknown);
         let v = result?;
         inner.finish()?;
         Ok(v)

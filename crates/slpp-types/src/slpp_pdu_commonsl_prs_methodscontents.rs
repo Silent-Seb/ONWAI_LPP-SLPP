@@ -3036,7 +3036,10 @@ impl Codec for SLPRSAssistanceDataError {
             Index::Root(0) => Self::Undefined,
             Index::Root(1) => Self::AssistanceDataNotAvailable,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
@@ -3663,7 +3666,10 @@ impl Codec for SLPRSLocationInformationError {
         Ok(match r.index(1, true)? {
             Index::Root(0) => Self::Undefined,
             Index::Root(_) => return Err(uper::Error::OutOfRange),
-            Index::Extension(i) => Self::Unrecognized(i),
+            Index::Extension(i) => {
+                r.note_unknown();
+                Self::Unrecognized(i)
+            }
         })
     }
 }
