@@ -83,6 +83,11 @@ The SLPP conditions (`FirstElement`) are all checked. Need codes (`Need ON`, `OP
 Rules that need the state of a procedure are not part of `check` or `error_reply`: duplicates, a message type that is not
 expected, stored segments, sequence numbers (LPP and SLPP 4.3, 5.4.3).
 
+## Segmentation
+
+Only the message segmentation of TS 37.355 4.3.5. Not the segmentation of broadcast assistance data
+(`AssistanceDataSIBelement`), and not the splitting of a body itself: the caller decides what goes into which message.
+
 ## Interoperability
 
 - An open type of length zero is rejected. X.691 (11.1.3.1, 11.2.1) makes the encoding of an empty value one zero octet, which

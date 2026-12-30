@@ -77,6 +77,12 @@ fn salvage(data: &[u8]) -> (Option<LPPTransactionID>, bool) {
     (transaction_id, error_or_abort)
 }
 
+macro_rules! has {
+    ($value:expr, $group:ident, $field:ident) => {
+        $value.$group.as_ref().is_some_and(|g| g.$field.is_some())
+    };
+}
+
 fn rule(value: &dyn Any, f: &mut Findings<'_>) {
     macro_rules! on {
         ($($ty:ty => $check:ident,)*) => {
@@ -89,6 +95,7 @@ fn rule(value: &dyn Any, f: &mut Findings<'_>) {
         LPPMessage => message,
         Abort => abort,
         Error => error,
+        CommonIEsProvideLocationInformation => early_fix,
         NRDLPRSResourceSetR16 => prs_resource_set,
         NRTRPBeamAntennaInfoAzimuthElevationR17 => azimuth_elevation,
         GNSSGenericAssistDataElement => assist_data,
@@ -179,6 +186,17 @@ fn error(v: &Error, f: &mut Findings<'_>) {
     }
 }
 
+fn early_fix(v: &CommonIEsProvideLocationInformation, f: &mut Findings<'_>) {
+    only_if(
+        f,
+        "6.4",
+        "segmentationInfo-r14",
+        has!(v, group3, segmentation_info_r14),
+        !has!(v, group1, early_fix_report_r12),
+        "without earlyFixReport",
+    );
+}
+
 fn prs_resource_set(v: &NRDLPRSResourceSetR16, f: &mut Findings<'_>) {
     exactly_if(
         f,
@@ -238,12 +256,6 @@ fn sbas(f: &mut Findings<'_>, id: &GNSSIDGnssId, name: &'static str, present: bo
         *id == GNSSIDGnssId::Sbas,
         "for gnss-ID sbas",
     );
-}
-
-macro_rules! has {
-    ($value:expr, $group:ident, $field:ident) => {
-        $value.$group.as_ref().is_some_and(|g| g.$field.is_some())
-    };
 }
 
 fn assist_data(v: &GNSSGenericAssistDataElement, f: &mut Findings<'_>) {

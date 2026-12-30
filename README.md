@@ -101,7 +101,7 @@ One commit each; nothing is pushed unless asked.
 - [x] 6 Comparison with `asn1tools` and `tshark`; committed vectors.
 - [x] 7 Facade: decode and encode with field paths in errors; unknown extensions kept.
 - [x] 8 Checks: presence conditions, header fields, clause 5.4 error rules.
-- [ ] 9 LPP segmentation (4.3.5): splitting marks and reassembly of a given list of segments, without timers.
+- [x] 9 LPP segmentation (4.3.5): splitting marks and reassembly of a given list of segments, without timers.
 - [ ] 10 `onwai-lpp` command line.
 - [ ] 11 Fuzz targets, property tests, documentation.
 - [ ] 12 ONWAI_NAS decodes the LPP containers with this library (a change in that repository, after this one is pushed).

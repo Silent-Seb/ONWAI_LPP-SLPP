@@ -22,6 +22,7 @@
 #![forbid(unsafe_code)]
 
 mod check;
+mod segmentation;
 
 pub use uper::{BitString, Codec, Error, Extensions, Fault, Finding, Segment, Severity};
 
@@ -51,6 +52,9 @@ pub mod lpp {
     use uper::{Codec, Fault, Segment};
 
     pub use crate::check::lpp::{check, check_value, error_reply};
+    pub use crate::segmentation::{
+        Progress, SegmentError, SegmentationInfo, mark_segments, progress, segmentation_info,
+    };
 
     protocol!(LPPMessage);
 }
