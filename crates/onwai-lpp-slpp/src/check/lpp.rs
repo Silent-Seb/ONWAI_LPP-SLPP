@@ -5,6 +5,13 @@ use std::any::Any;
 use lpp_types::*;
 use uper::{Codec, Fault, Finding, Findings, Reader, Segment, Severity};
 
+use within::{
+    aod_assistance, gnss_assistance, gnss_request, grid_request, multi_rtt_teg,
+    navigation_list_request, otdoa_assistance, otdoa_measurement, otdoa_neighbour_fields,
+    otdoa_neighbour_measurement, otdoa_reference_fields, position_calculation,
+    reference_time_request, request_location, sbas_navigation, tdoa_request,
+};
+
 use super::{Header, exactly_if, field, header, ignored, needed_if, only_if, run};
 
 /// Check one message: header rules, and the presence conditions that can be decided from the message alone.
@@ -83,11 +90,14 @@ macro_rules! has {
     };
 }
 
+mod within;
+
 fn rule(value: &dyn Any, f: &mut Findings<'_>) {
     macro_rules! on {
         ($($ty:ty => $check:ident,)*) => {
+            // a type may be listed more than once
             $(if let Some(v) = value.downcast_ref::<$ty>() {
-                return $check(v, f);
+                $check(v, f);
             })*
         };
     }
@@ -124,6 +134,22 @@ fn rule(value: &dyn Any, f: &mut Findings<'_>) {
         NRDLAoDAdditionalMeasurementElementR17 => aod_additional,
         NRPositionCalculationAssistanceR16 => trp_locations,
         BTBeaconInfoR18 => bt_beacons,
+        RequestLocationInformationR9IEs => request_location,
+        NRPositionCalculationAssistanceR16 => position_calculation,
+        NRDLAoDProvideAssistanceDataR16 => aod_assistance,
+        NRDLTDOARequestAssistanceDataR16 => tdoa_request,
+        OTDOAProvideAssistanceData => otdoa_assistance,
+        OTDOAReferenceCellInfo => otdoa_reference_fields,
+        OTDOANeighbourCellInfoElement => otdoa_neighbour_fields,
+        OTDOASignalMeasurementInformation => otdoa_measurement,
+        NeighbourMeasurementElement => otdoa_neighbour_measurement,
+        AGNSSProvideAssistanceData => gnss_assistance,
+        GNSSNavModelSatelliteElement => sbas_navigation,
+        AGNSSRequestAssistanceData => gnss_request,
+        GNSSReferenceTimeReq => reference_time_request,
+        ReqNavListInfo => navigation_list_request,
+        GNSSLOSNLOSGriddedIndicationsReqR18 => grid_request,
+        NRMultiRTTSignalMeasurementInformationR16 => multi_rtt_teg,
     }
 }
 
@@ -220,6 +246,29 @@ fn azimuth_elevation(v: &NRTRPBeamAntennaInfoAzimuthElevationR17, f: &mut Findin
             &field("azimuth-r17"),
             "must be present where elevation is absent",
         );
+    }
+    only_if(
+        f,
+        "6.4",
+        "azimuth-fine-r17",
+        v.azimuth_fine_r17.is_some(),
+        v.azimuth_r17.is_some(),
+        "with azimuth",
+    );
+    for (i, e) in v.elevation_list_r17.iter().enumerate() {
+        if e.elevation_fine_r17.is_some() && e.elevation_r17.is_none() {
+            let at = [
+                Segment::Field("elevationList-r17"),
+                Segment::Item(i),
+                Segment::Field("elevation-fine-r17"),
+            ];
+            f.add(
+                Severity::Error,
+                "6.4",
+                &at,
+                "may only be present with elevation",
+            );
+        }
     }
 }
 

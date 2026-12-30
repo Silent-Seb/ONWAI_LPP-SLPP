@@ -3,80 +3,39 @@
 ## Checks
 
 `check` covers the header rules and the presence conditions that one message decides. A condition is **not checked** when it
-depends on what was asked for or is supported (`…Req`, `…Sup`, `PerADReq`), on an earlier message or a serving cell, or on
-facts the message does not carry (the duplex mode, the frequency band).
+depends on what was asked for or is supported (`…Req`, `…Sup`), on an earlier message or a serving cell, or on facts the
+message does not carry (the duplex mode, the frequency band, the deployment).
 
-Checked in part:
+Checked in part, in one direction only:
 
 - `DBDS-*`, `BDS-GridMod*`, `GLO-CPB-*`, `DNavIC-*`, `NavIC-GridMod*`: that the field appears only for its GNSS; not that it
   is there whenever it was requested or is supported.
+- `PerADReq` (`A-GNSS-RequestAssistanceData`, `NR-DL-TDOA-RequestAssistanceData`): that periodic delivery is only asked with
+  data that allows it.
+- `NotSameAsServ0` and `2`, `NotsameAsRef0`, `NotSameAsRef5` of the OTDOA assistance data, `NotSameAsRef0` to `3` of the OTDOA
+  measurements: that an EARFCN is not given in both its forms.
+- `Relative`: that a relative position comes with a grid point set.
+- `NoPRS-AD1`, `NoPRS-AD3` (NB-IoT cells): what follows from whether the wideband lists are there. A neighbour is not
+  compared with its corresponding cell.
 - The GNSS conditions say nothing for a `gnss-ID` of a later version.
+- `UEB` of `GNSS-PositioningInstructions` accepts `locationEstimateAndMeasurementsRequired`, which the condition does not name.
 
-Not checked in LPP, by information element and condition name. Some of these could be decided from one message and have not
-been written (`NR-PositionCalculationAssistance` `Integrity1` to `Integrity4`, the `NotSameAsRef…` family, `SV-ID`):
+A condition that looks at another part of an information element does not look into other messages. With segmentation, what it
+looks for may be in another segment (`RTK`: common observation information and observations).
 
-| Information element | Conditions |
-|---|---|
-| `NR-PositionCalculationAssistance` | `Integrity1`, `Integrity2`, `Integrity3`, `Integrity4` |
-| `CommonIEsRequestCapabilities` | `NR` |
-| `CommonIEsProvideCapabilities` | `NR`, `Segmentation` |
-| `CommonIEsRequestAssistanceData` | `NR`, `Segmentation`, `EUTRA`, `PerADreq` |
-| `OTDOA-ReferenceCellInfo` | `NR`, `NotSameAsServ0`, `NotSameAsServ1`, `NotSameAsServ2`, `PRS`, `NotSameAsServ3`, `FineOffset` |
-| `GNSS-TargetDeviceErrorCauses` | `NR` |
-| `NR-ECID-TargetDeviceErrorCauses` | `NR` |
-| `NR-DL-TDOA-TargetDeviceErrorCauses` | `NR` |
-| `NR-DL-AoD-TargetDeviceErrorCauses` | `NR` |
-| `NR-Multi-RTT-TargetDeviceErrorCauses` | `NR` |
-| `NR-DL-AIML-TargetDeviceErrorCauses` | `NR` |
-| `CommonIEsProvideLocationInformation` | `Segmentation` |
-| `CommonIEsProvideAssistanceData` | `PerAD` |
-| `CommonIEsRequestLocationInformation` | `ECID` |
-| `LCS-GCS-TranslationParameter` | `AzElFine` |
-| `NR-DL-PRS-Info` | `NotSame` |
-| `NR-PeriodicAssistData` | `dl-TDOA` |
-| `NR-PeriodicAssistDataReq` | `pPRU`, `pIntegrity` |
-| `NR-PositionCalculationAssistance` | `Integrity3`, `Integrity4` |
-| `NR-TRP-BeamAntennaInfo` | `AzOpt`, `ElOpt` |
-| `OTDOA-ReferenceCellInfoNB` | `NotSameAsServ1`, `NotSameAsServ2`, `NoPRS-AD1`, `NoPRS-AD2`, `Inband`, `NoPRS-AD3`, `NPRS-Type1`, `NPRS-Type2` |
-| `PRS-Info` | `Occ-Grp`, `PRS-FH` |
-| `OTDOA-NeighbourCellInfoList` | `NotsameAsRef0`, `NotsameAsRef1`, `NotsameAsRef2`, `NotsameAsRef3`, `NotsameAsRef4`, `NotSameAsRef5`, `InterFreq`, `TBS`, `NotSameAsRef6`, `NotSameAsRef7` |
-| `OTDOA-NeighbourCellInfoListNB` | `NotSameAsRef5`, `NotSameAsRef6`, `NoPRS-AD1`, `NoPRS-AD2`, `Inband`, `NoPRS-AD3`, `NotSameAsRef1`, `NotSameAsRef2`, `NotSameAsRef3`, `NotSameAsRef4`, `PRS-AD` |
-| `PRS-Info-NB` | `Inband`, `Standalone/Guardband`, `NPRS-ID`, `MutingA`, `PartA`, `MutingB`, `PartB`, `PartA-TDD`, `SIB1-TDD` |
-| `OTDOA-SignalMeasurementInformation` | `NotSameAsRef1`, `NotSameAsRef2`, `NotSameAsRef3`, `NotSameAsRef0`, `ProvidedByServer0`, `ProvidedByServer1`, `ProvidedByServer2`, `NB-IoT`, `H-SFN` |
-| `OTDOA-SignalMeasurementInformation-NB` | `NotSameAsRef2`, `NotSameAsRef0`, `ProvidedByServer0`, `ProvidedByServer1`, `ProvidedByServer2`, `NB-IoT`, `H-SFN` |
-| `ECID-SignalMeasurementInformation` | `NB-IoT` |
-| `A-GNSS-ProvideAssistanceData` | `CtrTrans` |
-| `NR-DL-TDOA-ProvideAssistanceData` | `CtrTrans`, `UEB` |
-| `NR-DL-AoD-ProvideAssistanceData` | `CtrTrans`, `UEB`, `UEA` |
-| `GNSS-CommonAssistData` | `RTK` |
-| `NetworkTime` | `GNSSsynch` |
-| `GNSS-LOS-NLOS-GridPoints` | `3D` |
-| `NavModel-SBAS-ECEF` | `ClockModel` |
-| `AlmanacBDS-AlmanacSet` | `NotSameForAllSV`, `SV-ID` |
-| `AlmanacNavIC-AlmanacSet` | `NotSameForAllSV` |
-| `AlmanacNavIC-AlmanacSet2` | `NotSameForAllSV` |
-| `UTC-ModelSet3` | `GLONASS-M` |
-| `GNSS-AuxiliaryInformation` | `FDMA` |
-| `A-GNSS-RequestAssistanceData` | `CommonADReq`, `GenADReq`, `PerADReq` |
-| `NR-DL-TDOA-RequestAssistanceData` | `PerADReq` |
-| `NR-DL-AoD-RequestAssistanceData` | `PerADReq` |
-| `GNSS-CommonAssistDataReq` | `RefTimeReq`, `RefLocReq`, `IonoModReq`, `EOPReq`, `ARPReq`, `AuxARPReq`, `PointsReq`, `IntServiceReq`, `IntAlertReq`, `IODUpdateReq` |
-| `GNSS-GenericAssistDataReq` | `TimeModReq`, `DGNSS-Req`, `NavModReq`, `RTIReq`, `DataBitsReq`, `AcquAssistReq`, `AlmanacReq`, `UTCModReq`, `AuxInfoReq`, `RTK-OSR-Req`, `MAC-Req`, `Res-Req`, `FKP-Req`, `OC-Req`, `CC-Req`, `CB-Req`, `URA-Req`, `PB-Req`, `STEC-Req`, `Grid-Req`, `OC2-Req`, `CC2-Req`, `URA2-Req`, `LOS-GridReq`, `SatPCV-Req` |
-| `GNSS-SSR-OrbitCorrectionsSet2Req` | `OC2-Req` |
-| `GNSS-SSR-ClockCorrectionsSet2Req` | `CC2-Req` |
-| `GNSS-PeriodicAssistDataReq` | `pOSR`, `pCPB`, `pMAC`, `pRes`, `pFKP`, `pOC`, `pCC`, `pCB`, `pURA`, `pPB`, `pSTEC`, `pGrid`, `pDNU`, `pOC2`, `pCC2`, `pURA2`, `pPCV` |
-| `GNSS-ReferenceTimeReq` | `gps`, `glonass` |
-| `GNSS-IonosphericModelReq` | `klobuchar`, `nequick`, `klobuchar2`, `neQuick2` |
-| `GNSS-NavigationModelReq` | `orbitModelID-2` |
-| `GNSS-LOS-NLOS-GriddedIndicationsReq` | `Relative` |
-| `GNSS-PositioningInstructions` | `UEB` |
-| `A-GNSS-ProvideCapabilities` | `fta` |
-| `GNSS-ReferenceTimeSupport` | `fta` |
-| `GNSS-CommonAssistanceDataSupport` | `RefTimeSup`, `RefLocSup`, `IonoModSup`, `EOPSup`, `ARPSup`, `AuxARPSup`, `IntServiceSup`, `IntAlertSup`, `IODUpdateSup` |
-| `GNSS-GenericAssistanceDataSupport` | `TimeModSup`, `DGNSS-Sup`, `NavModSup`, `RTISup`, `DataBitsSup`, `AcquAssistSup`, `AlmanacSup`, `UTCModSup`, `AuxInfoSup`, `RTK-OSR-Sup`, `MAC-Sup`, `Res-Sup`, `FKP-Sup`, `OC-Sup`, `CC-Sup`, `CB-Sup`, `URA-Sup`, `PB-Sup`, `STEC-Sup`, `Grid-Sup`, `OC2-Sup`, `CC2-Sup`, `URA2-Sup`, `LOS-NLOS-Grid-Sup`, `SatPCV-Sup` |
-| `TBS-MeasurementInformation` | `MBS` |
-| `Sensor-MeasurementInformation` | `Barometer` |
-| `NR-Multi-RTT-SignalMeasurementInformation` | `Case2-3`, `TEGCase3`, `TEGCase2-3`, `TEGCase1-2` |
+Not checked in LPP:
+
+- Conditions that compare a cell with the assistance data reference cell, where both can be in one message:
+  `OTDOA-NeighbourCellInfoList` `NotsameAsRef1` to `4`, `InterFreq`, `NotSameAsRef6` and `7`; `OTDOA-NeighbourCellInfoListNB`
+  `NotSameAsRef1` to `6`.
+- `SV-ID` (`AlmanacBDS-AlmanacSet`): read literally it makes `bdsSvHealth` mandatory for every satellite, as `SV-ID` has no
+  other values than the 0 to 63 it names; left until that is confirmed as meant.
+- `NotSameForAllSV`: whether the reference times differ is not told where one is absent.
+- Everything else that depends on the target device, the session or the radio: `NR`, `EUTRA`, `Segmentation`, `PerAD`,
+  `PerADreq`, `CtrTrans`, `UEA`, `UEB` of the NR assistance data, `PRS`, `NB-IoT`, `H-SFN`, `ProvidedByServer0` to `2`,
+  `AzElFine`, `3D`, `GLONASS-M`, `FDMA`, `MBS`, `Barometer`, the `pPRU`, `pIntegrity` and periodic (`p…`) requests, the
+  `…Req` and `…Sup` families, `fta`, `TBS`, `NotSameAsServ1` and `3`, and the NB-IoT PRS configuration conditions (`PRS-Info`,
+  `PRS-Info-NB`, `NPRS-Type1` and `2`, `Inband`, `NoPRS-AD2`).
 
 The SLPP conditions (`FirstElement`) are all checked. Need codes (`Need ON`, `OP`, `OR`) are not checked.
 

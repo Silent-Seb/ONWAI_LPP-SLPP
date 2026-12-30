@@ -22,3 +22,7 @@ serde = ["lpp-types/serde", "slpp-types/serde", "uper/serde"]
 lpp-types = { path = "../lpp-types" }
 slpp-types = { path = "../slpp-types" }
 uper = { path = "../uper" }
+
+[dev-dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }

@@ -13,3 +13,5 @@
 - LPP segmentation of 4.3.5: `mark_segments`, `progress`, `segmentation_info` (step 9).
 - `onwai-lpp decode | check | encode`; `serde` feature: a textual form of every type (step 10).
 - Fuzz targets with a CI smoke run, property tests, documentation; an extension bit map with nothing in it is no longer kept, which made a decoded value differ after re-encoding (step 11).
+- `check`: the further LPP presence conditions that one message decides (integrity parameters, E-CID triggered reporting, fine
+  angles, the two EARFCN forms, NB-IoT cells, GNSS requests and assistance data, multi-RTT timing error margins).

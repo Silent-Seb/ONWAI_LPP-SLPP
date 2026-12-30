@@ -338,6 +338,8 @@ name = "onwai-lpp-slpp"
 version = "0.0.1"
 dependencies = [
  "lpp-types",
+ "serde",
+ "serde_json",
  "slpp-types",
  "uper",
 ]
