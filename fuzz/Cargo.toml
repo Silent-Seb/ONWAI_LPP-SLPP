@@ -1,0 +1,46 @@
+[package]
+name = "onwai-lpp-slpp-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+lpp-types = { path = "../crates/lpp-types" }
+onwai-lpp-slpp = { path = "../crates/onwai-lpp-slpp", features = ["serde"] }
+serde_json = "1"
+slpp-types = { path = "../crates/slpp-types" }
+
+# its own workspace: the fuzz crate needs nightly and must not be built by `cargo test --workspace`
+[workspace]
+
+[[bin]]
+name = "lpp_message"
+path = "fuzz_targets/lpp_message.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "slpp_message"
+path = "fuzz_targets/slpp_message.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "types"
+path = "fuzz_targets/types.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "json"
+path = "fuzz_targets/json.rs"
+test = false
+doc = false
+bench = false

@@ -31,6 +31,28 @@ jobs:
       - name: API documentation builds without warnings (broken links fail)
         run: RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features
 
+  # A short coverage-guided run of the fuzz targets on the seed corpus (see fuzz/README.md). A crash fails the job.
+  fuzz-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master; the toolchain input below selects the version
+        with:
+          toolchain: nightly
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: |
+            .
+            fuzz
+      - run: cargo install cargo-fuzz --locked --version 0.13.2
+      - name: seed corpus from the committed vectors
+        run: python3 -I tools/fuzz_seeds.py
+      - name: every target runs for a minute
+        run: |
+          for t in lpp_message slpp_message types json; do
+            cargo +nightly fuzz run "$t" -- -max_total_time=60 -max_len=4096
+          done
+
   # Licences, advisories and sources of the dependency tree (deny.toml).
   deny:
     runs-on: ubuntu-latest

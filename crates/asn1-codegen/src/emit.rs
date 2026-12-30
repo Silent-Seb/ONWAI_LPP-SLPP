@@ -904,13 +904,15 @@ pub fn emit(family: &Family, spec: &str) -> Result<Vec<GeneratedFile>> {
     }
 
     let mut arms = String::new();
+    let mut type_names = String::new();
     for (rust, asn) in &e.registry {
+        writeln!(type_names, "\"{asn}\",")?;
         writeln!(arms, "\"{asn}\" => again::<{rust}>(data),")?;
     }
     files.push(GeneratedFile {
         path: "lib.rs".to_owned(),
         content: format!(
-            "{GENERATED_MARKER}\n//! The ASN.1 types of {spec} with their unaligned PER encoding (`uper::Codec`).\n//!\n//! Each type carries its ASN.1 name in its documentation; the comment after a component there is the one of the\n//! specification (`Need ..`, `Cond ..`).\n#![forbid(unsafe_code)]\n#![allow(non_camel_case_types, non_snake_case)]\n#![allow(clippy::all)]\n\nuse uper::{{Codec, Fault}};\n\n{mods}\n/// Decode `data` as the constructed type with ASN.1 name `name` (an anonymous one is `Parent.component`), and encode\n/// the value again. `None` if there is no such type. For tests and tools.\npub fn reencode(name: &str, data: &[u8]) -> Option<Result<Vec<u8>, Fault>> {{\nfn again<T: Codec>(data: &[u8]) -> Result<Vec<u8>, Fault> {{\nT::from_uper(data)?.to_uper()\n}}\nSome(match name {{\n{arms}_ => return None,\n}})\n}}\n"
+            "{GENERATED_MARKER}\n//! The ASN.1 types of {spec} with their unaligned PER encoding (`uper::Codec`).\n//!\n//! Each type carries its ASN.1 name in its documentation; the comment after a component there is the one of the\n//! specification (`Need ..`, `Cond ..`).\n#![forbid(unsafe_code)]\n#![allow(non_camel_case_types, non_snake_case)]\n#![allow(clippy::all)]\n\nuse uper::{{Codec, Fault}};\n\n{mods}\n/// Every name [`reencode`] knows.\npub const TYPE_NAMES: &[&str] = &[\n{type_names}];\n\n/// Decode `data` as the constructed type with ASN.1 name `name` (an anonymous one is `Parent.component`), and encode\n/// the value again. `None` if there is no such type. For tests and tools.\npub fn reencode(name: &str, data: &[u8]) -> Option<Result<Vec<u8>, Fault>> {{\nfn again<T: Codec>(data: &[u8]) -> Result<Vec<u8>, Fault> {{\nT::from_uper(data)?.to_uper()\n}}\nSome(match name {{\n{arms}_ => return None,\n}})\n}}\n"
         ),
     });
     Ok(files)

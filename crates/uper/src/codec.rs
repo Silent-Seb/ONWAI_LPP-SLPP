@@ -190,8 +190,14 @@ impl<'a> Reader<'a> {
         if !unknown.is_empty() {
             self.note_unknown();
         }
+        // a bit map with nothing in it is not sent (19.1), so its length is not kept
+        let bitmap_len = if present.contains(&true) {
+            present.len()
+        } else {
+            0
+        };
         Ok(Extensions {
-            bitmap_len: present.len(),
+            bitmap_len,
             unknown,
         })
     }

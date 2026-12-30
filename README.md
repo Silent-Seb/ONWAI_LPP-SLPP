@@ -3,9 +3,9 @@
 A Rust library for the 3GPP positioning protocols **LPP** (LTE Positioning Protocol, TS 37.355, used with 4G and 5G) and **SLPP**
 (Sidelink Positioning Protocol, TS 38.355): decode, encode and verification.
 
-> **Status: in progress; no codec yet.** The ASN.1 is extracted and the unaligned PER rules
-> are written (steps 1 and 2). This file holds the scope,
-> the layout, the planned API and the step checklist.
+> **Status:** steps 0 to 11 are done: decoding, encoding and checking of every LPP and SLPP message, segmentation, the
+> command line and fuzzing. It has not been tried against a real capture or another network element. What is not checked
+> is in [`docs/open-items.md`](docs/open-items.md).
 
 ## Scope
 
@@ -31,7 +31,7 @@ Not in scope:
 
 The documents are not vendored; see [`docs/specs.md`](docs/specs.md).
 
-## Planned layout
+## Layout
 
 ```
 ONWAI_LPP-SLPP/
@@ -49,9 +49,6 @@ ONWAI_LPP-SLPP/
   docs/  fuzz/  testdata/
 ```
 
-Today there are `specs/asn1`, `codegen/`, `tools/`, `uper`, `asn1-codegen` (extraction and parser), `lpp-types`, `slpp-types`, `xtask` and
-`onwai-lpp-slpp` (empty).
-
 ## Use
 
 ```rust
@@ -65,6 +62,9 @@ assert_eq!(lpp::encode(&msg)?, bytes);
 `slpp::decode` and `slpp::encode` do the same for SLPP; its `*_contents` methods decode what the message carries inside octet
 strings. An error names the field (`unexpected end of input at transactionID.initiator`), and `decode_noting` also tells
 where something of a later version was received.
+
+`lpp::check` and `slpp::check` list what the encoding rules cannot express, `error_reply` builds the Error message of clause
+5.4.3, and `lpp::mark_segments` and `lpp::progress` handle the segmentation of 4.3.5.
 
 ## Command line
 
@@ -89,14 +89,14 @@ exactly. The library gives the same with its `serde` feature.
   hand-written code that cites its clause, or listed in `docs/open-items.md` as not checked.
 - The rules of ONWAI_NAS apply: written from the specifications only, `forbid(unsafe_code)`, pinned toolchain and CI actions.
 
-## Verification plan
+## Verification
 
 - Hand-worked encodings from X.691 for every primitive of `uper`.
 - Every generated type: encode a sample, decode it, compare.
 - Independent encoders and decoders, run only for comparison and never copied: the Python package `asn1tools` (`uper`) for LPP
   and SLPP, and `tshark`, which dissects LPP but not SLPP.
 - Real captures, if available. **None is local today.**
-- Fuzzing of the decoders.
+- Fuzzing of the decoders and of the textual form ([`fuzz/README.md`](fuzz/README.md)).
 
 How it is checked today: [`docs/verification.md`](docs/verification.md).
 
@@ -115,7 +115,7 @@ One commit each; nothing is pushed unless asked.
 - [x] 8 Checks: presence conditions, header fields, clause 5.4 error rules.
 - [x] 9 LPP segmentation (4.3.5): splitting marks and reassembly of a given list of segments, without timers.
 - [x] 10 `onwai-lpp` command line.
-- [ ] 11 Fuzz targets, property tests, documentation.
+- [x] 11 Fuzz targets, property tests, documentation.
 - [ ] 12 ONWAI_NAS decodes the LPP containers with this library (a change in that repository, after this one is pushed).
 
 ## Building

@@ -10,6 +10,11 @@
 The sampler and the emitter are written by the same hand, so these show consistency; the two checks below show agreement with
 others.
 
+- `onwai-lpp-slpp`: 20 000 changed and random inputs per protocol (nothing panics, one encoding per value, error replies
+  decode); every message of the vectors survives its JSON form.
+- `fuzz/`: coverage-guided runs of the decoders, the checks and the JSON form; see [`../fuzz/README.md`](../fuzz/README.md).
+  On 2026-12-30 each target ran for four minutes or more (`lpp_message` seven) with no open finding.
+
 ## Independent implementations (run by hand, never copied)
 
 ```sh
