@@ -1,7 +1,7 @@
 # Handover notes for the implementation (2026-12-30)
 
-State: steps 0 and 1 of the README checklist are done (the plan was approved by continuing with step 1). Next: step 2, which needs
-ITU-T X.691 (not local).
+State: steps 0 to 2 of the README checklist are done (the plan was approved by continuing with step 1). Next: step 3, the ASN.1
+parser. X.691 is local (see `specs.md`).
 Read `CLAUDE.md` and `README.md` first.
 
 ## Decisions

@@ -3,8 +3,9 @@
 A Rust library for the 3GPP positioning protocols **LPP** (LTE Positioning Protocol, TS 37.355, used with 4G and 5G) and **SLPP**
 (Sidelink Positioning Protocol, TS 38.355): decode, encode and verification.
 
-> **Status: in progress; no codec yet.** The ASN.1 is extracted (step 1). This file holds the scope, the layout, the planned API and the
-> step checklist.
+> **Status: in progress; no codec yet.** The ASN.1 is extracted and the unaligned PER rules
+> are written (steps 1 and 2). This file holds the scope,
+> the layout, the planned API and the step checklist.
 
 ## Scope
 
@@ -26,7 +27,7 @@ Not in scope:
 |---|---|---|---|
 | TS 37.355 | V19.4.0 | LPP, including the broadcast assistance data | 456 |
 | TS 38.355 | V19.2.0 | SLPP | 77 |
-| ITU-T X.691 | | the packed encoding rules (**not local**, to be downloaded in step 2) | |
+| ITU-T X.691 | 02/2021 | the packed encoding rules | |
 
 The documents are not vendored; see [`docs/specs.md`](docs/specs.md).
 
@@ -48,7 +49,7 @@ ONWAI_LPP-SLPP/
   docs/  fuzz/  testdata/
 ```
 
-Today there are `specs/asn1`, `codegen/`, `tools/`, `asn1-codegen` (extraction only), `xtask` (`extract-asn` only) and
+Today there are `specs/asn1`, `codegen/`, `tools/`, `uper`, `asn1-codegen` (extraction only), `xtask` (`extract-asn` only) and
 `onwai-lpp-slpp` (empty).
 
 ## Planned use
@@ -91,7 +92,7 @@ One commit each; nothing is pushed unless asked.
 
 - [x] 0 Repository, plan, specifications listed.
 - [x] 1 `tools/` and `cargo xtask extract-asn`: ASN.1 into `specs/asn1`, hashes pinned, count of definitions checked.
-- [ ] 2 `uper`: the encoding rules, with vectors worked from X.691.
+- [x] 2 `uper`: the encoding rules, with vectors worked from X.691.
 - [ ] 3 `asn1-codegen`: parser and model; every definition of both specifications parses.
 - [ ] 4 Emitter and `lpp-types`.
 - [ ] 5 `slpp-types`.
