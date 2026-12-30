@@ -59,6 +59,13 @@ fn doc(text: &str) -> String {
     format!("/// `{}`\n", text.replace('`', "'"))
 }
 
+const SERDE_DERIVE: &str =
+    "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]\n";
+
+fn serde_attr(args: &str) -> String {
+    format!("#[cfg_attr(feature = \"serde\", serde({args}))]\n")
+}
+
 /// The type named by the `-- Containing X` comment of a component.
 fn contained_type(m: &Member) -> Option<&str> {
     Some(m.comment.as_deref()?.strip_prefix("Containing ")?.trim())
@@ -286,7 +293,12 @@ impl<'a> Emitter<'a> {
             } else {
                 ty
             };
-            write!(fields, "{}pub {field}: {ty},\n", self.member_doc(member)?)?;
+            let attr = self.field_attr(member, optional)?;
+            write!(
+                fields,
+                "{}{attr}pub {field}: {ty},\n",
+                self.member_doc(member)?
+            )?;
             root.push((member, field, child, optional));
         }
 
@@ -303,8 +315,9 @@ impl<'a> Emitter<'a> {
                         self.rust_type(&member.ty, &child, &format!("{asn}.{}", member.name))?;
                     write!(
                         fields,
-                        "{}pub {field}: Option<{ty}>,\n",
-                        self.member_doc(member)?
+                        "{}{}pub {field}: Option<{ty}>,\n",
+                        self.member_doc(member)?,
+                        self.field_attr(member, true)?
                     )?;
                     additions.push((field, Addendum::Single(member, child)));
                 }
@@ -319,7 +332,12 @@ impl<'a> Emitter<'a> {
                     if let Some(c) = comment {
                         write!(text, " -- {c}")?;
                     }
-                    write!(fields, "{}pub {field}: Option<{child}>,\n", doc(&text))?;
+                    let attr = serde_attr("default, skip_serializing_if = \"Option::is_none\"");
+                    write!(
+                        fields,
+                        "{}{attr}pub {field}: Option<{child}>,\n",
+                        doc(&text)
+                    )?;
                     pending_groups.push((child.clone(), format!("{asn} group {groups}"), members));
                     let all_optional = members.iter().all(|m| m.optional || m.default.is_some());
                     additions.push((field, Addendum::Group(child, all_optional)));
@@ -328,7 +346,11 @@ impl<'a> Emitter<'a> {
         }
 
         if extensible {
-            fields.push_str("/// Additions of a later version, as received.\npub unknown_extensions: Extensions,\n");
+            fields.push_str("/// Additions of a later version, as received.\n");
+            fields.push_str(&serde_attr(
+                "default, skip_serializing_if = \"Extensions::is_default\"",
+            ));
+            fields.push_str("pub unknown_extensions: Extensions,\n");
         }
 
         let optionals: Vec<&(&Member, String, String, bool)> =
@@ -503,8 +525,9 @@ impl<'a> Emitter<'a> {
 
         write!(
             self.out,
-            "{}#[derive(Debug, Clone, PartialEq, Eq)]\npub struct {name} {{\n{fields}}}\n\n",
-            doc(asn)
+            "{}#[derive(Debug, Clone, PartialEq, Eq)]\n{SERDE_DERIVE}{}pub struct {name} {{\n{fields}}}\n\n",
+            doc(asn),
+            serde_attr("deny_unknown_fields")
         )?;
         let r = if dec.is_empty() { "_" } else { "r" };
         write!(
@@ -531,6 +554,33 @@ impl<'a> Emitter<'a> {
             self.sequence(&child, &desc, group, false, &[])?;
         }
         Ok(())
+    }
+
+    /// The textual form of a component: its ASN.1 name, and how its value is written.
+    fn field_attr(&self, m: &Member, optional: bool) -> Result<String> {
+        let mut args = vec![format!("rename = \"{}\"", m.name)];
+        if optional {
+            args.push("default, skip_serializing_if = \"Option::is_none\"".to_owned());
+        }
+        let prefix = if optional { "optional_" } else { "" };
+        match self.family.resolve(&m.ty)? {
+            Type::Null if optional => {
+                args.push("with = \"uper::text::optional_null\"".to_owned());
+            }
+            Type::OctetString(_) => match contained_type(m) {
+                Some(contained) => {
+                    let ty = type_name(contained);
+                    let path = format!("uper::text::{prefix}contained");
+                    args.push(format!("serialize_with = \"{path}::serialize::<{ty}, _>\""));
+                    args.push(format!(
+                        "deserialize_with = \"{path}::deserialize::<{ty}, _>\""
+                    ));
+                }
+                None => args.push(format!("with = \"uper::text::{prefix}octets\"")),
+            },
+            _ => {}
+        }
+        Ok(serde_attr(&args.join(", ")))
     }
 
     /// For each `OCTET STRING` marked `-- Containing X`, a method that decodes it.
@@ -598,11 +648,21 @@ impl<'a> Emitter<'a> {
             let child = format!("{name}{variant}");
             let kind = if addition { "Extension" } else { "Root" };
             let pattern = if null {
-                write!(variants, "{}{variant},\n", self.member_doc(member)?)?;
+                let attr = serde_attr(&format!("rename = \"{}\"", member.name));
+                write!(variants, "{}{attr}{variant},\n", self.member_doc(member)?)?;
                 format!("Self::{variant}")
             } else {
                 let ty = self.rust_type(&member.ty, &child, &format!("{asn}.{}", member.name))?;
-                write!(variants, "{}{variant}({ty}),\n", self.member_doc(member)?)?;
+                let attr = serde_attr(&format!("rename = \"{}\"", member.name));
+                let inner = match self.family.resolve(&member.ty)? {
+                    Type::OctetString(_) => serde_attr("with = \"uper::text::octets\""),
+                    _ => String::new(),
+                };
+                write!(
+                    variants,
+                    "{}{attr}{variant}({inner}{ty}),\n",
+                    self.member_doc(member)?
+                )?;
                 format!("Self::{variant}(v)")
             };
             write!(
@@ -652,7 +712,7 @@ impl<'a> Emitter<'a> {
         }
         dec.push_str("Index::Root(_) => return Err(uper::Error::OutOfRange),\n");
         if extensible {
-            variants.push_str("/// An alternative of a later version, as received.\nUnrecognized {\n/// Index among the extension additions.\nindex: u64,\n/// The octets of its open type.\nencoding: Vec<u8>,\n},\n");
+            variants.push_str("/// An alternative of a later version, as received.\nUnrecognized {\n/// Index among the extension additions.\nindex: u64,\n/// The octets of its open type.\n#[cfg_attr(feature = \"serde\", serde(with = \"uper::text::octets\"))]\nencoding: Vec<u8>,\n},\n");
             enc.push_str("Self::Unrecognized { index, encoding } => {\n");
             // a known index in this variant would decode as the named alternative
             if !additions.is_empty() {
@@ -672,7 +732,7 @@ impl<'a> Emitter<'a> {
         }
         write!(
             self.out,
-            "{}#[derive(Debug, Clone, PartialEq, Eq)]\npub enum {name} {{\n{variants}}}\n\nimpl Codec for {name} {{\nfn encode(&self, w: &mut Writer) -> uper::Result<()> {{\nmatch self {{\n{enc}}}\nOk(())\n}}\n\nfn decode(r: &mut Reader<'_>) -> uper::Result<Self> {{\nOk(match r.index({root_count}, {extensible})? {{\n{dec}}})\n}}\n}}\n\n",
+            "{}#[derive(Debug, Clone, PartialEq, Eq)]\n{SERDE_DERIVE}pub enum {name} {{\n{variants}}}\n\nimpl Codec for {name} {{\nfn encode(&self, w: &mut Writer) -> uper::Result<()> {{\nmatch self {{\n{enc}}}\nOk(())\n}}\n\nfn decode(r: &mut Reader<'_>) -> uper::Result<Self> {{\nOk(match r.index({root_count}, {extensible})? {{\n{dec}}})\n}}\n}}\n\n",
             doc(asn)
         )?;
         Ok(())
@@ -701,7 +761,8 @@ impl<'a> Emitter<'a> {
                 used.insert(variant.clone()),
                 "{asn}: two variants {variant}"
             );
-            write!(variants, "{}{variant},\n", doc(value))?;
+            let attr = serde_attr(&format!("rename = \"{value}\""));
+            write!(variants, "{}{attr}{variant},\n", doc(value))?;
             writeln!(enc, "Self::{variant} => Index::{kind}({i}),")?;
             writeln!(dec, "Index::{kind}({i}) => Self::{variant},")?;
         }
@@ -725,7 +786,7 @@ impl<'a> Emitter<'a> {
         let n = root.len();
         write!(
             self.out,
-            "{}#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]\npub enum {name} {{\n{variants}}}\n\nimpl Codec for {name} {{\nfn encode(&self, w: &mut Writer) -> uper::Result<()> {{\nlet index = match self {{\n{enc}}};\nw.index(index, {n}, {extensible})\n}}\n\nfn decode(r: &mut Reader<'_>) -> uper::Result<Self> {{\nOk(match r.index({n}, {extensible})? {{\n{dec}}})\n}}\n}}\n\n",
+            "{}#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]\n{SERDE_DERIVE}pub enum {name} {{\n{variants}}}\n\nimpl Codec for {name} {{\nfn encode(&self, w: &mut Writer) -> uper::Result<()> {{\nlet index = match self {{\n{enc}}};\nw.index(index, {n}, {extensible})\n}}\n\nfn decode(r: &mut Reader<'_>) -> uper::Result<Self> {{\nOk(match r.index({n}, {extensible})? {{\n{dec}}})\n}}\n}}\n\n",
             doc(asn)
         )?;
         Ok(())

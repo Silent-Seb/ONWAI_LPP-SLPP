@@ -48,11 +48,19 @@ impl std::error::Error for Fault {}
 /// The extension additions of a received `SEQUENCE` that this version of the specification does not have. They are written
 /// back as they were. Leave it at its default in a value you build.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Extensions {
     /// Length of the received presence bit map; 0 for "as many as this version defines".
     pub bitmap_len: usize,
     /// `(position in the bit map, octets of the open type)`, in ascending order of position.
     pub unknown: Vec<(usize, Vec<u8>)>,
+}
+
+impl Extensions {
+    /// Whether this is the value of one that was built, with nothing received.
+    pub fn is_default(&self) -> bool {
+        self.bitmap_len == 0 && self.unknown.is_empty()
+    }
 }
 
 /// A type with an unaligned PER encoding.

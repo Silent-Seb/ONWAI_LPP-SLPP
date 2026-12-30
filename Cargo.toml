@@ -24,6 +24,9 @@ all = { level = "warn", priority = -1 }
 lto = "thin"
 
 [workspace.dependencies]
+# textual form of values (optional)
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 # generator / tooling
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }

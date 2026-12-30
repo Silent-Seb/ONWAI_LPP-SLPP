@@ -7,8 +7,14 @@ use uper::{BitString, Codec, Extensions, Index, Reader, Segment, Size, Writer};
 
 /// `SL-AoA-RequestCapabilities`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLAoARequestCapabilities {
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -38,22 +44,70 @@ impl Codec for SLAoARequestCapabilities {
 
 /// `SL-AoA-ProvideCapabilities`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLAoAProvideCapabilities {
     /// `positioningModes; bits sl-TargetUE-Based(0), sl-TargetUE-Assisted(1)`
+    #[cfg_attr(feature = "serde", serde(rename = "positioningModes"))]
     pub positioning_modes: PositioningModes,
     /// `tenMsUnitResponseTime; bits sl-TargetUE-Based(0), sl-TargetUE-Assisted(1)`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "tenMsUnitResponseTime",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub ten_ms_unit_response_time: Option<PositioningModes>,
     /// `periodicalReporting; bits sl-TargetUE-Based(0), sl-TargetUE-Assisted(1)`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "periodicalReporting",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub periodical_reporting: Option<PositioningModes>,
     /// `scheduledLocationRequestSupported`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "scheduledLocationRequestSupported",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub scheduled_location_request_supported: Option<ScheduledLocationTimeSupportPerMode>,
     /// `locationCoordinateTypes`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "locationCoordinateTypes",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub location_coordinate_types: Option<LocationCoordinateTypes>,
     /// `velocityTypes`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "velocityTypes",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub velocity_types: Option<VelocityTypes>,
     /// `sl-AoA-CapabilityBandList`
+    #[cfg_attr(feature = "serde", serde(rename = "sl-AoA-CapabilityBandList"))]
     pub sl_aoa_capability_band_list: Vec<SLAoACapabilityPerBand>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -216,16 +270,42 @@ impl Codec for SLAoAProvideCapabilities {
 
 /// `SL-AoA-CapabilityPerBand`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLAoACapabilityPerBand {
     /// `sl-AoA-Meas; bits gcs(0), lcsWithTranslation(1), lcsWithoutTranslation(2)`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AoA-Meas",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_aoa_meas: Option<BitString>,
     /// `dummy`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "dummy", default, skip_serializing_if = "Option::is_none")
+    )]
     pub dummy: Option<SLAoACapabilityPerBandDummy>,
     /// `[[ measurementsForMultipleARP-IDs-Rx ]]`
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
     pub group1: Option<SLAoACapabilityPerBandGroup1>,
     /// `[[ freqBandIndicatorNR ]]`
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
     pub group2: Option<SLAoACapabilityPerBandGroup2>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -333,8 +413,18 @@ impl SLAoACapabilityPerBandGroup1 {
 
 /// `SL-AoA-CapabilityPerBand group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLAoACapabilityPerBandGroup1 {
     /// `measurementsForMultipleARP-IDs-Rx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "measurementsForMultipleARP-IDs-Rx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub measurements_for_multiple_arp_ids_rx:
         Option<SLAoACapabilityPerBandGroup1MeasurementsForMultipleARPIDsRx>,
 }
@@ -378,8 +468,18 @@ impl SLAoACapabilityPerBandGroup2 {
 
 /// `SL-AoA-CapabilityPerBand group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLAoACapabilityPerBandGroup2 {
     /// `freqBandIndicatorNR`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "freqBandIndicatorNR",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub freq_band_indicator_nr: Option<u16>,
 }
 
@@ -415,8 +515,10 @@ impl Codec for SLAoACapabilityPerBandGroup2 {
 
 /// `SL-AoA-CapabilityPerBand.dummy`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLAoACapabilityPerBandDummy {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -439,12 +541,16 @@ impl Codec for SLAoACapabilityPerBandDummy {
 
 /// `SL-AoA-CapabilityPerBand group 1.measurementsForMultipleARP-IDs-Rx`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLAoACapabilityPerBandGroup1MeasurementsForMultipleARPIDsRx {
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n3`
+    #[cfg_attr(feature = "serde", serde(rename = "n3"))]
     N3,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
 }
 
@@ -471,11 +577,25 @@ impl Codec for SLAoACapabilityPerBandGroup1MeasurementsForMultipleARPIDsRx {
 
 /// `SL-AoA-RequestAssistanceData`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLAoARequestAssistanceData {
     /// `expectedSL-ElevationAoA-AndUncertainty`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "expectedSL-ElevationAoA-AndUncertainty",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub expected_sl_elevation_aoa_and_uncertainty:
         Option<SLAoARequestAssistanceDataExpectedSLElevationAoAAndUncertainty>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -527,8 +647,10 @@ impl Codec for SLAoARequestAssistanceData {
 
 /// `SL-AoA-RequestAssistanceData.expectedSL-ElevationAoA-AndUncertainty`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLAoARequestAssistanceDataExpectedSLElevationAoAAndUncertainty {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -551,12 +673,34 @@ impl Codec for SLAoARequestAssistanceDataExpectedSLElevationAoAAndUncertainty {
 
 /// `SL-AoA-ProvideAssistanceData`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLAoAProvideAssistanceData {
     /// `sl-AoA-AssistanceDataInfo`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AoA-AssistanceDataInfo",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_aoa_assistance_data_info: Option<Vec<SLAoAAssistanceData>>,
     /// `sl-AoA-Error`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AoA-Error",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_aoa_error: Option<SLAoAAssistanceDataError>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -639,14 +783,33 @@ impl Codec for SLAoAProvideAssistanceData {
 
 /// `SL-AoA-AssistanceData`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLAoAAssistanceData {
     /// `applicationLayerID`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "applicationLayerID", with = "uper::text::octets")
+    )]
     pub application_layer_id: Vec<u8>,
     /// `expectedSL-AoA`
+    #[cfg_attr(feature = "serde", serde(rename = "expectedSL-AoA"))]
     pub expected_sl_aoa: SLAoAAssistanceDataExpectedSLAoA,
     /// `lcs-GCS-TranslationParameter`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "lcs-GCS-TranslationParameter",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub lcs_gcs_translation_parameter: Option<LCSGCSTranslation>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -722,14 +885,41 @@ impl Codec for SLAoAAssistanceData {
 
 /// `SL-AoA-AssistanceData.expectedSL-AoA`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLAoAAssistanceDataExpectedSLAoA {
     /// `expectedSL-AzimuthAoA -- expected-SL-AoA-and-Uncertainty`
+    #[cfg_attr(feature = "serde", serde(rename = "expectedSL-AzimuthAoA"))]
     pub expected_sl_azimuth_aoa: u16,
     /// `expectedSL-AzimuthAoA-Uncertainty`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "expectedSL-AzimuthAoA-Uncertainty",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub expected_sl_azimuth_aoa_uncertainty: Option<u8>,
     /// `expectedSL-ElevationAoA -- expected-SL-AoA-and-Uncertainty`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "expectedSL-ElevationAoA",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub expected_sl_elevation_aoa: Option<u16>,
     /// `expectedSL-ElevationAoA-Uncertainty`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "expectedSL-ElevationAoA-Uncertainty",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub expected_sl_elevation_aoa_uncertainty: Option<u8>,
 }
 
@@ -814,10 +1004,13 @@ impl Codec for SLAoAAssistanceDataExpectedSLAoA {
 
 /// `SL-AoA-AssistanceDataError`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLAoAAssistanceDataError {
     /// `undefined`
+    #[cfg_attr(feature = "serde", serde(rename = "undefined"))]
     Undefined,
     /// `assistanceDataNotAvailable`
+    #[cfg_attr(feature = "serde", serde(rename = "assistanceDataNotAvailable"))]
     AssistanceDataNotAvailable,
     /// A value of a later version: its index among the extension additions.
     Unrecognized(u64),
@@ -848,27 +1041,90 @@ impl Codec for SLAoAAssistanceDataError {
 
 /// `SL-AoA-RequestLocationInformation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLAoARequestLocationInformation {
     /// `sl-AoA-Request`
+    #[cfg_attr(feature = "serde", serde(rename = "sl-AoA-Request"))]
     pub sl_aoa_request: SLAoARequestLocationInformationSlAoARequest,
     /// `measurementReportingType`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "measurementReportingType",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub measurement_reporting_type: Option<SLAoARequestLocationInformationMeasurementReportingType>,
     /// `measurementsForMultipleARP-IDs-Rx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "measurementsForMultipleARP-IDs-Rx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub measurements_for_multiple_arp_ids_rx:
         Option<SLAoARequestLocationInformationMeasurementsForMultipleARPIDsRx>,
     /// `sl-ARP-InfoRequest`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-ARP-InfoRequest",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_arp_info_request: Option<SLAoARequestLocationInformationSlARPInfoRequest>,
     /// `sl-LOS-NLOS-IndicatorRequest`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-LOS-NLOS-IndicatorRequest",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_los_nlos_indicator_request:
         Option<SLAoARequestLocationInformationSlLOSNLOSIndicatorRequest>,
     /// `sl-PRS-RSRP-Request`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RSRP-Request",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rsrp_request: Option<SLAoARequestLocationInformationSlPRSRSRPRequest>,
     /// `sl-RSRPP-Request`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RSRPP-Request",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_rsrpp_request: Option<SLAoARequestLocationInformationSlRSRPPRequest>,
     /// `sl-AdditionalPathsRequest`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AdditionalPathsRequest",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_additional_paths_request:
         Option<SLAoARequestLocationInformationSlAdditionalPathsRequest>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -1039,12 +1295,16 @@ impl Codec for SLAoARequestLocationInformation {
 
 /// `SL-AoA-RequestLocationInformation.sl-AoA-Request`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLAoARequestLocationInformationSlAoARequest {
     /// `aoa`
+    #[cfg_attr(feature = "serde", serde(rename = "aoa"))]
     Aoa,
     /// `zoa`
+    #[cfg_attr(feature = "serde", serde(rename = "zoa"))]
     Zoa,
     /// `both`
+    #[cfg_attr(feature = "serde", serde(rename = "both"))]
     Both,
 }
 
@@ -1071,12 +1331,16 @@ impl Codec for SLAoARequestLocationInformationSlAoARequest {
 
 /// `SL-AoA-RequestLocationInformation.measurementReportingType`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLAoARequestLocationInformationMeasurementReportingType {
     /// `gcs`
+    #[cfg_attr(feature = "serde", serde(rename = "gcs"))]
     Gcs,
     /// `lcsWithTranslation`
+    #[cfg_attr(feature = "serde", serde(rename = "lcsWithTranslation"))]
     LcsWithTranslation,
     /// `lcsWithoutTranslation`
+    #[cfg_attr(feature = "serde", serde(rename = "lcsWithoutTranslation"))]
     LcsWithoutTranslation,
 }
 
@@ -1103,8 +1367,18 @@ impl Codec for SLAoARequestLocationInformationMeasurementReportingType {
 
 /// `SL-AoA-RequestLocationInformation.measurementsForMultipleARP-IDs-Rx`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLAoARequestLocationInformationMeasurementsForMultipleARPIDsRx {
     /// `requestedARP-IDs-Rx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "requestedARP-IDs-Rx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub requested_arp_ids_rx: Option<BitString>,
 }
 
@@ -1140,8 +1414,10 @@ impl Codec for SLAoARequestLocationInformationMeasurementsForMultipleARPIDsRx {
 
 /// `SL-AoA-RequestLocationInformation.sl-ARP-InfoRequest`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLAoARequestLocationInformationSlARPInfoRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -1164,8 +1440,10 @@ impl Codec for SLAoARequestLocationInformationSlARPInfoRequest {
 
 /// `SL-AoA-RequestLocationInformation.sl-LOS-NLOS-IndicatorRequest`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLAoARequestLocationInformationSlLOSNLOSIndicatorRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -1188,8 +1466,10 @@ impl Codec for SLAoARequestLocationInformationSlLOSNLOSIndicatorRequest {
 
 /// `SL-AoA-RequestLocationInformation.sl-PRS-RSRP-Request`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLAoARequestLocationInformationSlPRSRSRPRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -1212,8 +1492,10 @@ impl Codec for SLAoARequestLocationInformationSlPRSRSRPRequest {
 
 /// `SL-AoA-RequestLocationInformation.sl-RSRPP-Request`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLAoARequestLocationInformationSlRSRPPRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -1236,8 +1518,10 @@ impl Codec for SLAoARequestLocationInformationSlRSRPPRequest {
 
 /// `SL-AoA-RequestLocationInformation.sl-AdditionalPathsRequest`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLAoARequestLocationInformationSlAdditionalPathsRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -1260,12 +1544,34 @@ impl Codec for SLAoARequestLocationInformationSlAdditionalPathsRequest {
 
 /// `SL-AoA-ProvideLocationInformation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLAoAProvideLocationInformation {
     /// `sl-AoA-SignalMeasurementInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AoA-SignalMeasurementInformation",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_aoa_signal_measurement_information: Option<SLAoASignalMeasurementInformation>,
     /// `sl-AoA-Error`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AoA-Error",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_aoa_error: Option<SLAoALocationInformationError>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -1333,10 +1639,17 @@ impl Codec for SLAoAProvideLocationInformation {
 
 /// `SL-AoA-SignalMeasurementInformation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLAoASignalMeasurementInformation {
     /// `sl-AoA-MeasList`
+    #[cfg_attr(feature = "serde", serde(rename = "sl-AoA-MeasList"))]
     pub sl_aoa_meas_list: Vec<SLAoAMeasElementPerARPIDRx>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -1414,32 +1727,135 @@ pub type SLAoAMeasElementPerARPIDRx = Vec<SLAoAMeasElement>;
 
 /// `SL-AoA-MeasElement`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLAoAMeasElement {
     /// `applicationLayerID -- Cond FirstElement`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "applicationLayerID",
+            default,
+            skip_serializing_if = "Option::is_none",
+            with = "uper::text::optional_octets"
+        )
+    )]
     pub application_layer_id: Option<Vec<u8>>,
     /// `sl-LCS-GCS-Translation -- Cond FirstElement`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-LCS-GCS-Translation",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_lcs_gcs_translation: Option<LCSGCSTranslation>,
     /// `los-NLOS-Indicator -- sl-losNlosIndicator`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "los-NLOS-Indicator",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub los_nlos_indicator: Option<LOSNLOSIndicator>,
     /// `sl-AngleQuality -- sl-AngleQuality`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AngleQuality",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_angle_quality: Option<MeasurementAngleQuality>,
     /// `sl-AoA-AdditionalPathList`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AoA-AdditionalPathList",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_aoa_additional_path_list: Option<SLAoAAdditionalPathList>,
     /// `sl-AzimuthAoA-Result -- sl-PRS-AoA`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AzimuthAoA-Result",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_azimuth_aoa_result: Option<u16>,
     /// `sl-POS-ARP-ID-Rx -- sl-pos-arpID-Rx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-POS-ARP-ID-Rx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_pos_arp_id_rx: Option<u8>,
     /// `sl-PRS-ResourceId -- sl-PRS-ResourceId`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-ResourceId",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_resource_id: Option<u8>,
     /// `sl-PRS-RSRP-Result -- sl-PRS-RSRP`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RSRP-Result",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rsrp_result: Option<u8>,
     /// `sl-PRS-RSRPP-Result -- sl-PRS-RSRPP`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RSRPP-Result",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rsrpp_result: Option<u8>,
     /// `sl-TimeStamp -- sl-Timestamp`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TimeStamp",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_time_stamp: Option<SLTimeStamp>,
     /// `sl-ElevationAoA-Result -- sl-PRS-AoA`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-ElevationAoA-Result",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_elevation_aoa_result: Option<u16>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -1705,16 +2121,54 @@ pub type SLAoAAdditionalPathList = Vec<SLAoAAdditionalPath>;
 
 /// `SL-AoA-AdditionalPath`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLAoAAdditionalPath {
     /// `sl-AngleQuality -- sl-AngleQuality`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AngleQuality",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_angle_quality: Option<MeasurementAngleQuality>,
     /// `sl-AzimuthAoA-AdditionalPathResult -- additionalPath-SL-PRS-AoA`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AzimuthAoA-AdditionalPathResult",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_azimuth_aoa_additional_path_result: Option<u16>,
     /// `sl-ElevationAoA-AdditionalPathResult -- additionalPath-SL-PRS-AoA`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-ElevationAoA-AdditionalPathResult",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_elevation_aoa_additional_path_result: Option<u16>,
     /// `sl-PRS-AdditionalPathRSRPP-Result -- additionalPath-SL-PRS-RSRPP`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-AdditionalPathRSRPP-Result",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_additional_path_rsrpp_result: Option<u8>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -1819,10 +2273,21 @@ impl Codec for SLAoAAdditionalPath {
 
 /// `MeasurementAngleQuality`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct MeasurementAngleQuality {
     /// `azimuthQuality`
+    #[cfg_attr(feature = "serde", serde(rename = "azimuthQuality"))]
     pub azimuth_quality: u8,
     /// `elevationQuality`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "elevationQuality",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub elevation_quality: Option<u8>,
 }
 
@@ -1871,12 +2336,19 @@ impl Codec for MeasurementAngleQuality {
 
 /// `SL-AoA-LocationInformationError`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLAoALocationInformationError {
     /// `undefined`
+    #[cfg_attr(feature = "serde", serde(rename = "undefined"))]
     Undefined,
     /// `assistanceDataMissing`
+    #[cfg_attr(feature = "serde", serde(rename = "assistanceDataMissing"))]
     AssistanceDataMissing,
     /// `notAllRequestedMeasurementsPossible`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "notAllRequestedMeasurementsPossible")
+    )]
     NotAllRequestedMeasurementsPossible,
     /// A value of a later version: its index among the extension additions.
     Unrecognized(u64),

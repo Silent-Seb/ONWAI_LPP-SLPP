@@ -66,6 +66,18 @@ assert_eq!(lpp::encode(&msg)?, bytes);
 strings. An error names the field (`unexpected end of input at transactionID.initiator`), and `decode_noting` also tells
 where something of a later version was received.
 
+## Command line
+
+```sh
+onwai-lpp decode --lpp 90020000          # the message as JSON
+onwai-lpp check --slpp <hex>             # findings; exit status 1 on an error
+onwai-lpp encode --lpp message.json      # hex, from JSON as `decode` prints it (`-` reads standard input)
+```
+
+In the JSON, components and alternatives have their ASN.1 names, extension addition groups are `group1`, `group2`, …, octet
+strings are hex, bit strings are strings of `0` and `1`, and the content of an SLPP octet string is an object where it decodes
+exactly. The library gives the same with its `serde` feature.
+
 ## Design
 
 - **Generated types, hand-written codec core.** The ASN.1 uses a plain subset: `SEQUENCE`, `CHOICE`, `ENUMERATED`, `INTEGER`,
@@ -102,7 +114,7 @@ One commit each; nothing is pushed unless asked.
 - [x] 7 Facade: decode and encode with field paths in errors; unknown extensions kept.
 - [x] 8 Checks: presence conditions, header fields, clause 5.4 error rules.
 - [x] 9 LPP segmentation (4.3.5): splitting marks and reassembly of a given list of segments, without timers.
-- [ ] 10 `onwai-lpp` command line.
+- [x] 10 `onwai-lpp` command line.
 - [ ] 11 Fuzz targets, property tests, documentation.
 - [ ] 12 ONWAI_NAS decodes the LPP containers with this library (a change in that repository, after this one is pushed).
 

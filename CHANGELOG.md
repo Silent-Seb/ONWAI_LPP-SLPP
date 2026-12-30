@@ -11,3 +11,4 @@
 - Facade: `decode` and `encode` with field paths in errors, places of unknown extensions, decoding of contained types (step 7).
 - `check`, `check_value` and `error_reply`: header rules, contents of SLPP octet strings, presence conditions decidable from one message, the Error message of 5.4.3; what is not checked is in `docs/open-items.md` (step 8).
 - LPP segmentation of 4.3.5: `mark_segments`, `progress`, `segmentation_info` (step 9).
+- `onwai-lpp decode | check | encode`; `serde` feature: a textual form of every type (step 10).

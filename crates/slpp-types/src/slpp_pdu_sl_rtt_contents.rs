@@ -7,8 +7,14 @@ use uper::{BitString, Codec, Extensions, Index, Reader, Segment, Size, Writer};
 
 /// `SL-RTT-RequestCapabilities`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLRTTRequestCapabilities {
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -38,22 +44,70 @@ impl Codec for SLRTTRequestCapabilities {
 
 /// `SL-RTT-ProvideCapabilities`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLRTTProvideCapabilities {
     /// `positioningModes; bits sl-TargetUE-Based(0), sl-TargetUE-Assisted(1)`
+    #[cfg_attr(feature = "serde", serde(rename = "positioningModes"))]
     pub positioning_modes: PositioningModes,
     /// `tenMsUnitResponseTime; bits sl-TargetUE-Based(0), sl-TargetUE-Assisted(1)`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "tenMsUnitResponseTime",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub ten_ms_unit_response_time: Option<PositioningModes>,
     /// `periodicalReporting; bits sl-TargetUE-Based(0), sl-TargetUE-Assisted(1)`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "periodicalReporting",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub periodical_reporting: Option<PositioningModes>,
     /// `scheduledLocationRequestSupported`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "scheduledLocationRequestSupported",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub scheduled_location_request_supported: Option<ScheduledLocationTimeSupportPerMode>,
     /// `locationCoordinateTypes`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "locationCoordinateTypes",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub location_coordinate_types: Option<LocationCoordinateTypes>,
     /// `velocityTypes`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "velocityTypes",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub velocity_types: Option<VelocityTypes>,
     /// `sl-RTT-CapabilityBandList`
+    #[cfg_attr(feature = "serde", serde(rename = "sl-RTT-CapabilityBandList"))]
     pub sl_rtt_capability_band_list: Vec<SLRTTCapabilityPerBand>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -216,20 +270,54 @@ impl Codec for SLRTTProvideCapabilities {
 
 /// `SL-RTT-CapabilityPerBand`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLRTTCapabilityPerBand {
     /// `sl-PRS-RxTxTimeDiffWithoutTxTimeStamp`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RxTxTimeDiffWithoutTxTimeStamp",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rx_tx_time_diff_without_tx_time_stamp:
         Option<SLRTTCapabilityPerBandSlPRSRxTxTimeDiffWithoutTxTimeStamp>,
     /// `sl-PRS-RxTxTimeDiffWithTxTimeStamp`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RxTxTimeDiffWithTxTimeStamp",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rx_tx_time_diff_with_tx_time_stamp:
         Option<SLRTTCapabilityPerBandSlPRSRxTxTimeDiffWithTxTimeStamp>,
     /// `dummy`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "dummy", default, skip_serializing_if = "Option::is_none")
+    )]
     pub dummy: Option<SLRTTCapabilityPerBandDummy>,
     /// `[[ measurementsForMultipleARP-IDs-Rx ]]`
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
     pub group1: Option<SLRTTCapabilityPerBandGroup1>,
     /// `[[ freqBandIndicatorNR ]]`
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
     pub group2: Option<SLRTTCapabilityPerBandGroup2>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -357,8 +445,18 @@ impl SLRTTCapabilityPerBandGroup1 {
 
 /// `SL-RTT-CapabilityPerBand group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLRTTCapabilityPerBandGroup1 {
     /// `measurementsForMultipleARP-IDs-Rx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "measurementsForMultipleARP-IDs-Rx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub measurements_for_multiple_arp_ids_rx:
         Option<SLRTTCapabilityPerBandGroup1MeasurementsForMultipleARPIDsRx>,
 }
@@ -402,8 +500,18 @@ impl SLRTTCapabilityPerBandGroup2 {
 
 /// `SL-RTT-CapabilityPerBand group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLRTTCapabilityPerBandGroup2 {
     /// `freqBandIndicatorNR`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "freqBandIndicatorNR",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub freq_band_indicator_nr: Option<u16>,
 }
 
@@ -439,14 +547,19 @@ impl Codec for SLRTTCapabilityPerBandGroup2 {
 
 /// `SL-RTT-CapabilityPerBand.sl-PRS-RxTxTimeDiffWithoutTxTimeStamp`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTCapabilityPerBandSlPRSRxTxTimeDiffWithoutTxTimeStamp {
     /// `n1`
+    #[cfg_attr(feature = "serde", serde(rename = "n1"))]
     N1,
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n3`
+    #[cfg_attr(feature = "serde", serde(rename = "n3"))]
     N3,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
 }
 
@@ -475,11 +588,15 @@ impl Codec for SLRTTCapabilityPerBandSlPRSRxTxTimeDiffWithoutTxTimeStamp {
 
 /// `SL-RTT-CapabilityPerBand.sl-PRS-RxTxTimeDiffWithTxTimeStamp`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLRTTCapabilityPerBandSlPRSRxTxTimeDiffWithTxTimeStamp {
     /// `numOfMeasForSameSL-PRS`
+    #[cfg_attr(feature = "serde", serde(rename = "numOfMeasForSameSL-PRS"))]
     pub num_of_meas_for_same_sl_prs:
         SLRTTCapabilityPerBandSlPRSRxTxTimeDiffWithTxTimeStampNumOfMeasForSameSLPRS,
     /// `maxMeasReportingForDiffSL-PRS`
+    #[cfg_attr(feature = "serde", serde(rename = "maxMeasReportingForDiffSL-PRS"))]
     pub max_meas_reporting_for_diff_sl_prs:
         SLRTTCapabilityPerBandSlPRSRxTxTimeDiffWithTxTimeStampMaxMeasReportingForDiffSLPRS,
 }
@@ -524,8 +641,10 @@ impl Codec for SLRTTCapabilityPerBandSlPRSRxTxTimeDiffWithTxTimeStamp {
 
 /// `SL-RTT-CapabilityPerBand.dummy`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTCapabilityPerBandDummy {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -548,12 +667,16 @@ impl Codec for SLRTTCapabilityPerBandDummy {
 
 /// `SL-RTT-CapabilityPerBand group 1.measurementsForMultipleARP-IDs-Rx`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTCapabilityPerBandGroup1MeasurementsForMultipleARPIDsRx {
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n3`
+    #[cfg_attr(feature = "serde", serde(rename = "n3"))]
     N3,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
 }
 
@@ -580,14 +703,19 @@ impl Codec for SLRTTCapabilityPerBandGroup1MeasurementsForMultipleARPIDsRx {
 
 /// `SL-RTT-CapabilityPerBand.sl-PRS-RxTxTimeDiffWithTxTimeStamp.numOfMeasForSameSL-PRS`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTCapabilityPerBandSlPRSRxTxTimeDiffWithTxTimeStampNumOfMeasForSameSLPRS {
     /// `n1`
+    #[cfg_attr(feature = "serde", serde(rename = "n1"))]
     N1,
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n3`
+    #[cfg_attr(feature = "serde", serde(rename = "n3"))]
     N3,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
 }
 
@@ -616,14 +744,19 @@ impl Codec for SLRTTCapabilityPerBandSlPRSRxTxTimeDiffWithTxTimeStampNumOfMeasFo
 
 /// `SL-RTT-CapabilityPerBand.sl-PRS-RxTxTimeDiffWithTxTimeStamp.maxMeasReportingForDiffSL-PRS`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTCapabilityPerBandSlPRSRxTxTimeDiffWithTxTimeStampMaxMeasReportingForDiffSLPRS {
     /// `n1`
+    #[cfg_attr(feature = "serde", serde(rename = "n1"))]
     N1,
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n3`
+    #[cfg_attr(feature = "serde", serde(rename = "n3"))]
     N3,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
 }
 
@@ -652,8 +785,14 @@ impl Codec for SLRTTCapabilityPerBandSlPRSRxTxTimeDiffWithTxTimeStampMaxMeasRepo
 
 /// `SL-RTT-RequestAssistanceData`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLRTTRequestAssistanceData {
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -683,8 +822,14 @@ impl Codec for SLRTTRequestAssistanceData {
 
 /// `SL-RTT-ProvideAssistanceData`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLRTTProvideAssistanceData {
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -714,31 +859,105 @@ impl Codec for SLRTTProvideAssistanceData {
 
 /// `SL-RTT-RequestLocationInformation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLRTTRequestLocationInformation {
     /// `sl-ARP-InfoRequest`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-ARP-InfoRequest",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_arp_info_request: Option<SLRTTRequestLocationInformationSlARPInfoRequest>,
     /// `sl-LOS-NLOS-IndicatorRequest`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-LOS-NLOS-IndicatorRequest",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_los_nlos_indicator_request:
         Option<SLRTTRequestLocationInformationSlLOSNLOSIndicatorRequest>,
     /// `sl-PRS-RSRP-Request`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RSRP-Request",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rsrp_request: Option<SLRTTRequestLocationInformationSlPRSRSRPRequest>,
     /// `sl-RSRPP-Request`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RSRPP-Request",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_rsrpp_request: Option<SLRTTRequestLocationInformationSlRSRPPRequest>,
     /// `sl-AdditionalPathsRequest`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AdditionalPathsRequest",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_additional_paths_request:
         Option<SLRTTRequestLocationInformationSlAdditionalPathsRequest>,
     /// `dummy`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "dummy", default, skip_serializing_if = "Option::is_none")
+    )]
     pub dummy: Option<SLRTTRequestLocationInformationDummy>,
     /// `multipleSL-PRS-RxTxTimeDiffRequest`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "multipleSL-PRS-RxTxTimeDiffRequest",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub multiple_sl_prs_rx_tx_time_diff_request:
         Option<SLRTTRequestLocationInformationMultipleSLPRSRxTxTimeDiffRequest>,
     /// `measurementsForMultipleARP-IDs-Rx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "measurementsForMultipleARP-IDs-Rx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub measurements_for_multiple_arp_ids_rx:
         Option<SLRTTRequestLocationInformationMeasurementsForMultipleARPIDsRx>,
     /// `associatedSL-PRS-TxTimeStampRequest`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "associatedSL-PRS-TxTimeStampRequest",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub associated_sl_prs_tx_time_stamp_request:
         Option<SLRTTRequestLocationInformationAssociatedSLPRSTxTimeStampRequest>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -935,8 +1154,10 @@ impl Codec for SLRTTRequestLocationInformation {
 
 /// `SL-RTT-RequestLocationInformation.sl-ARP-InfoRequest`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTRequestLocationInformationSlARPInfoRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -959,8 +1180,10 @@ impl Codec for SLRTTRequestLocationInformationSlARPInfoRequest {
 
 /// `SL-RTT-RequestLocationInformation.sl-LOS-NLOS-IndicatorRequest`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTRequestLocationInformationSlLOSNLOSIndicatorRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -983,8 +1206,10 @@ impl Codec for SLRTTRequestLocationInformationSlLOSNLOSIndicatorRequest {
 
 /// `SL-RTT-RequestLocationInformation.sl-PRS-RSRP-Request`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTRequestLocationInformationSlPRSRSRPRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -1007,8 +1232,10 @@ impl Codec for SLRTTRequestLocationInformationSlPRSRSRPRequest {
 
 /// `SL-RTT-RequestLocationInformation.sl-RSRPP-Request`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTRequestLocationInformationSlRSRPPRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -1031,8 +1258,10 @@ impl Codec for SLRTTRequestLocationInformationSlRSRPPRequest {
 
 /// `SL-RTT-RequestLocationInformation.sl-AdditionalPathsRequest`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTRequestLocationInformationSlAdditionalPathsRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -1055,8 +1284,10 @@ impl Codec for SLRTTRequestLocationInformationSlAdditionalPathsRequest {
 
 /// `SL-RTT-RequestLocationInformation.dummy`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTRequestLocationInformationDummy {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -1079,11 +1310,29 @@ impl Codec for SLRTTRequestLocationInformationDummy {
 
 /// `SL-RTT-RequestLocationInformation.multipleSL-PRS-RxTxTimeDiffRequest`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLRTTRequestLocationInformationMultipleSLPRSRxTxTimeDiffRequest {
     /// `diffSL-PRS-Receptions`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "diffSL-PRS-Receptions",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub diff_sl_prs_receptions:
         Option<SLRTTRequestLocationInformationMultipleSLPRSRxTxTimeDiffRequestDiffSLPRSReceptions>,
     /// `diffSL-PRS-Transmissions`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "diffSL-PRS-Transmissions",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub diff_sl_prs_transmissions: Option<
         SLRTTRequestLocationInformationMultipleSLPRSRxTxTimeDiffRequestDiffSLPRSTransmissions,
     >,
@@ -1139,8 +1388,18 @@ impl Codec for SLRTTRequestLocationInformationMultipleSLPRSRxTxTimeDiffRequest {
 
 /// `SL-RTT-RequestLocationInformation.measurementsForMultipleARP-IDs-Rx`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLRTTRequestLocationInformationMeasurementsForMultipleARPIDsRx {
     /// `requestedARP-IDs-Rx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "requestedARP-IDs-Rx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub requested_arp_ids_rx: Option<BitString>,
 }
 
@@ -1176,8 +1435,10 @@ impl Codec for SLRTTRequestLocationInformationMeasurementsForMultipleARPIDsRx {
 
 /// `SL-RTT-RequestLocationInformation.associatedSL-PRS-TxTimeStampRequest`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTRequestLocationInformationAssociatedSLPRSTxTimeStampRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -1200,12 +1461,16 @@ impl Codec for SLRTTRequestLocationInformationAssociatedSLPRSTxTimeStampRequest 
 
 /// `SL-RTT-RequestLocationInformation.multipleSL-PRS-RxTxTimeDiffRequest.diffSL-PRS-Receptions`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTRequestLocationInformationMultipleSLPRSRxTxTimeDiffRequestDiffSLPRSReceptions {
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n3`
+    #[cfg_attr(feature = "serde", serde(rename = "n3"))]
     N3,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
 }
 
@@ -1232,12 +1497,16 @@ impl Codec for SLRTTRequestLocationInformationMultipleSLPRSRxTxTimeDiffRequestDi
 
 /// `SL-RTT-RequestLocationInformation.multipleSL-PRS-RxTxTimeDiffRequest.diffSL-PRS-Transmissions`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTRequestLocationInformationMultipleSLPRSRxTxTimeDiffRequestDiffSLPRSTransmissions {
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n3`
+    #[cfg_attr(feature = "serde", serde(rename = "n3"))]
     N3,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
 }
 
@@ -1266,12 +1535,34 @@ impl Codec
 
 /// `SL-RTT-ProvideLocationInformation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLRTTProvideLocationInformation {
     /// `sl-RTT-SignalMeasurementInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RTT-SignalMeasurementInformation",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_rtt_signal_measurement_information: Option<SLRTTSignalMeasurementInformation>,
     /// `sl-RTT-Error`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RTT-Error",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_rtt_error: Option<SLRTTLocationInformationError>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -1342,10 +1633,17 @@ pub type SLRTTMeasElementPerARPIDRx = Vec<SLRTTMeasElement>;
 
 /// `SL-RTT-SignalMeasurementInformation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLRTTSignalMeasurementInformation {
     /// `sl-RTT-MeasList`
+    #[cfg_attr(feature = "serde", serde(rename = "sl-RTT-MeasList"))]
     pub sl_rtt_meas_list: Vec<SLRTTMeasElementPerARPIDRx>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -1420,16 +1718,48 @@ impl Codec for SLRTTSignalMeasurementInformation {
 
 /// `SL-RTT-MeasElement`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLRTTMeasElement {
     /// `applicationLayerID -- Cond FirstElement`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "applicationLayerID",
+            default,
+            skip_serializing_if = "Option::is_none",
+            with = "uper::text::optional_octets"
+        )
+    )]
     pub application_layer_id: Option<Vec<u8>>,
     /// `los-NLOS-Indicator -- sl-losNlosIndicator`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "los-NLOS-Indicator",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub los_nlos_indicator: Option<LOSNLOSIndicator>,
     /// `sl-POS-ARP-ID-Rx -- sl-pos-arpID-Rx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-POS-ARP-ID-Rx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_pos_arp_id_rx: Option<u8>,
     /// `sl-PRS-RxTxTimeDiffMeasResult`
+    #[cfg_attr(feature = "serde", serde(rename = "sl-PRS-RxTxTimeDiffMeasResult"))]
     pub sl_prs_rx_tx_time_diff_meas_result: SLPRSRxTxTimeDiffMeasResult,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -1528,16 +1858,20 @@ impl Codec for SLRTTMeasElement {
 
 /// `SL-PRS-RxTxTimeDiffMeasResult`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSRxTxTimeDiffMeasResult {
     /// `single-SL-PRS-RxTxTimeDiff`
+    #[cfg_attr(feature = "serde", serde(rename = "single-SL-PRS-RxTxTimeDiff"))]
     SingleSLPRSRxTxTimeDiff(SLPRSRxTxTimeDiffResult),
     /// `multiple-SL-PRS-RxTxTimeDiff`
+    #[cfg_attr(feature = "serde", serde(rename = "multiple-SL-PRS-RxTxTimeDiff"))]
     MultipleSLPRSRxTxTimeDiff(SLPRSRxTxTimeDiffMeasResultMultipleSLPRSRxTxTimeDiff),
     /// An alternative of a later version, as received.
     Unrecognized {
         /// Index among the extension additions.
         index: u64,
         /// The octets of its open type.
+        #[cfg_attr(feature = "serde", serde(with = "uper::text::octets"))]
         encoding: Vec<u8>,
     },
 }
@@ -1593,10 +1927,28 @@ impl Codec for SLPRSRxTxTimeDiffMeasResult {
 
 /// `SL-PRS-RxTxTimeDiffMeasResult.multiple-SL-PRS-RxTxTimeDiff`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPRSRxTxTimeDiffMeasResultMultipleSLPRSRxTxTimeDiff {
     /// `sameSL-PRS-TxAndDiffSL-PRS-Rx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sameSL-PRS-TxAndDiffSL-PRS-Rx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub same_sl_prs_tx_and_diff_sl_prs_rx: Option<Vec<SLPRSRxTxTimeDiffResult>>,
     /// `sameSL-PRS-RxAndDiffSL-PRS-Tx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sameSL-PRS-RxAndDiffSL-PRS-Tx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub same_sl_prs_rx_and_diff_sl_prs_tx: Option<Vec<SLPRSRxTxTimeDiffResult>>,
 }
 
@@ -1680,24 +2032,94 @@ impl Codec for SLPRSRxTxTimeDiffMeasResultMultipleSLPRSRxTxTimeDiff {
 
 /// `SL-PRS-RxTxTimeDiffResult`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPRSRxTxTimeDiffResult {
     /// `sl-PRS-ResourceId -- sl-PRS-ResourceId`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-ResourceId",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_resource_id: Option<u8>,
     /// `sl-PRS-RxTxTimeDiffResult -- sl-PRS-RxTxTimeDiff`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RxTxTimeDiffResult",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rx_tx_time_diff_result: Option<SLPRSRxTxTimeDiffResultSlPRSRxTxTimeDiffResult>,
     /// `sl-PRS-RSRP-Result -- sl-PRS-RSRP`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RSRP-Result",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rsrp_result: Option<u8>,
     /// `sl-PRS-RSRPP-Result -- sl-PRS-RSRPP`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RSRPP-Result",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rsrpp_result: Option<u8>,
     /// `sl-RTT-AdditionalPathList`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RTT-AdditionalPathList",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_rtt_additional_path_list: Option<SLRTTAdditionalPathList>,
     /// `sl-TimeStamp -- sl-Timestamp`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TimeStamp",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_time_stamp: Option<SLTimeStamp>,
     /// `sl-TimingQuality -- sl-TimingQuality`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TimingQuality",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_timing_quality: Option<SLTimingQuality>,
     /// `tx-TimeInfo -- tx-Time-Info`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "tx-TimeInfo",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub tx_time_info: Option<SLTimeStamp>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -1888,18 +2310,25 @@ impl Codec for SLPRSRxTxTimeDiffResult {
 
 /// `SL-PRS-RxTxTimeDiffResult.sl-PRS-RxTxTimeDiffResult`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSRxTxTimeDiffResultSlPRSRxTxTimeDiffResult {
     /// `k0`
+    #[cfg_attr(feature = "serde", serde(rename = "k0"))]
     K0(u32),
     /// `k1`
+    #[cfg_attr(feature = "serde", serde(rename = "k1"))]
     K1(u32),
     /// `k2`
+    #[cfg_attr(feature = "serde", serde(rename = "k2"))]
     K2(u32),
     /// `k3`
+    #[cfg_attr(feature = "serde", serde(rename = "k3"))]
     K3(u32),
     /// `k4`
+    #[cfg_attr(feature = "serde", serde(rename = "k4"))]
     K4(u32),
     /// `k5`
+    #[cfg_attr(feature = "serde", serde(rename = "k5"))]
     K5(u16),
 }
 
@@ -1995,15 +2424,45 @@ pub type SLRTTAdditionalPathList = Vec<SLRTTAdditionalPath>;
 
 /// `SL-RTT-AdditionalPath`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLRTTAdditionalPath {
     /// `sl-PRS-RxTxTimeDiffAdditionalPathResult -- additionalPath-SL-PRS-Rx-Tx-TimeDiff`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RxTxTimeDiffAdditionalPathResult",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rx_tx_time_diff_additional_path_result:
         Option<SLRTTAdditionalPathSlPRSRxTxTimeDiffAdditionalPathResult>,
     /// `sl-PRS-AdditionalPathRSRPP-Result -- additionalPath-SL-PRS-RSRPP`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-AdditionalPathRSRPP-Result",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_additional_path_rsrpp_result: Option<u8>,
     /// `sl-TimingQuality -- sl-TimingQuality`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TimingQuality",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_timing_quality: Option<SLTimingQuality>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -2090,18 +2549,25 @@ impl Codec for SLRTTAdditionalPath {
 
 /// `SL-RTT-AdditionalPath.sl-PRS-RxTxTimeDiffAdditionalPathResult`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTAdditionalPathSlPRSRxTxTimeDiffAdditionalPathResult {
     /// `k0`
+    #[cfg_attr(feature = "serde", serde(rename = "k0"))]
     K0(u16),
     /// `k1`
+    #[cfg_attr(feature = "serde", serde(rename = "k1"))]
     K1(u16),
     /// `k2`
+    #[cfg_attr(feature = "serde", serde(rename = "k2"))]
     K2(u16),
     /// `k3`
+    #[cfg_attr(feature = "serde", serde(rename = "k3"))]
     K3(u16),
     /// `k4`
+    #[cfg_attr(feature = "serde", serde(rename = "k4"))]
     K4(u16),
     /// `k5`
+    #[cfg_attr(feature = "serde", serde(rename = "k5"))]
     K5(u8),
 }
 
@@ -2194,12 +2660,19 @@ impl Codec for SLRTTAdditionalPathSlPRSRxTxTimeDiffAdditionalPathResult {
 
 /// `SL-RTT-LocationInformationError`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLRTTLocationInformationError {
     /// `undefined`
+    #[cfg_attr(feature = "serde", serde(rename = "undefined"))]
     Undefined,
     /// `assistanceDataMissing`
+    #[cfg_attr(feature = "serde", serde(rename = "assistanceDataMissing"))]
     AssistanceDataMissing,
     /// `notAllRequestedMeasurementsPossible`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "notAllRequestedMeasurementsPossible")
+    )]
     NotAllRequestedMeasurementsPossible,
     /// A value of a later version: its index among the extension additions.
     Unrecognized(u64),

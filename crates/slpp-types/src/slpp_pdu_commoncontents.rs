@@ -7,8 +7,14 @@ use uper::{Alphabet, Codec, Extensions, Index, Reader, Segment, Size, Writer};
 
 /// `CommonIEsRequestCapabilities`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CommonIEsRequestCapabilities {
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -38,8 +44,14 @@ impl Codec for CommonIEsRequestCapabilities {
 
 /// `CommonIEsProvideCapabilities`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CommonIEsProvideCapabilities {
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -69,8 +81,14 @@ impl Codec for CommonIEsProvideCapabilities {
 
 /// `CommonIEsRequestAssistanceData`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CommonIEsRequestAssistanceData {
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -100,8 +118,14 @@ impl Codec for CommonIEsRequestAssistanceData {
 
 /// `CommonIEsProvideAssistanceData`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CommonIEsProvideAssistanceData {
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -131,24 +155,83 @@ impl Codec for CommonIEsProvideAssistanceData {
 
 /// `CommonIEsRequestLocationInformation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CommonIEsRequestLocationInformation {
     /// `locationInformationType`
+    #[cfg_attr(feature = "serde", serde(rename = "locationInformationType"))]
     pub location_information_type: LocationInformationType,
     /// `periodicalReporting`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "periodicalReporting",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub periodical_reporting: Option<PeriodicalReportingCriteria>,
     /// `additionalInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "additionalInformation",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub additional_information: Option<AdditionalInformation>,
     /// `qos`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "qos", default, skip_serializing_if = "Option::is_none")
+    )]
     pub qos: Option<QoS>,
     /// `environment`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "environment",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub environment: Option<Environment>,
     /// `scheduledLocationTime`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "scheduledLocationTime",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub scheduled_location_time: Option<ScheduledLocationTime>,
     /// `locationCoordinateTypes`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "locationCoordinateTypes",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub location_coordinate_types: Option<LocationCoordinateTypes>,
     /// `velocityTypes`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "velocityTypes",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub velocity_types: Option<VelocityTypes>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -319,70 +402,115 @@ impl Codec for CommonIEsRequestLocationInformation {
 
 /// `LocationInformationType`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum LocationInformationType {
     /// `locationEstimateRequired`
+    #[cfg_attr(feature = "serde", serde(rename = "locationEstimateRequired"))]
     LocationEstimateRequired,
     /// `locationMeasurementsRequired`
+    #[cfg_attr(feature = "serde", serde(rename = "locationMeasurementsRequired"))]
     LocationMeasurementsRequired,
     /// `locationEstimatePreferred`
+    #[cfg_attr(feature = "serde", serde(rename = "locationEstimatePreferred"))]
     LocationEstimatePreferred,
     /// `locationMeasurementsPreferred`
+    #[cfg_attr(feature = "serde", serde(rename = "locationMeasurementsPreferred"))]
     LocationMeasurementsPreferred,
     /// `rangeEstimateRequired`
+    #[cfg_attr(feature = "serde", serde(rename = "rangeEstimateRequired"))]
     RangeEstimateRequired,
     /// `rangeMeasurementsRequired`
+    #[cfg_attr(feature = "serde", serde(rename = "rangeMeasurementsRequired"))]
     RangeMeasurementsRequired,
     /// `rangeEstimatePreferred`
+    #[cfg_attr(feature = "serde", serde(rename = "rangeEstimatePreferred"))]
     RangeEstimatePreferred,
     /// `rangeMeasurementsPreferred`
+    #[cfg_attr(feature = "serde", serde(rename = "rangeMeasurementsPreferred"))]
     RangeMeasurementsPreferred,
     /// `directionEstimateRequired`
+    #[cfg_attr(feature = "serde", serde(rename = "directionEstimateRequired"))]
     DirectionEstimateRequired,
     /// `directionMeasurementsRequired`
+    #[cfg_attr(feature = "serde", serde(rename = "directionMeasurementsRequired"))]
     DirectionMeasurementsRequired,
     /// `directionEstimatePreferred`
+    #[cfg_attr(feature = "serde", serde(rename = "directionEstimatePreferred"))]
     DirectionEstimatePreferred,
     /// `directionMeasurementsPreferred`
+    #[cfg_attr(feature = "serde", serde(rename = "directionMeasurementsPreferred"))]
     DirectionMeasurementsPreferred,
     /// `rangeDirectionEstimateRequired`
+    #[cfg_attr(feature = "serde", serde(rename = "rangeDirectionEstimateRequired"))]
     RangeDirectionEstimateRequired,
     /// `rangeDirectionMeasurementsRequired`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "rangeDirectionMeasurementsRequired")
+    )]
     RangeDirectionMeasurementsRequired,
     /// `rangeDirectionEstimatePreferred`
+    #[cfg_attr(feature = "serde", serde(rename = "rangeDirectionEstimatePreferred"))]
     RangeDirectionEstimatePreferred,
     /// `rangeDirectionMeasurementsPreferred`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "rangeDirectionMeasurementsPreferred")
+    )]
     RangeDirectionMeasurementsPreferred,
     /// `relativeLocationEstimateRequired`
+    #[cfg_attr(feature = "serde", serde(rename = "relativeLocationEstimateRequired"))]
     RelativeLocationEstimateRequired,
     /// `relativeLocationMeasurementsRequired`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "relativeLocationMeasurementsRequired")
+    )]
     RelativeLocationMeasurementsRequired,
     /// `relativeLocationEstimatePreferred`
+    #[cfg_attr(feature = "serde", serde(rename = "relativeLocationEstimatePreferred"))]
     RelativeLocationEstimatePreferred,
     /// `relativeLocationMeasurementsPreferred`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "relativeLocationMeasurementsPreferred")
+    )]
     RelativeLocationMeasurementsPreferred,
     /// `spare12`
+    #[cfg_attr(feature = "serde", serde(rename = "spare12"))]
     Spare12,
     /// `spare11`
+    #[cfg_attr(feature = "serde", serde(rename = "spare11"))]
     Spare11,
     /// `spare10`
+    #[cfg_attr(feature = "serde", serde(rename = "spare10"))]
     Spare10,
     /// `spare9`
+    #[cfg_attr(feature = "serde", serde(rename = "spare9"))]
     Spare9,
     /// `spare8`
+    #[cfg_attr(feature = "serde", serde(rename = "spare8"))]
     Spare8,
     /// `spare7`
+    #[cfg_attr(feature = "serde", serde(rename = "spare7"))]
     Spare7,
     /// `spare6`
+    #[cfg_attr(feature = "serde", serde(rename = "spare6"))]
     Spare6,
     /// `spare5`
+    #[cfg_attr(feature = "serde", serde(rename = "spare5"))]
     Spare5,
     /// `spare4`
+    #[cfg_attr(feature = "serde", serde(rename = "spare4"))]
     Spare4,
     /// `spare3`
+    #[cfg_attr(feature = "serde", serde(rename = "spare3"))]
     Spare3,
     /// `spare2`
+    #[cfg_attr(feature = "serde", serde(rename = "spare2"))]
     Spare2,
     /// `spare1`
+    #[cfg_attr(feature = "serde", serde(rename = "spare1"))]
     Spare1,
 }
 
@@ -467,10 +595,14 @@ impl Codec for LocationInformationType {
 
 /// `PeriodicalReportingCriteria`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct PeriodicalReportingCriteria {
     /// `reportingAmount`
+    #[cfg_attr(feature = "serde", serde(rename = "reportingAmount"))]
     pub reporting_amount: PeriodicalReportingCriteriaReportingAmount,
     /// `reportingInterval`
+    #[cfg_attr(feature = "serde", serde(rename = "reportingInterval"))]
     pub reporting_interval: PeriodicalReportingCriteriaReportingInterval,
 }
 
@@ -514,20 +646,28 @@ impl Codec for PeriodicalReportingCriteria {
 
 /// `PeriodicalReportingCriteria.reportingAmount`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum PeriodicalReportingCriteriaReportingAmount {
     /// `ra2`
+    #[cfg_attr(feature = "serde", serde(rename = "ra2"))]
     Ra2,
     /// `ra4`
+    #[cfg_attr(feature = "serde", serde(rename = "ra4"))]
     Ra4,
     /// `ra8`
+    #[cfg_attr(feature = "serde", serde(rename = "ra8"))]
     Ra8,
     /// `ra16`
+    #[cfg_attr(feature = "serde", serde(rename = "ra16"))]
     Ra16,
     /// `ra32`
+    #[cfg_attr(feature = "serde", serde(rename = "ra32"))]
     Ra32,
     /// `ra64`
+    #[cfg_attr(feature = "serde", serde(rename = "ra64"))]
     Ra64,
     /// `ra-Infinity`
+    #[cfg_attr(feature = "serde", serde(rename = "ra-Infinity"))]
     RaInfinity,
 }
 
@@ -562,24 +702,34 @@ impl Codec for PeriodicalReportingCriteriaReportingAmount {
 
 /// `PeriodicalReportingCriteria.reportingInterval`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum PeriodicalReportingCriteriaReportingInterval {
     /// `ri1`
+    #[cfg_attr(feature = "serde", serde(rename = "ri1"))]
     Ri1,
     /// `ri2`
+    #[cfg_attr(feature = "serde", serde(rename = "ri2"))]
     Ri2,
     /// `ri4`
+    #[cfg_attr(feature = "serde", serde(rename = "ri4"))]
     Ri4,
     /// `ri8`
+    #[cfg_attr(feature = "serde", serde(rename = "ri8"))]
     Ri8,
     /// `ri10`
+    #[cfg_attr(feature = "serde", serde(rename = "ri10"))]
     Ri10,
     /// `ri16`
+    #[cfg_attr(feature = "serde", serde(rename = "ri16"))]
     Ri16,
     /// `ri20`
+    #[cfg_attr(feature = "serde", serde(rename = "ri20"))]
     Ri20,
     /// `ri32`
+    #[cfg_attr(feature = "serde", serde(rename = "ri32"))]
     Ri32,
     /// `ri64`
+    #[cfg_attr(feature = "serde", serde(rename = "ri64"))]
     Ri64,
 }
 
@@ -618,10 +768,13 @@ impl Codec for PeriodicalReportingCriteriaReportingInterval {
 
 /// `AdditionalInformation`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum AdditionalInformation {
     /// `onlyReturnInformationRequested`
+    #[cfg_attr(feature = "serde", serde(rename = "onlyReturnInformationRequested"))]
     OnlyReturnInformationRequested,
     /// `mayReturnAdditionalInformation`
+    #[cfg_attr(feature = "serde", serde(rename = "mayReturnAdditionalInformation"))]
     MayReturnAdditionalInformation,
 }
 
@@ -646,22 +799,74 @@ impl Codec for AdditionalInformation {
 
 /// `QoS`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct QoS {
     /// `horizontalAccuracy`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "horizontalAccuracy",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub horizontal_accuracy: Option<HorizontalAccuracy>,
     /// `verticalCoordinateRequest`
+    #[cfg_attr(feature = "serde", serde(rename = "verticalCoordinateRequest"))]
     pub vertical_coordinate_request: bool,
     /// `verticalAccuracy`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "verticalAccuracy",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub vertical_accuracy: Option<VerticalAccuracy>,
     /// `rangeAccuracy`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "rangeAccuracy",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub range_accuracy: Option<RangeAccuracy>,
     /// `azimuthAccuracy`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "azimuthAccuracy",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub azimuth_accuracy: Option<AzimuthAccuracy>,
     /// `elevationAccuracy`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "elevationAccuracy",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub elevation_accuracy: Option<ElevationAccuracy>,
     /// `responseTime`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "responseTime",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub response_time: Option<ResponseTime>,
     /// `velocityRequest`
+    #[cfg_attr(feature = "serde", serde(rename = "velocityRequest"))]
     pub velocity_request: bool,
 }
 
@@ -813,10 +1018,14 @@ impl Codec for QoS {
 
 /// `HorizontalAccuracy`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct HorizontalAccuracy {
     /// `accuracy`
+    #[cfg_attr(feature = "serde", serde(rename = "accuracy"))]
     pub accuracy: u8,
     /// `confidence`
+    #[cfg_attr(feature = "serde", serde(rename = "confidence"))]
     pub confidence: u8,
 }
 
@@ -860,10 +1069,14 @@ impl Codec for HorizontalAccuracy {
 
 /// `VerticalAccuracy`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct VerticalAccuracy {
     /// `accuracy`
+    #[cfg_attr(feature = "serde", serde(rename = "accuracy"))]
     pub accuracy: u8,
     /// `confidence`
+    #[cfg_attr(feature = "serde", serde(rename = "confidence"))]
     pub confidence: u8,
 }
 
@@ -907,10 +1120,14 @@ impl Codec for VerticalAccuracy {
 
 /// `RangeAccuracy`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RangeAccuracy {
     /// `accuracy`
+    #[cfg_attr(feature = "serde", serde(rename = "accuracy"))]
     pub accuracy: u8,
     /// `confidence`
+    #[cfg_attr(feature = "serde", serde(rename = "confidence"))]
     pub confidence: u8,
 }
 
@@ -954,10 +1171,14 @@ impl Codec for RangeAccuracy {
 
 /// `AzimuthAccuracy`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct AzimuthAccuracy {
     /// `accuracy`
+    #[cfg_attr(feature = "serde", serde(rename = "accuracy"))]
     pub accuracy: u8,
     /// `confidence`
+    #[cfg_attr(feature = "serde", serde(rename = "confidence"))]
     pub confidence: u8,
 }
 
@@ -1001,10 +1222,14 @@ impl Codec for AzimuthAccuracy {
 
 /// `ElevationAccuracy`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ElevationAccuracy {
     /// `accuracy`
+    #[cfg_attr(feature = "serde", serde(rename = "accuracy"))]
     pub accuracy: u8,
     /// `confidence`
+    #[cfg_attr(feature = "serde", serde(rename = "confidence"))]
     pub confidence: u8,
 }
 
@@ -1048,10 +1273,21 @@ impl Codec for ElevationAccuracy {
 
 /// `ResponseTime`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ResponseTime {
     /// `time`
+    #[cfg_attr(feature = "serde", serde(rename = "time"))]
     pub time: u8,
     /// `tenMilliSeconds`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "tenMilliSeconds",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub ten_milli_seconds: Option<ResponseTimeTenMilliSeconds>,
 }
 
@@ -1100,8 +1336,10 @@ impl Codec for ResponseTime {
 
 /// `ResponseTime.tenMilliSeconds`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum ResponseTimeTenMilliSeconds {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -1124,12 +1362,16 @@ impl Codec for ResponseTimeTenMilliSeconds {
 
 /// `Environment`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum Environment {
     /// `badArea`
+    #[cfg_attr(feature = "serde", serde(rename = "badArea"))]
     BadArea,
     /// `notBadArea`
+    #[cfg_attr(feature = "serde", serde(rename = "notBadArea"))]
     NotBadArea,
     /// `mixedArea`
+    #[cfg_attr(feature = "serde", serde(rename = "mixedArea"))]
     MixedArea,
 }
 
@@ -1156,14 +1398,36 @@ impl Codec for Environment {
 
 /// `ScheduledLocationTime`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ScheduledLocationTime {
     /// `utc-Time`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "utc-Time", default, skip_serializing_if = "Option::is_none")
+    )]
     pub utc_time: Option<String>,
     /// `gnss-Time`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "gnss-Time", default, skip_serializing_if = "Option::is_none")
+    )]
     pub gnss_time: Option<ScheduledLocationTimeGnssTime>,
     /// `nr-Time`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "nr-Time", default, skip_serializing_if = "Option::is_none")
+    )]
     pub nr_time: Option<ScheduledLocationTimeNrTime>,
     /// `relativeTime`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "relativeTime",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub relative_time: Option<u16>,
 }
 
@@ -1253,10 +1517,14 @@ impl Codec for ScheduledLocationTime {
 
 /// `ScheduledLocationTime.gnss-Time`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ScheduledLocationTimeGnssTime {
     /// `gnss-TOD-Msec`
+    #[cfg_attr(feature = "serde", serde(rename = "gnss-TOD-Msec"))]
     pub gnss_tod_msec: u32,
     /// `gnss-TimeID`
+    #[cfg_attr(feature = "serde", serde(rename = "gnss-TimeID"))]
     pub gnss_time_id: GNSSID,
 }
 
@@ -1300,16 +1568,33 @@ impl Codec for ScheduledLocationTimeGnssTime {
 
 /// `ScheduledLocationTime.nr-Time`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ScheduledLocationTimeNrTime {
     /// `nr-PhysCellID`
+    #[cfg_attr(feature = "serde", serde(rename = "nr-PhysCellID"))]
     pub nr_phys_cell_id: NRPhysCellID,
     /// `nr-ARFCN`
+    #[cfg_attr(feature = "serde", serde(rename = "nr-ARFCN"))]
     pub nr_arfcn: ARFCNValueNR,
     /// `nr-CellGlobalID`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nr-CellGlobalID",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub nr_cell_global_id: Option<NCGI>,
     /// `nr-SFN`
+    #[cfg_attr(feature = "serde", serde(rename = "nr-SFN"))]
     pub nr_sfn: u16,
     /// `nr-Slot`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "nr-Slot", default, skip_serializing_if = "Option::is_none")
+    )]
     pub nr_slot: Option<ScheduledLocationTimeNrTimeNrSlot>,
 }
 
@@ -1402,14 +1687,19 @@ impl Codec for ScheduledLocationTimeNrTime {
 
 /// `ScheduledLocationTime.nr-Time.nr-Slot`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum ScheduledLocationTimeNrTimeNrSlot {
     /// `scs15`
+    #[cfg_attr(feature = "serde", serde(rename = "scs15"))]
     Scs15(u8),
     /// `scs30`
+    #[cfg_attr(feature = "serde", serde(rename = "scs30"))]
     Scs30(u8),
     /// `scs60`
+    #[cfg_attr(feature = "serde", serde(rename = "scs60"))]
     Scs60(u8),
     /// `scs120`
+    #[cfg_attr(feature = "serde", serde(rename = "scs120"))]
     Scs120(u8),
 }
 
@@ -1478,22 +1768,31 @@ impl Codec for ScheduledLocationTimeNrTimeNrSlot {
 
 /// `GNSS-ID`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum GNSSID {
     /// `gps`
+    #[cfg_attr(feature = "serde", serde(rename = "gps"))]
     Gps,
     /// `sbas`
+    #[cfg_attr(feature = "serde", serde(rename = "sbas"))]
     Sbas,
     /// `qzss`
+    #[cfg_attr(feature = "serde", serde(rename = "qzss"))]
     Qzss,
     /// `galileo`
+    #[cfg_attr(feature = "serde", serde(rename = "galileo"))]
     Galileo,
     /// `glonass`
+    #[cfg_attr(feature = "serde", serde(rename = "glonass"))]
     Glonass,
     /// `bds`
+    #[cfg_attr(feature = "serde", serde(rename = "bds"))]
     Bds,
     /// `navic`
+    #[cfg_attr(feature = "serde", serde(rename = "navic"))]
     Navic,
     /// `spare1`
+    #[cfg_attr(feature = "serde", serde(rename = "spare1"))]
     Spare1,
 }
 
@@ -1530,32 +1829,65 @@ impl Codec for GNSSID {
 
 /// `LocationCoordinateTypes`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct LocationCoordinateTypes {
     /// `ellipsoidPoint`
+    #[cfg_attr(feature = "serde", serde(rename = "ellipsoidPoint"))]
     pub ellipsoid_point: bool,
     /// `ellipsoidPointWithUncertaintyCircle`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "ellipsoidPointWithUncertaintyCircle")
+    )]
     pub ellipsoid_point_with_uncertainty_circle: bool,
     /// `ellipsoidPointWithUncertaintyEllipse`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "ellipsoidPointWithUncertaintyEllipse")
+    )]
     pub ellipsoid_point_with_uncertainty_ellipse: bool,
     /// `polygon`
+    #[cfg_attr(feature = "serde", serde(rename = "polygon"))]
     pub polygon: bool,
     /// `ellipsoidPointWithAltitude`
+    #[cfg_attr(feature = "serde", serde(rename = "ellipsoidPointWithAltitude"))]
     pub ellipsoid_point_with_altitude: bool,
     /// `ellipsoidPointWithAltitudeAndUncertaintyEllipsoid`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "ellipsoidPointWithAltitudeAndUncertaintyEllipsoid")
+    )]
     pub ellipsoid_point_with_altitude_and_uncertainty_ellipsoid: bool,
     /// `ellipsoidArc`
+    #[cfg_attr(feature = "serde", serde(rename = "ellipsoidArc"))]
     pub ellipsoid_arc: bool,
     /// `relative2D-LocationWithUncertaintyEllipse`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "relative2D-LocationWithUncertaintyEllipse")
+    )]
     pub relative2_d_location_with_uncertainty_ellipse: bool,
     /// `relative3D-LocationWithUncertaintyEllipsoid`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "relative3D-LocationWithUncertaintyEllipsoid")
+    )]
     pub relative3_d_location_with_uncertainty_ellipsoid: bool,
     /// `rangeAndDirection-range`
+    #[cfg_attr(feature = "serde", serde(rename = "rangeAndDirection-range"))]
     pub range_and_direction_range: bool,
     /// `rangeAndDirection-azimuth`
+    #[cfg_attr(feature = "serde", serde(rename = "rangeAndDirection-azimuth"))]
     pub range_and_direction_azimuth: bool,
     /// `rangeAndDirection-elevation`
+    #[cfg_attr(feature = "serde", serde(rename = "rangeAndDirection-elevation"))]
     pub range_and_direction_elevation: bool,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -1751,18 +2083,32 @@ impl Codec for LocationCoordinateTypes {
 
 /// `VelocityTypes`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct VelocityTypes {
     /// `horizontalVelocity`
+    #[cfg_attr(feature = "serde", serde(rename = "horizontalVelocity"))]
     pub horizontal_velocity: bool,
     /// `horizontalWithVerticalVelocity`
+    #[cfg_attr(feature = "serde", serde(rename = "horizontalWithVerticalVelocity"))]
     pub horizontal_with_vertical_velocity: bool,
     /// `horizontalVelocityWithUncertainty`
+    #[cfg_attr(feature = "serde", serde(rename = "horizontalVelocityWithUncertainty"))]
     pub horizontal_velocity_with_uncertainty: bool,
     /// `horizontalWithVerticalVelocityAndUncertainty`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "horizontalWithVerticalVelocityAndUncertainty")
+    )]
     pub horizontal_with_vertical_velocity_and_uncertainty: bool,
     /// `relativeVelocityWithUncertainty`
+    #[cfg_attr(feature = "serde", serde(rename = "relativeVelocityWithUncertainty"))]
     pub relative_velocity_with_uncertainty: bool,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -1863,20 +2209,70 @@ impl Codec for VelocityTypes {
 
 /// `CommonIEsProvideLocationInformation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CommonIEsProvideLocationInformation {
     /// `locationEstimate -- locationTargetUe-sl-pos`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "locationEstimate",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub location_estimate: Option<LocationCoordinates>,
     /// `rangeAndOrDirection`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "rangeAndOrDirection",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub range_and_or_direction: Option<RangeAndOrDirection>,
     /// `velocityEstimate`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "velocityEstimate",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub velocity_estimate: Option<Velocity>,
     /// `relativeLocationEstimate`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "relativeLocationEstimate",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub relative_location_estimate: Option<RelativeLocationCoordinates>,
     /// `locationError`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "locationError",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub location_error: Option<LocationError>,
     /// `[[ locationTimeStamp ]]`
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
     pub group1: Option<CommonIEsProvideLocationInformationGroup1>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -2023,8 +2419,18 @@ impl CommonIEsProvideLocationInformationGroup1 {
 
 /// `CommonIEsProvideLocationInformation group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CommonIEsProvideLocationInformationGroup1 {
     /// `locationTimeStamp`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "locationTimeStamp",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub location_time_stamp: Option<SLTimeStamp>,
 }
 
@@ -2060,22 +2466,39 @@ impl Codec for CommonIEsProvideLocationInformationGroup1 {
 
 /// `LocationCoordinates`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum LocationCoordinates {
     /// `ellipsoidPoint`
+    #[cfg_attr(feature = "serde", serde(rename = "ellipsoidPoint"))]
     EllipsoidPoint(EllipsoidPoint),
     /// `ellipsoidPointWithUncertaintyCircle`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "ellipsoidPointWithUncertaintyCircle")
+    )]
     EllipsoidPointWithUncertaintyCircle(EllipsoidPointWithUncertaintyCircle),
     /// `ellipsoidPointWithUncertaintyEllipse`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "ellipsoidPointWithUncertaintyEllipse")
+    )]
     EllipsoidPointWithUncertaintyEllipse(EllipsoidPointWithUncertaintyEllipse),
     /// `polygon`
+    #[cfg_attr(feature = "serde", serde(rename = "polygon"))]
     Polygon(Polygon),
     /// `ellipsoidPointWithAltitude`
+    #[cfg_attr(feature = "serde", serde(rename = "ellipsoidPointWithAltitude"))]
     EllipsoidPointWithAltitude(EllipsoidPointWithAltitude),
     /// `ellipsoidPointWithAltitudeAndUncertaintyEllipsoid`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "ellipsoidPointWithAltitudeAndUncertaintyEllipsoid")
+    )]
     EllipsoidPointWithAltitudeAndUncertaintyEllipsoid(
         EllipsoidPointWithAltitudeAndUncertaintyEllipsoid,
     ),
     /// `ellipsoidArc`
+    #[cfg_attr(feature = "serde", serde(rename = "ellipsoidArc"))]
     EllipsoidArc(EllipsoidArc),
 }
 
@@ -2199,16 +2622,26 @@ impl Codec for LocationCoordinates {
 
 /// `RelativeLocationCoordinates`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RelativeLocationCoordinates {
     /// `relative2D-LocationWithUncertaintyEllipse`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "relative2D-LocationWithUncertaintyEllipse")
+    )]
     Relative2DLocationWithUncertaintyEllipse(Relative2DLocationWithUncertaintyEllipse),
     /// `relative3D-LocationWithUncertaintyEllipsoid`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "relative3D-LocationWithUncertaintyEllipsoid")
+    )]
     Relative3DLocationWithUncertaintyEllipsoid(Relative3DLocationWithUncertaintyEllipsoid),
     /// An alternative of a later version, as received.
     Unrecognized {
         /// Index among the extension additions.
         index: u64,
         /// The octets of its open type.
+        #[cfg_attr(feature = "serde", serde(with = "uper::text::octets"))]
         encoding: Vec<u8>,
     },
 }
@@ -2268,18 +2701,26 @@ impl Codec for RelativeLocationCoordinates {
 
 /// `Relative2D-LocationWithUncertaintyEllipse`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct Relative2DLocationWithUncertaintyEllipse {
     /// `x -- 28 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "x"))]
     pub x: i32,
     /// `y -- 28 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "y"))]
     pub y: i32,
     /// `uncertaintySemiMajor`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertaintySemiMajor"))]
     pub uncertainty_semi_major: u8,
     /// `uncertaintySemiMinor`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertaintySemiMinor"))]
     pub uncertainty_semi_minor: u8,
     /// `orientationMajorAxis`
+    #[cfg_attr(feature = "serde", serde(rename = "orientationMajorAxis"))]
     pub orientation_major_axis: u8,
     /// `confidence`
+    #[cfg_attr(feature = "serde", serde(rename = "confidence"))]
     pub confidence: u8,
 }
 
@@ -2375,22 +2816,32 @@ impl Codec for Relative2DLocationWithUncertaintyEllipse {
 
 /// `Relative3D-LocationWithUncertaintyEllipsoid`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct Relative3DLocationWithUncertaintyEllipsoid {
     /// `x -- 28 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "x"))]
     pub x: i32,
     /// `y -- 28 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "y"))]
     pub y: i32,
     /// `z -- 25 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "z"))]
     pub z: i32,
     /// `uncertaintySemiMajor`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertaintySemiMajor"))]
     pub uncertainty_semi_major: u8,
     /// `uncertaintySemiMinor`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertaintySemiMinor"))]
     pub uncertainty_semi_minor: u8,
     /// `orientationMajorAxis`
+    #[cfg_attr(feature = "serde", serde(rename = "orientationMajorAxis"))]
     pub orientation_major_axis: u8,
     /// `uncertaintyAltitude`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertaintyAltitude"))]
     pub uncertainty_altitude: u8,
     /// `confidence`
+    #[cfg_attr(feature = "serde", serde(rename = "confidence"))]
     pub confidence: u8,
 }
 
@@ -2512,16 +2963,25 @@ impl Codec for Relative3DLocationWithUncertaintyEllipsoid {
 
 /// `Velocity`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum Velocity {
     /// `horizontalVelocity`
+    #[cfg_attr(feature = "serde", serde(rename = "horizontalVelocity"))]
     HorizontalVelocity(HorizontalVelocity),
     /// `horizontalWithVerticalVelocity`
+    #[cfg_attr(feature = "serde", serde(rename = "horizontalWithVerticalVelocity"))]
     HorizontalWithVerticalVelocity(HorizontalWithVerticalVelocity),
     /// `horizontalVelocityWithUncertainty`
+    #[cfg_attr(feature = "serde", serde(rename = "horizontalVelocityWithUncertainty"))]
     HorizontalVelocityWithUncertainty(HorizontalVelocityWithUncertainty),
     /// `horizontalWithVerticalVelocityAndUncertainty`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "horizontalWithVerticalVelocityAndUncertainty")
+    )]
     HorizontalWithVerticalVelocityAndUncertainty(HorizontalWithVerticalVelocityAndUncertainty),
     /// `relativeVelocityWithUncertainty`
+    #[cfg_attr(feature = "serde", serde(rename = "relativeVelocityWithUncertainty"))]
     RelativeVelocityWithUncertainty(RelativeVelocityWithUncertainty),
 }
 
@@ -2606,8 +3066,11 @@ impl Codec for Velocity {
 
 /// `LocationError`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct LocationError {
     /// `locationfailurecause`
+    #[cfg_attr(feature = "serde", serde(rename = "locationfailurecause"))]
     pub locationfailurecause: LocationFailureCause,
 }
 
@@ -2638,14 +3101,22 @@ impl Codec for LocationError {
 
 /// `LocationFailureCause`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum LocationFailureCause {
     /// `undefined`
+    #[cfg_attr(feature = "serde", serde(rename = "undefined"))]
     Undefined,
     /// `requestedMethodNotSupported`
+    #[cfg_attr(feature = "serde", serde(rename = "requestedMethodNotSupported"))]
     RequestedMethodNotSupported,
     /// `positionMethodFailure`
+    #[cfg_attr(feature = "serde", serde(rename = "positionMethodFailure"))]
     PositionMethodFailure,
     /// `periodicLocationMeasurementsNotAvailable`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "periodicLocationMeasurementsNotAvailable")
+    )]
     PeriodicLocationMeasurementsNotAvailable,
 }
 
@@ -2674,12 +3145,17 @@ impl Codec for LocationFailureCause {
 
 /// `EllipsoidPoint`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct EllipsoidPoint {
     /// `latitudeSign`
+    #[cfg_attr(feature = "serde", serde(rename = "latitudeSign"))]
     pub latitude_sign: EllipsoidPointLatitudeSign,
     /// `degreesLatitude -- 23 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "degreesLatitude"))]
     pub degrees_latitude: u32,
     /// `degreesLongitude -- 24 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "degreesLongitude"))]
     pub degrees_longitude: i32,
 }
 
@@ -2736,10 +3212,13 @@ impl Codec for EllipsoidPoint {
 
 /// `EllipsoidPoint.latitudeSign`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum EllipsoidPointLatitudeSign {
     /// `north`
+    #[cfg_attr(feature = "serde", serde(rename = "north"))]
     North,
     /// `south`
+    #[cfg_attr(feature = "serde", serde(rename = "south"))]
     South,
 }
 
@@ -2764,14 +3243,20 @@ impl Codec for EllipsoidPointLatitudeSign {
 
 /// `EllipsoidPointWithUncertaintyCircle`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct EllipsoidPointWithUncertaintyCircle {
     /// `latitudeSign`
+    #[cfg_attr(feature = "serde", serde(rename = "latitudeSign"))]
     pub latitude_sign: EllipsoidPointWithUncertaintyCircleLatitudeSign,
     /// `degreesLatitude -- 23 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "degreesLatitude"))]
     pub degrees_latitude: u32,
     /// `degreesLongitude -- 24 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "degreesLongitude"))]
     pub degrees_longitude: i32,
     /// `uncertainty`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertainty"))]
     pub uncertainty: u8,
 }
 
@@ -2841,10 +3326,13 @@ impl Codec for EllipsoidPointWithUncertaintyCircle {
 
 /// `EllipsoidPointWithUncertaintyCircle.latitudeSign`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum EllipsoidPointWithUncertaintyCircleLatitudeSign {
     /// `north`
+    #[cfg_attr(feature = "serde", serde(rename = "north"))]
     North,
     /// `south`
+    #[cfg_attr(feature = "serde", serde(rename = "south"))]
     South,
 }
 
@@ -2869,20 +3357,29 @@ impl Codec for EllipsoidPointWithUncertaintyCircleLatitudeSign {
 
 /// `EllipsoidPointWithUncertaintyEllipse`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct EllipsoidPointWithUncertaintyEllipse {
     /// `latitudeSign`
+    #[cfg_attr(feature = "serde", serde(rename = "latitudeSign"))]
     pub latitude_sign: EllipsoidPointWithUncertaintyEllipseLatitudeSign,
     /// `degreesLatitude -- 23 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "degreesLatitude"))]
     pub degrees_latitude: u32,
     /// `degreesLongitude -- 24 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "degreesLongitude"))]
     pub degrees_longitude: i32,
     /// `uncertaintySemiMajor`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertaintySemiMajor"))]
     pub uncertainty_semi_major: u8,
     /// `uncertaintySemiMinor`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertaintySemiMinor"))]
     pub uncertainty_semi_minor: u8,
     /// `orientationMajorAxis`
+    #[cfg_attr(feature = "serde", serde(rename = "orientationMajorAxis"))]
     pub orientation_major_axis: u8,
     /// `confidence`
+    #[cfg_attr(feature = "serde", serde(rename = "confidence"))]
     pub confidence: u8,
 }
 
@@ -2991,10 +3488,13 @@ impl Codec for EllipsoidPointWithUncertaintyEllipse {
 
 /// `EllipsoidPointWithUncertaintyEllipse.latitudeSign`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum EllipsoidPointWithUncertaintyEllipseLatitudeSign {
     /// `north`
+    #[cfg_attr(feature = "serde", serde(rename = "north"))]
     North,
     /// `south`
+    #[cfg_attr(feature = "serde", serde(rename = "south"))]
     South,
 }
 
@@ -3019,16 +3519,23 @@ impl Codec for EllipsoidPointWithUncertaintyEllipseLatitudeSign {
 
 /// `EllipsoidPointWithAltitude`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct EllipsoidPointWithAltitude {
     /// `latitudeSign`
+    #[cfg_attr(feature = "serde", serde(rename = "latitudeSign"))]
     pub latitude_sign: EllipsoidPointWithAltitudeLatitudeSign,
     /// `degreesLatitude -- 23 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "degreesLatitude"))]
     pub degrees_latitude: u32,
     /// `degreesLongitude -- 24 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "degreesLongitude"))]
     pub degrees_longitude: i32,
     /// `altitudeDirection`
+    #[cfg_attr(feature = "serde", serde(rename = "altitudeDirection"))]
     pub altitude_direction: EllipsoidPointWithAltitudeAltitudeDirection,
     /// `altitude -- 15 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "altitude"))]
     pub altitude: u16,
 }
 
@@ -3111,10 +3618,13 @@ impl Codec for EllipsoidPointWithAltitude {
 
 /// `EllipsoidPointWithAltitude.latitudeSign`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum EllipsoidPointWithAltitudeLatitudeSign {
     /// `north`
+    #[cfg_attr(feature = "serde", serde(rename = "north"))]
     North,
     /// `south`
+    #[cfg_attr(feature = "serde", serde(rename = "south"))]
     South,
 }
 
@@ -3139,10 +3649,13 @@ impl Codec for EllipsoidPointWithAltitudeLatitudeSign {
 
 /// `EllipsoidPointWithAltitude.altitudeDirection`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum EllipsoidPointWithAltitudeAltitudeDirection {
     /// `height`
+    #[cfg_attr(feature = "serde", serde(rename = "height"))]
     Height,
     /// `depth`
+    #[cfg_attr(feature = "serde", serde(rename = "depth"))]
     Depth,
 }
 
@@ -3167,26 +3680,38 @@ impl Codec for EllipsoidPointWithAltitudeAltitudeDirection {
 
 /// `EllipsoidPointWithAltitudeAndUncertaintyEllipsoid`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct EllipsoidPointWithAltitudeAndUncertaintyEllipsoid {
     /// `latitudeSign`
+    #[cfg_attr(feature = "serde", serde(rename = "latitudeSign"))]
     pub latitude_sign: EllipsoidPointWithAltitudeAndUncertaintyEllipsoidLatitudeSign,
     /// `degreesLatitude -- 23 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "degreesLatitude"))]
     pub degrees_latitude: u32,
     /// `degreesLongitude -- 24 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "degreesLongitude"))]
     pub degrees_longitude: i32,
     /// `altitudeDirection`
+    #[cfg_attr(feature = "serde", serde(rename = "altitudeDirection"))]
     pub altitude_direction: EllipsoidPointWithAltitudeAndUncertaintyEllipsoidAltitudeDirection,
     /// `altitude -- 15 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "altitude"))]
     pub altitude: u16,
     /// `uncertaintySemiMajor`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertaintySemiMajor"))]
     pub uncertainty_semi_major: u8,
     /// `uncertaintySemiMinor`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertaintySemiMinor"))]
     pub uncertainty_semi_minor: u8,
     /// `orientationMajorAxis`
+    #[cfg_attr(feature = "serde", serde(rename = "orientationMajorAxis"))]
     pub orientation_major_axis: u8,
     /// `uncertaintyAltitude`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertaintyAltitude"))]
     pub uncertainty_altitude: u8,
     /// `confidence`
+    #[cfg_attr(feature = "serde", serde(rename = "confidence"))]
     pub confidence: u8,
 }
 
@@ -3334,10 +3859,13 @@ impl Codec for EllipsoidPointWithAltitudeAndUncertaintyEllipsoid {
 
 /// `EllipsoidPointWithAltitudeAndUncertaintyEllipsoid.latitudeSign`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum EllipsoidPointWithAltitudeAndUncertaintyEllipsoidLatitudeSign {
     /// `north`
+    #[cfg_attr(feature = "serde", serde(rename = "north"))]
     North,
     /// `south`
+    #[cfg_attr(feature = "serde", serde(rename = "south"))]
     South,
 }
 
@@ -3362,10 +3890,13 @@ impl Codec for EllipsoidPointWithAltitudeAndUncertaintyEllipsoidLatitudeSign {
 
 /// `EllipsoidPointWithAltitudeAndUncertaintyEllipsoid.altitudeDirection`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum EllipsoidPointWithAltitudeAndUncertaintyEllipsoidAltitudeDirection {
     /// `height`
+    #[cfg_attr(feature = "serde", serde(rename = "height"))]
     Height,
     /// `depth`
+    #[cfg_attr(feature = "serde", serde(rename = "depth"))]
     Depth,
 }
 
@@ -3390,22 +3921,32 @@ impl Codec for EllipsoidPointWithAltitudeAndUncertaintyEllipsoidAltitudeDirectio
 
 /// `EllipsoidArc`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct EllipsoidArc {
     /// `latitudeSign`
+    #[cfg_attr(feature = "serde", serde(rename = "latitudeSign"))]
     pub latitude_sign: EllipsoidArcLatitudeSign,
     /// `degreesLatitude -- 23 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "degreesLatitude"))]
     pub degrees_latitude: u32,
     /// `degreesLongitude -- 24 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "degreesLongitude"))]
     pub degrees_longitude: i32,
     /// `innerRadius -- 16 bit field,`
+    #[cfg_attr(feature = "serde", serde(rename = "innerRadius"))]
     pub inner_radius: u16,
     /// `uncertaintyRadius`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertaintyRadius"))]
     pub uncertainty_radius: u8,
     /// `offsetAngle`
+    #[cfg_attr(feature = "serde", serde(rename = "offsetAngle"))]
     pub offset_angle: u8,
     /// `includedAngle`
+    #[cfg_attr(feature = "serde", serde(rename = "includedAngle"))]
     pub included_angle: u8,
     /// `confidence`
+    #[cfg_attr(feature = "serde", serde(rename = "confidence"))]
     pub confidence: u8,
 }
 
@@ -3527,10 +4068,13 @@ impl Codec for EllipsoidArc {
 
 /// `EllipsoidArc.latitudeSign`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum EllipsoidArcLatitudeSign {
     /// `north`
+    #[cfg_attr(feature = "serde", serde(rename = "north"))]
     North,
     /// `south`
+    #[cfg_attr(feature = "serde", serde(rename = "south"))]
     South,
 }
 
@@ -3555,12 +4099,26 @@ impl Codec for EllipsoidArcLatitudeSign {
 
 /// `RangeAndOrDirection`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RangeAndOrDirection {
     /// `range`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "range", default, skip_serializing_if = "Option::is_none")
+    )]
     pub range: Option<Range>,
     /// `azimuth`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "azimuth", default, skip_serializing_if = "Option::is_none")
+    )]
     pub azimuth: Option<Azimuth>,
     /// `elevation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "elevation", default, skip_serializing_if = "Option::is_none")
+    )]
     pub elevation: Option<Elevation>,
 }
 
@@ -3632,12 +4190,24 @@ impl Codec for RangeAndOrDirection {
 
 /// `Range`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct Range {
     /// `rangeResult`
+    #[cfg_attr(feature = "serde", serde(rename = "rangeResult"))]
     pub range_result: u32,
     /// `uncertainty`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertainty"))]
     pub uncertainty: u8,
     /// `confidence`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "confidence",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub confidence: Option<u8>,
 }
 
@@ -3699,12 +4269,24 @@ impl Codec for Range {
 
 /// `Azimuth`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct Azimuth {
     /// `azimuthResult`
+    #[cfg_attr(feature = "serde", serde(rename = "azimuthResult"))]
     pub azimuth_result: u16,
     /// `uncertainty`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertainty"))]
     pub uncertainty: u8,
     /// `confidence`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "confidence",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub confidence: Option<u8>,
 }
 
@@ -3766,12 +4348,24 @@ impl Codec for Azimuth {
 
 /// `Elevation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct Elevation {
     /// `elevationResult`
+    #[cfg_attr(feature = "serde", serde(rename = "elevationResult"))]
     pub elevation_result: u16,
     /// `uncertainty`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertainty"))]
     pub uncertainty: u8,
     /// `confidence`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "confidence",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub confidence: Option<u8>,
 }
 
@@ -3833,10 +4427,14 @@ impl Codec for Elevation {
 
 /// `HorizontalVelocity`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct HorizontalVelocity {
     /// `bearing`
+    #[cfg_attr(feature = "serde", serde(rename = "bearing"))]
     pub bearing: u16,
     /// `horizontalSpeed`
+    #[cfg_attr(feature = "serde", serde(rename = "horizontalSpeed"))]
     pub horizontal_speed: u16,
 }
 
@@ -3880,14 +4478,20 @@ impl Codec for HorizontalVelocity {
 
 /// `HorizontalWithVerticalVelocity`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct HorizontalWithVerticalVelocity {
     /// `bearing`
+    #[cfg_attr(feature = "serde", serde(rename = "bearing"))]
     pub bearing: u16,
     /// `horizontalSpeed`
+    #[cfg_attr(feature = "serde", serde(rename = "horizontalSpeed"))]
     pub horizontal_speed: u16,
     /// `verticalDirection`
+    #[cfg_attr(feature = "serde", serde(rename = "verticalDirection"))]
     pub vertical_direction: HorizontalWithVerticalVelocityVerticalDirection,
     /// `verticalSpeed`
+    #[cfg_attr(feature = "serde", serde(rename = "verticalSpeed"))]
     pub vertical_speed: u8,
 }
 
@@ -3957,10 +4561,13 @@ impl Codec for HorizontalWithVerticalVelocity {
 
 /// `HorizontalWithVerticalVelocity.verticalDirection`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum HorizontalWithVerticalVelocityVerticalDirection {
     /// `upward`
+    #[cfg_attr(feature = "serde", serde(rename = "upward"))]
     Upward,
     /// `downward`
+    #[cfg_attr(feature = "serde", serde(rename = "downward"))]
     Downward,
 }
 
@@ -3985,12 +4592,17 @@ impl Codec for HorizontalWithVerticalVelocityVerticalDirection {
 
 /// `HorizontalVelocityWithUncertainty`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct HorizontalVelocityWithUncertainty {
     /// `bearing`
+    #[cfg_attr(feature = "serde", serde(rename = "bearing"))]
     pub bearing: u16,
     /// `horizontalSpeed`
+    #[cfg_attr(feature = "serde", serde(rename = "horizontalSpeed"))]
     pub horizontal_speed: u16,
     /// `uncertaintySpeed`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertaintySpeed"))]
     pub uncertainty_speed: u8,
 }
 
@@ -4047,18 +4659,26 @@ impl Codec for HorizontalVelocityWithUncertainty {
 
 /// `HorizontalWithVerticalVelocityAndUncertainty`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct HorizontalWithVerticalVelocityAndUncertainty {
     /// `bearing`
+    #[cfg_attr(feature = "serde", serde(rename = "bearing"))]
     pub bearing: u16,
     /// `horizontalSpeed`
+    #[cfg_attr(feature = "serde", serde(rename = "horizontalSpeed"))]
     pub horizontal_speed: u16,
     /// `verticalDirection`
+    #[cfg_attr(feature = "serde", serde(rename = "verticalDirection"))]
     pub vertical_direction: HorizontalWithVerticalVelocityAndUncertaintyVerticalDirection,
     /// `verticalSpeed`
+    #[cfg_attr(feature = "serde", serde(rename = "verticalSpeed"))]
     pub vertical_speed: u8,
     /// `horizontalUncertaintySpeed`
+    #[cfg_attr(feature = "serde", serde(rename = "horizontalUncertaintySpeed"))]
     pub horizontal_uncertainty_speed: u8,
     /// `verticalUncertaintySpeed`
+    #[cfg_attr(feature = "serde", serde(rename = "verticalUncertaintySpeed"))]
     pub vertical_uncertainty_speed: u8,
 }
 
@@ -4154,10 +4774,13 @@ impl Codec for HorizontalWithVerticalVelocityAndUncertainty {
 
 /// `HorizontalWithVerticalVelocityAndUncertainty.verticalDirection`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum HorizontalWithVerticalVelocityAndUncertaintyVerticalDirection {
     /// `upward`
+    #[cfg_attr(feature = "serde", serde(rename = "upward"))]
     Upward,
     /// `downward`
+    #[cfg_attr(feature = "serde", serde(rename = "downward"))]
     Downward,
 }
 
@@ -4185,12 +4808,17 @@ pub type Polygon = Vec<PolygonPoints>;
 
 /// `PolygonPoints`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct PolygonPoints {
     /// `latitudeSign`
+    #[cfg_attr(feature = "serde", serde(rename = "latitudeSign"))]
     pub latitude_sign: PolygonPointsLatitudeSign,
     /// `degreesLatitude -- 23 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "degreesLatitude"))]
     pub degrees_latitude: u32,
     /// `degreesLongitude -- 24 bit field`
+    #[cfg_attr(feature = "serde", serde(rename = "degreesLongitude"))]
     pub degrees_longitude: i32,
 }
 
@@ -4247,10 +4875,13 @@ impl Codec for PolygonPoints {
 
 /// `PolygonPoints.latitudeSign`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum PolygonPointsLatitudeSign {
     /// `north`
+    #[cfg_attr(feature = "serde", serde(rename = "north"))]
     North,
     /// `south`
+    #[cfg_attr(feature = "serde", serde(rename = "south"))]
     South,
 }
 
@@ -4275,15 +4906,41 @@ impl Codec for PolygonPointsLatitudeSign {
 
 /// `RelativeVelocityWithUncertainty`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RelativeVelocityWithUncertainty {
     /// `radialVelocityComponent`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "radialVelocityComponent",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub radial_velocity_component: Option<RelativeVelocityWithUncertaintyRadialVelocityComponent>,
     /// `transverseVelocityComponent`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "transverseVelocityComponent",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub transverse_velocity_component:
         Option<RelativeVelocityWithUncertaintyTransverseVelocityComponent>,
     /// `[[ azimuthRateOfChangeDirection, elevationRateOfChangeDirection ]]`
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
     pub group1: Option<RelativeVelocityWithUncertaintyGroup1>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -4375,11 +5032,29 @@ impl RelativeVelocityWithUncertaintyGroup1 {
 
 /// `RelativeVelocityWithUncertainty group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RelativeVelocityWithUncertaintyGroup1 {
     /// `azimuthRateOfChangeDirection`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "azimuthRateOfChangeDirection",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub azimuth_rate_of_change_direction:
         Option<RelativeVelocityWithUncertaintyGroup1AzimuthRateOfChangeDirection>,
     /// `elevationRateOfChangeDirection`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "elevationRateOfChangeDirection",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub elevation_rate_of_change_direction:
         Option<RelativeVelocityWithUncertaintyGroup1ElevationRateOfChangeDirection>,
 }
@@ -4436,15 +5111,24 @@ impl Codec for RelativeVelocityWithUncertaintyGroup1 {
 
 /// `RelativeVelocityWithUncertainty.radialVelocityComponent`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RelativeVelocityWithUncertaintyRadialVelocityComponent {
     /// `unitsRadialVelocity`
+    #[cfg_attr(feature = "serde", serde(rename = "unitsRadialVelocity"))]
     pub units_radial_velocity:
         RelativeVelocityWithUncertaintyRadialVelocityComponentUnitsRadialVelocity,
     /// `radialVelocity`
+    #[cfg_attr(feature = "serde", serde(rename = "radialVelocity"))]
     pub radial_velocity: i16,
     /// `uncertaintyRadialVelocity`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertaintyRadialVelocity"))]
     pub uncertainty_radial_velocity: u8,
     /// `confidenceUncertaintyRadialVelocity`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "confidenceUncertaintyRadialVelocity")
+    )]
     pub confidence_uncertainty_radial_velocity: u8,
 }
 
@@ -4517,13 +5201,24 @@ impl Codec for RelativeVelocityWithUncertaintyRadialVelocityComponent {
 
 /// `RelativeVelocityWithUncertainty.transverseVelocityComponent`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RelativeVelocityWithUncertaintyTransverseVelocityComponent {
     /// `unitsTransverseVelocity`
+    #[cfg_attr(feature = "serde", serde(rename = "unitsTransverseVelocity"))]
     pub units_transverse_velocity:
         RelativeVelocityWithUncertaintyTransverseVelocityComponentUnitsTransverseVelocity,
     /// `azimuth`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "azimuth", default, skip_serializing_if = "Option::is_none")
+    )]
     pub azimuth: Option<RelativeVelocityWithUncertaintyTransverseVelocityComponentAzimuth>,
     /// `elevation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "elevation", default, skip_serializing_if = "Option::is_none")
+    )]
     pub elevation: Option<RelativeVelocityWithUncertaintyTransverseVelocityComponentElevation>,
 }
 
@@ -4592,8 +5287,10 @@ impl Codec for RelativeVelocityWithUncertaintyTransverseVelocityComponent {
 
 /// `RelativeVelocityWithUncertainty group 1.azimuthRateOfChangeDirection`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RelativeVelocityWithUncertaintyGroup1AzimuthRateOfChangeDirection {
     /// `anticlockwise`
+    #[cfg_attr(feature = "serde", serde(rename = "anticlockwise"))]
     Anticlockwise,
 }
 
@@ -4616,8 +5313,10 @@ impl Codec for RelativeVelocityWithUncertaintyGroup1AzimuthRateOfChangeDirection
 
 /// `RelativeVelocityWithUncertainty group 1.elevationRateOfChangeDirection`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RelativeVelocityWithUncertaintyGroup1ElevationRateOfChangeDirection {
     /// `downward`
+    #[cfg_attr(feature = "serde", serde(rename = "downward"))]
     Downward,
 }
 
@@ -4640,10 +5339,13 @@ impl Codec for RelativeVelocityWithUncertaintyGroup1ElevationRateOfChangeDirecti
 
 /// `RelativeVelocityWithUncertainty.radialVelocityComponent.unitsRadialVelocity`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RelativeVelocityWithUncertaintyRadialVelocityComponentUnitsRadialVelocity {
     /// `mPerS`
+    #[cfg_attr(feature = "serde", serde(rename = "mPerS"))]
     MPerS,
     /// `cmPerS`
+    #[cfg_attr(feature = "serde", serde(rename = "cmPerS"))]
     CmPerS,
     /// A value of a later version: its index among the extension additions.
     Unrecognized(u64),
@@ -4674,10 +5376,13 @@ impl Codec for RelativeVelocityWithUncertaintyRadialVelocityComponentUnitsRadial
 
 /// `RelativeVelocityWithUncertainty.transverseVelocityComponent.unitsTransverseVelocity`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RelativeVelocityWithUncertaintyTransverseVelocityComponentUnitsTransverseVelocity {
     /// `degPerSec1`
+    #[cfg_attr(feature = "serde", serde(rename = "degPerSec1"))]
     DegPerSec1,
     /// `degPerSec0-1`
+    #[cfg_attr(feature = "serde", serde(rename = "degPerSec0-1"))]
     DegPerSec0_1,
     /// A value of a later version: its index among the extension additions.
     Unrecognized(u64),
@@ -4708,12 +5413,20 @@ impl Codec for RelativeVelocityWithUncertaintyTransverseVelocityComponentUnitsTr
 
 /// `RelativeVelocityWithUncertainty.transverseVelocityComponent.azimuth`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RelativeVelocityWithUncertaintyTransverseVelocityComponentAzimuth {
     /// `azimuthRateOfChange`
+    #[cfg_attr(feature = "serde", serde(rename = "azimuthRateOfChange"))]
     pub azimuth_rate_of_change: u16,
     /// `uncertaintyAzimuthRateOfChange`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertaintyAzimuthRateOfChange"))]
     pub uncertainty_azimuth_rate_of_change: u8,
     /// `confidenceUncertaintyAzimuthRateOfChange`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "confidenceUncertaintyAzimuthRateOfChange")
+    )]
     pub confidence_uncertainty_azimuth_rate_of_change: u8,
 }
 
@@ -4770,12 +5483,20 @@ impl Codec for RelativeVelocityWithUncertaintyTransverseVelocityComponentAzimuth
 
 /// `RelativeVelocityWithUncertainty.transverseVelocityComponent.elevation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RelativeVelocityWithUncertaintyTransverseVelocityComponentElevation {
     /// `elevationRateOfChange`
+    #[cfg_attr(feature = "serde", serde(rename = "elevationRateOfChange"))]
     pub elevation_rate_of_change: u16,
     /// `uncertaintyElevationRateOfChange`
+    #[cfg_attr(feature = "serde", serde(rename = "uncertaintyElevationRateOfChange"))]
     pub uncertainty_elevation_rate_of_change: u8,
     /// `confidenceUncertaintyElevationRateOfChange`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "confidenceUncertaintyElevationRateOfChange")
+    )]
     pub confidence_uncertainty_elevation_rate_of_change: u8,
 }
 

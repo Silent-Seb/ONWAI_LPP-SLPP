@@ -7,12 +7,27 @@ use uper::{BitString, Codec, Extensions, Index, Reader, Segment, Size, Writer};
 
 /// `RSPP-Metadata`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RSPPMetadata {
     /// `ue-RoleList; bits sl-anchorUE(0), sl-ServerUE(1), sl-TargetUE(2)`
+    #[cfg_attr(feature = "serde", serde(rename = "ue-RoleList"))]
     pub ue_role_list: BitString,
     /// `knownLocationAvailable`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "knownLocationAvailable",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub known_location_available: Option<RSPPMetadataKnownLocationAvailable>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -75,8 +90,10 @@ impl Codec for RSPPMetadata {
 
 /// `RSPP-Metadata.knownLocationAvailable`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RSPPMetadataKnownLocationAvailable {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 

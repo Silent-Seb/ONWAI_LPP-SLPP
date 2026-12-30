@@ -19,6 +19,8 @@
 mod codec;
 mod inspect;
 mod read;
+#[cfg(feature = "serde")]
+pub mod text;
 mod types;
 mod write;
 

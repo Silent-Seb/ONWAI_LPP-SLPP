@@ -7,8 +7,14 @@ use uper::{BitString, Codec, Extensions, Index, Reader, Segment, Size, Writer};
 
 /// `CommonSL-PRS-MethodsIEsRequestCapabilities`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CommonSLPRSMethodsIEsRequestCapabilities {
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -38,12 +44,27 @@ impl Codec for CommonSLPRSMethodsIEsRequestCapabilities {
 
 /// `CommonSL-PRS-MethodsIEsProvideCapabilities`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CommonSLPRSMethodsIEsProvideCapabilities {
     /// `sl-PRS-CommonProcCapabilityPerUE`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-CommonProcCapabilityPerUE",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_common_proc_capability_per_ue: Option<SLPRSCommonProcCapabilityPerUE>,
     /// `sl-PRS-CapabilityBandList`
+    #[cfg_attr(feature = "serde", serde(rename = "sl-PRS-CapabilityBandList"))]
     pub sl_prs_capability_band_list: Vec<SLPRSCapabilityPerBand>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -121,51 +142,190 @@ impl Codec for CommonSLPRSMethodsIEsProvideCapabilities {
 
 /// `SL-PRS-CapabilityPerBand`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPRSCapabilityPerBand {
     /// `freqBandIndicatorNR`
+    #[cfg_attr(feature = "serde", serde(rename = "freqBandIndicatorNR"))]
     pub freq_band_indicator_nr: u16,
     /// `sl-PRS-CommonProcCapabilityPerBand`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-CommonProcCapabilityPerBand",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_common_proc_capability_per_band: Option<SLPRSCommonProcCapabilityPerBand>,
     /// `sl-PositioningARP-LocationProvision`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PositioningARP-LocationProvision",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_positioning_arp_location_provision:
         Option<SLPRSCapabilityPerBandSlPositioningARPLocationProvision>,
     /// `dummy1`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "dummy1", default, skip_serializing_if = "Option::is_none")
+    )]
     pub dummy1: Option<SLPRSCapabilityPerBandDummy1>,
     /// `dummy2`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "dummy2", default, skip_serializing_if = "Option::is_none")
+    )]
     pub dummy2: Option<SLPRSCapabilityPerBandDummy2>,
     /// `sl-PRS-RxInSharedResourcePool`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RxInSharedResourcePool",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rx_in_shared_resource_pool:
         Option<SLPRSCapabilityPerBandSlPRSRxInSharedResourcePool>,
     /// `sl-PRS-RxInDedicatedResourcePool`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RxInDedicatedResourcePool",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rx_in_dedicated_resource_pool: Option<SLPRSRxInDedicatedResourcePool>,
     /// `sl-PRS-TxInSharedResourcePool`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-TxInSharedResourcePool",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_tx_in_shared_resource_pool:
         Option<SLPRSCapabilityPerBandSlPRSTxInSharedResourcePool>,
     /// `sl-PRS-TxScheme1InDedicatedResourcePool`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-TxScheme1InDedicatedResourcePool",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_tx_scheme1_in_dedicated_resource_pool:
         Option<SLPRSCapabilityPerBandSlPRSTxScheme1InDedicatedResourcePool>,
     /// `sl-PRS-TxScheme2InDedicatedResourcePool`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-TxScheme2InDedicatedResourcePool",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_tx_scheme2_in_dedicated_resource_pool:
         Option<SLPRSCapabilityPerBandSlPRSTxScheme2InDedicatedResourcePool>,
     /// `sl-PRS-RSRP-Meas`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RSRP-Meas",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rsrp_meas: Option<SLPRSCapabilityPerBandSlPRSRSRPMeas>,
     /// `sl-PRS-RSRPP-Meas`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RSRPP-Meas",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rsrpp_meas: Option<SLPRSCapabilityPerBandSlPRSRSRPPMeas>,
     /// `sl-PRS-TDM-Multiplexing`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-TDM-Multiplexing",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_tdm_multiplexing: Option<SLPRSCapabilityPerBandSlPRSTDMMultiplexing>,
     /// `sl-PRS-RxCombMultiplexing`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RxCombMultiplexing",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rx_comb_multiplexing: Option<SLPRSCapabilityPerBandSlPRSRxCombMultiplexing>,
     /// `sl-PRS-AdditionalPathsReport`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-AdditionalPathsReport",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_additional_paths_report: Option<SLPRSCapabilityPerBandSlPRSAdditionalPathsReport>,
     /// `sl-PRS-LOS-NLOS-Indication`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-LOS-NLOS-Indication",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_los_nlos_indication: Option<SLPRSCapabilityPerBandSlPRSLOSNLOSIndication>,
     /// `sl-PRS-RxForBandWithSL-CA`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RxForBandWithSL-CA",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rx_for_band_with_sl_ca: Option<SLPRSCapabilityPerBandSlPRSRxForBandWithSLCA>,
     /// `sl-PRS-TxForBandWithSL-CA`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-TxForBandWithSL-CA",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_tx_for_band_with_sl_ca: Option<SLPRSCapabilityPerBandSlPRSTxForBandWithSLCA>,
     /// `[[ sl-PRS-ReportTxARP-ID ]]`
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
     pub group1: Option<SLPRSCapabilityPerBandGroup1>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -540,8 +700,18 @@ impl SLPRSCapabilityPerBandGroup1 {
 
 /// `SL-PRS-CapabilityPerBand group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPRSCapabilityPerBandGroup1 {
     /// `sl-PRS-ReportTxARP-ID`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-ReportTxARP-ID",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_report_tx_arp_id: Option<SLPRSCapabilityPerBandGroup1SlPRSReportTxARPID>,
 }
 
@@ -577,8 +747,10 @@ impl Codec for SLPRSCapabilityPerBandGroup1 {
 
 /// `SL-PRS-CapabilityPerBand.sl-PositioningARP-LocationProvision`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandSlPositioningARPLocationProvision {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -601,8 +773,10 @@ impl Codec for SLPRSCapabilityPerBandSlPositioningARPLocationProvision {
 
 /// `SL-PRS-CapabilityPerBand.dummy1`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandDummy1 {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -625,8 +799,10 @@ impl Codec for SLPRSCapabilityPerBandDummy1 {
 
 /// `SL-PRS-CapabilityPerBand.dummy2`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandDummy2 {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -649,8 +825,10 @@ impl Codec for SLPRSCapabilityPerBandDummy2 {
 
 /// `SL-PRS-CapabilityPerBand.sl-PRS-RxInSharedResourcePool`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandSlPRSRxInSharedResourcePool {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -673,8 +851,10 @@ impl Codec for SLPRSCapabilityPerBandSlPRSRxInSharedResourcePool {
 
 /// `SL-PRS-CapabilityPerBand.sl-PRS-TxInSharedResourcePool`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandSlPRSTxInSharedResourcePool {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -697,8 +877,10 @@ impl Codec for SLPRSCapabilityPerBandSlPRSTxInSharedResourcePool {
 
 /// `SL-PRS-CapabilityPerBand.sl-PRS-TxScheme1InDedicatedResourcePool`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandSlPRSTxScheme1InDedicatedResourcePool {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -721,8 +903,10 @@ impl Codec for SLPRSCapabilityPerBandSlPRSTxScheme1InDedicatedResourcePool {
 
 /// `SL-PRS-CapabilityPerBand.sl-PRS-TxScheme2InDedicatedResourcePool`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandSlPRSTxScheme2InDedicatedResourcePool {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -745,8 +929,10 @@ impl Codec for SLPRSCapabilityPerBandSlPRSTxScheme2InDedicatedResourcePool {
 
 /// `SL-PRS-CapabilityPerBand.sl-PRS-RSRP-Meas`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandSlPRSRSRPMeas {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -769,8 +955,10 @@ impl Codec for SLPRSCapabilityPerBandSlPRSRSRPMeas {
 
 /// `SL-PRS-CapabilityPerBand.sl-PRS-RSRPP-Meas`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandSlPRSRSRPPMeas {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -793,8 +981,10 @@ impl Codec for SLPRSCapabilityPerBandSlPRSRSRPPMeas {
 
 /// `SL-PRS-CapabilityPerBand.sl-PRS-TDM-Multiplexing`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandSlPRSTDMMultiplexing {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -817,8 +1007,10 @@ impl Codec for SLPRSCapabilityPerBandSlPRSTDMMultiplexing {
 
 /// `SL-PRS-CapabilityPerBand.sl-PRS-RxCombMultiplexing`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandSlPRSRxCombMultiplexing {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -841,16 +1033,22 @@ impl Codec for SLPRSCapabilityPerBandSlPRSRxCombMultiplexing {
 
 /// `SL-PRS-CapabilityPerBand.sl-PRS-AdditionalPathsReport`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandSlPRSAdditionalPathsReport {
     /// `n1`
+    #[cfg_attr(feature = "serde", serde(rename = "n1"))]
     N1,
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
     /// `n6`
+    #[cfg_attr(feature = "serde", serde(rename = "n6"))]
     N6,
     /// `n8`
+    #[cfg_attr(feature = "serde", serde(rename = "n8"))]
     N8,
 }
 
@@ -881,10 +1079,13 @@ impl Codec for SLPRSCapabilityPerBandSlPRSAdditionalPathsReport {
 
 /// `SL-PRS-CapabilityPerBand.sl-PRS-LOS-NLOS-Indication`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandSlPRSLOSNLOSIndication {
     /// `hard`
+    #[cfg_attr(feature = "serde", serde(rename = "hard"))]
     Hard,
     /// `hard-soft`
+    #[cfg_attr(feature = "serde", serde(rename = "hard-soft"))]
     HardSoft,
 }
 
@@ -909,8 +1110,10 @@ impl Codec for SLPRSCapabilityPerBandSlPRSLOSNLOSIndication {
 
 /// `SL-PRS-CapabilityPerBand.sl-PRS-RxForBandWithSL-CA`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandSlPRSRxForBandWithSLCA {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -933,8 +1136,10 @@ impl Codec for SLPRSCapabilityPerBandSlPRSRxForBandWithSLCA {
 
 /// `SL-PRS-CapabilityPerBand.sl-PRS-TxForBandWithSL-CA`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandSlPRSTxForBandWithSLCA {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -957,12 +1162,16 @@ impl Codec for SLPRSCapabilityPerBandSlPRSTxForBandWithSLCA {
 
 /// `SL-PRS-CapabilityPerBand group 1.sl-PRS-ReportTxARP-ID`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCapabilityPerBandGroup1SlPRSReportTxARPID {
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n3`
+    #[cfg_attr(feature = "serde", serde(rename = "n3"))]
     N3,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
 }
 
@@ -989,11 +1198,18 @@ impl Codec for SLPRSCapabilityPerBandGroup1SlPRSReportTxARPID {
 
 /// `SL-PRS-CommonProcCapabilityPerUE`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPRSCommonProcCapabilityPerUE {
     /// `maxNumOfActiveSL-PRS-Resources`
+    #[cfg_attr(feature = "serde", serde(rename = "maxNumOfActiveSL-PRS-Resources"))]
     pub max_num_of_active_sl_prs_resources:
         SLPRSCommonProcCapabilityPerUEMaxNumOfActiveSLPRSResources,
     /// `maxNumOfSlotswithActiveSL-PRS-Resources`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "maxNumOfSlotswithActiveSL-PRS-Resources")
+    )]
     pub max_num_of_slotswith_active_sl_prs_resources:
         SLPRSCommonProcCapabilityPerUEMaxNumOfSlotswithActiveSLPRSResources,
 }
@@ -1038,10 +1254,20 @@ impl Codec for SLPRSCommonProcCapabilityPerUE {
 
 /// `SL-PRS-CommonProcCapabilityPerUE.maxNumOfActiveSL-PRS-Resources`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPRSCommonProcCapabilityPerUEMaxNumOfActiveSLPRSResources {
     /// `fr1`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "fr1", default, skip_serializing_if = "Option::is_none")
+    )]
     pub fr1: Option<SLPRSCommonProcCapabilityPerUEMaxNumOfActiveSLPRSResourcesFr1>,
     /// `fr2`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "fr2", default, skip_serializing_if = "Option::is_none")
+    )]
     pub fr2: Option<SLPRSCommonProcCapabilityPerUEMaxNumOfActiveSLPRSResourcesFr2>,
 }
 
@@ -1092,10 +1318,20 @@ impl Codec for SLPRSCommonProcCapabilityPerUEMaxNumOfActiveSLPRSResources {
 
 /// `SL-PRS-CommonProcCapabilityPerUE.maxNumOfSlotswithActiveSL-PRS-Resources`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPRSCommonProcCapabilityPerUEMaxNumOfSlotswithActiveSLPRSResources {
     /// `fr1`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "fr1", default, skip_serializing_if = "Option::is_none")
+    )]
     pub fr1: Option<SLPRSCommonProcCapabilityPerUEMaxNumOfSlotswithActiveSLPRSResourcesFr1>,
     /// `fr2`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "fr2", default, skip_serializing_if = "Option::is_none")
+    )]
     pub fr2: Option<SLPRSCommonProcCapabilityPerUEMaxNumOfSlotswithActiveSLPRSResourcesFr2>,
 }
 
@@ -1152,22 +1388,31 @@ impl Codec for SLPRSCommonProcCapabilityPerUEMaxNumOfSlotswithActiveSLPRSResourc
 
 /// `SL-PRS-CommonProcCapabilityPerUE.maxNumOfActiveSL-PRS-Resources.fr1`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCommonProcCapabilityPerUEMaxNumOfActiveSLPRSResourcesFr1 {
     /// `n1`
+    #[cfg_attr(feature = "serde", serde(rename = "n1"))]
     N1,
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
     /// `n6`
+    #[cfg_attr(feature = "serde", serde(rename = "n6"))]
     N6,
     /// `n8`
+    #[cfg_attr(feature = "serde", serde(rename = "n8"))]
     N8,
     /// `n12`
+    #[cfg_attr(feature = "serde", serde(rename = "n12"))]
     N12,
     /// `n16`
+    #[cfg_attr(feature = "serde", serde(rename = "n16"))]
     N16,
     /// `n24`
+    #[cfg_attr(feature = "serde", serde(rename = "n24"))]
     N24,
 }
 
@@ -1204,30 +1449,43 @@ impl Codec for SLPRSCommonProcCapabilityPerUEMaxNumOfActiveSLPRSResourcesFr1 {
 
 /// `SL-PRS-CommonProcCapabilityPerUE.maxNumOfActiveSL-PRS-Resources.fr2`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCommonProcCapabilityPerUEMaxNumOfActiveSLPRSResourcesFr2 {
     /// `n1`
+    #[cfg_attr(feature = "serde", serde(rename = "n1"))]
     N1,
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
     /// `n6`
+    #[cfg_attr(feature = "serde", serde(rename = "n6"))]
     N6,
     /// `n8`
+    #[cfg_attr(feature = "serde", serde(rename = "n8"))]
     N8,
     /// `n12`
+    #[cfg_attr(feature = "serde", serde(rename = "n12"))]
     N12,
     /// `n16`
+    #[cfg_attr(feature = "serde", serde(rename = "n16"))]
     N16,
     /// `n24`
+    #[cfg_attr(feature = "serde", serde(rename = "n24"))]
     N24,
     /// `n32`
+    #[cfg_attr(feature = "serde", serde(rename = "n32"))]
     N32,
     /// `n48`
+    #[cfg_attr(feature = "serde", serde(rename = "n48"))]
     N48,
     /// `n64`
+    #[cfg_attr(feature = "serde", serde(rename = "n64"))]
     N64,
     /// `n128`
+    #[cfg_attr(feature = "serde", serde(rename = "n128"))]
     N128,
 }
 
@@ -1272,18 +1530,25 @@ impl Codec for SLPRSCommonProcCapabilityPerUEMaxNumOfActiveSLPRSResourcesFr2 {
 
 /// `SL-PRS-CommonProcCapabilityPerUE.maxNumOfSlotswithActiveSL-PRS-Resources.fr1`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCommonProcCapabilityPerUEMaxNumOfSlotswithActiveSLPRSResourcesFr1 {
     /// `n1`
+    #[cfg_attr(feature = "serde", serde(rename = "n1"))]
     N1,
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n3`
+    #[cfg_attr(feature = "serde", serde(rename = "n3"))]
     N3,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
     /// `n6`
+    #[cfg_attr(feature = "serde", serde(rename = "n6"))]
     N6,
     /// `n8`
+    #[cfg_attr(feature = "serde", serde(rename = "n8"))]
     N8,
 }
 
@@ -1316,26 +1581,37 @@ impl Codec for SLPRSCommonProcCapabilityPerUEMaxNumOfSlotswithActiveSLPRSResourc
 
 /// `SL-PRS-CommonProcCapabilityPerUE.maxNumOfSlotswithActiveSL-PRS-Resources.fr2`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCommonProcCapabilityPerUEMaxNumOfSlotswithActiveSLPRSResourcesFr2 {
     /// `n1`
+    #[cfg_attr(feature = "serde", serde(rename = "n1"))]
     N1,
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
     /// `n8`
+    #[cfg_attr(feature = "serde", serde(rename = "n8"))]
     N8,
     /// `n12`
+    #[cfg_attr(feature = "serde", serde(rename = "n12"))]
     N12,
     /// `n16`
+    #[cfg_attr(feature = "serde", serde(rename = "n16"))]
     N16,
     /// `n24`
+    #[cfg_attr(feature = "serde", serde(rename = "n24"))]
     N24,
     /// `n32`
+    #[cfg_attr(feature = "serde", serde(rename = "n32"))]
     N32,
     /// `n48`
+    #[cfg_attr(feature = "serde", serde(rename = "n48"))]
     N48,
     /// `n64`
+    #[cfg_attr(feature = "serde", serde(rename = "n64"))]
     N64,
 }
 
@@ -1376,16 +1652,31 @@ impl Codec for SLPRSCommonProcCapabilityPerUEMaxNumOfSlotswithActiveSLPRSResourc
 
 /// `SL-PRS-CommonProcCapabilityPerBand`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPRSCommonProcCapabilityPerBand {
     /// `maxSL-PRS-Bandwidth`
+    #[cfg_attr(feature = "serde", serde(rename = "maxSL-PRS-Bandwidth"))]
     pub max_sl_prs_bandwidth: SLPRSCommonProcCapabilityPerBandMaxSLPRSBandwidth,
     /// `maxNumOfActiveSL-PRS-ResourcesInOneSlot`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "maxNumOfActiveSL-PRS-ResourcesInOneSlot")
+    )]
     pub max_num_of_active_sl_prs_resources_in_one_slot:
         SLPRSCommonProcCapabilityPerBandMaxNumOfActiveSLPRSResourcesInOneSlot,
     /// `maxNumOfSlotsWithActiveSL-PRS-Resources`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "maxNumOfSlotsWithActiveSL-PRS-Resources")
+    )]
     pub max_num_of_slots_with_active_sl_prs_resources:
         SLPRSCommonProcCapabilityPerBandMaxNumOfSlotsWithActiveSLPRSResources,
     /// `minTimeAfterEndofSlotCarryActiveSL-PRS-Resources`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "minTimeAfterEndofSlotCarryActiveSL-PRS-Resources")
+    )]
     pub min_time_after_endof_slot_carry_active_sl_prs_resources:
         SLPRSCommonProcCapabilityPerBandMinTimeAfterEndofSlotCarryActiveSLPRSResources,
 }
@@ -1462,10 +1753,13 @@ impl Codec for SLPRSCommonProcCapabilityPerBand {
 
 /// `SL-PRS-CommonProcCapabilityPerBand.maxSL-PRS-Bandwidth`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCommonProcCapabilityPerBandMaxSLPRSBandwidth {
     /// `fr1`
+    #[cfg_attr(feature = "serde", serde(rename = "fr1"))]
     Fr1(SLPRSCommonProcCapabilityPerBandMaxSLPRSBandwidthFr1),
     /// `fr2`
+    #[cfg_attr(feature = "serde", serde(rename = "fr2"))]
     Fr2(SLPRSCommonProcCapabilityPerBandMaxSLPRSBandwidthFr2),
 }
 
@@ -1510,10 +1804,13 @@ impl Codec for SLPRSCommonProcCapabilityPerBandMaxSLPRSBandwidth {
 
 /// `SL-PRS-CommonProcCapabilityPerBand.maxNumOfActiveSL-PRS-ResourcesInOneSlot`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCommonProcCapabilityPerBandMaxNumOfActiveSLPRSResourcesInOneSlot {
     /// `fr1`
+    #[cfg_attr(feature = "serde", serde(rename = "fr1"))]
     Fr1(SLPRSCommonProcCapabilityPerBandMaxNumOfActiveSLPRSResourcesInOneSlotFr1),
     /// `fr2`
+    #[cfg_attr(feature = "serde", serde(rename = "fr2"))]
     Fr2(SLPRSCommonProcCapabilityPerBandMaxNumOfActiveSLPRSResourcesInOneSlotFr2),
 }
 
@@ -1558,10 +1855,13 @@ impl Codec for SLPRSCommonProcCapabilityPerBandMaxNumOfActiveSLPRSResourcesInOne
 
 /// `SL-PRS-CommonProcCapabilityPerBand.maxNumOfSlotsWithActiveSL-PRS-Resources`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCommonProcCapabilityPerBandMaxNumOfSlotsWithActiveSLPRSResources {
     /// `fr1`
+    #[cfg_attr(feature = "serde", serde(rename = "fr1"))]
     Fr1(SLPRSCommonProcCapabilityPerBandMaxNumOfSlotsWithActiveSLPRSResourcesFr1),
     /// `fr2`
+    #[cfg_attr(feature = "serde", serde(rename = "fr2"))]
     Fr2(SLPRSCommonProcCapabilityPerBandMaxNumOfSlotsWithActiveSLPRSResourcesFr2),
 }
 
@@ -1606,20 +1906,28 @@ impl Codec for SLPRSCommonProcCapabilityPerBandMaxNumOfSlotsWithActiveSLPRSResou
 
 /// `SL-PRS-CommonProcCapabilityPerBand.minTimeAfterEndofSlotCarryActiveSL-PRS-Resources`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCommonProcCapabilityPerBandMinTimeAfterEndofSlotCarryActiveSLPRSResources {
     /// `ms20`
+    #[cfg_attr(feature = "serde", serde(rename = "ms20"))]
     Ms20,
     /// `ms30`
+    #[cfg_attr(feature = "serde", serde(rename = "ms30"))]
     Ms30,
     /// `ms40`
+    #[cfg_attr(feature = "serde", serde(rename = "ms40"))]
     Ms40,
     /// `ms50`
+    #[cfg_attr(feature = "serde", serde(rename = "ms50"))]
     Ms50,
     /// `ms80`
+    #[cfg_attr(feature = "serde", serde(rename = "ms80"))]
     Ms80,
     /// `ms100`
+    #[cfg_attr(feature = "serde", serde(rename = "ms100"))]
     Ms100,
     /// `ms160`
+    #[cfg_attr(feature = "serde", serde(rename = "ms160"))]
     Ms160,
 }
 
@@ -1654,20 +1962,28 @@ impl Codec for SLPRSCommonProcCapabilityPerBandMinTimeAfterEndofSlotCarryActiveS
 
 /// `SL-PRS-CommonProcCapabilityPerBand.maxSL-PRS-Bandwidth.fr1`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCommonProcCapabilityPerBandMaxSLPRSBandwidthFr1 {
     /// `mhz5`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz5"))]
     Mhz5,
     /// `mhz10`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz10"))]
     Mhz10,
     /// `mhz20`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz20"))]
     Mhz20,
     /// `mhz40`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz40"))]
     Mhz40,
     /// `mhz50`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz50"))]
     Mhz50,
     /// `mhz80`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz80"))]
     Mhz80,
     /// `mhz100`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz100"))]
     Mhz100,
 }
 
@@ -1702,14 +2018,19 @@ impl Codec for SLPRSCommonProcCapabilityPerBandMaxSLPRSBandwidthFr1 {
 
 /// `SL-PRS-CommonProcCapabilityPerBand.maxSL-PRS-Bandwidth.fr2`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCommonProcCapabilityPerBandMaxSLPRSBandwidthFr2 {
     /// `mhz50`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz50"))]
     Mhz50,
     /// `mhz100`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz100"))]
     Mhz100,
     /// `mhz200`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz200"))]
     Mhz200,
     /// `mhz400`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz400"))]
     Mhz400,
 }
 
@@ -1738,22 +2059,31 @@ impl Codec for SLPRSCommonProcCapabilityPerBandMaxSLPRSBandwidthFr2 {
 
 /// `SL-PRS-CommonProcCapabilityPerBand.maxNumOfActiveSL-PRS-ResourcesInOneSlot.fr1`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCommonProcCapabilityPerBandMaxNumOfActiveSLPRSResourcesInOneSlotFr1 {
     /// `n1`
+    #[cfg_attr(feature = "serde", serde(rename = "n1"))]
     N1,
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
     /// `n6`
+    #[cfg_attr(feature = "serde", serde(rename = "n6"))]
     N6,
     /// `n8`
+    #[cfg_attr(feature = "serde", serde(rename = "n8"))]
     N8,
     /// `n12`
+    #[cfg_attr(feature = "serde", serde(rename = "n12"))]
     N12,
     /// `n16`
+    #[cfg_attr(feature = "serde", serde(rename = "n16"))]
     N16,
     /// `n24`
+    #[cfg_attr(feature = "serde", serde(rename = "n24"))]
     N24,
 }
 
@@ -1790,30 +2120,43 @@ impl Codec for SLPRSCommonProcCapabilityPerBandMaxNumOfActiveSLPRSResourcesInOne
 
 /// `SL-PRS-CommonProcCapabilityPerBand.maxNumOfActiveSL-PRS-ResourcesInOneSlot.fr2`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCommonProcCapabilityPerBandMaxNumOfActiveSLPRSResourcesInOneSlotFr2 {
     /// `n1`
+    #[cfg_attr(feature = "serde", serde(rename = "n1"))]
     N1,
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
     /// `n6`
+    #[cfg_attr(feature = "serde", serde(rename = "n6"))]
     N6,
     /// `n8`
+    #[cfg_attr(feature = "serde", serde(rename = "n8"))]
     N8,
     /// `n12`
+    #[cfg_attr(feature = "serde", serde(rename = "n12"))]
     N12,
     /// `n16`
+    #[cfg_attr(feature = "serde", serde(rename = "n16"))]
     N16,
     /// `n24`
+    #[cfg_attr(feature = "serde", serde(rename = "n24"))]
     N24,
     /// `n32`
+    #[cfg_attr(feature = "serde", serde(rename = "n32"))]
     N32,
     /// `n48`
+    #[cfg_attr(feature = "serde", serde(rename = "n48"))]
     N48,
     /// `n64`
+    #[cfg_attr(feature = "serde", serde(rename = "n64"))]
     N64,
     /// `n128`
+    #[cfg_attr(feature = "serde", serde(rename = "n128"))]
     N128,
 }
 
@@ -1858,18 +2201,25 @@ impl Codec for SLPRSCommonProcCapabilityPerBandMaxNumOfActiveSLPRSResourcesInOne
 
 /// `SL-PRS-CommonProcCapabilityPerBand.maxNumOfSlotsWithActiveSL-PRS-Resources.fr1`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCommonProcCapabilityPerBandMaxNumOfSlotsWithActiveSLPRSResourcesFr1 {
     /// `n1`
+    #[cfg_attr(feature = "serde", serde(rename = "n1"))]
     N1,
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n3`
+    #[cfg_attr(feature = "serde", serde(rename = "n3"))]
     N3,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
     /// `n6`
+    #[cfg_attr(feature = "serde", serde(rename = "n6"))]
     N6,
     /// `n8`
+    #[cfg_attr(feature = "serde", serde(rename = "n8"))]
     N8,
 }
 
@@ -1902,26 +2252,37 @@ impl Codec for SLPRSCommonProcCapabilityPerBandMaxNumOfSlotsWithActiveSLPRSResou
 
 /// `SL-PRS-CommonProcCapabilityPerBand.maxNumOfSlotsWithActiveSL-PRS-Resources.fr2`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSCommonProcCapabilityPerBandMaxNumOfSlotsWithActiveSLPRSResourcesFr2 {
     /// `n1`
+    #[cfg_attr(feature = "serde", serde(rename = "n1"))]
     N1,
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
     /// `n8`
+    #[cfg_attr(feature = "serde", serde(rename = "n8"))]
     N8,
     /// `n12`
+    #[cfg_attr(feature = "serde", serde(rename = "n12"))]
     N12,
     /// `n16`
+    #[cfg_attr(feature = "serde", serde(rename = "n16"))]
     N16,
     /// `n24`
+    #[cfg_attr(feature = "serde", serde(rename = "n24"))]
     N24,
     /// `n32`
+    #[cfg_attr(feature = "serde", serde(rename = "n32"))]
     N32,
     /// `n48`
+    #[cfg_attr(feature = "serde", serde(rename = "n48"))]
     N48,
     /// `n64`
+    #[cfg_attr(feature = "serde", serde(rename = "n64"))]
     N64,
 }
 
@@ -1962,11 +2323,15 @@ impl Codec for SLPRSCommonProcCapabilityPerBandMaxNumOfSlotsWithActiveSLPRSResou
 
 /// `SL-PRS-RxInDedicatedResourcePool`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPRSRxInDedicatedResourcePool {
     /// `numOfSupportedRxPSCCH-PerSlot`
+    #[cfg_attr(feature = "serde", serde(rename = "numOfSupportedRxPSCCH-PerSlot"))]
     pub num_of_supported_rx_pscch_per_slot:
         SLPRSRxInDedicatedResourcePoolNumOfSupportedRxPSCCHPerSlot,
     /// `supportedCP-TypeFor60kHzSCS`
+    #[cfg_attr(feature = "serde", serde(rename = "supportedCP-TypeFor60kHzSCS"))]
     pub supported_cp_type_for60k_hz_scs: SLPRSRxInDedicatedResourcePoolSupportedCPTypeFor60kHzSCS,
 }
 
@@ -2010,10 +2375,13 @@ impl Codec for SLPRSRxInDedicatedResourcePool {
 
 /// `SL-PRS-RxInDedicatedResourcePool.numOfSupportedRxPSCCH-PerSlot`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSRxInDedicatedResourcePoolNumOfSupportedRxPSCCHPerSlot {
     /// `value1`
+    #[cfg_attr(feature = "serde", serde(rename = "value1"))]
     Value1,
     /// `value2`
+    #[cfg_attr(feature = "serde", serde(rename = "value2"))]
     Value2,
 }
 
@@ -2038,10 +2406,13 @@ impl Codec for SLPRSRxInDedicatedResourcePoolNumOfSupportedRxPSCCHPerSlot {
 
 /// `SL-PRS-RxInDedicatedResourcePool.supportedCP-TypeFor60kHzSCS`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSRxInDedicatedResourcePoolSupportedCPTypeFor60kHzSCS {
     /// `ncp`
+    #[cfg_attr(feature = "serde", serde(rename = "ncp"))]
     Ncp,
     /// `ncpAndECP`
+    #[cfg_attr(feature = "serde", serde(rename = "ncpAndECP"))]
     NcpAndECP,
 }
 
@@ -2066,10 +2437,24 @@ impl Codec for SLPRSRxInDedicatedResourcePoolSupportedCPTypeFor60kHzSCS {
 
 /// `CommonSL-PRS-MethodsIEsRequestAssistanceData`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CommonSLPRSMethodsIEsRequestAssistanceData {
     /// `sl-PRS-AssistanceDataInfoReq; bits sl-PRS-SequenceID-Req(0), anchorUE-LocationInfoReq(1), arp-LocationInfoReq(2), sl-POS-ARP-ID-Tx-Req(3)`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-AssistanceDataInfoReq",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_assistance_data_info_req: Option<BitString>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -2119,12 +2504,34 @@ impl Codec for CommonSLPRSMethodsIEsRequestAssistanceData {
 
 /// `CommonSL-PRS-MethodsIEsProvideAssistanceData`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CommonSLPRSMethodsIEsProvideAssistanceData {
     /// `sl-PRS-AssistanceDataInfo`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-AssistanceDataInfo",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_assistance_data_info: Option<Vec<SLPRSAssistanceData>>,
     /// `sl-PRS-Error`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-Error",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_error: Option<SLPRSAssistanceDataError>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -2207,20 +2614,70 @@ impl Codec for CommonSLPRSMethodsIEsProvideAssistanceData {
 
 /// `SL-PRS-AssistanceData`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPRSAssistanceData {
     /// `applicationLayerID`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "applicationLayerID", with = "uper::text::octets")
+    )]
     pub application_layer_id: Vec<u8>,
     /// `sl-PRS-SequenceID -- SL PRS sequence ID for transmitting SL-PRS`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-SequenceID",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_sequence_id: Option<u16>,
     /// `anchorUE-LocationInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "anchorUE-LocationInformation",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub anchor_ue_location_information: Option<AnchorLocationCoordinates>,
     /// `arp-LocationInfo`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "arp-LocationInfo",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub arp_location_info: Option<ARPLocationInfo>,
     /// `sl-PRS-TxInfo`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-TxInfo",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_tx_info: Option<SLPRSTxInfo>,
     /// `sl-POS-ARP-ID-Tx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-POS-ARP-ID-Tx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_pos_arp_id_tx: Option<SLPOSARPIDTxInfoList>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -2370,14 +2827,25 @@ impl Codec for SLPRSAssistanceData {
 
 /// `AnchorLocationCoordinates`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum AnchorLocationCoordinates {
     /// `ellipsoidPoint`
+    #[cfg_attr(feature = "serde", serde(rename = "ellipsoidPoint"))]
     EllipsoidPoint(EllipsoidPoint),
     /// `ellipsoidPointWithUncertaintyEllipse`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "ellipsoidPointWithUncertaintyEllipse")
+    )]
     EllipsoidPointWithUncertaintyEllipse(EllipsoidPointWithUncertaintyEllipse),
     /// `ellipsoidPointWithAltitude`
+    #[cfg_attr(feature = "serde", serde(rename = "ellipsoidPointWithAltitude"))]
     EllipsoidPointWithAltitude(EllipsoidPointWithAltitude),
     /// `ellipsoidPointWithAltitudeAndUncertaintyEllipsoid`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "ellipsoidPointWithAltitudeAndUncertaintyEllipsoid")
+    )]
     EllipsoidPointWithAltitudeAndUncertaintyEllipsoid(
         EllipsoidPointWithAltitudeAndUncertaintyEllipsoid,
     ),
@@ -2452,10 +2920,21 @@ impl Codec for AnchorLocationCoordinates {
 
 /// `ARP-LocationInfo`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ARPLocationInfo {
     /// `referencePoint`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "referencePoint",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub reference_point: Option<ReferencePoint>,
     /// `arp-LocationInfoList`
+    #[cfg_attr(feature = "serde", serde(rename = "arp-LocationInfoList"))]
     pub arp_location_info_list: Vec<ARPLocationInfoElement>,
 }
 
@@ -2519,10 +2998,13 @@ impl Codec for ARPLocationInfo {
 
 /// `ReferencePoint`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum ReferencePoint {
     /// `location2D`
+    #[cfg_attr(feature = "serde", serde(rename = "location2D"))]
     Location2D(EllipsoidPointWithUncertaintyEllipse),
     /// `location3D`
+    #[cfg_attr(feature = "serde", serde(rename = "location3D"))]
     Location3D(EllipsoidPointWithAltitudeAndUncertaintyEllipsoid),
 }
 
@@ -2567,10 +3049,14 @@ impl Codec for ReferencePoint {
 
 /// `ARP-LocationInfoElement`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ARPLocationInfoElement {
     /// `sl-PRS-ARP-ID`
+    #[cfg_attr(feature = "serde", serde(rename = "sl-PRS-ARP-ID"))]
     pub sl_prs_arp_id: u8,
     /// `arp-LocationInfo`
+    #[cfg_attr(feature = "serde", serde(rename = "arp-LocationInfo"))]
     pub arp_location_info: RelativeLocation,
 }
 
@@ -2614,18 +3100,33 @@ impl Codec for ARPLocationInfoElement {
 
 /// `RelativeLocation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RelativeLocation {
     /// `milliArcSecondUnits`
+    #[cfg_attr(feature = "serde", serde(rename = "milliArcSecondUnits"))]
     pub milli_arc_second_units: RelativeLocationMilliArcSecondUnits,
     /// `heightUnits`
+    #[cfg_attr(feature = "serde", serde(rename = "heightUnits"))]
     pub height_units: RelativeLocationHeightUnits,
     /// `deltaLatitude`
+    #[cfg_attr(feature = "serde", serde(rename = "deltaLatitude"))]
     pub delta_latitude: DeltaLatitude,
     /// `deltaLongitude`
+    #[cfg_attr(feature = "serde", serde(rename = "deltaLongitude"))]
     pub delta_longitude: DeltaLongitude,
     /// `deltaHeight`
+    #[cfg_attr(feature = "serde", serde(rename = "deltaHeight"))]
     pub delta_height: DeltaHeight,
     /// `locationUNC`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "locationUNC",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub location_unc: Option<LocationUncertainty>,
 }
 
@@ -2726,14 +3227,19 @@ impl Codec for RelativeLocation {
 
 /// `RelativeLocation.milliArcSecondUnits`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RelativeLocationMilliArcSecondUnits {
     /// `mas0-03`
+    #[cfg_attr(feature = "serde", serde(rename = "mas0-03"))]
     Mas0_03,
     /// `mas0-3`
+    #[cfg_attr(feature = "serde", serde(rename = "mas0-3"))]
     Mas0_3,
     /// `mas3`
+    #[cfg_attr(feature = "serde", serde(rename = "mas3"))]
     Mas3,
     /// `mas30`
+    #[cfg_attr(feature = "serde", serde(rename = "mas30"))]
     Mas30,
 }
 
@@ -2762,14 +3268,19 @@ impl Codec for RelativeLocationMilliArcSecondUnits {
 
 /// `RelativeLocation.heightUnits`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RelativeLocationHeightUnits {
     /// `mm`
+    #[cfg_attr(feature = "serde", serde(rename = "mm"))]
     Mm,
     /// `cm`
+    #[cfg_attr(feature = "serde", serde(rename = "cm"))]
     Cm,
     /// `m`
+    #[cfg_attr(feature = "serde", serde(rename = "m"))]
     M,
     /// `spare1`
+    #[cfg_attr(feature = "serde", serde(rename = "spare1"))]
     Spare1,
 }
 
@@ -2798,10 +3309,21 @@ impl Codec for RelativeLocationHeightUnits {
 
 /// `DeltaLatitude`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct DeltaLatitude {
     /// `deltaLatitude`
+    #[cfg_attr(feature = "serde", serde(rename = "deltaLatitude"))]
     pub delta_latitude: i16,
     /// `coarseDeltaLatitude`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "coarseDeltaLatitude",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub coarse_delta_latitude: Option<u16>,
 }
 
@@ -2850,10 +3372,21 @@ impl Codec for DeltaLatitude {
 
 /// `DeltaLongitude`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct DeltaLongitude {
     /// `deltaLongitude`
+    #[cfg_attr(feature = "serde", serde(rename = "deltaLongitude"))]
     pub delta_longitude: i16,
     /// `coarseDeltaLongitude`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "coarseDeltaLongitude",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub coarse_delta_longitude: Option<u16>,
 }
 
@@ -2902,10 +3435,21 @@ impl Codec for DeltaLongitude {
 
 /// `DeltaHeight`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct DeltaHeight {
     /// `deltaHeight`
+    #[cfg_attr(feature = "serde", serde(rename = "deltaHeight"))]
     pub delta_height: i16,
     /// `coarseDeltaHeight`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "coarseDeltaHeight",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub coarse_delta_height: Option<u16>,
 }
 
@@ -2954,14 +3498,20 @@ impl Codec for DeltaHeight {
 
 /// `LocationUncertainty`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct LocationUncertainty {
     /// `horizontalUncertainty`
+    #[cfg_attr(feature = "serde", serde(rename = "horizontalUncertainty"))]
     pub horizontal_uncertainty: u8,
     /// `horizontalConfidence`
+    #[cfg_attr(feature = "serde", serde(rename = "horizontalConfidence"))]
     pub horizontal_confidence: u8,
     /// `verticalUncertainty`
+    #[cfg_attr(feature = "serde", serde(rename = "verticalUncertainty"))]
     pub vertical_uncertainty: u8,
     /// `verticalConfidence`
+    #[cfg_attr(feature = "serde", serde(rename = "verticalConfidence"))]
     pub vertical_confidence: u8,
 }
 
@@ -3031,10 +3581,13 @@ impl Codec for LocationUncertainty {
 
 /// `SL-PRS-AssistanceDataError`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSAssistanceDataError {
     /// `undefined`
+    #[cfg_attr(feature = "serde", serde(rename = "undefined"))]
     Undefined,
     /// `assistanceDataNotAvailable`
+    #[cfg_attr(feature = "serde", serde(rename = "assistanceDataNotAvailable"))]
     AssistanceDataNotAvailable,
     /// A value of a later version: its index among the extension additions.
     Unrecognized(u64),
@@ -3065,16 +3618,58 @@ impl Codec for SLPRSAssistanceDataError {
 
 /// `SL-PRS-TxInfo`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPRSTxInfo {
     /// `sl-PRS-Priority`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-Priority",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_priority: Option<u8>,
     /// `sl-PRS-DelayBudget`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-DelayBudget",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_delay_budget: Option<u16>,
     /// `sl-PRS-Bandwidth`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-Bandwidth",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_bandwidth: Option<SLPRSTxInfoSlPRSBandwidth>,
     /// `sl-PRS-Periodicity`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-Periodicity",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_periodicity: Option<SLPRSTxInfoSlPRSPeriodicity>,
     /// `sl-PRS-Transmission`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-Transmission",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_transmission: Option<SLPRSTxInfoSlPRSTransmission>,
 }
 
@@ -3182,70 +3777,103 @@ impl Codec for SLPRSTxInfo {
 
 /// `SL-PRS-TxInfo.sl-PRS-Bandwidth`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSTxInfoSlPRSBandwidth {
     /// `mhz5`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz5"))]
     Mhz5,
     /// `mhz10`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz10"))]
     Mhz10,
     /// `mhz15`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz15"))]
     Mhz15,
     /// `mhz20`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz20"))]
     Mhz20,
     /// `mhz25`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz25"))]
     Mhz25,
     /// `mhz30`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz30"))]
     Mhz30,
     /// `mhz35`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz35"))]
     Mhz35,
     /// `mhz40`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz40"))]
     Mhz40,
     /// `mhz45`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz45"))]
     Mhz45,
     /// `mhz50`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz50"))]
     Mhz50,
     /// `mhz60`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz60"))]
     Mhz60,
     /// `mhz70`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz70"))]
     Mhz70,
     /// `mhz80`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz80"))]
     Mhz80,
     /// `mhz90`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz90"))]
     Mhz90,
     /// `mhz100`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz100"))]
     Mhz100,
     /// `mhz200`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz200"))]
     Mhz200,
     /// `mhz400`
+    #[cfg_attr(feature = "serde", serde(rename = "mhz400"))]
     Mhz400,
     /// `spare15`
+    #[cfg_attr(feature = "serde", serde(rename = "spare15"))]
     Spare15,
     /// `spare14`
+    #[cfg_attr(feature = "serde", serde(rename = "spare14"))]
     Spare14,
     /// `spare13`
+    #[cfg_attr(feature = "serde", serde(rename = "spare13"))]
     Spare13,
     /// `spare12`
+    #[cfg_attr(feature = "serde", serde(rename = "spare12"))]
     Spare12,
     /// `spare11`
+    #[cfg_attr(feature = "serde", serde(rename = "spare11"))]
     Spare11,
     /// `spare10`
+    #[cfg_attr(feature = "serde", serde(rename = "spare10"))]
     Spare10,
     /// `spare9`
+    #[cfg_attr(feature = "serde", serde(rename = "spare9"))]
     Spare9,
     /// `spare8`
+    #[cfg_attr(feature = "serde", serde(rename = "spare8"))]
     Spare8,
     /// `spare7`
+    #[cfg_attr(feature = "serde", serde(rename = "spare7"))]
     Spare7,
     /// `spare6`
+    #[cfg_attr(feature = "serde", serde(rename = "spare6"))]
     Spare6,
     /// `spare5`
+    #[cfg_attr(feature = "serde", serde(rename = "spare5"))]
     Spare5,
     /// `spare4`
+    #[cfg_attr(feature = "serde", serde(rename = "spare4"))]
     Spare4,
     /// `spare3`
+    #[cfg_attr(feature = "serde", serde(rename = "spare3"))]
     Spare3,
     /// `spare2`
+    #[cfg_attr(feature = "serde", serde(rename = "spare2"))]
     Spare2,
     /// `spare1`
+    #[cfg_attr(feature = "serde", serde(rename = "spare1"))]
     Spare1,
 }
 
@@ -3330,38 +3958,55 @@ impl Codec for SLPRSTxInfoSlPRSBandwidth {
 
 /// `SL-PRS-TxInfo.sl-PRS-Periodicity`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSTxInfoSlPRSPeriodicity {
     /// `ms100`
+    #[cfg_attr(feature = "serde", serde(rename = "ms100"))]
     Ms100,
     /// `ms200`
+    #[cfg_attr(feature = "serde", serde(rename = "ms200"))]
     Ms200,
     /// `ms300`
+    #[cfg_attr(feature = "serde", serde(rename = "ms300"))]
     Ms300,
     /// `ms400`
+    #[cfg_attr(feature = "serde", serde(rename = "ms400"))]
     Ms400,
     /// `ms500`
+    #[cfg_attr(feature = "serde", serde(rename = "ms500"))]
     Ms500,
     /// `ms600`
+    #[cfg_attr(feature = "serde", serde(rename = "ms600"))]
     Ms600,
     /// `ms700`
+    #[cfg_attr(feature = "serde", serde(rename = "ms700"))]
     Ms700,
     /// `ms800`
+    #[cfg_attr(feature = "serde", serde(rename = "ms800"))]
     Ms800,
     /// `ms900`
+    #[cfg_attr(feature = "serde", serde(rename = "ms900"))]
     Ms900,
     /// `ms1000`
+    #[cfg_attr(feature = "serde", serde(rename = "ms1000"))]
     Ms1000,
     /// `spare6`
+    #[cfg_attr(feature = "serde", serde(rename = "spare6"))]
     Spare6,
     /// `spare5`
+    #[cfg_attr(feature = "serde", serde(rename = "spare5"))]
     Spare5,
     /// `spare4`
+    #[cfg_attr(feature = "serde", serde(rename = "spare4"))]
     Spare4,
     /// `spare3`
+    #[cfg_attr(feature = "serde", serde(rename = "spare3"))]
     Spare3,
     /// `spare2`
+    #[cfg_attr(feature = "serde", serde(rename = "spare2"))]
     Spare2,
     /// `spare1`
+    #[cfg_attr(feature = "serde", serde(rename = "spare1"))]
     Spare1,
 }
 
@@ -3414,8 +4059,10 @@ impl Codec for SLPRSTxInfoSlPRSPeriodicity {
 
 /// `SL-PRS-TxInfo.sl-PRS-Transmission`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSTxInfoSlPRSTransmission {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -3438,11 +4085,25 @@ impl Codec for SLPRSTxInfoSlPRSTransmission {
 
 /// `CommonSL-PRS-MethodsIEsRequestLocationInformation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CommonSLPRSMethodsIEsRequestLocationInformation {
     /// `sl-POS-ARP-ID-Tx-Req`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-POS-ARP-ID-Tx-Req",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_pos_arp_id_tx_req:
         Option<CommonSLPRSMethodsIEsRequestLocationInformationSlPOSARPIDTxReq>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -3492,8 +4153,10 @@ impl Codec for CommonSLPRSMethodsIEsRequestLocationInformation {
 
 /// `CommonSL-PRS-MethodsIEsRequestLocationInformation.sl-POS-ARP-ID-Tx-Req`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum CommonSLPRSMethodsIEsRequestLocationInformationSlPOSARPIDTxReq {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -3516,12 +4179,34 @@ impl Codec for CommonSLPRSMethodsIEsRequestLocationInformationSlPOSARPIDTxReq {
 
 /// `CommonSL-PRS-MethodsIEsProvideLocationInformation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CommonSLPRSMethodsIEsProvideLocationInformation {
     /// `sl-POS-ARP-ID-Tx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-POS-ARP-ID-Tx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_pos_arp_id_tx: Option<SLPOSARPIDTxInfoList>,
     /// `sl-PRS-Error`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-Error",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_error: Option<SLPRSLocationInformationError>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -3607,10 +4292,14 @@ pub type SLPOSARPIDTxInfoList = Vec<SLPOSARPIDTxInfo>;
 
 /// `SL-POS-ARP-ID-Tx-Info`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPOSARPIDTxInfo {
     /// `sl-POS-ARP-ID`
+    #[cfg_attr(feature = "serde", serde(rename = "sl-POS-ARP-ID"))]
     pub sl_pos_arp_id: u8,
     /// `sl-PRS-ResourceIdList-Tx`
+    #[cfg_attr(feature = "serde", serde(rename = "sl-PRS-ResourceIdList-Tx"))]
     pub sl_prs_resource_id_list_tx: Vec<SLPRSResourceIdTx>,
 }
 
@@ -3669,8 +4358,10 @@ impl Codec for SLPOSARPIDTxInfo {
 
 /// `SL-PRS-LocationInformationError`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPRSLocationInformationError {
     /// `undefined`
+    #[cfg_attr(feature = "serde", serde(rename = "undefined"))]
     Undefined,
     /// A value of a later version: its index among the extension additions.
     Unrecognized(u64),
@@ -3699,10 +4390,21 @@ impl Codec for SLPRSLocationInformationError {
 
 /// `SL-PRS-ResourceId-Tx`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPRSResourceIdTx {
     /// `sl-PRS-ResourceId`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-ResourceId",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_resource_id: Option<u8>,
     /// `tx-TimeStamp`
+    #[cfg_attr(feature = "serde", serde(rename = "tx-TimeStamp"))]
     pub tx_time_stamp: SLTimeStamp,
 }
 

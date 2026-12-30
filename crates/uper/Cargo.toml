@@ -11,5 +11,11 @@ publish.workspace = true
 keywords.workspace = true
 categories.workspace = true
 
+[features]
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { workspace = true, optional = true }
+
 [lints]
 workspace = true

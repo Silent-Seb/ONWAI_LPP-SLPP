@@ -14,6 +14,10 @@ categories.workspace = true
 [lints]
 workspace = true
 
+[features]
+# `Serialize` and `Deserialize` for every message type
+serde = ["lpp-types/serde", "slpp-types/serde", "uper/serde"]
+
 [dependencies]
 lpp-types = { path = "../lpp-types" }
 slpp-types = { path = "../slpp-types" }

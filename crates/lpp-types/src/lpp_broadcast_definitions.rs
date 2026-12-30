@@ -7,18 +7,60 @@ use uper::{Alphabet, BitString, Codec, Extensions, Index, Reader, Segment, Size,
 
 /// `AssistanceDataSIBelement-r15`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct AssistanceDataSIBelementR15 {
     /// `valueTag-r15 -- Need OP`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "valueTag-r15",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub value_tag_r15: Option<u8>,
     /// `expirationTime-r15 -- Need OP`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "expirationTime-r15",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub expiration_time_r15: Option<String>,
     /// `cipheringKeyData-r15 -- Need OP`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "cipheringKeyData-r15",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub ciphering_key_data_r15: Option<CipheringKeyDataR15>,
     /// `segmentationInfo-r15 -- Need OP`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "segmentationInfo-r15",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub segmentation_info_r15: Option<SegmentationInfoR15>,
     /// `assistanceDataElement-r15`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "assistanceDataElement-r15", with = "uper::text::octets")
+    )]
     pub assistance_data_element_r15: Vec<u8>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -135,12 +177,20 @@ impl Codec for AssistanceDataSIBelementR15 {
 
 /// `CipheringKeyData-r15`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CipheringKeyDataR15 {
     /// `cipherSetID-r15`
+    #[cfg_attr(feature = "serde", serde(rename = "cipherSetID-r15"))]
     pub cipher_set_id_r15: u16,
     /// `d0-r15`
+    #[cfg_attr(feature = "serde", serde(rename = "d0-r15"))]
     pub d0_r15: BitString,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -198,14 +248,23 @@ impl Codec for CipheringKeyDataR15 {
 
 /// `SegmentationInfo-r15`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SegmentationInfoR15 {
     /// `segmentationOption-r15`
+    #[cfg_attr(feature = "serde", serde(rename = "segmentationOption-r15"))]
     pub segmentation_option_r15: SegmentationInfoR15SegmentationOptionR15,
     /// `assistanceDataSegmentType-r15`
+    #[cfg_attr(feature = "serde", serde(rename = "assistanceDataSegmentType-r15"))]
     pub assistance_data_segment_type_r15: SegmentationInfoR15AssistanceDataSegmentTypeR15,
     /// `assistanceDataSegmentNumber-r15`
+    #[cfg_attr(feature = "serde", serde(rename = "assistanceDataSegmentNumber-r15"))]
     pub assistance_data_segment_number_r15: u8,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -276,10 +335,13 @@ impl Codec for SegmentationInfoR15 {
 
 /// `SegmentationInfo-r15.segmentationOption-r15`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SegmentationInfoR15SegmentationOptionR15 {
     /// `pseudo-seg`
+    #[cfg_attr(feature = "serde", serde(rename = "pseudo-seg"))]
     PseudoSeg,
     /// `octet-string-seg`
+    #[cfg_attr(feature = "serde", serde(rename = "octet-string-seg"))]
     OctetStringSeg,
 }
 
@@ -304,10 +366,13 @@ impl Codec for SegmentationInfoR15SegmentationOptionR15 {
 
 /// `SegmentationInfo-r15.assistanceDataSegmentType-r15`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SegmentationInfoR15AssistanceDataSegmentTypeR15 {
     /// `notLastSegment`
+    #[cfg_attr(feature = "serde", serde(rename = "notLastSegment"))]
     NotLastSegment,
     /// `lastSegment`
+    #[cfg_attr(feature = "serde", serde(rename = "lastSegment"))]
     LastSegment,
 }
 
@@ -332,12 +397,20 @@ impl Codec for SegmentationInfoR15AssistanceDataSegmentTypeR15 {
 
 /// `OTDOA-UE-Assisted-r15`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct OTDOAUEAssistedR15 {
     /// `otdoa-ReferenceCellInfo-r15`
+    #[cfg_attr(feature = "serde", serde(rename = "otdoa-ReferenceCellInfo-r15"))]
     pub otdoa_reference_cell_info_r15: OTDOAReferenceCellInfo,
     /// `otdoa-NeighbourCellInfo-r15`
+    #[cfg_attr(feature = "serde", serde(rename = "otdoa-NeighbourCellInfo-r15"))]
     pub otdoa_neighbour_cell_info_r15: OTDOANeighbourCellInfoList,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -425,12 +498,27 @@ impl Codec for OTDOAUEAssistedR15 {
 
 /// `NR-UEB-TRP-LocationData-r16`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct NRUEBTRPLocationDataR16 {
     /// `nr-trp-LocationInfo-r16`
+    #[cfg_attr(feature = "serde", serde(rename = "nr-trp-LocationInfo-r16"))]
     pub nr_trp_location_info_r16: NRTRPLocationInfoR16,
     /// `nr-dl-prs-BeamInfo-r16 -- Need ON`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nr-dl-prs-BeamInfo-r16",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub nr_dl_prs_beam_info_r16: Option<NRDLPRSBeamInfoR16>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -538,10 +626,17 @@ impl Codec for NRUEBTRPLocationDataR16 {
 
 /// `NR-UEB-TRP-RTD-Info-r16`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct NRUEBTRPRTDInfoR16 {
     /// `nr-rtd-Info-r16`
+    #[cfg_attr(feature = "serde", serde(rename = "nr-rtd-Info-r16"))]
     pub nr_rtd_info_r16: NRRTDInfoR16,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -586,18 +681,56 @@ impl Codec for NRUEBTRPRTDInfoR16 {
 
 /// `NR-IntegrityParameters-r18`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct NRIntegrityParametersR18 {
     /// `nr-IntegrityParametersTRP-LocationInfo-r18 -- Need OR`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nr-IntegrityParametersTRP-LocationInfo-r18",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub nr_integrity_parameters_trp_location_info_r18:
         Option<NRIntegrityParametersTRPLocationInfoR18>,
     /// `nr-IntegrityParametersDL-PRS-BeamInfo-r18 -- Need OR`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nr-IntegrityParametersDL-PRS-BeamInfo-r18",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub nr_integrity_parameters_dl_prs_beam_info_r18: Option<NRIntegrityParametersDLPRSBeamInfoR18>,
     /// `nr-IntegrityParametersRTD-Info-r18 -- Need OR`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nr-IntegrityParametersRTD-Info-r18",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub nr_integrity_parameters_rtd_info_r18: Option<NRIntegrityParametersRTDInfoR18>,
     /// `nr-IntegrityParametersTRP-BeamAntennaInfo-r18 -- Need OR`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nr-IntegrityParametersTRP-BeamAntennaInfo-r18",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub nr_integrity_parameters_trp_beam_antenna_info_r18:
         Option<NRIntegrityParametersTRPBeamAntennaInfoR18>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 

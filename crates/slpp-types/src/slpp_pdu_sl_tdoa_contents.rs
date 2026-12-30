@@ -7,8 +7,14 @@ use uper::{BitString, Codec, Extensions, Index, Reader, Segment, Size, Writer};
 
 /// `SL-TDOA-RequestCapabilities`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOARequestCapabilities {
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -38,22 +44,70 @@ impl Codec for SLTDOARequestCapabilities {
 
 /// `SL-TDOA-ProvideCapabilities`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOAProvideCapabilities {
     /// `positioningModes; bits sl-TargetUE-Based(0), sl-TargetUE-Assisted(1)`
+    #[cfg_attr(feature = "serde", serde(rename = "positioningModes"))]
     pub positioning_modes: PositioningModes,
     /// `tenMsUnitResponseTime; bits sl-TargetUE-Based(0), sl-TargetUE-Assisted(1)`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "tenMsUnitResponseTime",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub ten_ms_unit_response_time: Option<PositioningModes>,
     /// `periodicalReporting; bits sl-TargetUE-Based(0), sl-TargetUE-Assisted(1)`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "periodicalReporting",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub periodical_reporting: Option<PositioningModes>,
     /// `scheduledLocationRequestSupported`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "scheduledLocationRequestSupported",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub scheduled_location_request_supported: Option<ScheduledLocationTimeSupportPerMode>,
     /// `locationCoordinateTypes`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "locationCoordinateTypes",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub location_coordinate_types: Option<LocationCoordinateTypes>,
     /// `velocityTypes`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "velocityTypes",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub velocity_types: Option<VelocityTypes>,
     /// `sl-TDOA-CapabilityBandList`
+    #[cfg_attr(feature = "serde", serde(rename = "sl-TDOA-CapabilityBandList"))]
     pub sl_tdoa_capability_band_list: Vec<SLTDOACapabilityPerBand>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -216,16 +270,42 @@ impl Codec for SLTDOAProvideCapabilities {
 
 /// `SL-TDOA-CapabilityPerBand`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOACapabilityPerBand {
     /// `sl-PRS-RSTD-Meas`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RSTD-Meas",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rstd_meas: Option<SLTDOACapabilityPerBandSlPRSRSTDMeas>,
     /// `dummy`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "dummy", default, skip_serializing_if = "Option::is_none")
+    )]
     pub dummy: Option<SLTDOACapabilityPerBandDummy>,
     /// `[[ measurementsForMultipleARP-IDs-Rx ]]`
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
     pub group1: Option<SLTDOACapabilityPerBandGroup1>,
     /// `[[ freqBandIndicatorNR ]]`
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
     pub group2: Option<SLTDOACapabilityPerBandGroup2>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -333,8 +413,18 @@ impl SLTDOACapabilityPerBandGroup1 {
 
 /// `SL-TDOA-CapabilityPerBand group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOACapabilityPerBandGroup1 {
     /// `measurementsForMultipleARP-IDs-Rx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "measurementsForMultipleARP-IDs-Rx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub measurements_for_multiple_arp_ids_rx:
         Option<SLTDOACapabilityPerBandGroup1MeasurementsForMultipleARPIDsRx>,
 }
@@ -378,8 +468,18 @@ impl SLTDOACapabilityPerBandGroup2 {
 
 /// `SL-TDOA-CapabilityPerBand group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOACapabilityPerBandGroup2 {
     /// `freqBandIndicatorNR`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "freqBandIndicatorNR",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub freq_band_indicator_nr: Option<u16>,
 }
 
@@ -415,14 +515,19 @@ impl Codec for SLTDOACapabilityPerBandGroup2 {
 
 /// `SL-TDOA-CapabilityPerBand.sl-PRS-RSTD-Meas`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTDOACapabilityPerBandSlPRSRSTDMeas {
     /// `n1`
+    #[cfg_attr(feature = "serde", serde(rename = "n1"))]
     N1,
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n3`
+    #[cfg_attr(feature = "serde", serde(rename = "n3"))]
     N3,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
 }
 
@@ -451,8 +556,10 @@ impl Codec for SLTDOACapabilityPerBandSlPRSRSTDMeas {
 
 /// `SL-TDOA-CapabilityPerBand.dummy`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTDOACapabilityPerBandDummy {
     /// `supported`
+    #[cfg_attr(feature = "serde", serde(rename = "supported"))]
     Supported,
 }
 
@@ -475,12 +582,16 @@ impl Codec for SLTDOACapabilityPerBandDummy {
 
 /// `SL-TDOA-CapabilityPerBand group 1.measurementsForMultipleARP-IDs-Rx`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTDOACapabilityPerBandGroup1MeasurementsForMultipleARPIDsRx {
     /// `n2`
+    #[cfg_attr(feature = "serde", serde(rename = "n2"))]
     N2,
     /// `n3`
+    #[cfg_attr(feature = "serde", serde(rename = "n3"))]
     N3,
     /// `n4`
+    #[cfg_attr(feature = "serde", serde(rename = "n4"))]
     N4,
 }
 
@@ -507,10 +618,24 @@ impl Codec for SLTDOACapabilityPerBandGroup1MeasurementsForMultipleARPIDsRx {
 
 /// `SL-TDOA-RequestAssistanceData`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOARequestAssistanceData {
     /// `sl-RTD-InfoRequest`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RTD-InfoRequest",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_rtd_info_request: Option<SLTDOARequestAssistanceDataSlRTDInfoRequest>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -560,8 +685,10 @@ impl Codec for SLTDOARequestAssistanceData {
 
 /// `SL-TDOA-RequestAssistanceData.sl-RTD-InfoRequest`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTDOARequestAssistanceDataSlRTDInfoRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -584,12 +711,34 @@ impl Codec for SLTDOARequestAssistanceDataSlRTDInfoRequest {
 
 /// `SL-TDOA-ProvideAssistanceData`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOAProvideAssistanceData {
     /// `sl-RTD-Info`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RTD-Info",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_rtd_info: Option<SLRTDInfo>,
     /// `sl-TDOA-Error`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TDOA-Error",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_tdoa_error: Option<SLTDOAAssistanceDataError>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -672,10 +821,13 @@ impl Codec for SLTDOAProvideAssistanceData {
 
 /// `SL-TDOA-AssistanceDataError`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTDOAAssistanceDataError {
     /// `undefined`
+    #[cfg_attr(feature = "serde", serde(rename = "undefined"))]
     Undefined,
     /// `assistanceDataNotAvailable`
+    #[cfg_attr(feature = "serde", serde(rename = "assistanceDataNotAvailable"))]
     AssistanceDataNotAvailable,
     /// A value of a later version: its index among the extension additions.
     Unrecognized(u64),
@@ -706,25 +858,83 @@ impl Codec for SLTDOAAssistanceDataError {
 
 /// `SL-TDOA-RequestLocationInformation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOARequestLocationInformation {
     /// `sl-ARP-InfoRequest`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-ARP-InfoRequest",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_arp_info_request: Option<SLTDOARequestLocationInformationSlARPInfoRequest>,
     /// `sl-LOS-NLOS-IndicatorRequest`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-LOS-NLOS-IndicatorRequest",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_los_nlos_indicator_request:
         Option<SLTDOARequestLocationInformationSlLOSNLOSIndicatorRequest>,
     /// `sl-PRS-RSRP-Request`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RSRP-Request",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rsrp_request: Option<SLTDOARequestLocationInformationSlPRSRSRPRequest>,
     /// `sl-RSRPP-Request`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RSRPP-Request",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_rsrpp_request: Option<SLTDOARequestLocationInformationSlRSRPPRequest>,
     /// `sl-AdditionalPathsRequest`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AdditionalPathsRequest",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_additional_paths_request:
         Option<SLTDOARequestLocationInformationSlAdditionalPathsRequest>,
     /// `measurementsForMultipleARP-IDs-Rx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "measurementsForMultipleARP-IDs-Rx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub measurements_for_multiple_arp_ids_rx:
         Option<SLTDOARequestLocationInformationMeasurementsForMultipleARPIDsRx>,
     /// `[[ maxNumberOfMeasurementsPerARP ]]`
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
     pub group1: Option<SLTDOARequestLocationInformationGroup1>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -887,8 +1097,18 @@ impl SLTDOARequestLocationInformationGroup1 {
 
 /// `SL-TDOA-RequestLocationInformation group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOARequestLocationInformationGroup1 {
     /// `maxNumberOfMeasurementsPerARP`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "maxNumberOfMeasurementsPerARP",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub max_number_of_measurements_per_arp: Option<u8>,
 }
 
@@ -924,8 +1144,10 @@ impl Codec for SLTDOARequestLocationInformationGroup1 {
 
 /// `SL-TDOA-RequestLocationInformation.sl-ARP-InfoRequest`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTDOARequestLocationInformationSlARPInfoRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -948,8 +1170,10 @@ impl Codec for SLTDOARequestLocationInformationSlARPInfoRequest {
 
 /// `SL-TDOA-RequestLocationInformation.sl-LOS-NLOS-IndicatorRequest`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTDOARequestLocationInformationSlLOSNLOSIndicatorRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -972,8 +1196,10 @@ impl Codec for SLTDOARequestLocationInformationSlLOSNLOSIndicatorRequest {
 
 /// `SL-TDOA-RequestLocationInformation.sl-PRS-RSRP-Request`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTDOARequestLocationInformationSlPRSRSRPRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -996,8 +1222,10 @@ impl Codec for SLTDOARequestLocationInformationSlPRSRSRPRequest {
 
 /// `SL-TDOA-RequestLocationInformation.sl-RSRPP-Request`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTDOARequestLocationInformationSlRSRPPRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -1020,8 +1248,10 @@ impl Codec for SLTDOARequestLocationInformationSlRSRPPRequest {
 
 /// `SL-TDOA-RequestLocationInformation.sl-AdditionalPathsRequest`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTDOARequestLocationInformationSlAdditionalPathsRequest {
     /// `true`
+    #[cfg_attr(feature = "serde", serde(rename = "true"))]
     True,
 }
 
@@ -1044,8 +1274,18 @@ impl Codec for SLTDOARequestLocationInformationSlAdditionalPathsRequest {
 
 /// `SL-TDOA-RequestLocationInformation.measurementsForMultipleARP-IDs-Rx`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOARequestLocationInformationMeasurementsForMultipleARPIDsRx {
     /// `requestedARP-IDs-Rx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "requestedARP-IDs-Rx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub requested_arp_ids_rx: Option<BitString>,
 }
 
@@ -1081,14 +1321,44 @@ impl Codec for SLTDOARequestLocationInformationMeasurementsForMultipleARPIDsRx {
 
 /// `SL-TDOA-ProvideLocationInformation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOAProvideLocationInformation {
     /// `sl-RSTD-ReferenceUE-Info`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RSTD-ReferenceUE-Info",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_rstd_reference_ue_info: Option<SLTDOAProvideLocationInformationSlRSTDReferenceUEInfo>,
     /// `sl-TDOA-SignalMeasurementInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TDOA-SignalMeasurementInformation",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_tdoa_signal_measurement_information: Option<SLTDOASignalMeasurementInformation>,
     /// `sl-TDOA-Error`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TDOA-Error",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_tdoa_error: Option<SLTDOALocationInformationError>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -1174,8 +1444,14 @@ impl Codec for SLTDOAProvideLocationInformation {
 
 /// `SL-TDOA-ProvideLocationInformation.sl-RSTD-ReferenceUE-Info`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOAProvideLocationInformationSlRSTDReferenceUEInfo {
     /// `applicationLayerID`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "applicationLayerID", with = "uper::text::octets")
+    )]
     pub application_layer_id: Vec<u8>,
 }
 
@@ -1206,10 +1482,17 @@ impl Codec for SLTDOAProvideLocationInformationSlRSTDReferenceUEInfo {
 
 /// `SL-TDOA-SignalMeasurementInformation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOASignalMeasurementInformation {
     /// `sl-TDOA-MeasList`
+    #[cfg_attr(feature = "serde", serde(rename = "sl-TDOA-MeasList"))]
     pub sl_tdoa_meas_list: Vec<SLTDOAMeasElementPerARPIDRx>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -1287,30 +1570,121 @@ pub type SLTDOAMeasElementPerARPIDRx = Vec<SLTDOAMeasElement>;
 
 /// `SL-TDOA-MeasElement`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOAMeasElement {
     /// `applicationLayerID -- Cond FirstElement`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "applicationLayerID",
+            default,
+            skip_serializing_if = "Option::is_none",
+            with = "uper::text::optional_octets"
+        )
+    )]
     pub application_layer_id: Option<Vec<u8>>,
     /// `los-NLOS-Indicator -- sl-losNlosIndicator`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "los-NLOS-Indicator",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub los_nlos_indicator: Option<LOSNLOSIndicator>,
     /// `sl-POS-ARP-ID-Rx -- sl-pos-arpID-Rx`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-POS-ARP-ID-Rx",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_pos_arp_id_rx: Option<u8>,
     /// `sl-PRS-ResourceId -- sl-PRS-ResourceId`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-ResourceId",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_resource_id: Option<u8>,
     /// `sl-PRS-RSRP-Result -- sl-PRS-RSRP`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RSRP-Result",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rsrp_result: Option<u8>,
     /// `sl-PRS-RSRPP-Result -- sl-PRS-RSRPP`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RSRPP-Result",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rsrpp_result: Option<u8>,
     /// `sl-RSTD-Result -- sl-PRS-RSTD`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RSTD-Result",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_rstd_result: Option<SLTDOAMeasElementSlRSTDResult>,
     /// `sl-TDOA-AdditionalPathList`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TDOA-AdditionalPathList",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_tdoa_additional_path_list: Option<SLTDOAAdditionalPathList>,
     /// `sl-TimeStamp -- sl-Timestamp`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TimeStamp",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_time_stamp: Option<SLTimeStamp>,
     /// `sl-TimingQuality -- sl-TimingQuality`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TimingQuality",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_timing_quality: Option<SLTimingQuality>,
     /// `[[ sl-TDOA-AdditionalMeasurements ]]`
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
     pub group1: Option<SLTDOAMeasElementGroup1>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -1559,8 +1933,18 @@ impl SLTDOAMeasElementGroup1 {
 
 /// `SL-TDOA-MeasElement group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOAMeasElementGroup1 {
     /// `sl-TDOA-AdditionalMeasurements`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TDOA-AdditionalMeasurements",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_tdoa_additional_measurements: Option<SLTDOAAdditionalMeasurements>,
 }
 
@@ -1611,18 +1995,25 @@ impl Codec for SLTDOAMeasElementGroup1 {
 
 /// `SL-TDOA-MeasElement.sl-RSTD-Result`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTDOAMeasElementSlRSTDResult {
     /// `k0`
+    #[cfg_attr(feature = "serde", serde(rename = "k0"))]
     K0(u32),
     /// `k1`
+    #[cfg_attr(feature = "serde", serde(rename = "k1"))]
     K1(u32),
     /// `k2`
+    #[cfg_attr(feature = "serde", serde(rename = "k2"))]
     K2(u32),
     /// `k3`
+    #[cfg_attr(feature = "serde", serde(rename = "k3"))]
     K3(u32),
     /// `k4`
+    #[cfg_attr(feature = "serde", serde(rename = "k4"))]
     K4(u32),
     /// `k5`
+    #[cfg_attr(feature = "serde", serde(rename = "k5"))]
     K5(u16),
 }
 
@@ -1718,24 +2109,94 @@ pub type SLTDOAAdditionalMeasurements = Vec<SLTDOAAdditionalMeasurementElement>;
 
 /// `SL-TDOA-AdditionalMeasurementElement`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOAAdditionalMeasurementElement {
     /// `sl-PRS-ResourceId`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-ResourceId",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_resource_id: Option<u8>,
     /// `sl-PRS-RSRP-Result`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RSRP-Result",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rsrp_result: Option<u8>,
     /// `sl-PRS-RSRPP-Result`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-RSRPP-Result",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_rsrpp_result: Option<u8>,
     /// `sl-RSTD-Result`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RSTD-Result",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_rstd_result: Option<SLTDOAAdditionalMeasurementElementSlRSTDResult>,
     /// `los-NLOS-Indicator`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "los-NLOS-Indicator",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub los_nlos_indicator: Option<LOSNLOSIndicator>,
     /// `sl-TDOA-AdditionalPathList`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TDOA-AdditionalPathList",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_tdoa_additional_path_list: Option<SLTDOAAdditionalPathList>,
     /// `sl-TimeStamp`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TimeStamp",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_time_stamp: Option<SLTimeStamp>,
     /// `sl-TimingQuality`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TimingQuality",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_timing_quality: Option<SLTimingQuality>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -1926,18 +2387,25 @@ impl Codec for SLTDOAAdditionalMeasurementElement {
 
 /// `SL-TDOA-AdditionalMeasurementElement.sl-RSTD-Result`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTDOAAdditionalMeasurementElementSlRSTDResult {
     /// `k0`
+    #[cfg_attr(feature = "serde", serde(rename = "k0"))]
     K0(u32),
     /// `k1`
+    #[cfg_attr(feature = "serde", serde(rename = "k1"))]
     K1(u32),
     /// `k2`
+    #[cfg_attr(feature = "serde", serde(rename = "k2"))]
     K2(u32),
     /// `k3`
+    #[cfg_attr(feature = "serde", serde(rename = "k3"))]
     K3(u32),
     /// `k4`
+    #[cfg_attr(feature = "serde", serde(rename = "k4"))]
     K4(u32),
     /// `k5`
+    #[cfg_attr(feature = "serde", serde(rename = "k5"))]
     K5(u16),
 }
 
@@ -2033,14 +2501,44 @@ pub type SLTDOAAdditionalPathList = Vec<SLTDOAAdditionalPath>;
 
 /// `SL-TDOA-AdditionalPath`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTDOAAdditionalPath {
     /// `sl-RSTD-AdditionalPathResult -- additionalPath-SL-PRS-RSTD`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RSTD-AdditionalPathResult",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_rstd_additional_path_result: Option<SLTDOAAdditionalPathSlRSTDAdditionalPathResult>,
     /// `sl-PRS-AdditionalPathRSRPP-Result -- additionalPath-SL-PRS-RSRPP`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-PRS-AdditionalPathRSRPP-Result",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_prs_additional_path_rsrpp_result: Option<u8>,
     /// `sl-TimingQuality -- sl-TimingQuality`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TimingQuality",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sl_timing_quality: Option<SLTimingQuality>,
     /// Additions of a later version, as received.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Extensions::is_default")
+    )]
     pub unknown_extensions: Extensions,
 }
 
@@ -2126,18 +2624,25 @@ impl Codec for SLTDOAAdditionalPath {
 
 /// `SL-TDOA-AdditionalPath.sl-RSTD-AdditionalPathResult`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTDOAAdditionalPathSlRSTDAdditionalPathResult {
     /// `k0`
+    #[cfg_attr(feature = "serde", serde(rename = "k0"))]
     K0(u32),
     /// `k1`
+    #[cfg_attr(feature = "serde", serde(rename = "k1"))]
     K1(u32),
     /// `k2`
+    #[cfg_attr(feature = "serde", serde(rename = "k2"))]
     K2(u32),
     /// `k3`
+    #[cfg_attr(feature = "serde", serde(rename = "k3"))]
     K3(u32),
     /// `k4`
+    #[cfg_attr(feature = "serde", serde(rename = "k4"))]
     K4(u32),
     /// `k5`
+    #[cfg_attr(feature = "serde", serde(rename = "k5"))]
     K5(u16),
 }
 
@@ -2230,12 +2735,19 @@ impl Codec for SLTDOAAdditionalPathSlRSTDAdditionalPathResult {
 
 /// `SL-TDOA-LocationInformationError`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTDOALocationInformationError {
     /// `undefined`
+    #[cfg_attr(feature = "serde", serde(rename = "undefined"))]
     Undefined,
     /// `assistanceDataMissing`
+    #[cfg_attr(feature = "serde", serde(rename = "assistanceDataMissing"))]
     AssistanceDataMissing,
     /// `notAllRequestedMeasurementsPossible`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "notAllRequestedMeasurementsPossible")
+    )]
     NotAllRequestedMeasurementsPossible,
     /// A value of a later version: its index among the extension additions.
     Unrecognized(u64),

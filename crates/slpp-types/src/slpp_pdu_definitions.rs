@@ -7,22 +7,83 @@ use uper::{BitString, Codec, Fault, Index, Reader, Segment, Size, Writer};
 
 /// `SLPP-Message`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPPMessage {
     /// `applicationLayerID`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "applicationLayerID",
+            default,
+            skip_serializing_if = "Option::is_none",
+            with = "uper::text::optional_octets"
+        )
+    )]
     pub application_layer_id: Option<Vec<u8>>,
     /// `transactionID`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "transactionID",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub transaction_id: Option<u8>,
     /// `endTransaction`
+    #[cfg_attr(feature = "serde", serde(rename = "endTransaction"))]
     pub end_transaction: bool,
     /// `sequenceNumber`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sequenceNumber",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sequence_number: Option<SequenceNumber>,
     /// `sessionID`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sessionID",
+            default,
+            skip_serializing_if = "Option::is_none",
+            with = "uper::text::optional_octets"
+        )
+    )]
     pub session_id: Option<SessionID>,
     /// `acknowledgement`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "acknowledgement",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub acknowledgement: Option<Acknowledgement>,
     /// `slpp-MessageBody`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "slpp-MessageBody",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub slpp_message_body: Option<SLPPMessageBody>,
     /// `nonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub non_critical_extension: Option<SLPPMessageNonCriticalExtension>,
 }
 
@@ -179,6 +240,8 @@ impl Codec for SLPPMessage {
 
 /// `SLPP-Message.nonCriticalExtension`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPPMessageNonCriticalExtension {}
 
 impl Codec for SLPPMessageNonCriticalExtension {
@@ -200,10 +263,21 @@ pub type SessionID = Vec<u8>;
 
 /// `Acknowledgement`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct Acknowledgement {
     /// `ackRequested`
+    #[cfg_attr(feature = "serde", serde(rename = "ackRequested"))]
     pub ack_requested: bool,
     /// `ackIndicator`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "ackIndicator",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub ack_indicator: Option<SequenceNumber>,
 }
 
@@ -252,10 +326,13 @@ impl Codec for Acknowledgement {
 
 /// `SLPP-MessageBody`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPPMessageBody {
     /// `c1`
+    #[cfg_attr(feature = "serde", serde(rename = "c1"))]
     C1(SLPPMessageBodyC1),
     /// `messageClassExtension`
+    #[cfg_attr(feature = "serde", serde(rename = "messageClassExtension"))]
     MessageClassExtension(SLPPMessageBodyMessageClassExtension),
 }
 
@@ -300,38 +377,55 @@ impl Codec for SLPPMessageBody {
 
 /// `SLPP-MessageBody.c1`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLPPMessageBodyC1 {
     /// `requestCapabilities`
+    #[cfg_attr(feature = "serde", serde(rename = "requestCapabilities"))]
     RequestCapabilities(RequestCapabilities),
     /// `provideCapabilities`
+    #[cfg_attr(feature = "serde", serde(rename = "provideCapabilities"))]
     ProvideCapabilities(ProvideCapabilities),
     /// `requestAssistanceData`
+    #[cfg_attr(feature = "serde", serde(rename = "requestAssistanceData"))]
     RequestAssistanceData(RequestAssistanceData),
     /// `provideAssistanceData`
+    #[cfg_attr(feature = "serde", serde(rename = "provideAssistanceData"))]
     ProvideAssistanceData(ProvideAssistanceData),
     /// `requestLocationInformation`
+    #[cfg_attr(feature = "serde", serde(rename = "requestLocationInformation"))]
     RequestLocationInformation(RequestLocationInformation),
     /// `provideLocationInformation`
+    #[cfg_attr(feature = "serde", serde(rename = "provideLocationInformation"))]
     ProvideLocationInformation(ProvideLocationInformation),
     /// `abort`
+    #[cfg_attr(feature = "serde", serde(rename = "abort"))]
     Abort(Abort),
     /// `error`
+    #[cfg_attr(feature = "serde", serde(rename = "error"))]
     Error(Error),
     /// `spare8`
+    #[cfg_attr(feature = "serde", serde(rename = "spare8"))]
     Spare8,
     /// `spare7`
+    #[cfg_attr(feature = "serde", serde(rename = "spare7"))]
     Spare7,
     /// `spare6`
+    #[cfg_attr(feature = "serde", serde(rename = "spare6"))]
     Spare6,
     /// `spare5`
+    #[cfg_attr(feature = "serde", serde(rename = "spare5"))]
     Spare5,
     /// `spare4`
+    #[cfg_attr(feature = "serde", serde(rename = "spare4"))]
     Spare4,
     /// `spare3`
+    #[cfg_attr(feature = "serde", serde(rename = "spare3"))]
     Spare3,
     /// `spare2`
+    #[cfg_attr(feature = "serde", serde(rename = "spare2"))]
     Spare2,
     /// `spare1`
+    #[cfg_attr(feature = "serde", serde(rename = "spare1"))]
     Spare1,
 }
 
@@ -480,6 +574,8 @@ impl Codec for SLPPMessageBodyC1 {
 
 /// `SLPP-MessageBody.messageClassExtension`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLPPMessageBodyMessageClassExtension {}
 
 impl Codec for SLPPMessageBodyMessageClassExtension {
@@ -495,8 +591,11 @@ impl Codec for SLPPMessageBodyMessageClassExtension {
 
 /// `RequestCapabilities`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RequestCapabilities {
     /// `criticalExtensions`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensions"))]
     pub critical_extensions: RequestCapabilitiesCriticalExtensions,
 }
 
@@ -527,10 +626,13 @@ impl Codec for RequestCapabilities {
 
 /// `RequestCapabilities.criticalExtensions`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RequestCapabilitiesCriticalExtensions {
     /// `requestCapabilities`
+    #[cfg_attr(feature = "serde", serde(rename = "requestCapabilities"))]
     RequestCapabilities(RequestCapabilitiesIEs),
     /// `criticalExtensionsFuture`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensionsFuture"))]
     CriticalExtensionsFuture(RequestCapabilitiesCriticalExtensionsCriticalExtensionsFuture),
 }
 
@@ -575,6 +677,8 @@ impl Codec for RequestCapabilitiesCriticalExtensions {
 
 /// `RequestCapabilities.criticalExtensions.criticalExtensionsFuture`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RequestCapabilitiesCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for RequestCapabilitiesCriticalExtensionsCriticalExtensionsFuture {
@@ -590,22 +694,101 @@ impl Codec for RequestCapabilitiesCriticalExtensionsCriticalExtensionsFuture {
 
 /// `RequestCapabilities-IEs`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RequestCapabilitiesIEs {
     /// `commonIEsRequestCapabilities -- Containing CommonIEsRequestCapabilities`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "commonIEsRequestCapabilities",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<CommonIEsRequestCapabilities, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<CommonIEsRequestCapabilities, _>"
+        )
+    )]
     pub common_ies_request_capabilities: Option<Vec<u8>>,
     /// `commonSL-PRS-MethodsIEsRequestCapabilities -- Containing CommonSL-PRS-MethodsIEsRequestCapabilities`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "commonSL-PRS-MethodsIEsRequestCapabilities",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<CommonSLPRSMethodsIEsRequestCapabilities, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<CommonSLPRSMethodsIEsRequestCapabilities, _>"
+        )
+    )]
     pub common_sl_prs_methods_ies_request_capabilities: Option<Vec<u8>>,
     /// `sl-AoA-RequestCapabilities -- Containing SL-AoA-RequestCapabilities`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AoA-RequestCapabilities",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLAoARequestCapabilities, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLAoARequestCapabilities, _>"
+        )
+    )]
     pub sl_aoa_request_capabilities: Option<Vec<u8>>,
     /// `sl-RTT-RequestCapabilities -- Containing SL-RTT-RequestCapabilities`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RTT-RequestCapabilities",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLRTTRequestCapabilities, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLRTTRequestCapabilities, _>"
+        )
+    )]
     pub sl_rtt_request_capabilities: Option<Vec<u8>>,
     /// `sl-TDOA-RequestCapabilities -- Containing SL-TDOA-RequestCapabilities`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TDOA-RequestCapabilities",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLTDOARequestCapabilities, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLTDOARequestCapabilities, _>"
+        )
+    )]
     pub sl_tdoa_request_capabilities: Option<Vec<u8>>,
     /// `sl-TOA-RequestCapabilities -- Containing SL-TOA-RequestCapabilities`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TOA-RequestCapabilities",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLTOARequestCapabilities, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLTOARequestCapabilities, _>"
+        )
+    )]
     pub sl_toa_request_capabilities: Option<Vec<u8>>,
     /// `lateNonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "lateNonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none",
+            with = "uper::text::optional_octets"
+        )
+    )]
     pub late_non_critical_extension: Option<Vec<u8>>,
     /// `nonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub non_critical_extension: Option<RequestCapabilitiesIEsNonCriticalExtension>,
 }
 
@@ -849,6 +1032,8 @@ impl RequestCapabilitiesIEs {
 
 /// `RequestCapabilities-IEs.nonCriticalExtension`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RequestCapabilitiesIEsNonCriticalExtension {}
 
 impl Codec for RequestCapabilitiesIEsNonCriticalExtension {
@@ -864,8 +1049,11 @@ impl Codec for RequestCapabilitiesIEsNonCriticalExtension {
 
 /// `ProvideCapabilities`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ProvideCapabilities {
     /// `criticalExtensions`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensions"))]
     pub critical_extensions: ProvideCapabilitiesCriticalExtensions,
 }
 
@@ -896,10 +1084,13 @@ impl Codec for ProvideCapabilities {
 
 /// `ProvideCapabilities.criticalExtensions`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum ProvideCapabilitiesCriticalExtensions {
     /// `provideCapabilities`
+    #[cfg_attr(feature = "serde", serde(rename = "provideCapabilities"))]
     ProvideCapabilities(ProvideCapabilitiesIEs),
     /// `criticalExtensionsFuture`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensionsFuture"))]
     CriticalExtensionsFuture(ProvideCapabilitiesCriticalExtensionsCriticalExtensionsFuture),
 }
 
@@ -944,6 +1135,8 @@ impl Codec for ProvideCapabilitiesCriticalExtensions {
 
 /// `ProvideCapabilities.criticalExtensions.criticalExtensionsFuture`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ProvideCapabilitiesCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for ProvideCapabilitiesCriticalExtensionsCriticalExtensionsFuture {
@@ -959,22 +1152,101 @@ impl Codec for ProvideCapabilitiesCriticalExtensionsCriticalExtensionsFuture {
 
 /// `ProvideCapabilities-IEs`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ProvideCapabilitiesIEs {
     /// `commonIEsProvideCapabilities -- Containing CommonIEsProvideCapabilities`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "commonIEsProvideCapabilities",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<CommonIEsProvideCapabilities, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<CommonIEsProvideCapabilities, _>"
+        )
+    )]
     pub common_ies_provide_capabilities: Option<Vec<u8>>,
     /// `commonSL-PRS-MethodsIEsProvideCapabilities -- Containing CommonSL-PRS-MethodsIEsProvideCapabilities`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "commonSL-PRS-MethodsIEsProvideCapabilities",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<CommonSLPRSMethodsIEsProvideCapabilities, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<CommonSLPRSMethodsIEsProvideCapabilities, _>"
+        )
+    )]
     pub common_sl_prs_methods_ies_provide_capabilities: Option<Vec<u8>>,
     /// `sl-AoA-ProvideCapabilities -- Containing SL-AoA-ProvideCapabilities`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AoA-ProvideCapabilities",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLAoAProvideCapabilities, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLAoAProvideCapabilities, _>"
+        )
+    )]
     pub sl_aoa_provide_capabilities: Option<Vec<u8>>,
     /// `sl-RTT-ProvideCapabilities -- Containing SL-RTT-ProvideCapabilities`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RTT-ProvideCapabilities",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLRTTProvideCapabilities, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLRTTProvideCapabilities, _>"
+        )
+    )]
     pub sl_rtt_provide_capabilities: Option<Vec<u8>>,
     /// `sl-TDOA-ProvideCapabilities -- Containing SL-TDOA-ProvideCapabilities`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TDOA-ProvideCapabilities",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLTDOAProvideCapabilities, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLTDOAProvideCapabilities, _>"
+        )
+    )]
     pub sl_tdoa_provide_capabilities: Option<Vec<u8>>,
     /// `sl-TOA-ProvideCapabilities -- Containing SL-TOA-ProvideCapabilities`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TOA-ProvideCapabilities",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLTOAProvideCapabilities, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLTOAProvideCapabilities, _>"
+        )
+    )]
     pub sl_toa_provide_capabilities: Option<Vec<u8>>,
     /// `lateNonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "lateNonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none",
+            with = "uper::text::optional_octets"
+        )
+    )]
     pub late_non_critical_extension: Option<Vec<u8>>,
     /// `nonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub non_critical_extension: Option<ProvideCapabilitiesIEsNonCriticalExtension>,
 }
 
@@ -1218,6 +1490,8 @@ impl ProvideCapabilitiesIEs {
 
 /// `ProvideCapabilities-IEs.nonCriticalExtension`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ProvideCapabilitiesIEsNonCriticalExtension {}
 
 impl Codec for ProvideCapabilitiesIEsNonCriticalExtension {
@@ -1233,8 +1507,11 @@ impl Codec for ProvideCapabilitiesIEsNonCriticalExtension {
 
 /// `RequestAssistanceData`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RequestAssistanceData {
     /// `criticalExtensions`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensions"))]
     pub critical_extensions: RequestAssistanceDataCriticalExtensions,
 }
 
@@ -1265,10 +1542,13 @@ impl Codec for RequestAssistanceData {
 
 /// `RequestAssistanceData.criticalExtensions`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RequestAssistanceDataCriticalExtensions {
     /// `requestAssistanceData`
+    #[cfg_attr(feature = "serde", serde(rename = "requestAssistanceData"))]
     RequestAssistanceData(RequestAssistanceDataIEs),
     /// `criticalExtensionsFuture`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensionsFuture"))]
     CriticalExtensionsFuture(RequestAssistanceDataCriticalExtensionsCriticalExtensionsFuture),
 }
 
@@ -1313,6 +1593,8 @@ impl Codec for RequestAssistanceDataCriticalExtensions {
 
 /// `RequestAssistanceData.criticalExtensions.criticalExtensionsFuture`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RequestAssistanceDataCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for RequestAssistanceDataCriticalExtensionsCriticalExtensionsFuture {
@@ -1328,22 +1610,101 @@ impl Codec for RequestAssistanceDataCriticalExtensionsCriticalExtensionsFuture {
 
 /// `RequestAssistanceData-IEs`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RequestAssistanceDataIEs {
     /// `commonIEsRequestAssistanceData -- Containing CommonIEsRequestAssistanceData`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "commonIEsRequestAssistanceData",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<CommonIEsRequestAssistanceData, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<CommonIEsRequestAssistanceData, _>"
+        )
+    )]
     pub common_ies_request_assistance_data: Option<Vec<u8>>,
     /// `commonSL-PRS-MethodsIEsRequestAssistanceData -- Containing CommonSL-PRS-MethodsIEsRequestAssistanceData`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "commonSL-PRS-MethodsIEsRequestAssistanceData",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<CommonSLPRSMethodsIEsRequestAssistanceData, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<CommonSLPRSMethodsIEsRequestAssistanceData, _>"
+        )
+    )]
     pub common_sl_prs_methods_ies_request_assistance_data: Option<Vec<u8>>,
     /// `sl-AoA-RequestAssistanceData -- Containing SL-AoA-RequestAssistanceData`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AoA-RequestAssistanceData",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLAoARequestAssistanceData, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLAoARequestAssistanceData, _>"
+        )
+    )]
     pub sl_aoa_request_assistance_data: Option<Vec<u8>>,
     /// `sl-RTT-RequestAssistanceData -- Containing SL-RTT-RequestAssistanceData`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RTT-RequestAssistanceData",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLRTTRequestAssistanceData, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLRTTRequestAssistanceData, _>"
+        )
+    )]
     pub sl_rtt_request_assistance_data: Option<Vec<u8>>,
     /// `sl-TDOA-RequestAssistanceData -- Containing SL-TDOA-RequestAssistanceData`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TDOA-RequestAssistanceData",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLTDOARequestAssistanceData, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLTDOARequestAssistanceData, _>"
+        )
+    )]
     pub sl_tdoa_request_assistance_data: Option<Vec<u8>>,
     /// `sl-TOA-RequestAssistanceData -- Containing SL-TOA-RequestAssistanceData`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TOA-RequestAssistanceData",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLTOARequestAssistanceData, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLTOARequestAssistanceData, _>"
+        )
+    )]
     pub sl_toa_request_assistance_data: Option<Vec<u8>>,
     /// `lateNonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "lateNonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none",
+            with = "uper::text::optional_octets"
+        )
+    )]
     pub late_non_critical_extension: Option<Vec<u8>>,
     /// `nonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub non_critical_extension: Option<RequestAssistanceDataIEsNonCriticalExtension>,
 }
 
@@ -1595,6 +1956,8 @@ impl RequestAssistanceDataIEs {
 
 /// `RequestAssistanceData-IEs.nonCriticalExtension`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RequestAssistanceDataIEsNonCriticalExtension {}
 
 impl Codec for RequestAssistanceDataIEsNonCriticalExtension {
@@ -1610,8 +1973,11 @@ impl Codec for RequestAssistanceDataIEsNonCriticalExtension {
 
 /// `ProvideAssistanceData`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ProvideAssistanceData {
     /// `criticalExtensions`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensions"))]
     pub critical_extensions: ProvideAssistanceDataCriticalExtensions,
 }
 
@@ -1642,10 +2008,13 @@ impl Codec for ProvideAssistanceData {
 
 /// `ProvideAssistanceData.criticalExtensions`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum ProvideAssistanceDataCriticalExtensions {
     /// `provideAssistanceData`
+    #[cfg_attr(feature = "serde", serde(rename = "provideAssistanceData"))]
     ProvideAssistanceData(ProvideAssistanceDataIEs),
     /// `criticalExtensionsFuture`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensionsFuture"))]
     CriticalExtensionsFuture(ProvideAssistanceDataCriticalExtensionsCriticalExtensionsFuture),
 }
 
@@ -1690,6 +2059,8 @@ impl Codec for ProvideAssistanceDataCriticalExtensions {
 
 /// `ProvideAssistanceData.criticalExtensions.criticalExtensionsFuture`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ProvideAssistanceDataCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for ProvideAssistanceDataCriticalExtensionsCriticalExtensionsFuture {
@@ -1705,22 +2076,101 @@ impl Codec for ProvideAssistanceDataCriticalExtensionsCriticalExtensionsFuture {
 
 /// `ProvideAssistanceData-IEs`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ProvideAssistanceDataIEs {
     /// `commonIEsProvideAssistanceData -- Containing CommonIEsProvideAssistanceData`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "commonIEsProvideAssistanceData",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<CommonIEsProvideAssistanceData, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<CommonIEsProvideAssistanceData, _>"
+        )
+    )]
     pub common_ies_provide_assistance_data: Option<Vec<u8>>,
     /// `commonSL-PRS-MethodsIEsProvideAssistanceData -- Containing CommonSL-PRS-MethodsIEsProvideAssistanceData`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "commonSL-PRS-MethodsIEsProvideAssistanceData",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<CommonSLPRSMethodsIEsProvideAssistanceData, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<CommonSLPRSMethodsIEsProvideAssistanceData, _>"
+        )
+    )]
     pub common_sl_prs_methods_ies_provide_assistance_data: Option<Vec<u8>>,
     /// `sl-AoA-ProvideAssistanceData -- Containing SL-AoA-ProvideAssistanceData`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AoA-ProvideAssistanceData",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLAoAProvideAssistanceData, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLAoAProvideAssistanceData, _>"
+        )
+    )]
     pub sl_aoa_provide_assistance_data: Option<Vec<u8>>,
     /// `sl-RTT-ProvideAssistanceData -- Containing SL-RTT-ProvideAssistanceData`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RTT-ProvideAssistanceData",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLRTTProvideAssistanceData, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLRTTProvideAssistanceData, _>"
+        )
+    )]
     pub sl_rtt_provide_assistance_data: Option<Vec<u8>>,
     /// `sl-TDOA-ProvideAssistanceData -- Containing SL-TDOA-ProvideAssistanceData`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TDOA-ProvideAssistanceData",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLTDOAProvideAssistanceData, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLTDOAProvideAssistanceData, _>"
+        )
+    )]
     pub sl_tdoa_provide_assistance_data: Option<Vec<u8>>,
     /// `sl-TOA-ProvideAssistanceData -- Containing SL-TOA-ProvideAssistanceData`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TOA-ProvideAssistanceData",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLTOAProvideAssistanceData, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLTOAProvideAssistanceData, _>"
+        )
+    )]
     pub sl_toa_provide_assistance_data: Option<Vec<u8>>,
     /// `lateNonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "lateNonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none",
+            with = "uper::text::optional_octets"
+        )
+    )]
     pub late_non_critical_extension: Option<Vec<u8>>,
     /// `nonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub non_critical_extension: Option<ProvideAssistanceDataIEsNonCriticalExtension>,
 }
 
@@ -1972,6 +2422,8 @@ impl ProvideAssistanceDataIEs {
 
 /// `ProvideAssistanceData-IEs.nonCriticalExtension`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ProvideAssistanceDataIEsNonCriticalExtension {}
 
 impl Codec for ProvideAssistanceDataIEsNonCriticalExtension {
@@ -1987,8 +2439,11 @@ impl Codec for ProvideAssistanceDataIEsNonCriticalExtension {
 
 /// `RequestLocationInformation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RequestLocationInformation {
     /// `criticalExtensions`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensions"))]
     pub critical_extensions: RequestLocationInformationCriticalExtensions,
 }
 
@@ -2019,10 +2474,13 @@ impl Codec for RequestLocationInformation {
 
 /// `RequestLocationInformation.criticalExtensions`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RequestLocationInformationCriticalExtensions {
     /// `requestLocationInformation`
+    #[cfg_attr(feature = "serde", serde(rename = "requestLocationInformation"))]
     RequestLocationInformation(RequestLocationInformationIEs),
     /// `criticalExtensionsFuture`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensionsFuture"))]
     CriticalExtensionsFuture(RequestLocationInformationCriticalExtensionsCriticalExtensionsFuture),
 }
 
@@ -2070,6 +2528,8 @@ impl Codec for RequestLocationInformationCriticalExtensions {
 
 /// `RequestLocationInformation.criticalExtensions.criticalExtensionsFuture`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RequestLocationInformationCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for RequestLocationInformationCriticalExtensionsCriticalExtensionsFuture {
@@ -2085,22 +2545,101 @@ impl Codec for RequestLocationInformationCriticalExtensionsCriticalExtensionsFut
 
 /// `RequestLocationInformation-IEs`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RequestLocationInformationIEs {
     /// `commonIEsRequestLocationInformation -- Containing CommonIEsRequestLocationInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "commonIEsRequestLocationInformation",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<CommonIEsRequestLocationInformation, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<CommonIEsRequestLocationInformation, _>"
+        )
+    )]
     pub common_ies_request_location_information: Option<Vec<u8>>,
     /// `commonSL-PRS-MethodsIEsRequestLocationInformation -- Containing CommonSL-PRS-MethodsIEsRequestLocationInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "commonSL-PRS-MethodsIEsRequestLocationInformation",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<CommonSLPRSMethodsIEsRequestLocationInformation, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<CommonSLPRSMethodsIEsRequestLocationInformation, _>"
+        )
+    )]
     pub common_sl_prs_methods_ies_request_location_information: Option<Vec<u8>>,
     /// `sl-AoA-RequestLocationInformation -- Containing SL-AoA-RequestLocationInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AoA-RequestLocationInformation",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLAoARequestLocationInformation, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLAoARequestLocationInformation, _>"
+        )
+    )]
     pub sl_aoa_request_location_information: Option<Vec<u8>>,
     /// `sl-RTT-RequestLocationInformation -- Containing SL-RTT-RequestLocationInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RTT-RequestLocationInformation",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLRTTRequestLocationInformation, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLRTTRequestLocationInformation, _>"
+        )
+    )]
     pub sl_rtt_request_location_information: Option<Vec<u8>>,
     /// `sl-TDOA-RequestLocationInformation -- Containing SL-TDOA-RequestLocationInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TDOA-RequestLocationInformation",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLTDOARequestLocationInformation, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLTDOARequestLocationInformation, _>"
+        )
+    )]
     pub sl_tdoa_request_location_information: Option<Vec<u8>>,
     /// `sl-TOA-RequestLocationInformation -- Containing SL-TOA-RequestLocationInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TOA-RequestLocationInformation",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLTOARequestLocationInformation, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLTOARequestLocationInformation, _>"
+        )
+    )]
     pub sl_toa_request_location_information: Option<Vec<u8>>,
     /// `lateNonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "lateNonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none",
+            with = "uper::text::optional_octets"
+        )
+    )]
     pub late_non_critical_extension: Option<Vec<u8>>,
     /// `nonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub non_critical_extension: Option<RequestLocationInformationIEsNonCriticalExtension>,
 }
 
@@ -2369,6 +2908,8 @@ impl RequestLocationInformationIEs {
 
 /// `RequestLocationInformation-IEs.nonCriticalExtension`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RequestLocationInformationIEsNonCriticalExtension {}
 
 impl Codec for RequestLocationInformationIEsNonCriticalExtension {
@@ -2384,8 +2925,11 @@ impl Codec for RequestLocationInformationIEsNonCriticalExtension {
 
 /// `ProvideLocationInformation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ProvideLocationInformation {
     /// `criticalExtensions`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensions"))]
     pub critical_extensions: ProvideLocationInformationCriticalExtensions,
 }
 
@@ -2416,10 +2960,13 @@ impl Codec for ProvideLocationInformation {
 
 /// `ProvideLocationInformation.criticalExtensions`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum ProvideLocationInformationCriticalExtensions {
     /// `provideLocationInformation`
+    #[cfg_attr(feature = "serde", serde(rename = "provideLocationInformation"))]
     ProvideLocationInformation(ProvideLocationInformationIEs),
     /// `criticalExtensionsFuture`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensionsFuture"))]
     CriticalExtensionsFuture(ProvideLocationInformationCriticalExtensionsCriticalExtensionsFuture),
 }
 
@@ -2467,6 +3014,8 @@ impl Codec for ProvideLocationInformationCriticalExtensions {
 
 /// `ProvideLocationInformation.criticalExtensions.criticalExtensionsFuture`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ProvideLocationInformationCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for ProvideLocationInformationCriticalExtensionsCriticalExtensionsFuture {
@@ -2482,22 +3031,101 @@ impl Codec for ProvideLocationInformationCriticalExtensionsCriticalExtensionsFut
 
 /// `ProvideLocationInformation-IEs`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ProvideLocationInformationIEs {
     /// `commonIEsProvideLocationInformation -- Containing CommonIEsProvideLocationInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "commonIEsProvideLocationInformation",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<CommonIEsProvideLocationInformation, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<CommonIEsProvideLocationInformation, _>"
+        )
+    )]
     pub common_ies_provide_location_information: Option<Vec<u8>>,
     /// `commonSL-PRS-MethodsIEsProvideLocationInformation -- Containing CommonSL-PRS-MethodsIEsProvideLocationInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "commonSL-PRS-MethodsIEsProvideLocationInformation",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<CommonSLPRSMethodsIEsProvideLocationInformation, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<CommonSLPRSMethodsIEsProvideLocationInformation, _>"
+        )
+    )]
     pub common_sl_prs_methods_ies_provide_location_information: Option<Vec<u8>>,
     /// `sl-AoA-ProvideLocationInformation -- Containing SL-AoA-ProvideLocationInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-AoA-ProvideLocationInformation",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLAoAProvideLocationInformation, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLAoAProvideLocationInformation, _>"
+        )
+    )]
     pub sl_aoa_provide_location_information: Option<Vec<u8>>,
     /// `sl-RTT-ProvideLocationInformation -- Containing SL-RTT-ProvideLocationInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-RTT-ProvideLocationInformation",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLRTTProvideLocationInformation, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLRTTProvideLocationInformation, _>"
+        )
+    )]
     pub sl_rtt_provide_location_information: Option<Vec<u8>>,
     /// `sl-TDOA-ProvideLocationInformation -- Containing SL-TDOA-ProvideLocationInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TDOA-ProvideLocationInformation",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLTDOAProvideLocationInformation, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLTDOAProvideLocationInformation, _>"
+        )
+    )]
     pub sl_tdoa_provide_location_information: Option<Vec<u8>>,
     /// `sl-TOA-ProvideLocationInformation -- Containing SL-TOA-ProvideLocationInformation`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "sl-TOA-ProvideLocationInformation",
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "uper::text::optional_contained::serialize::<SLTOAProvideLocationInformation, _>",
+            deserialize_with = "uper::text::optional_contained::deserialize::<SLTOAProvideLocationInformation, _>"
+        )
+    )]
     pub sl_toa_provide_location_information: Option<Vec<u8>>,
     /// `lateNonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "lateNonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none",
+            with = "uper::text::optional_octets"
+        )
+    )]
     pub late_non_critical_extension: Option<Vec<u8>>,
     /// `nonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub non_critical_extension: Option<ProvideLocationInformationIEsNonCriticalExtension>,
 }
 
@@ -2766,6 +3394,8 @@ impl ProvideLocationInformationIEs {
 
 /// `ProvideLocationInformation-IEs.nonCriticalExtension`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ProvideLocationInformationIEsNonCriticalExtension {}
 
 impl Codec for ProvideLocationInformationIEsNonCriticalExtension {
@@ -2781,8 +3411,11 @@ impl Codec for ProvideLocationInformationIEsNonCriticalExtension {
 
 /// `Abort`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct Abort {
     /// `criticalExtensions`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensions"))]
     pub critical_extensions: AbortCriticalExtensions,
 }
 
@@ -2813,10 +3446,13 @@ impl Codec for Abort {
 
 /// `Abort.criticalExtensions`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum AbortCriticalExtensions {
     /// `abort`
+    #[cfg_attr(feature = "serde", serde(rename = "abort"))]
     Abort(AbortIEs),
     /// `criticalExtensionsFuture`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensionsFuture"))]
     CriticalExtensionsFuture(AbortCriticalExtensionsCriticalExtensionsFuture),
 }
 
@@ -2861,6 +3497,8 @@ impl Codec for AbortCriticalExtensions {
 
 /// `Abort.criticalExtensions.criticalExtensionsFuture`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct AbortCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for AbortCriticalExtensionsCriticalExtensionsFuture {
@@ -2876,12 +3514,39 @@ impl Codec for AbortCriticalExtensionsCriticalExtensionsFuture {
 
 /// `Abort-IEs`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct AbortIEs {
     /// `commonIEsAbort`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "commonIEsAbort",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub common_ies_abort: Option<CommonIEsAbort>,
     /// `lateNonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "lateNonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none",
+            with = "uper::text::optional_octets"
+        )
+    )]
     pub late_non_critical_extension: Option<Vec<u8>>,
     /// `nonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub non_critical_extension: Option<AbortIEsNonCriticalExtension>,
 }
 
@@ -2953,6 +3618,8 @@ impl Codec for AbortIEs {
 
 /// `Abort-IEs.nonCriticalExtension`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct AbortIEsNonCriticalExtension {}
 
 impl Codec for AbortIEsNonCriticalExtension {
@@ -2968,8 +3635,10 @@ impl Codec for AbortIEsNonCriticalExtension {
 
 /// `Error`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum Error {
     /// `criticalExtensions`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensions"))]
     CriticalExtensions(ErrorCriticalExtensions),
 }
 
@@ -3002,10 +3671,13 @@ impl Codec for Error {
 
 /// `Error.criticalExtensions`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum ErrorCriticalExtensions {
     /// `error`
+    #[cfg_attr(feature = "serde", serde(rename = "error"))]
     Error(ErrorIEs),
     /// `criticalExtensionsFuture`
+    #[cfg_attr(feature = "serde", serde(rename = "criticalExtensionsFuture"))]
     CriticalExtensionsFuture(ErrorCriticalExtensionsCriticalExtensionsFuture),
 }
 
@@ -3050,6 +3722,8 @@ impl Codec for ErrorCriticalExtensions {
 
 /// `Error.criticalExtensions.criticalExtensionsFuture`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ErrorCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for ErrorCriticalExtensionsCriticalExtensionsFuture {
@@ -3065,12 +3739,39 @@ impl Codec for ErrorCriticalExtensionsCriticalExtensionsFuture {
 
 /// `Error-IEs`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ErrorIEs {
     /// `commonIEsError`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "commonIEsError",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub common_ies_error: Option<CommonIEsError>,
     /// `lateNonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "lateNonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none",
+            with = "uper::text::optional_octets"
+        )
+    )]
     pub late_non_critical_extension: Option<Vec<u8>>,
     /// `nonCriticalExtension`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nonCriticalExtension",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub non_critical_extension: Option<ErrorIEsNonCriticalExtension>,
 }
 
@@ -3142,6 +3843,8 @@ impl Codec for ErrorIEs {
 
 /// `Error-IEs.nonCriticalExtension`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ErrorIEsNonCriticalExtension {}
 
 impl Codec for ErrorIEsNonCriticalExtension {
@@ -3160,8 +3863,11 @@ pub type ARFCNValueNR = u32;
 
 /// `CommonIEsAbort`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CommonIEsAbort {
     /// `abortCause`
+    #[cfg_attr(feature = "serde", serde(rename = "abortCause"))]
     pub abort_cause: CommonIEsAbortAbortCause,
 }
 
@@ -3190,10 +3896,13 @@ impl Codec for CommonIEsAbort {
 
 /// `CommonIEsAbort.abortCause`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum CommonIEsAbortAbortCause {
     /// `undefined`
+    #[cfg_attr(feature = "serde", serde(rename = "undefined"))]
     Undefined,
     /// `stopPeriodicReporting`
+    #[cfg_attr(feature = "serde", serde(rename = "stopPeriodicReporting"))]
     StopPeriodicReporting,
 }
 
@@ -3218,8 +3927,11 @@ impl Codec for CommonIEsAbortAbortCause {
 
 /// `CommonIEsError`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct CommonIEsError {
     /// `errorCause`
+    #[cfg_attr(feature = "serde", serde(rename = "errorCause"))]
     pub error_cause: CommonIEsErrorErrorCause,
 }
 
@@ -3248,14 +3960,19 @@ impl Codec for CommonIEsError {
 
 /// `CommonIEsError.errorCause`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum CommonIEsErrorErrorCause {
     /// `undefined`
+    #[cfg_attr(feature = "serde", serde(rename = "undefined"))]
     Undefined,
     /// `slppMessageHeaderError`
+    #[cfg_attr(feature = "serde", serde(rename = "slppMessageHeaderError"))]
     SlppMessageHeaderError,
     /// `slppMessageBodyError`
+    #[cfg_attr(feature = "serde", serde(rename = "slppMessageBodyError"))]
     SlppMessageBodyError,
     /// `incorrectDataValue`
+    #[cfg_attr(feature = "serde", serde(rename = "incorrectDataValue"))]
     IncorrectDataValue,
 }
 
@@ -3287,12 +4004,17 @@ pub type GNSSIDBitmap = BitString;
 
 /// `LCS-GCS-Translation`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct LCSGCSTranslation {
     /// `alpha`
+    #[cfg_attr(feature = "serde", serde(rename = "alpha"))]
     pub alpha: u16,
     /// `beta`
+    #[cfg_attr(feature = "serde", serde(rename = "beta"))]
     pub beta: u16,
     /// `gamma`
+    #[cfg_attr(feature = "serde", serde(rename = "gamma"))]
     pub gamma: u16,
 }
 
@@ -3345,8 +4067,11 @@ impl Codec for LCSGCSTranslation {
 
 /// `LOS-NLOS-Indicator`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct LOSNLOSIndicator {
     /// `indicator`
+    #[cfg_attr(feature = "serde", serde(rename = "indicator"))]
     pub indicator: LOSNLOSIndicatorIndicator,
 }
 
@@ -3375,10 +4100,13 @@ impl Codec for LOSNLOSIndicator {
 
 /// `LOS-NLOS-Indicator.indicator`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum LOSNLOSIndicatorIndicator {
     /// `soft`
+    #[cfg_attr(feature = "serde", serde(rename = "soft"))]
     Soft(u8),
     /// `hard`
+    #[cfg_attr(feature = "serde", serde(rename = "hard"))]
     Hard(bool),
 }
 
@@ -3423,12 +4151,17 @@ impl Codec for LOSNLOSIndicatorIndicator {
 
 /// `NCGI`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct NCGI {
     /// `mcc`
+    #[cfg_attr(feature = "serde", serde(rename = "mcc"))]
     pub mcc: Vec<u8>,
     /// `mnc`
+    #[cfg_attr(feature = "serde", serde(rename = "mnc"))]
     pub mnc: Vec<u8>,
     /// `nr-CellIdentity`
+    #[cfg_attr(feature = "serde", serde(rename = "nr-CellIdentity"))]
     pub nr_cell_identity: BitString,
 }
 
@@ -3524,16 +4257,54 @@ pub type SLRTDInfo = Vec<RTDInfoListPerAnchorUE>;
 
 /// `RTD-InfoListPerAnchorUE`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct RTDInfoListPerAnchorUE {
     /// `applicationLayerID`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "applicationLayerID", with = "uper::text::octets")
+    )]
     pub application_layer_id: Vec<u8>,
     /// `referenceRTD-Info`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "referenceRTD-Info",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub reference_rtd_info: Option<ReferenceRTDInfo>,
     /// `rtd-BetweenAnchorUEs`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "rtd-BetweenAnchorUEs",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub rtd_between_anchor_ues: Option<RTDInfoListPerAnchorUERtdBetweenAnchorUEs>,
     /// `rtd-Quality`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "rtd-Quality",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub rtd_quality: Option<SLTimingQuality>,
     /// `syncSourceType`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "syncSourceType",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sync_source_type: Option<RTDInfoListPerAnchorUESyncSourceType>,
 }
 
@@ -3636,10 +4407,13 @@ impl Codec for RTDInfoListPerAnchorUE {
 
 /// `RTD-InfoListPerAnchorUE.rtd-BetweenAnchorUEs`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RTDInfoListPerAnchorUERtdBetweenAnchorUEs {
     /// `subframeOffset`
+    #[cfg_attr(feature = "serde", serde(rename = "subframeOffset"))]
     SubframeOffset(u32),
     /// `sl-OffsetDFN`
+    #[cfg_attr(feature = "serde", serde(rename = "sl-OffsetDFN"))]
     SlOffsetDFN(u16),
 }
 
@@ -3684,12 +4458,16 @@ impl Codec for RTDInfoListPerAnchorUERtdBetweenAnchorUEs {
 
 /// `RTD-InfoListPerAnchorUE.syncSourceType`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RTDInfoListPerAnchorUESyncSourceType {
     /// `gnss`
+    #[cfg_attr(feature = "serde", serde(rename = "gnss"))]
     Gnss,
     /// `gNB-eNB`
+    #[cfg_attr(feature = "serde", serde(rename = "gNB-eNB"))]
     GNBENB,
     /// `ue`
+    #[cfg_attr(feature = "serde", serde(rename = "ue"))]
     Ue,
 }
 
@@ -3716,12 +4494,32 @@ impl Codec for RTDInfoListPerAnchorUESyncSourceType {
 
 /// `ReferenceRTD-Info`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ReferenceRTDInfo {
     /// `syncSourceType`
+    #[cfg_attr(feature = "serde", serde(rename = "syncSourceType"))]
     pub sync_source_type: ReferenceRTDInfoSyncSourceType,
     /// `applicationLayerID`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "applicationLayerID",
+            default,
+            skip_serializing_if = "Option::is_none",
+            with = "uper::text::optional_octets"
+        )
+    )]
     pub application_layer_id: Option<Vec<u8>>,
     /// `nrCell-Identify`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nrCell-Identify",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub nr_cell_identify: Option<ReferenceRTDInfoNrCellIdentify>,
 }
 
@@ -3788,12 +4586,16 @@ impl Codec for ReferenceRTDInfo {
 
 /// `ReferenceRTD-Info.syncSourceType`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum ReferenceRTDInfoSyncSourceType {
     /// `gnss`
+    #[cfg_attr(feature = "serde", serde(rename = "gnss"))]
     Gnss,
     /// `gNB-eNB`
+    #[cfg_attr(feature = "serde", serde(rename = "gNB-eNB"))]
     GNBENB,
     /// `ue`
+    #[cfg_attr(feature = "serde", serde(rename = "ue"))]
     Ue,
 }
 
@@ -3820,12 +4622,34 @@ impl Codec for ReferenceRTDInfoSyncSourceType {
 
 /// `ReferenceRTD-Info.nrCell-Identify`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ReferenceRTDInfoNrCellIdentify {
     /// `nr-PhysCellID`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nr-PhysCellID",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub nr_phys_cell_id: Option<NRPhysCellID>,
     /// `nr-ARFCN`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "nr-ARFCN", default, skip_serializing_if = "Option::is_none")
+    )]
     pub nr_arfcn: Option<ARFCNValueNR>,
     /// `nr-CellGlobalID`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nr-CellGlobalID",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub nr_cell_global_id: Option<NCGI>,
 }
 
@@ -3897,10 +4721,13 @@ impl Codec for ReferenceRTDInfoNrCellIdentify {
 
 /// `SL-TimeStamp`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTimeStamp {
     /// `dfn-Time`
+    #[cfg_attr(feature = "serde", serde(rename = "dfn-Time"))]
     DfnTime(SLTimeStampDfnTime),
     /// `sfn-Time`
+    #[cfg_attr(feature = "serde", serde(rename = "sfn-Time"))]
     SfnTime(SLTimeStampSfnTime),
 }
 
@@ -3945,14 +4772,35 @@ impl Codec for SLTimeStamp {
 
 /// `SL-TimeStamp.dfn-Time`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTimeStampDfnTime {
     /// `syncSourceType`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "syncSourceType",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub sync_source_type: Option<SLTimeStampDfnTimeSyncSourceType>,
     /// `applicationLayerID`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "applicationLayerID",
+            default,
+            skip_serializing_if = "Option::is_none",
+            with = "uper::text::optional_octets"
+        )
+    )]
     pub application_layer_id: Option<Vec<u8>>,
     /// `dfn`
+    #[cfg_attr(feature = "serde", serde(rename = "dfn"))]
     pub dfn: u16,
     /// `nr-Slot`
+    #[cfg_attr(feature = "serde", serde(rename = "nr-Slot"))]
     pub nr_slot: SLTimeStampDfnTimeNrSlot,
 }
 
@@ -4032,16 +4880,40 @@ impl Codec for SLTimeStampDfnTime {
 
 /// `SL-TimeStamp.sfn-Time`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTimeStampSfnTime {
     /// `nr-PhysCellID`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nr-PhysCellID",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub nr_phys_cell_id: Option<NRPhysCellID>,
     /// `nr-ARFCN`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "nr-ARFCN", default, skip_serializing_if = "Option::is_none")
+    )]
     pub nr_arfcn: Option<ARFCNValueNR>,
     /// `nr-CellGlobalID`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "nr-CellGlobalID",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub nr_cell_global_id: Option<NCGI>,
     /// `nr-SFN`
+    #[cfg_attr(feature = "serde", serde(rename = "nr-SFN"))]
     pub nr_sfn: u16,
     /// `nr-Slot`
+    #[cfg_attr(feature = "serde", serde(rename = "nr-Slot"))]
     pub nr_slot: SLTimeStampSfnTimeNrSlot,
 }
 
@@ -4139,10 +5011,13 @@ impl Codec for SLTimeStampSfnTime {
 
 /// `SL-TimeStamp.dfn-Time.syncSourceType`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTimeStampDfnTimeSyncSourceType {
     /// `gnss`
+    #[cfg_attr(feature = "serde", serde(rename = "gnss"))]
     Gnss,
     /// `ue`
+    #[cfg_attr(feature = "serde", serde(rename = "ue"))]
     Ue,
 }
 
@@ -4167,14 +5042,19 @@ impl Codec for SLTimeStampDfnTimeSyncSourceType {
 
 /// `SL-TimeStamp.dfn-Time.nr-Slot`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTimeStampDfnTimeNrSlot {
     /// `scs15`
+    #[cfg_attr(feature = "serde", serde(rename = "scs15"))]
     Scs15(u8),
     /// `scs30`
+    #[cfg_attr(feature = "serde", serde(rename = "scs30"))]
     Scs30(u8),
     /// `scs60`
+    #[cfg_attr(feature = "serde", serde(rename = "scs60"))]
     Scs60(u8),
     /// `scs120`
+    #[cfg_attr(feature = "serde", serde(rename = "scs120"))]
     Scs120(u8),
 }
 
@@ -4243,14 +5123,19 @@ impl Codec for SLTimeStampDfnTimeNrSlot {
 
 /// `SL-TimeStamp.sfn-Time.nr-Slot`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTimeStampSfnTimeNrSlot {
     /// `scs15`
+    #[cfg_attr(feature = "serde", serde(rename = "scs15"))]
     Scs15(u8),
     /// `scs30`
+    #[cfg_attr(feature = "serde", serde(rename = "scs30"))]
     Scs30(u8),
     /// `scs60`
+    #[cfg_attr(feature = "serde", serde(rename = "scs60"))]
     Scs60(u8),
     /// `scs120`
+    #[cfg_attr(feature = "serde", serde(rename = "scs120"))]
     Scs120(u8),
 }
 
@@ -4319,10 +5204,14 @@ impl Codec for SLTimeStampSfnTimeNrSlot {
 
 /// `SL-TimingQuality`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct SLTimingQuality {
     /// `timingQualityValue`
+    #[cfg_attr(feature = "serde", serde(rename = "timingQualityValue"))]
     pub timing_quality_value: u8,
     /// `timingQualityResolution`
+    #[cfg_attr(feature = "serde", serde(rename = "timingQualityResolution"))]
     pub timing_quality_resolution: SLTimingQualityTimingQualityResolution,
 }
 
@@ -4366,14 +5255,19 @@ impl Codec for SLTimingQuality {
 
 /// `SL-TimingQuality.timingQualityResolution`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum SLTimingQualityTimingQualityResolution {
     /// `mdot1`
+    #[cfg_attr(feature = "serde", serde(rename = "mdot1"))]
     Mdot1,
     /// `m1`
+    #[cfg_attr(feature = "serde", serde(rename = "m1"))]
     M1,
     /// `m10`
+    #[cfg_attr(feature = "serde", serde(rename = "m10"))]
     M10,
     /// `m30`
+    #[cfg_attr(feature = "serde", serde(rename = "m30"))]
     M30,
 }
 
@@ -4402,14 +5296,36 @@ impl Codec for SLTimingQualityTimingQualityResolution {
 
 /// `ScheduledLocationTimeSupportPerMode`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ScheduledLocationTimeSupportPerMode {
     /// `utcTime; bits sl-TargetUE-Based(0), sl-TargetUE-Assisted(1)`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "utcTime", default, skip_serializing_if = "Option::is_none")
+    )]
     pub utc_time: Option<PositioningModes>,
     /// `gnssTime`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "gnssTime", default, skip_serializing_if = "Option::is_none")
+    )]
     pub gnss_time: Option<ScheduledLocationTimeSupportPerModeGnssTime>,
     /// `nrTime; bits sl-TargetUE-Based(0), sl-TargetUE-Assisted(1)`
+    #[cfg_attr(
+        feature = "serde",
+        serde(rename = "nrTime", default, skip_serializing_if = "Option::is_none")
+    )]
     pub nr_time: Option<PositioningModes>,
     /// `relativeTime; bits sl-TargetUE-Based(0), sl-TargetUE-Assisted(1)`
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            rename = "relativeTime",
+            default,
+            skip_serializing_if = "Option::is_none"
+        )
+    )]
     pub relative_time: Option<PositioningModes>,
 }
 
@@ -4499,10 +5415,14 @@ impl Codec for ScheduledLocationTimeSupportPerMode {
 
 /// `ScheduledLocationTimeSupportPerMode.gnssTime`
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct ScheduledLocationTimeSupportPerModeGnssTime {
     /// `posModes; bits sl-TargetUE-Based(0), sl-TargetUE-Assisted(1)`
+    #[cfg_attr(feature = "serde", serde(rename = "posModes"))]
     pub pos_modes: PositioningModes,
     /// `gnss-TimeIDs; bits gps(0), sbas(1), qzss(2), galileo(3), glonass(4), bds(5), navic(6)`
+    #[cfg_attr(feature = "serde", serde(rename = "gnss-TimeIDs"))]
     pub gnss_time_ids: GNSSIDBitmap,
 }
 
