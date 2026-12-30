@@ -679,9 +679,9 @@ pub struct RequestCapabilitiesR9IEs {
 impl Codec for RequestCapabilitiesR9IEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -723,7 +723,7 @@ impl Codec for RequestCapabilitiesR9IEs {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -731,7 +731,7 @@ impl Codec for RequestCapabilitiesR9IEs {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -739,7 +739,7 @@ impl Codec for RequestCapabilitiesR9IEs {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -855,6 +855,16 @@ impl Codec for RequestCapabilitiesR9IEs {
     }
 }
 
+impl RequestCapabilitiesR9IEsGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.sensor_request_capabilities_r13.is_none()
+            && self.tbs_request_capabilities_r13.is_none()
+            && self.wlan_request_capabilities_r13.is_none()
+            && self.bt_request_capabilities_r13.is_none()
+    }
+}
+
 /// `RequestCapabilities-r9-IEs group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RequestCapabilitiesR9IEsGroup1 {
@@ -948,6 +958,17 @@ impl Codec for RequestCapabilitiesR9IEsGroup1 {
             wlan_request_capabilities_r13,
             bt_request_capabilities_r13,
         })
+    }
+}
+
+impl RequestCapabilitiesR9IEsGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ecid_request_capabilities_r16.is_none()
+            && self.nr_multi_rtt_request_capabilities_r16.is_none()
+            && self.nr_dl_ao_d_request_capabilities_r16.is_none()
+            && self.nr_dl_tdoa_request_capabilities_r16.is_none()
+            && self.nr_ul_request_capabilities_r16.is_none()
     }
 }
 
@@ -1064,6 +1085,13 @@ impl Codec for RequestCapabilitiesR9IEsGroup2 {
             nr_dl_tdoa_request_capabilities_r16,
             nr_ul_request_capabilities_r16,
         })
+    }
+}
+
+impl RequestCapabilitiesR9IEsGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_aiml_request_capabilities_r19.is_none()
     }
 }
 
@@ -1274,9 +1302,9 @@ pub struct ProvideCapabilitiesR9IEs {
 impl Codec for ProvideCapabilitiesR9IEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1318,7 +1346,7 @@ impl Codec for ProvideCapabilitiesR9IEs {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -1326,7 +1354,7 @@ impl Codec for ProvideCapabilitiesR9IEs {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -1334,7 +1362,7 @@ impl Codec for ProvideCapabilitiesR9IEs {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -1450,6 +1478,16 @@ impl Codec for ProvideCapabilitiesR9IEs {
     }
 }
 
+impl ProvideCapabilitiesR9IEsGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.sensor_provide_capabilities_r13.is_none()
+            && self.tbs_provide_capabilities_r13.is_none()
+            && self.wlan_provide_capabilities_r13.is_none()
+            && self.bt_provide_capabilities_r13.is_none()
+    }
+}
+
 /// `ProvideCapabilities-r9-IEs group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ProvideCapabilitiesR9IEsGroup1 {
@@ -1543,6 +1581,17 @@ impl Codec for ProvideCapabilitiesR9IEsGroup1 {
             wlan_provide_capabilities_r13,
             bt_provide_capabilities_r13,
         })
+    }
+}
+
+impl ProvideCapabilitiesR9IEsGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ecid_provide_capabilities_r16.is_none()
+            && self.nr_multi_rtt_provide_capabilities_r16.is_none()
+            && self.nr_dl_ao_d_provide_capabilities_r16.is_none()
+            && self.nr_dl_tdoa_provide_capabilities_r16.is_none()
+            && self.nr_ul_provide_capabilities_r16.is_none()
     }
 }
 
@@ -1659,6 +1708,13 @@ impl Codec for ProvideCapabilitiesR9IEsGroup2 {
             nr_dl_tdoa_provide_capabilities_r16,
             nr_ul_provide_capabilities_r16,
         })
+    }
+}
+
+impl ProvideCapabilitiesR9IEsGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_aiml_provide_capabilities_r19.is_none()
     }
 }
 
@@ -1869,10 +1925,10 @@ pub struct RequestAssistanceDataR9IEs {
 impl Codec for RequestAssistanceDataR9IEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 4] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1908,7 +1964,7 @@ impl Codec for RequestAssistanceDataR9IEs {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -1916,7 +1972,7 @@ impl Codec for RequestAssistanceDataR9IEs {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -1924,7 +1980,7 @@ impl Codec for RequestAssistanceDataR9IEs {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -1932,7 +1988,7 @@ impl Codec for RequestAssistanceDataR9IEs {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -2043,6 +2099,15 @@ impl Codec for RequestAssistanceDataR9IEs {
     }
 }
 
+impl RequestAssistanceDataR9IEsGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.sensor_request_assistance_data_r14.is_none()
+            && self.tbs_request_assistance_data_r14.is_none()
+            && self.wlan_request_assistance_data_r14.is_none()
+    }
+}
+
 /// `RequestAssistanceData-r9-IEs group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RequestAssistanceDataR9IEsGroup1 {
@@ -2116,6 +2181,15 @@ impl Codec for RequestAssistanceDataR9IEsGroup1 {
             tbs_request_assistance_data_r14,
             wlan_request_assistance_data_r14,
         })
+    }
+}
+
+impl RequestAssistanceDataR9IEsGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_multi_rtt_request_assistance_data_r16.is_none()
+            && self.nr_dl_ao_d_request_assistance_data_r16.is_none()
+            && self.nr_dl_tdoa_request_assistance_data_r16.is_none()
     }
 }
 
@@ -2196,6 +2270,13 @@ impl Codec for RequestAssistanceDataR9IEsGroup2 {
     }
 }
 
+impl RequestAssistanceDataR9IEsGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.bt_request_assistance_data_r18.is_none()
+    }
+}
+
 /// `RequestAssistanceData-r9-IEs group 3`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RequestAssistanceDataR9IEsGroup3 {
@@ -2229,6 +2310,13 @@ impl Codec for RequestAssistanceDataR9IEsGroup3 {
         Ok(Self {
             bt_request_assistance_data_r18,
         })
+    }
+}
+
+impl RequestAssistanceDataR9IEsGroup4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_aiml_request_assistance_data_r19.is_none()
     }
 }
 
@@ -2439,10 +2527,10 @@ pub struct ProvideAssistanceDataR9IEs {
 impl Codec for ProvideAssistanceDataR9IEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 4] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -2478,7 +2566,7 @@ impl Codec for ProvideAssistanceDataR9IEs {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -2486,7 +2574,7 @@ impl Codec for ProvideAssistanceDataR9IEs {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -2494,7 +2582,7 @@ impl Codec for ProvideAssistanceDataR9IEs {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -2502,7 +2590,7 @@ impl Codec for ProvideAssistanceDataR9IEs {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -2613,6 +2701,15 @@ impl Codec for ProvideAssistanceDataR9IEs {
     }
 }
 
+impl ProvideAssistanceDataR9IEsGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.sensor_provide_assistance_data_r14.is_none()
+            && self.tbs_provide_assistance_data_r14.is_none()
+            && self.wlan_provide_assistance_data_r14.is_none()
+    }
+}
+
 /// `ProvideAssistanceData-r9-IEs group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ProvideAssistanceDataR9IEsGroup1 {
@@ -2686,6 +2783,15 @@ impl Codec for ProvideAssistanceDataR9IEsGroup1 {
             tbs_provide_assistance_data_r14,
             wlan_provide_assistance_data_r14,
         })
+    }
+}
+
+impl ProvideAssistanceDataR9IEsGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_multi_rtt_provide_assistance_data_r16.is_none()
+            && self.nr_dl_ao_d_provide_assistance_data_r16.is_none()
+            && self.nr_dl_tdoa_provide_assistance_data_r16.is_none()
     }
 }
 
@@ -2766,6 +2872,13 @@ impl Codec for ProvideAssistanceDataR9IEsGroup2 {
     }
 }
 
+impl ProvideAssistanceDataR9IEsGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.bt_provide_assistance_data_r18.is_none()
+    }
+}
+
 /// `ProvideAssistanceData-r9-IEs group 3`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ProvideAssistanceDataR9IEsGroup3 {
@@ -2799,6 +2912,13 @@ impl Codec for ProvideAssistanceDataR9IEsGroup3 {
         Ok(Self {
             bt_provide_assistance_data_r18,
         })
+    }
+}
+
+impl ProvideAssistanceDataR9IEsGroup4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_aiml_provide_assistance_data_r19.is_none()
     }
 }
 
@@ -3012,9 +3132,9 @@ pub struct RequestLocationInformationR9IEs {
 impl Codec for RequestLocationInformationR9IEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -3056,7 +3176,7 @@ impl Codec for RequestLocationInformationR9IEs {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -3064,7 +3184,7 @@ impl Codec for RequestLocationInformationR9IEs {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -3072,7 +3192,7 @@ impl Codec for RequestLocationInformationR9IEs {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -3192,6 +3312,16 @@ impl Codec for RequestLocationInformationR9IEs {
     }
 }
 
+impl RequestLocationInformationR9IEsGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.sensor_request_location_information_r13.is_none()
+            && self.tbs_request_location_information_r13.is_none()
+            && self.wlan_request_location_information_r13.is_none()
+            && self.bt_request_location_information_r13.is_none()
+    }
+}
+
 /// `RequestLocationInformation-r9-IEs group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RequestLocationInformationR9IEsGroup1 {
@@ -3286,6 +3416,16 @@ impl Codec for RequestLocationInformationR9IEsGroup1 {
             wlan_request_location_information_r13,
             bt_request_location_information_r13,
         })
+    }
+}
+
+impl RequestLocationInformationR9IEsGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ecid_request_location_information_r16.is_none()
+            && self.nr_multi_rtt_request_location_information_r16.is_none()
+            && self.nr_dl_ao_d_request_location_information_r16.is_none()
+            && self.nr_dl_tdoa_request_location_information_r16.is_none()
     }
 }
 
@@ -3391,6 +3531,13 @@ impl Codec for RequestLocationInformationR9IEsGroup2 {
             nr_dl_ao_d_request_location_information_r16,
             nr_dl_tdoa_request_location_information_r16,
         })
+    }
+}
+
+impl RequestLocationInformationR9IEsGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_aiml_request_location_information_r19.is_none()
     }
 }
 
@@ -3605,9 +3752,9 @@ pub struct ProvideLocationInformationR9IEs {
 impl Codec for ProvideLocationInformationR9IEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -3649,7 +3796,7 @@ impl Codec for ProvideLocationInformationR9IEs {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -3657,7 +3804,7 @@ impl Codec for ProvideLocationInformationR9IEs {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -3665,7 +3812,7 @@ impl Codec for ProvideLocationInformationR9IEs {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -3785,6 +3932,16 @@ impl Codec for ProvideLocationInformationR9IEs {
     }
 }
 
+impl ProvideLocationInformationR9IEsGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.sensor_provide_location_information_r13.is_none()
+            && self.tbs_provide_location_information_r13.is_none()
+            && self.wlan_provide_location_information_r13.is_none()
+            && self.bt_provide_location_information_r13.is_none()
+    }
+}
+
 /// `ProvideLocationInformation-r9-IEs group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ProvideLocationInformationR9IEsGroup1 {
@@ -3879,6 +4036,16 @@ impl Codec for ProvideLocationInformationR9IEsGroup1 {
             wlan_provide_location_information_r13,
             bt_provide_location_information_r13,
         })
+    }
+}
+
+impl ProvideLocationInformationR9IEsGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ecid_provide_location_information_r16.is_none()
+            && self.nr_multi_rtt_provide_location_information_r16.is_none()
+            && self.nr_dl_ao_d_provide_location_information_r16.is_none()
+            && self.nr_dl_tdoa_provide_location_information_r16.is_none()
     }
 }
 
@@ -3984,6 +4151,13 @@ impl Codec for ProvideLocationInformationR9IEsGroup2 {
             nr_dl_ao_d_provide_location_information_r16,
             nr_dl_tdoa_provide_location_information_r16,
         })
+    }
+}
+
+impl ProvideLocationInformationR9IEsGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_aiml_provide_location_information_r19.is_none()
     }
 }
 
@@ -4420,7 +4594,7 @@ impl Codec for AccessTypes {
         {
             let v = &self.access_types;
             w.enter(Segment::Field("accessTypes"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
@@ -7402,9 +7576,9 @@ pub struct LocationCoordinateTypes {
 impl Codec for LocationCoordinateTypes {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -7454,7 +7628,7 @@ impl Codec for LocationCoordinateTypes {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -7462,7 +7636,7 @@ impl Codec for LocationCoordinateTypes {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -7470,7 +7644,7 @@ impl Codec for LocationCoordinateTypes {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -7568,6 +7742,17 @@ impl Codec for LocationCoordinateTypes {
     }
 }
 
+impl LocationCoordinateTypesGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.high_accuracy_ellipsoid_point_with_uncertainty_ellipse_r15
+            .is_none()
+            && self
+                .high_accuracy_ellipsoid_point_with_altitude_and_uncertainty_ellipsoid_r15
+                .is_none()
+    }
+}
+
 /// `LocationCoordinateTypes group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LocationCoordinateTypesGroup1 {
@@ -7643,6 +7828,17 @@ impl Codec for LocationCoordinateTypesGroup1 {
     }
 }
 
+impl LocationCoordinateTypesGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ha_ellipsoid_point_with_scalable_uncertainty_ellipse_r16
+            .is_none()
+            && self
+                .ha_ellipsoid_point_with_altitude_and_scalable_uncertainty_ellipsoid_r16
+                .is_none()
+    }
+}
+
 /// `LocationCoordinateTypes group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LocationCoordinateTypesGroup2 {
@@ -7715,6 +7911,14 @@ impl Codec for LocationCoordinateTypesGroup2 {
             ha_ellipsoid_point_with_scalable_uncertainty_ellipse_r16,
             ha_ellipsoid_point_with_altitude_and_scalable_uncertainty_ellipsoid_r16,
         })
+    }
+}
+
+impl LocationCoordinateTypesGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.local2d_point_with_uncertainty_ellipse_r18.is_none()
+            && self.local3d_point_with_uncertainty_ellipsoid_r18.is_none()
     }
 }
 
@@ -7883,7 +8087,7 @@ pub struct PeriodicAssistanceDataControlParametersR15 {
 
 impl Codec for PeriodicAssistanceDataControlParametersR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -7894,7 +8098,7 @@ impl Codec for PeriodicAssistanceDataControlParametersR15 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -7936,6 +8140,13 @@ impl Codec for PeriodicAssistanceDataControlParametersR15 {
     }
 }
 
+impl PeriodicAssistanceDataControlParametersR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.update_capabilities_r15.is_none()
+    }
+}
+
 /// `PeriodicAssistanceDataControlParameters-r15 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PeriodicAssistanceDataControlParametersR15Group1 {
@@ -7948,7 +8159,7 @@ impl Codec for PeriodicAssistanceDataControlParametersR15Group1 {
         w.bit(self.update_capabilities_r15.is_some());
         if let Some(v) = &self.update_capabilities_r15 {
             w.enter(Segment::Field("updateCapabilities-r15"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -8377,7 +8588,7 @@ impl Codec for PositioningModes {
         {
             let v = &self.pos_modes;
             w.enter(Segment::Field("posModes"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
@@ -8950,12 +9161,15 @@ pub struct CommonIEsRequestCapabilities {
 
 impl Codec for CommonIEsRequestCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -8963,7 +9177,7 @@ impl Codec for CommonIEsRequestCapabilities {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -9003,6 +9217,13 @@ impl Codec for CommonIEsRequestCapabilities {
     }
 }
 
+impl CommonIEsRequestCapabilitiesGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.lpp_message_segmentation_req_r14.is_none()
+    }
+}
+
 /// `CommonIEsRequestCapabilities group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CommonIEsRequestCapabilitiesGroup1 {
@@ -9015,7 +9236,7 @@ impl Codec for CommonIEsRequestCapabilitiesGroup1 {
         w.bit(self.lpp_message_segmentation_req_r14.is_some());
         if let Some(v) = &self.lpp_message_segmentation_req_r14 {
             w.enter(Segment::Field("lpp-message-segmentation-req-r14"));
-            w.bit_string(Size::ANY, v)?;
+            w.bit_string(Size::ANY, &v.trimmed(0))?;
             w.leave();
         }
         Ok(())
@@ -9036,6 +9257,13 @@ impl Codec for CommonIEsRequestCapabilitiesGroup1 {
         Ok(Self {
             lpp_message_segmentation_req_r14,
         })
+    }
+}
+
+impl CommonIEsRequestCapabilitiesGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.remote_ue_indication_req_r18.is_none()
     }
 }
 
@@ -9113,12 +9341,15 @@ pub struct CommonIEsProvideCapabilities {
 
 impl Codec for CommonIEsProvideCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -9126,7 +9357,7 @@ impl Codec for CommonIEsProvideCapabilities {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -9166,6 +9397,13 @@ impl Codec for CommonIEsProvideCapabilities {
     }
 }
 
+impl CommonIEsProvideCapabilitiesGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.segmentation_info_r14.is_none() && self.lpp_message_segmentation_r14.is_none()
+    }
+}
+
 /// `CommonIEsProvideCapabilities group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CommonIEsProvideCapabilitiesGroup1 {
@@ -9186,7 +9424,7 @@ impl Codec for CommonIEsProvideCapabilitiesGroup1 {
         }
         if let Some(v) = &self.lpp_message_segmentation_r14 {
             w.enter(Segment::Field("lpp-message-segmentation-r14"));
-            w.bit_string(Size::ANY, v)?;
+            w.bit_string(Size::ANY, &v.trimmed(0))?;
             w.leave();
         }
         Ok(())
@@ -9219,6 +9457,16 @@ impl Codec for CommonIEsProvideCapabilitiesGroup1 {
             segmentation_info_r14,
             lpp_message_segmentation_r14,
         })
+    }
+}
+
+impl CommonIEsProvideCapabilitiesGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.remote_ue_indication_r18.is_none()
+            && self
+                .location_estimate_and_measurement_reporting_r18
+                .is_none()
     }
 }
 
@@ -9326,7 +9574,10 @@ pub struct CommonIEsRequestAssistanceData {
 
 impl Codec for CommonIEsRequestAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.primary_cell_id.is_some());
@@ -9337,7 +9588,7 @@ impl Codec for CommonIEsRequestAssistanceData {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -9345,7 +9596,7 @@ impl Codec for CommonIEsRequestAssistanceData {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -9399,6 +9650,13 @@ impl Codec for CommonIEsRequestAssistanceData {
     }
 }
 
+impl CommonIEsRequestAssistanceDataGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.segmentation_info_r14.is_none()
+    }
+}
+
 /// `CommonIEsRequestAssistanceData group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CommonIEsRequestAssistanceDataGroup1 {
@@ -9432,6 +9690,13 @@ impl Codec for CommonIEsRequestAssistanceDataGroup1 {
         Ok(Self {
             segmentation_info_r14,
         })
+    }
+}
+
+impl CommonIEsRequestAssistanceDataGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.periodic_assistance_data_req_r15.is_none() && self.primary_cell_id_r15.is_none()
     }
 }
 
@@ -9504,12 +9769,15 @@ pub struct CommonIEsProvideAssistanceData {
 
 impl Codec for CommonIEsProvideAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -9517,7 +9785,7 @@ impl Codec for CommonIEsProvideAssistanceData {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -9559,6 +9827,13 @@ impl Codec for CommonIEsProvideAssistanceData {
     }
 }
 
+impl CommonIEsProvideAssistanceDataGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.segmentation_info_r14.is_none()
+    }
+}
+
 /// `CommonIEsProvideAssistanceData group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CommonIEsProvideAssistanceDataGroup1 {
@@ -9592,6 +9867,13 @@ impl Codec for CommonIEsProvideAssistanceDataGroup1 {
         Ok(Self {
             segmentation_info_r14,
         })
+    }
+}
+
+impl CommonIEsProvideAssistanceDataGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.periodic_assistance_data_r15.is_none()
     }
 }
 
@@ -9665,10 +9947,10 @@ pub struct CommonIEsRequestLocationInformation {
 impl Codec for CommonIEsRequestLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 4] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -9722,7 +10004,7 @@ impl Codec for CommonIEsRequestLocationInformation {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -9730,7 +10012,7 @@ impl Codec for CommonIEsRequestLocationInformation {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -9738,7 +10020,7 @@ impl Codec for CommonIEsRequestLocationInformation {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -9746,7 +10028,7 @@ impl Codec for CommonIEsRequestLocationInformation {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -9903,6 +10185,13 @@ impl Codec for CommonIEsRequestLocationInformation {
     }
 }
 
+impl CommonIEsRequestLocationInformationGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.message_size_limit_nb_r14.is_none()
+    }
+}
+
 /// `CommonIEsRequestLocationInformation group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CommonIEsRequestLocationInformationGroup1 {
@@ -9939,6 +10228,13 @@ impl Codec for CommonIEsRequestLocationInformationGroup1 {
     }
 }
 
+impl CommonIEsRequestLocationInformationGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.segmentation_info_r14.is_none()
+    }
+}
+
 /// `CommonIEsRequestLocationInformation group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CommonIEsRequestLocationInformationGroup2 {
@@ -9972,6 +10268,13 @@ impl Codec for CommonIEsRequestLocationInformationGroup2 {
         Ok(Self {
             segmentation_info_r14,
         })
+    }
+}
+
+impl CommonIEsRequestLocationInformationGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.scheduled_location_time_r17.is_none() && self.target_integrity_risk_r17.is_none()
     }
 }
 
@@ -10028,6 +10331,13 @@ impl Codec for CommonIEsRequestLocationInformationGroup3 {
             scheduled_location_time_r17,
             target_integrity_risk_r17,
         })
+    }
+}
+
+impl CommonIEsRequestLocationInformationGroup4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.periodical_reporting_ext_r18.is_none()
     }
 }
 
@@ -10122,8 +10432,15 @@ pub struct PeriodicalReportingCriteria {
 
 impl Codec for PeriodicalReportingCriteria {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        w.bit(self.reporting_amount.is_some());
-        if let Some(v) = &self.reporting_amount {
+        w.bit(
+            self.reporting_amount
+                .is_some_and(|v| v != PeriodicalReportingCriteriaReportingAmount::RaInfinity),
+        );
+        if let Some(v) = self
+            .reporting_amount
+            .as_ref()
+            .filter(|v| **v != PeriodicalReportingCriteriaReportingAmount::RaInfinity)
+        {
             w.enter(Segment::Field("reportingAmount"));
             v.encode(w)?;
             w.leave();
@@ -10290,8 +10607,16 @@ impl Codec for PeriodicalReportingCriteriaExtR18 {
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
-        w.bit(self.reporting_amount_r18.is_some());
-        if let Some(v) = &self.reporting_amount_r18 {
+        w.bit(
+            self.reporting_amount_r18.is_some_and(|v| {
+                v != PeriodicalReportingCriteriaExtR18ReportingAmountR18::RaInfinity
+            }),
+        );
+        if let Some(v) = self
+            .reporting_amount_r18
+            .as_ref()
+            .filter(|v| **v != PeriodicalReportingCriteriaExtR18ReportingAmountR18::RaInfinity)
+        {
             w.enter(Segment::Field("reportingAmount-r18"));
             v.encode(w)?;
             w.leave();
@@ -10508,7 +10833,10 @@ pub struct QoS {
 
 impl Codec for QoS {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.horizontal_accuracy.is_some());
@@ -10543,7 +10871,7 @@ impl Codec for QoS {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -10551,7 +10879,7 @@ impl Codec for QoS {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -10641,6 +10969,13 @@ impl Codec for QoS {
     }
 }
 
+impl QoSGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.response_time_nb_r14.is_none()
+    }
+}
+
 /// `QoS group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct QoSGroup1 {
@@ -10674,6 +11009,13 @@ impl Codec for QoSGroup1 {
         Ok(Self {
             response_time_nb_r14,
         })
+    }
+}
+
+impl QoSGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.horizontal_accuracy_ext_r15.is_none() && self.vertical_accuracy_ext_r15.is_none()
     }
 }
 
@@ -10996,7 +11338,10 @@ pub struct ResponseTime {
 
 impl Codec for ResponseTime {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -11007,7 +11352,7 @@ impl Codec for ResponseTime {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -11015,7 +11360,7 @@ impl Codec for ResponseTime {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -11062,6 +11407,13 @@ impl Codec for ResponseTime {
     }
 }
 
+impl ResponseTimeGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.response_time_early_fix_r12.is_none()
+    }
+}
+
 /// `ResponseTime group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ResponseTimeGroup1 {
@@ -11095,6 +11447,13 @@ impl Codec for ResponseTimeGroup1 {
         Ok(Self {
             response_time_early_fix_r12,
         })
+    }
+}
+
+impl ResponseTimeGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.unit_r15.is_none()
     }
 }
 
@@ -11179,7 +11538,7 @@ pub struct ResponseTimeNBR14 {
 
 impl Codec for ResponseTimeNBR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.response_time_early_fix_nb_r14.is_some());
@@ -11196,7 +11555,7 @@ impl Codec for ResponseTimeNBR14 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -11245,6 +11604,13 @@ impl Codec for ResponseTimeNBR14 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl ResponseTimeNBR14Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.unit_nb_r15.is_none()
     }
 }
 
@@ -11885,10 +12251,10 @@ pub struct CommonIEsProvideLocationInformation {
 impl Codec for CommonIEsProvideLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 4] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -11912,7 +12278,7 @@ impl Codec for CommonIEsProvideLocationInformation {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -11920,7 +12286,7 @@ impl Codec for CommonIEsProvideLocationInformation {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -11928,7 +12294,7 @@ impl Codec for CommonIEsProvideLocationInformation {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -11936,7 +12302,7 @@ impl Codec for CommonIEsProvideLocationInformation {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -12038,6 +12404,13 @@ impl Codec for CommonIEsProvideLocationInformation {
     }
 }
 
+impl CommonIEsProvideLocationInformationGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.early_fix_report_r12.is_none()
+    }
+}
+
 /// `CommonIEsProvideLocationInformation group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CommonIEsProvideLocationInformationGroup1 {
@@ -12074,6 +12447,13 @@ impl Codec for CommonIEsProvideLocationInformationGroup1 {
     }
 }
 
+impl CommonIEsProvideLocationInformationGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.location_source_r13.is_none() && self.location_timestamp_r13.is_none()
+    }
+}
+
 /// `CommonIEsProvideLocationInformation group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CommonIEsProvideLocationInformationGroup2 {
@@ -12089,7 +12469,7 @@ impl Codec for CommonIEsProvideLocationInformationGroup2 {
         w.bit(self.location_timestamp_r13.is_some());
         if let Some(v) = &self.location_source_r13 {
             w.enter(Segment::Field("locationSource-r13"));
-            w.bit_string(Size::range(1, 16), v)?;
+            w.bit_string(Size::range(1, 16), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.location_timestamp_r13 {
@@ -12130,6 +12510,13 @@ impl Codec for CommonIEsProvideLocationInformationGroup2 {
     }
 }
 
+impl CommonIEsProvideLocationInformationGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.segmentation_info_r14.is_none()
+    }
+}
+
 /// `CommonIEsProvideLocationInformation group 3`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CommonIEsProvideLocationInformationGroup3 {
@@ -12163,6 +12550,13 @@ impl Codec for CommonIEsProvideLocationInformationGroup3 {
         Ok(Self {
             segmentation_info_r14,
         })
+    }
+}
+
+impl CommonIEsProvideLocationInformationGroup4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.integrity_info_r17.is_none()
     }
 }
 
@@ -13584,7 +13978,7 @@ pub struct NRAdditionalPathR16 {
 
 impl Codec for NRAdditionalPathR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_path_quality_r16.is_some());
@@ -13601,7 +13995,7 @@ impl Codec for NRAdditionalPathR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -13650,6 +14044,13 @@ impl Codec for NRAdditionalPathR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRAdditionalPathR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_prs_rsrpp_r17.is_none()
     }
 }
 
@@ -14021,7 +14422,7 @@ pub struct NRDLPRSAssistanceDataR16 {
 
 impl Codec for NRDLPRSAssistanceDataR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_ssb_config_r16.is_some());
@@ -14056,7 +14457,7 @@ impl Codec for NRDLPRSAssistanceDataR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -14130,6 +14531,13 @@ impl Codec for NRDLPRSAssistanceDataR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLPRSAssistanceDataR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_prs_aggregation_info_r18.is_none()
     }
 }
 
@@ -14305,7 +14713,10 @@ pub struct NRDLPRSAssistanceDataPerTRPR16 {
 
 impl Codec for NRDLPRSAssistanceDataPerTRPR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_phys_cell_id_r16.is_some());
@@ -14358,7 +14769,7 @@ impl Codec for NRDLPRSAssistanceDataPerTRPR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -14366,7 +14777,7 @@ impl Codec for NRDLPRSAssistanceDataPerTRPR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -14479,6 +14890,13 @@ impl Codec for NRDLPRSAssistanceDataPerTRPR16 {
     }
 }
 
+impl NRDLPRSAssistanceDataPerTRPR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.prs_only_tp_r16.is_none()
+    }
+}
+
 /// `NR-DL-PRS-AssistanceDataPerTRP-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLPRSAssistanceDataPerTRPR16Group1 {
@@ -14510,6 +14928,13 @@ impl Codec for NRDLPRSAssistanceDataPerTRPR16Group1 {
             None
         };
         Ok(Self { prs_only_tp_r16 })
+    }
+}
+
+impl NRDLPRSAssistanceDataPerTRPR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_prs_expected_ao_d_or_ao_a_r17.is_none()
     }
 }
 
@@ -15381,7 +15806,7 @@ pub struct DLPRSBeamInfoElementR16 {
 
 impl Codec for DLPRSBeamInfoElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.dl_prs_azimuth_fine_r16.is_some());
@@ -15410,7 +15835,7 @@ impl Codec for DLPRSBeamInfoElementR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -15483,6 +15908,13 @@ impl Codec for DLPRSBeamInfoElementR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl DLPRSBeamInfoElementR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_integrity_beam_info_bounds_r18.is_none()
     }
 }
 
@@ -16530,7 +16962,10 @@ pub struct NRDLPRSResourceR16 {
 
 impl Codec for NRDLPRSResourceR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.dl_prs_qcl_info_r16.is_some());
@@ -16571,7 +17006,7 @@ impl Codec for NRDLPRSResourceR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -16579,7 +17014,7 @@ impl Codec for NRDLPRSResourceR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -16666,6 +17101,13 @@ impl Codec for NRDLPRSResourceR16 {
     }
 }
 
+impl NRDLPRSResourceR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.dl_prs_resource_priority_subset_r17.is_none()
+    }
+}
+
 /// `NR-DL-PRS-Resource-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLPRSResourceR16Group1 {
@@ -16714,6 +17156,13 @@ impl Codec for NRDLPRSResourceR16Group1 {
         Ok(Self {
             dl_prs_resource_priority_subset_r17,
         })
+    }
+}
+
+impl NRDLPRSResourceR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.dl_prs_resource_symbol_offset_v1800.is_none()
     }
 }
 
@@ -18355,7 +18804,7 @@ impl Codec for NRDLPRSMeasurementTimeWindowsConfigElementR18 {
         }
         if let Some(v) = &self.nr_measurements_to_perform_in_time_window_r18 {
             w.enter(Segment::Field("nr-MeasurementsToPerformInTimeWindow-r18"));
-            w.bit_string(Size::range(1, 16), v)?;
+            w.bit_string(Size::range(1, 16), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
@@ -18742,7 +19191,7 @@ pub struct NRDLPRSProcessingCapabilityR16 {
 
 impl Codec for NRDLPRSProcessingCapabilityR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.simul_lte_nr_prs_r16.is_some());
@@ -18771,7 +19220,7 @@ impl Codec for NRDLPRSProcessingCapabilityR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -18837,6 +19286,13 @@ impl Codec for NRDLPRSProcessingCapabilityR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLPRSProcessingCapabilityR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.dummy.is_none()
     }
 }
 
@@ -18958,10 +19414,10 @@ pub struct PRSProcessingCapabilityPerBandR16 {
 impl Codec for PRSProcessingCapabilityPerBandR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 4] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -18997,7 +19453,7 @@ impl Codec for PRSProcessingCapabilityPerBandR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -19005,7 +19461,7 @@ impl Codec for PRSProcessingCapabilityPerBandR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -19013,7 +19469,7 @@ impl Codec for PRSProcessingCapabilityPerBandR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -19021,7 +19477,7 @@ impl Codec for PRSProcessingCapabilityPerBandR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -19112,6 +19568,28 @@ impl Codec for PRSProcessingCapabilityPerBandR16 {
             group4,
             unknown_extensions,
         })
+    }
+}
+
+impl PRSProcessingCapabilityPerBandR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.supported_dl_prs_processing_samples_rrc_connected_r17
+            .is_none()
+            && self.prs_processing_window_type1_a_r17.is_none()
+            && self.prs_processing_window_type1_b_r17.is_none()
+            && self.prs_processing_window_type2_r17.is_none()
+            && self
+                .prs_processing_capability_outside_m_gin_ppw_r17
+                .is_none()
+            && self.dl_prs_buffer_type_rrc_inactive_r17.is_none()
+            && self.duration_of_prs_processing_rrc_inactive_r17.is_none()
+            && self
+                .max_num_of_dl_prs_res_processed_per_slot_rrc_inactive_r17
+                .is_none()
+            && self
+                .supported_lower_rx_beam_sweeping_factor_fr2_r17
+                .is_none()
     }
 }
 
@@ -19368,6 +19846,14 @@ impl Codec for PRSProcessingCapabilityPerBandR16Group1 {
     }
 }
 
+impl PRSProcessingCapabilityPerBandR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.supported_dl_prs_processing_samples_rrc_inactive_r17
+            .is_none()
+    }
+}
+
 /// `PRS-ProcessingCapabilityPerBand-r16 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PRSProcessingCapabilityPerBandR16Group2 {
@@ -19414,6 +19900,13 @@ impl Codec for PRSProcessingCapabilityPerBandR16Group2 {
     }
 }
 
+impl PRSProcessingCapabilityPerBandR16Group3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.prs_measurement_without_mg_r17.is_none()
+    }
+}
+
 /// `PRS-ProcessingCapabilityPerBand-r16 group 3`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PRSProcessingCapabilityPerBandR16Group3 {
@@ -19449,6 +19942,54 @@ impl Codec for PRSProcessingCapabilityPerBandR16Group3 {
         Ok(Self {
             prs_measurement_without_mg_r17,
         })
+    }
+}
+
+impl PRSProcessingCapabilityPerBandR16Group4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.max_num_of_one_symbol_prs_res_processed_per_slot_rrc_inactive_r18
+            .is_none()
+            && self
+                .max_num_of_one_symbol_prs_res_processed_per_slot_rrc_connected_r18
+                .is_none()
+            && self
+                .ppw_max_num_of_one_symbol_prs_res_processed_per_slot_r18
+                .is_none()
+            && self
+                .prs_bwa_two_contiguous_intraband_in_mg_rrc_connected_r18
+                .is_none()
+            && self
+                .prs_bwa_three_contiguous_intraband_in_mg_rrc_connected_r18
+                .is_none()
+            && self
+                .prs_bwa_two_contiguous_intraband_rrc_idle_and_inactive_r18
+                .is_none()
+            && self
+                .prs_bwa_three_contiguous_intraband_rrc_idle_and_inactive_r18
+                .is_none()
+            && self
+                .reduced_num_of_sample_in_measurement_with_prs_bwa_rrc_connected_r18
+                .is_none()
+            && self
+                .reduced_num_of_sample_in_measurement_with_prs_bwa_rrc_idle_and_inactive_r18
+                .is_none()
+            && self
+                .dl_prs_measurement_with_rx_fh_rrc_inactive_r18
+                .is_none()
+            && self.dl_prs_measurement_with_rx_fh_rrc_idle_r18.is_none()
+            && self
+                .reduced_num_of_sample_for_measurement_with_fh_rrc_connected_r18
+                .is_none()
+            && self
+                .reduced_num_of_sample_for_measurement_with_fh_rrc_idle_and_inactive_r18
+                .is_none()
+            && self
+                .support_of_prs_bwa_with_two_pfl_combination_r18
+                .is_none()
+            && self
+                .dl_prs_measurement_with_rx_fh_rrc_connected_r18
+                .is_none()
     }
 }
 
@@ -20069,7 +20610,7 @@ pub struct PRSProcessingCapabilityPerBandR16MaxNumOfDLPRSResProcessedPerSlotR16 
 
 impl Codec for PRSProcessingCapabilityPerBandR16MaxNumOfDLPRSResProcessedPerSlotR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.scs15_r16.is_some());
@@ -20098,7 +20639,7 @@ impl Codec for PRSProcessingCapabilityPerBandR16MaxNumOfDLPRSResProcessedPerSlot
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -20176,6 +20717,16 @@ impl Codec for PRSProcessingCapabilityPerBandR16MaxNumOfDLPRSResProcessedPerSlot
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl PRSProcessingCapabilityPerBandR16MaxNumOfDLPRSResProcessedPerSlotR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.scs15_v1690.is_none()
+            && self.scs30_v1690.is_none()
+            && self.scs60_v1690.is_none()
+            && self.scs120_v1690.is_none()
     }
 }
 
@@ -23032,7 +23583,7 @@ pub struct PRSProcessingCapabilityOutsideMGinPPWperTypeR17 {
 
 impl Codec for PRSProcessingCapabilityOutsideMGinPPWperTypeR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.ppw_duration_of_prs_processing1_r17.is_some());
@@ -23067,7 +23618,7 @@ impl Codec for PRSProcessingCapabilityOutsideMGinPPWperTypeR17 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -23145,6 +23696,13 @@ impl Codec for PRSProcessingCapabilityOutsideMGinPPWperTypeR17 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl PRSProcessingCapabilityOutsideMGinPPWperTypeR17Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ppw_max_num_of_dl_bandwidth_r17.is_none()
     }
 }
 
@@ -27987,7 +28545,7 @@ pub struct NRDLPRSTRPTEGInfoPerTRPR17 {
 
 impl Codec for NRDLPRSTRPTEGInfoPerTRPR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_phys_cell_id_r17.is_some());
@@ -28034,7 +28592,7 @@ impl Codec for NRDLPRSTRPTEGInfoPerTRPR17 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -28132,6 +28690,13 @@ impl Codec for NRDLPRSTRPTEGInfoPerTRPR17 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLPRSTRPTEGInfoPerTRPR17Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_trp_tx_teg_timing_error_margin_r17.is_none()
     }
 }
 
@@ -28551,7 +29116,7 @@ pub struct NROnDemandDLPRSConfigurationsR17 {
 
 impl Codec for NROnDemandDLPRSConfigurationsR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -28568,7 +29133,7 @@ impl Codec for NROnDemandDLPRSConfigurationsR17 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -28615,6 +29180,13 @@ impl Codec for NROnDemandDLPRSConfigurationsR17 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NROnDemandDLPRSConfigurationsR17Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.on_demand_dl_prs_aggregation_list_r18.is_none()
     }
 }
 
@@ -29436,7 +30008,7 @@ pub struct DLPRSQCLInfoReqR17 {
 
 impl Codec for DLPRSQCLInfoReqR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -29453,7 +30025,7 @@ impl Codec for DLPRSQCLInfoReqR17 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -29497,6 +30069,13 @@ impl Codec for DLPRSQCLInfoReqR17 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl DLPRSQCLInfoReqR17Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.dl_prs_qcl_info_rec_per_resource_r17.is_none()
     }
 }
 
@@ -29610,7 +30189,10 @@ pub struct NROnDemandDLPRSRequestR17 {
 
 impl Codec for NROnDemandDLPRSRequestR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.dl_prs_start_time_and_duration_r17.is_some());
@@ -29645,7 +30227,7 @@ impl Codec for NROnDemandDLPRSRequestR17 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -29653,7 +30235,7 @@ impl Codec for NROnDemandDLPRSRequestR17 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -29744,6 +30326,14 @@ impl Codec for NROnDemandDLPRSRequestR17 {
             group2,
             unknown_extensions,
         })
+    }
+}
+
+impl NROnDemandDLPRSRequestR17Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.dl_prs_aggregation_id_pref_list_r18.is_none()
+            && self.nr_on_demand_dl_prs_aggregation_req_list_r18.is_none()
     }
 }
 
@@ -29847,6 +30437,13 @@ impl Codec for NROnDemandDLPRSRequestR17Group1 {
             dl_prs_aggregation_id_pref_list_r18,
             nr_on_demand_dl_prs_aggregation_req_list_r18,
         })
+    }
+}
+
+impl NROnDemandDLPRSRequestR17Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_trp_request_list_r19.is_none()
     }
 }
 
@@ -30342,7 +30939,7 @@ pub struct NRPeriodicAssistDataR18 {
 
 impl Codec for NRPeriodicAssistDataR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_periodic_pru_dl_info_r18.is_some());
@@ -30353,7 +30950,7 @@ impl Codec for NRPeriodicAssistDataR18 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -30395,6 +30992,13 @@ impl Codec for NRPeriodicAssistDataR18 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRPeriodicAssistDataR18Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_periodic_integrity_service_alert_r19.is_none()
     }
 }
 
@@ -30448,7 +31052,7 @@ pub struct NRPeriodicAssistDataReqR18 {
 
 impl Codec for NRPeriodicAssistDataReqR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_periodic_pru_dl_info_req_r18.is_some());
@@ -30459,7 +31063,7 @@ impl Codec for NRPeriodicAssistDataReqR18 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -30501,6 +31105,13 @@ impl Codec for NRPeriodicAssistDataReqR18 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRPeriodicAssistDataReqR18Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_periodic_integrity_service_alert_req_r19.is_none()
     }
 }
 
@@ -30625,9 +31236,9 @@ pub struct NRPositionCalculationAssistanceR16 {
 impl Codec for NRPositionCalculationAssistanceR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -30669,7 +31280,7 @@ impl Codec for NRPositionCalculationAssistanceR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -30677,7 +31288,7 @@ impl Codec for NRPositionCalculationAssistanceR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -30685,7 +31296,7 @@ impl Codec for NRPositionCalculationAssistanceR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -30798,6 +31409,15 @@ impl Codec for NRPositionCalculationAssistanceR16 {
             group3,
             unknown_extensions,
         })
+    }
+}
+
+impl NRPositionCalculationAssistanceR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_trp_beam_antenna_info_r17.is_none()
+            && self.nr_dl_prs_expected_los_nlos_assistance_r17.is_none()
+            && self.nr_dl_prs_trp_teg_info_r17.is_none()
     }
 }
 
@@ -30967,6 +31587,22 @@ impl Codec for NRPositionCalculationAssistanceR16Group1 {
             nr_dl_prs_expected_los_nlos_assistance_r17,
             nr_dl_prs_trp_teg_info_r17,
         })
+    }
+}
+
+impl NRPositionCalculationAssistanceR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_integrity_service_parameters_r18.is_none()
+            && self.nr_integrity_service_alert_r18.is_none()
+            && self.nr_integrity_risk_parameters_r18.is_none()
+            && self.nr_integrity_parameters_trp_location_info_r18.is_none()
+            && self.nr_integrity_parameters_dl_prs_beam_info_r18.is_none()
+            && self.nr_integrity_parameters_rtd_info_r18.is_none()
+            && self
+                .nr_integrity_parameters_trp_beam_antenna_info_r18
+                .is_none()
+            && self.nr_pru_dl_info_r18.is_none()
     }
 }
 
@@ -31185,6 +31821,13 @@ impl Codec for NRPositionCalculationAssistanceR16Group2 {
             nr_integrity_parameters_trp_beam_antenna_info_r18,
             nr_pru_dl_info_r18,
         })
+    }
+}
+
+impl NRPositionCalculationAssistanceR16Group3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_trp_location_info_implicit_r19.is_none()
     }
 }
 
@@ -32646,7 +33289,7 @@ pub struct RTDInfoElementR16 {
 
 impl Codec for RTDInfoElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_phys_cell_id_r16.is_some());
@@ -32687,7 +33330,7 @@ impl Codec for RTDInfoElementR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -32774,6 +33417,13 @@ impl Codec for RTDInfoElementR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl RTDInfoElementR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_integrity_rtd_info_bounds_r18.is_none()
     }
 }
 
@@ -33544,7 +34194,7 @@ pub struct NRTimeStampR16 {
 
 impl Codec for NRTimeStampR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_phys_cell_id_r16.is_some());
@@ -33585,7 +34235,7 @@ impl Codec for NRTimeStampR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -33672,6 +34322,13 @@ impl Codec for NRTimeStampR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRTimeStampR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_symbol_r18.is_none()
     }
 }
 
@@ -34300,7 +34957,7 @@ pub struct BeamPowerElementR17 {
 
 impl Codec for BeamPowerElementR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_dl_prs_resource_set_id_r17.is_some());
@@ -34329,7 +34986,7 @@ impl Codec for BeamPowerElementR17 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -34397,6 +35054,13 @@ impl Codec for BeamPowerElementR17 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl BeamPowerElementR17Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_integrity_beam_power_bounds_r18.is_none()
     }
 }
 
@@ -34608,7 +35272,7 @@ pub struct TRPLocationInfoElementR16 {
 
 impl Codec for TRPLocationInfoElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_phys_cell_id_r16.is_some());
@@ -34661,7 +35325,7 @@ impl Codec for TRPLocationInfoElementR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -34782,6 +35446,14 @@ impl Codec for TRPLocationInfoElementR16 {
     }
 }
 
+impl TRPLocationInfoElementR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.trp_location_cartesian_r18.is_none()
+            && self.nr_integrity_trp_location_bounds_r18.is_none()
+    }
+}
+
 /// `TRP-LocationInfoElement-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TRPLocationInfoElementR16Group1 {
@@ -34853,7 +35525,7 @@ pub struct DLPRSResourceSetsTRPElementR16 {
 
 impl Codec for DLPRSResourceSetsTRPElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.dl_prs_resource_set_arp_r16.is_some());
@@ -34876,7 +35548,7 @@ impl Codec for DLPRSResourceSetsTRPElementR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -34940,6 +35612,16 @@ impl Codec for DLPRSResourceSetsTRPElementR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl DLPRSResourceSetsTRPElementR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.dl_prs_resource_set_arp_cartesian_r18.is_none()
+            && self
+                .nr_integrity_dl_prs_resource_set_arp_location_bounds_r18
+                .is_none()
     }
 }
 
@@ -35021,7 +35703,7 @@ pub struct DLPRSResourceARPElementR16 {
 
 impl Codec for DLPRSResourceARPElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.dl_prs_resource_arp_location_r16.is_some());
@@ -35032,7 +35714,7 @@ impl Codec for DLPRSResourceARPElementR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -35074,6 +35756,16 @@ impl Codec for DLPRSResourceARPElementR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl DLPRSResourceARPElementR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.dl_prs_resource_arp_location_cartesian_r18.is_none()
+            && self
+                .nr_integrity_dl_prs_resource_arp_location_bounds_r18
+                .is_none()
     }
 }
 
@@ -36146,10 +36838,10 @@ pub struct SRSCapabilityPerBandR16 {
 impl Codec for SRSCapabilityPerBandR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 4] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -36173,7 +36865,7 @@ impl Codec for SRSCapabilityPerBandR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -36181,7 +36873,7 @@ impl Codec for SRSCapabilityPerBandR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -36189,7 +36881,7 @@ impl Codec for SRSCapabilityPerBandR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -36197,7 +36889,7 @@ impl Codec for SRSCapabilityPerBandR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -36279,6 +36971,18 @@ impl Codec for SRSCapabilityPerBandR16 {
             group4,
             unknown_extensions,
         })
+    }
+}
+
+impl SRSCapabilityPerBandR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.pos_srs_rrc_inactive_in_initial_ul_bwp_r17.is_none()
+            && self
+                .pos_srs_rrc_inactive_outside_initial_ul_bwp_r17
+                .is_none()
+            && self.olpc_srs_pos_rrc_inactive_r17.is_none()
+            && self.spatial_relations_srs_pos_rrc_inactive_r17.is_none()
     }
 }
 
@@ -36389,6 +37093,13 @@ impl Codec for SRSCapabilityPerBandR16Group1 {
     }
 }
 
+impl SRSCapabilityPerBandR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.pos_srs_sp_rrc_inactive_in_initial_ul_bwp_r17.is_none()
+    }
+}
+
 /// `SRS-CapabilityPerBand-r16 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SRSCapabilityPerBandR16Group2 {
@@ -36423,6 +37134,27 @@ impl Codec for SRSCapabilityPerBandR16Group2 {
         Ok(Self {
             pos_srs_sp_rrc_inactive_in_initial_ul_bwp_r17,
         })
+    }
+}
+
+impl SRSCapabilityPerBandR16Group3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.pos_srs_preconfigured_rrc_inactive_initial_ul_bwp_r18
+            .is_none()
+            && self
+                .pos_srs_preconfigured_rrc_inactive_outside_initial_ul_bwp_r18
+                .is_none()
+            && self
+                .pos_srs_validity_area_rrc_inactive_initial_ul_bwp_r18
+                .is_none()
+            && self
+                .pos_srs_validity_area_rrc_inactive_outside_initial_ul_bwp_r18
+                .is_none()
+            && self.pos_srs_tx_fh_rrc_connected_r18.is_none()
+            && self.pos_srs_tx_fh_rrc_inactive_r18.is_none()
+            && self.dummy.is_none()
+            && self.pos_srs_bwa_rrc_inactive_r18.is_none()
     }
 }
 
@@ -36635,6 +37367,14 @@ impl Codec for SRSCapabilityPerBandR16Group3 {
             dummy,
             pos_srs_bwa_rrc_inactive_r18,
         })
+    }
+}
+
+impl SRSCapabilityPerBandR16Group4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.pos_srs_tx_fh_rrc_connected_non_red_cap_r19.is_none()
+            && self.pos_srs_tx_fh_rrc_inactive_non_red_cap_r19.is_none()
     }
 }
 
@@ -37423,7 +38163,7 @@ pub struct SRSPosResourcesPerBandR16 {
 
 impl Codec for SRSPosResourcesPerBandR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.max_number_ap_srs_pos_resources_per_bwp_r16.is_some());
@@ -37466,7 +38206,7 @@ impl Codec for SRSPosResourcesPerBandR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -37554,6 +38294,14 @@ impl Codec for SRSPosResourcesPerBandR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl SRSPosResourcesPerBandR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.pos_srs_bwa_rrc_connected_r18.is_none()
+            && self.pos_srs_bwa_independent_ca_rrc_connected_r18.is_none()
     }
 }
 
@@ -46142,7 +46890,7 @@ pub struct OTDOAProvideAssistanceData {
 
 impl Codec for OTDOAProvideAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.otdoa_reference_cell_info.is_some());
@@ -46177,7 +46925,7 @@ impl Codec for OTDOAProvideAssistanceData {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -46261,6 +47009,14 @@ impl Codec for OTDOAProvideAssistanceData {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl OTDOAProvideAssistanceDataGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.otdoa_reference_cell_info_nb_r14.is_none()
+            && self.otdoa_neighbour_cell_info_nb_r14.is_none()
     }
 }
 
@@ -46365,10 +47121,10 @@ pub struct OTDOAReferenceCellInfo {
 impl Codec for OTDOAReferenceCellInfo {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 4] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -46410,7 +47166,7 @@ impl Codec for OTDOAReferenceCellInfo {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -46418,7 +47174,7 @@ impl Codec for OTDOAReferenceCellInfo {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -46426,7 +47182,7 @@ impl Codec for OTDOAReferenceCellInfo {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -46434,7 +47190,7 @@ impl Codec for OTDOAReferenceCellInfo {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -46550,6 +47306,13 @@ impl Codec for OTDOAReferenceCellInfo {
     }
 }
 
+impl OTDOAReferenceCellInfoGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.earfcn_ref_v9a0.is_none()
+    }
+}
+
 /// `OTDOA-ReferenceCellInfo group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OTDOAReferenceCellInfoGroup1 {
@@ -46581,6 +47344,17 @@ impl Codec for OTDOAReferenceCellInfoGroup1 {
             None
         };
         Ok(Self { earfcn_ref_v9a0 })
+    }
+}
+
+impl OTDOAReferenceCellInfoGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.tp_id_r14.is_none()
+            && self.cp_length_crs_r14.is_none()
+            && self.same_mbsf_nconfig_ref_r14.is_none()
+            && self.dl_bandwidth_r14.is_none()
+            && self.add_pr_sconfig_ref_r14.is_none()
     }
 }
 
@@ -46715,6 +47489,13 @@ impl Codec for OTDOAReferenceCellInfoGroup2 {
     }
 }
 
+impl OTDOAReferenceCellInfoGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_lte_sfn_offset_r15.is_none()
+    }
+}
+
 /// `OTDOA-ReferenceCellInfo group 3`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OTDOAReferenceCellInfoGroup3 {
@@ -46748,6 +47529,13 @@ impl Codec for OTDOAReferenceCellInfoGroup3 {
         Ok(Self {
             nr_lte_sfn_offset_r15,
         })
+    }
+}
+
+impl OTDOAReferenceCellInfoGroup4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.tdd_config_v1520.is_none() && self.nr_lte_fine_timing_offset_r15.is_none()
     }
 }
 
@@ -46966,7 +47754,10 @@ pub struct PRSInfo {
 
 impl Codec for PRSInfo {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.prs_muting_info_r9.is_some(), self.group1.is_some()];
+        let present: [bool; 2] = [
+            self.prs_muting_info_r9.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -46997,7 +47788,7 @@ impl Codec for PRSInfo {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -47055,6 +47846,16 @@ impl Codec for PRSInfo {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl PRSInfoGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.prs_id_r14.is_none()
+            && self.add_num_dl_frames_r14.is_none()
+            && self.prs_occ_group_len_r14.is_none()
+            && self.prs_hopping_info_r14.is_none()
     }
 }
 
@@ -47694,9 +48495,9 @@ pub struct OTDOANeighbourCellInfoElement {
 impl Codec for OTDOANeighbourCellInfoElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -47762,7 +48563,7 @@ impl Codec for OTDOANeighbourCellInfoElement {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -47770,7 +48571,7 @@ impl Codec for OTDOANeighbourCellInfoElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -47778,7 +48579,7 @@ impl Codec for OTDOANeighbourCellInfoElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -47933,6 +48734,13 @@ impl Codec for OTDOANeighbourCellInfoElement {
     }
 }
 
+impl OTDOANeighbourCellInfoElementGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.earfcn_v9a0.is_none()
+    }
+}
+
 /// `OTDOA-NeighbourCellInfoElement group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OTDOANeighbourCellInfoElementGroup1 {
@@ -47964,6 +48772,18 @@ impl Codec for OTDOANeighbourCellInfoElementGroup1 {
             None
         };
         Ok(Self { earfcn_v9a0 })
+    }
+}
+
+impl OTDOANeighbourCellInfoElementGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.tp_id_r14.is_none()
+            && self.prs_only_tp_r14.is_none()
+            && self.cp_length_crs_r14.is_none()
+            && self.same_mbsf_nconfig_neighbour_r14.is_none()
+            && self.dl_bandwidth_r14.is_none()
+            && self.add_pr_sconfig_neighbour_r14.is_none()
     }
 }
 
@@ -48115,6 +48935,13 @@ impl Codec for OTDOANeighbourCellInfoElementGroup2 {
             dl_bandwidth_r14,
             add_pr_sconfig_neighbour_r14,
         })
+    }
+}
+
+impl OTDOANeighbourCellInfoElementGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.tdd_config_v1520.is_none()
     }
 }
 
@@ -48395,7 +49222,10 @@ pub struct OTDOAReferenceCellInfoNBR14 {
 
 impl Codec for OTDOAReferenceCellInfoNBR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.phys_cell_id_nb_r14.is_some());
@@ -48448,7 +49278,7 @@ impl Codec for OTDOAReferenceCellInfoNBR14 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -48456,7 +49286,7 @@ impl Codec for OTDOAReferenceCellInfoNBR14 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -48589,6 +49419,13 @@ impl Codec for OTDOAReferenceCellInfoNBR14 {
     }
 }
 
+impl OTDOAReferenceCellInfoNBR14Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nprs_info_type2_v1470.is_none()
+    }
+}
+
 /// `OTDOA-ReferenceCellInfoNB-r14 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OTDOAReferenceCellInfoNBR14Group1 {
@@ -48637,6 +49474,13 @@ impl Codec for OTDOAReferenceCellInfoNBR14Group1 {
         Ok(Self {
             nprs_info_type2_v1470,
         })
+    }
+}
+
+impl OTDOAReferenceCellInfoNBR14Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.tdd_config_r15.is_none()
     }
 }
 
@@ -48760,7 +49604,7 @@ pub struct NPRSInfoR14 {
 
 impl Codec for NPRSInfoR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nprs_carrier_r14.is_some());
@@ -48801,7 +49645,7 @@ impl Codec for NPRSInfoR14 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -48898,6 +49742,13 @@ impl Codec for NPRSInfoR14 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NPRSInfoR14Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.part_a_tdd_r15.is_none()
     }
 }
 
@@ -49049,7 +49900,7 @@ pub struct NPRSInfoR14PartBR14 {
 
 impl Codec for NPRSInfoR14PartBR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nprs_muting_info_b_r14.is_some());
@@ -49078,7 +49929,7 @@ impl Codec for NPRSInfoR14PartBR14 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -49141,6 +49992,13 @@ impl Codec for NPRSInfoR14PartBR14 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NPRSInfoR14PartBR14Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.sib1_sf_tdd_r15.is_none()
     }
 }
 
@@ -49861,7 +50719,10 @@ pub struct OTDOANeighbourCellInfoNBR14 {
 
 impl Codec for OTDOANeighbourCellInfoNBR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.phys_cell_id_nb_r14.is_some());
@@ -49950,7 +50811,7 @@ impl Codec for OTDOANeighbourCellInfoNBR14 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -49958,7 +50819,7 @@ impl Codec for OTDOANeighbourCellInfoNBR14 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -50163,6 +51024,13 @@ impl Codec for OTDOANeighbourCellInfoNBR14 {
     }
 }
 
+impl OTDOANeighbourCellInfoNBR14Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nprs_info_type2_v1470.is_none()
+    }
+}
+
 /// `OTDOA-NeighbourCellInfoNB-r14 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OTDOANeighbourCellInfoNBR14Group1 {
@@ -50211,6 +51079,13 @@ impl Codec for OTDOANeighbourCellInfoNBR14Group1 {
         Ok(Self {
             nprs_info_type2_v1470,
         })
+    }
+}
+
+impl OTDOANeighbourCellInfoNBR14Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.tdd_config_r15.is_none()
     }
 }
 
@@ -50329,7 +51204,10 @@ pub struct OTDOARequestAssistanceData {
 
 impl Codec for OTDOARequestAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -50340,7 +51218,7 @@ impl Codec for OTDOARequestAssistanceData {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -50348,7 +51226,7 @@ impl Codec for OTDOARequestAssistanceData {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -50395,6 +51273,13 @@ impl Codec for OTDOARequestAssistanceData {
     }
 }
 
+impl OTDOARequestAssistanceDataGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ad_type_r14.is_none()
+    }
+}
+
 /// `OTDOA-RequestAssistanceData group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OTDOARequestAssistanceDataGroup1 {
@@ -50407,7 +51292,7 @@ impl Codec for OTDOARequestAssistanceDataGroup1 {
         w.bit(self.ad_type_r14.is_some());
         if let Some(v) = &self.ad_type_r14 {
             w.enter(Segment::Field("adType-r14"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -50426,6 +51311,13 @@ impl Codec for OTDOARequestAssistanceDataGroup1 {
             None
         };
         Ok(Self { ad_type_r14 })
+    }
+}
+
+impl OTDOARequestAssistanceDataGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_phys_cell_id_r15.is_none()
     }
 }
 
@@ -50480,7 +51372,7 @@ pub struct OTDOAProvideLocationInformation {
 
 impl Codec for OTDOAProvideLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.otdoa_signal_measurement_information.is_some());
@@ -50497,7 +51389,7 @@ impl Codec for OTDOAProvideLocationInformation {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -50552,6 +51444,13 @@ impl Codec for OTDOAProvideLocationInformation {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl OTDOAProvideLocationInformationGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.otdoa_signal_measurement_information_nb_r14.is_none()
     }
 }
 
@@ -50620,9 +51519,9 @@ pub struct OTDOASignalMeasurementInformation {
 impl Codec for OTDOASignalMeasurementInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -50670,7 +51569,7 @@ impl Codec for OTDOASignalMeasurementInformation {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -50678,7 +51577,7 @@ impl Codec for OTDOASignalMeasurementInformation {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -50686,7 +51585,7 @@ impl Codec for OTDOASignalMeasurementInformation {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -50802,6 +51701,13 @@ impl Codec for OTDOASignalMeasurementInformation {
     }
 }
 
+impl OTDOASignalMeasurementInformationGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.earfcn_ref_v9a0.is_none()
+    }
+}
+
 /// `OTDOA-SignalMeasurementInformation group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OTDOASignalMeasurementInformationGroup1 {
@@ -50833,6 +51739,18 @@ impl Codec for OTDOASignalMeasurementInformationGroup1 {
             None
         };
         Ok(Self { earfcn_ref_v9a0 })
+    }
+}
+
+impl OTDOASignalMeasurementInformationGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.tp_id_ref_r14.is_none()
+            && self.prs_id_ref_r14.is_none()
+            && self.additional_paths_ref_r14.is_none()
+            && self.nprs_id_ref_r14.is_none()
+            && self.carrier_freq_offset_nb_ref_r14.is_none()
+            && self.hyper_sfn_r14.is_none()
     }
 }
 
@@ -50987,6 +51905,13 @@ impl Codec for OTDOASignalMeasurementInformationGroup2 {
     }
 }
 
+impl OTDOASignalMeasurementInformationGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.motion_time_source_r15.is_none()
+    }
+}
+
 /// `OTDOA-SignalMeasurementInformation group 3`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OTDOASignalMeasurementInformationGroup3 {
@@ -51052,9 +51977,9 @@ pub struct NeighbourMeasurementElement {
 impl Codec for NeighbourMeasurementElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -51090,7 +52015,7 @@ impl Codec for NeighbourMeasurementElement {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -51098,7 +52023,7 @@ impl Codec for NeighbourMeasurementElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -51106,7 +52031,7 @@ impl Codec for NeighbourMeasurementElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -51198,6 +52123,13 @@ impl Codec for NeighbourMeasurementElement {
     }
 }
 
+impl NeighbourMeasurementElementGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.earfcn_neighbour_v9a0.is_none()
+    }
+}
+
 /// `NeighbourMeasurementElement group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NeighbourMeasurementElementGroup1 {
@@ -51231,6 +52163,18 @@ impl Codec for NeighbourMeasurementElementGroup1 {
         Ok(Self {
             earfcn_neighbour_v9a0,
         })
+    }
+}
+
+impl NeighbourMeasurementElementGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.tp_id_neighbour_r14.is_none()
+            && self.prs_id_neighbour_r14.is_none()
+            && self.delta_rstd_r14.is_none()
+            && self.additional_paths_neighbour_r14.is_none()
+            && self.nprs_id_neighbour_r14.is_none()
+            && self.carrier_freq_offset_nb_neighbour_r14.is_none()
     }
 }
 
@@ -51382,6 +52326,13 @@ impl Codec for NeighbourMeasurementElementGroup2 {
             nprs_id_neighbour_r14,
             carrier_freq_offset_nb_neighbour_r14,
         })
+    }
+}
+
+impl NeighbourMeasurementElementGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.delta_sfn_r15.is_none()
     }
 }
 
@@ -52207,7 +53158,10 @@ pub struct OTDOARequestLocationInformation {
 
 impl Codec for OTDOARequestLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -52218,7 +53172,7 @@ impl Codec for OTDOARequestLocationInformation {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -52226,7 +53180,7 @@ impl Codec for OTDOARequestLocationInformation {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -52272,6 +53226,13 @@ impl Codec for OTDOARequestLocationInformation {
             group2,
             unknown_extensions,
         })
+    }
+}
+
+impl OTDOARequestLocationInformationGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.multipath_rstd_r14.is_none() && self.max_no_of_rst_dmeas_r14.is_none()
     }
 }
 
@@ -52328,6 +53289,13 @@ impl Codec for OTDOARequestLocationInformationGroup1 {
             multipath_rstd_r14,
             max_no_of_rst_dmeas_r14,
         })
+    }
+}
+
+impl OTDOARequestLocationInformationGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.motion_measurements_r15.is_none()
     }
 }
 
@@ -52503,7 +53471,7 @@ impl Codec for OTDOAProvideCapabilities {
         {
             let v = &self.otdoa_mode;
             w.enter(Segment::Field("otdoa-Mode"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
@@ -53760,7 +54728,7 @@ pub struct AGNSSProvideAssistanceData {
 
 impl Codec for AGNSSProvideAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.gnss_common_assist_data.is_some());
@@ -53789,7 +54757,7 @@ impl Codec for AGNSSProvideAssistanceData {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -53867,6 +54835,13 @@ impl Codec for AGNSSProvideAssistanceData {
     }
 }
 
+impl AGNSSProvideAssistanceDataGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_periodic_assist_data_r15.is_none()
+    }
+}
+
 /// `A-GNSS-ProvideAssistanceData group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AGNSSProvideAssistanceDataGroup1 {
@@ -53929,10 +54904,10 @@ pub struct GNSSCommonAssistData {
 impl Codec for GNSSCommonAssistData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 4] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -53962,7 +54937,7 @@ impl Codec for GNSSCommonAssistData {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -53970,7 +54945,7 @@ impl Codec for GNSSCommonAssistData {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -53978,7 +54953,7 @@ impl Codec for GNSSCommonAssistData {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -53986,7 +54961,7 @@ impl Codec for GNSSCommonAssistData {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -54088,6 +55063,15 @@ impl Codec for GNSSCommonAssistData {
     }
 }
 
+impl GNSSCommonAssistDataGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_rtk_reference_station_info_r15.is_none()
+            && self.gnss_rtk_common_observation_info_r15.is_none()
+            && self.gnss_rtk_auxiliary_station_data_r15.is_none()
+    }
+}
+
 /// `GNSS-CommonAssistData group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSCommonAssistDataGroup1 {
@@ -54164,6 +55148,13 @@ impl Codec for GNSSCommonAssistDataGroup1 {
     }
 }
 
+impl GNSSCommonAssistDataGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_correction_points_r16.is_none()
+    }
+}
+
 /// `GNSS-CommonAssistData group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSCommonAssistDataGroup2 {
@@ -54197,6 +55188,14 @@ impl Codec for GNSSCommonAssistDataGroup2 {
         Ok(Self {
             gnss_ssr_correction_points_r16,
         })
+    }
+}
+
+impl GNSSCommonAssistDataGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_integrity_service_parameters_r17.is_none()
+            && self.gnss_integrity_service_alert_r17.is_none()
     }
 }
 
@@ -54253,6 +55252,13 @@ impl Codec for GNSSCommonAssistDataGroup3 {
             gnss_integrity_service_parameters_r17,
             gnss_integrity_service_alert_r17,
         })
+    }
+}
+
+impl GNSSCommonAssistDataGroup4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_los_nlos_grid_points_r18.is_none() && self.gnss_ssr_iod_update_r18.is_none()
     }
 }
 
@@ -54357,11 +55363,11 @@ pub struct GNSSGenericAssistDataElement {
 impl Codec for GNSSGenericAssistDataElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 5] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
-            self.group5.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group5.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -54439,7 +55445,7 @@ impl Codec for GNSSGenericAssistDataElement {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -54447,7 +55453,7 @@ impl Codec for GNSSGenericAssistDataElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -54455,7 +55461,7 @@ impl Codec for GNSSGenericAssistDataElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -54463,7 +55469,7 @@ impl Codec for GNSSGenericAssistDataElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -54471,7 +55477,7 @@ impl Codec for GNSSGenericAssistDataElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group5 {
+            if let Some(v) = self.group5.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group5"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -54668,6 +55674,13 @@ impl Codec for GNSSGenericAssistDataElement {
     }
 }
 
+impl GNSSGenericAssistDataElementGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.bds_differential_corrections_r12.is_none() && self.bds_grid_model_r12.is_none()
+    }
+}
+
 /// `GNSS-GenericAssistDataElement group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSGenericAssistDataElementGroup1 {
@@ -54721,6 +55734,20 @@ impl Codec for GNSSGenericAssistDataElementGroup1 {
             bds_differential_corrections_r12,
             bds_grid_model_r12,
         })
+    }
+}
+
+impl GNSSGenericAssistDataElementGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_rtk_observations_r15.is_none()
+            && self.glo_rtk_bias_information_r15.is_none()
+            && self.gnss_rtk_mac_correction_differences_r15.is_none()
+            && self.gnss_rtk_residuals_r15.is_none()
+            && self.gnss_rtk_fkp_gradients_r15.is_none()
+            && self.gnss_ssr_orbit_corrections_r15.is_none()
+            && self.gnss_ssr_clock_corrections_r15.is_none()
+            && self.gnss_ssr_code_bias_r15.is_none()
     }
 }
 
@@ -54901,6 +55928,18 @@ impl Codec for GNSSGenericAssistDataElementGroup2 {
     }
 }
 
+impl GNSSGenericAssistDataElementGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_ura_r16.is_none()
+            && self.gnss_ssr_phase_bias_r16.is_none()
+            && self.gnss_ssr_stec_correction_r16.is_none()
+            && self.gnss_ssr_gridded_correction_r16.is_none()
+            && self.navic_differential_corrections_r16.is_none()
+            && self.navic_grid_model_r16.is_none()
+    }
+}
+
 /// `GNSS-GenericAssistDataElement group 3`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSGenericAssistDataElementGroup3 {
@@ -55037,6 +56076,15 @@ impl Codec for GNSSGenericAssistDataElementGroup3 {
     }
 }
 
+impl GNSSGenericAssistDataElementGroup4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_orbit_corrections_set2_r17.is_none()
+            && self.gnss_ssr_clock_corrections_set2_r17.is_none()
+            && self.gnss_ssr_ura_set2_r17.is_none()
+    }
+}
+
 /// `GNSS-GenericAssistDataElement group 4`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSGenericAssistDataElementGroup4 {
@@ -55110,6 +56158,14 @@ impl Codec for GNSSGenericAssistDataElementGroup4 {
             gnss_ssr_clock_corrections_set2_r17,
             gnss_ssr_ura_set2_r17,
         })
+    }
+}
+
+impl GNSSGenericAssistDataElementGroup5 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_los_nlos_gridded_indications_r18.is_none()
+            && self.gnss_ssr_satellite_pcv_residuals_r18.is_none()
     }
 }
 
@@ -55203,10 +56259,10 @@ pub struct GNSSPeriodicAssistDataR15 {
 impl Codec for GNSSPeriodicAssistDataR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 4] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -55265,7 +56321,7 @@ impl Codec for GNSSPeriodicAssistDataR15 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -55273,7 +56329,7 @@ impl Codec for GNSSPeriodicAssistDataR15 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -55281,7 +56337,7 @@ impl Codec for GNSSPeriodicAssistDataR15 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -55289,7 +56345,7 @@ impl Codec for GNSSPeriodicAssistDataR15 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -55444,6 +56500,16 @@ impl Codec for GNSSPeriodicAssistDataR15 {
     }
 }
 
+impl GNSSPeriodicAssistDataR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_periodic_ura_r16.is_none()
+            && self.gnss_ssr_periodic_phase_bias_r16.is_none()
+            && self.gnss_ssr_periodic_stec_correction_r16.is_none()
+            && self.gnss_ssr_periodic_gridded_correction_r16.is_none()
+    }
+}
+
 /// `GNSS-PeriodicAssistData-r15 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSPeriodicAssistDataR15Group1 {
@@ -55541,6 +56607,13 @@ impl Codec for GNSSPeriodicAssistDataR15Group1 {
     }
 }
 
+impl GNSSPeriodicAssistDataR15Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_integrity_periodic_service_alert_r17.is_none()
+    }
+}
+
 /// `GNSS-PeriodicAssistData-r15 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSPeriodicAssistDataR15Group2 {
@@ -55575,6 +56648,15 @@ impl Codec for GNSSPeriodicAssistDataR15Group2 {
         Ok(Self {
             gnss_integrity_periodic_service_alert_r17,
         })
+    }
+}
+
+impl GNSSPeriodicAssistDataR15Group3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_periodic_orbit_corrections_set2_r17.is_none()
+            && self.gnss_ssr_periodic_clock_corrections_set2_r17.is_none()
+            && self.gnss_ssr_periodic_ura_set2_r17.is_none()
     }
 }
 
@@ -55653,6 +56735,13 @@ impl Codec for GNSSPeriodicAssistDataR15Group3 {
             gnss_ssr_periodic_clock_corrections_set2_r17,
             gnss_ssr_periodic_ura_set2_r17,
         })
+    }
+}
+
+impl GNSSPeriodicAssistDataR15Group4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_periodic_iod_update_r18.is_none()
     }
 }
 
@@ -56389,7 +57478,7 @@ pub struct NetworkTimeCellIDEUTRA {
 
 impl Codec for NetworkTimeCellIDEUTRA {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.cell_global_id_eutra.is_some());
@@ -56412,7 +57501,7 @@ impl Codec for NetworkTimeCellIDEUTRA {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -56468,6 +57557,13 @@ impl Codec for NetworkTimeCellIDEUTRA {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NetworkTimeCellIDEUTRAGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.earfcn_v9a0.is_none()
     }
 }
 
@@ -57039,7 +58135,10 @@ pub struct GNSSIonosphericModel {
 
 impl Codec for GNSSIonosphericModel {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.klobuchar_model.is_some());
@@ -57056,7 +58155,7 @@ impl Codec for GNSSIonosphericModel {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -57064,7 +58163,7 @@ impl Codec for GNSSIonosphericModel {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -57128,6 +58227,13 @@ impl Codec for GNSSIonosphericModel {
     }
 }
 
+impl GNSSIonosphericModelGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.klobuchar_model2_r16.is_none()
+    }
+}
+
 /// `GNSS-IonosphericModel group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSIonosphericModelGroup1 {
@@ -57161,6 +58267,13 @@ impl Codec for GNSSIonosphericModelGroup1 {
         Ok(Self {
             klobuchar_model2_r16,
         })
+    }
+}
+
+impl GNSSIonosphericModelGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ne_quick_model2_r19.is_none()
     }
 }
 
@@ -57229,7 +58342,7 @@ pub struct KlobucharModelParameter {
 
 impl Codec for KlobucharModelParameter {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -57288,7 +58401,7 @@ impl Codec for KlobucharModelParameter {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -57381,6 +58494,16 @@ impl Codec for KlobucharModelParameter {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl KlobucharModelParameterGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.alfa2_ext_r19.is_none()
+            && self.alfa3_ext_r19.is_none()
+            && self.beta2_ext_r19.is_none()
+            && self.beta3_ext_r19.is_none()
     }
 }
 
@@ -58227,7 +59350,7 @@ pub struct GNSSRTKReferenceStationInfoR15 {
 
 impl Codec for GNSSRTKReferenceStationInfoR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.antenna_height_r15.is_some());
@@ -58286,7 +59409,7 @@ impl Codec for GNSSRTKReferenceStationInfoR15 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -58400,6 +59523,13 @@ impl Codec for GNSSRTKReferenceStationInfoR15 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSRTKReferenceStationInfoR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.equal_integer_ambiguity_level_r16.is_none()
     }
 }
 
@@ -59301,7 +60431,7 @@ pub struct GNSSSSRCorrectionPointsR16 {
 
 impl Codec for GNSSSSRCorrectionPointsR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -59318,7 +60448,7 @@ impl Codec for GNSSSSRCorrectionPointsR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -59362,6 +60492,13 @@ impl Codec for GNSSSSRCorrectionPointsR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSSRCorrectionPointsR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_provider_info_r19.is_none()
     }
 }
 
@@ -60381,7 +61518,7 @@ pub struct GNSSSSRIODUpdateR18 {
 
 impl Codec for GNSSSSRIODUpdateR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -60410,7 +61547,7 @@ impl Codec for GNSSSSRIODUpdateR18 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -60468,6 +61605,13 @@ impl Codec for GNSSSSRIODUpdateR18 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSSRIODUpdateR18Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_provider_info_r19.is_none()
     }
 }
 
@@ -61090,7 +62234,7 @@ pub struct GNSSNavModelSatelliteElement {
 
 impl Codec for GNSSNavModelSatelliteElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -61125,7 +62269,7 @@ impl Codec for GNSSNavModelSatelliteElement {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -61190,6 +62334,13 @@ impl Codec for GNSSNavModelSatelliteElement {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSNavModelSatelliteElementGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.sv_health_ext_v1240.is_none()
     }
 }
 
@@ -62320,7 +63471,7 @@ pub struct BDSClockModelR12 {
 
 impl Codec for BDSClockModelR12 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -62361,7 +63512,7 @@ impl Codec for BDSClockModelR12 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -62436,6 +63587,13 @@ impl Codec for BDSClockModelR12 {
     }
 }
 
+impl BDSClockModelR12Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.bds_tgd2_r16.is_none()
+    }
+}
+
 /// `BDS-ClockModel-r12 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BDSClockModelR12Group1 {
@@ -62495,7 +63653,10 @@ pub struct BDSClockModel2R16 {
 
 impl Codec for BDSClockModel2R16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -62536,7 +63697,7 @@ impl Codec for BDSClockModel2R16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -62544,7 +63705,7 @@ impl Codec for BDSClockModel2R16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -62626,6 +63787,13 @@ impl Codec for BDSClockModel2R16 {
     }
 }
 
+impl BDSClockModel2R16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.bds_tgd_b2ap_r17.is_none() && self.bds_isc_b2ad_r17.is_none()
+    }
+}
+
 /// `BDS-ClockModel2-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BDSClockModel2R16Group1 {
@@ -62679,6 +63847,13 @@ impl Codec for BDSClockModel2R16Group1 {
             bds_tgd_b2ap_r17,
             bds_isc_b2ad_r17,
         })
+    }
+}
+
+impl BDSClockModel2R16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.bds_tgd_b2b_i_r19.is_none()
     }
 }
 
@@ -66433,7 +67608,10 @@ pub struct GNSSAlmanac {
 
 impl Codec for GNSSAlmanac {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.week_number.is_some());
@@ -66474,7 +67652,7 @@ impl Codec for GNSSAlmanac {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -66482,7 +67660,7 @@ impl Codec for GNSSAlmanac {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -66581,6 +67759,13 @@ impl Codec for GNSSAlmanac {
     }
 }
 
+impl GNSSAlmanacGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.toa_ext_v1240.is_none() && self.ioda_ext_v1240.is_none()
+    }
+}
+
 /// `GNSS-Almanac group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSAlmanacGroup1 {
@@ -66634,6 +67819,13 @@ impl Codec for GNSSAlmanacGroup1 {
             toa_ext_v1240,
             ioda_ext_v1240,
         })
+    }
+}
+
+impl GNSSAlmanacGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.week_number_ext_r16.is_none() && self.toa_ext2_r16.is_none()
     }
 }
 
@@ -67307,7 +68499,7 @@ pub struct AlmanacReducedKeplerianSet {
 
 impl Codec for AlmanacReducedKeplerianSet {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -67354,7 +68546,7 @@ impl Codec for AlmanacReducedKeplerianSet {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -67436,6 +68628,13 @@ impl Codec for AlmanacReducedKeplerianSet {
     }
 }
 
+impl AlmanacReducedKeplerianSetGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.red_alm_b2b_i_health_r19.is_none()
+    }
+}
+
 /// `AlmanacReducedKeplerianSet group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AlmanacReducedKeplerianSetGroup1 {
@@ -67509,7 +68708,7 @@ pub struct AlmanacMidiAlmanacSet {
 
 impl Codec for AlmanacMidiAlmanacSet {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -67592,7 +68791,7 @@ impl Codec for AlmanacMidiAlmanacSet {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -67713,6 +68912,13 @@ impl Codec for AlmanacMidiAlmanacSet {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl AlmanacMidiAlmanacSetGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.midi_alm_b2b_i_health_r19.is_none()
     }
 }
 
@@ -68419,7 +69625,7 @@ pub struct AlmanacNavICAlmanacSetR16 {
 
 impl Codec for AlmanacNavICAlmanacSetR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.navic_alm_toa_r16.is_some());
@@ -68484,7 +69690,7 @@ impl Codec for AlmanacNavICAlmanacSetR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -68589,6 +69795,13 @@ impl Codec for AlmanacNavICAlmanacSetR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl AlmanacNavICAlmanacSetR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.navic_l5_i0_r16.is_none()
     }
 }
 
@@ -69119,7 +70332,7 @@ pub struct UTCModelSet2 {
 
 impl Codec for UTCModelSet2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -69178,7 +70391,7 @@ impl Codec for UTCModelSet2 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -69271,6 +70484,13 @@ impl Codec for UTCModelSet2 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl UTCModelSet2Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.utc_w_nlsf_ext_r16.is_none()
     }
 }
 
@@ -71919,7 +73139,10 @@ pub struct GNSSSSROrbitCorrectionsR15 {
 
 impl Codec for GNSSSSROrbitCorrectionsR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -71960,7 +73183,7 @@ impl Codec for GNSSSSROrbitCorrectionsR15 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -71968,7 +73191,7 @@ impl Codec for GNSSSSROrbitCorrectionsR15 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -72052,6 +73275,13 @@ impl Codec for GNSSSSROrbitCorrectionsR15 {
     }
 }
 
+impl GNSSSSROrbitCorrectionsR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.orbit_integrity_parameters_r17.is_none()
+    }
+}
+
 /// `GNSS-SSR-OrbitCorrections-r15 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSSSROrbitCorrectionsR15Group1 {
@@ -72085,6 +73315,13 @@ impl Codec for GNSSSSROrbitCorrectionsR15Group1 {
         Ok(Self {
             orbit_integrity_parameters_r17,
         })
+    }
+}
+
+impl GNSSSSROrbitCorrectionsR15Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_provider_info_r19.is_none()
     }
 }
 
@@ -72185,7 +73422,7 @@ pub struct SSROrbitCorrectionSatelliteElementR15 {
 
 impl Codec for SSROrbitCorrectionSatelliteElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.dot_delta_radial_r15.is_some());
@@ -72238,7 +73475,7 @@ impl Codec for SSROrbitCorrectionSatelliteElementR15 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -72342,6 +73579,13 @@ impl Codec for SSROrbitCorrectionSatelliteElementR15 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl SSROrbitCorrectionSatelliteElementR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_integrity_orbit_bounds_r17.is_none()
     }
 }
 
@@ -72688,7 +73932,10 @@ pub struct GNSSSSRClockCorrectionsR15 {
 
 impl Codec for GNSSSSRClockCorrectionsR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -72723,7 +73970,7 @@ impl Codec for GNSSSSRClockCorrectionsR15 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -72731,7 +73978,7 @@ impl Codec for GNSSSSRClockCorrectionsR15 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -72808,6 +74055,13 @@ impl Codec for GNSSSSRClockCorrectionsR15 {
     }
 }
 
+impl GNSSSSRClockCorrectionsR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.clock_integrity_parameters_r17.is_none()
+    }
+}
+
 /// `GNSS-SSR-ClockCorrections-r15 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSSSRClockCorrectionsR15Group1 {
@@ -72841,6 +74095,13 @@ impl Codec for GNSSSSRClockCorrectionsR15Group1 {
         Ok(Self {
             clock_integrity_parameters_r17,
         })
+    }
+}
+
+impl GNSSSSRClockCorrectionsR15Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_provider_info_r19.is_none()
     }
 }
 
@@ -72902,7 +74163,7 @@ pub struct SSRClockCorrectionSatelliteElementR15 {
 
 impl Codec for SSRClockCorrectionSatelliteElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.delta_clock_c1_r15.is_some());
@@ -72931,7 +74192,7 @@ impl Codec for SSRClockCorrectionSatelliteElementR15 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -73002,6 +74263,13 @@ impl Codec for SSRClockCorrectionSatelliteElementR15 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl SSRClockCorrectionSatelliteElementR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_integrity_clock_bounds_r17.is_none()
     }
 }
 
@@ -73214,7 +74482,7 @@ pub struct GNSSSSRCodeBiasR15 {
 
 impl Codec for GNSSSSRCodeBiasR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -73249,7 +74517,7 @@ impl Codec for GNSSSSRCodeBiasR15 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -73316,6 +74584,13 @@ impl Codec for GNSSSSRCodeBiasR15 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSSRCodeBiasR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_provider_info_r19.is_none()
     }
 }
 
@@ -73453,7 +74728,7 @@ pub struct SSRCodeBiasSignalElementR15 {
 
 impl Codec for SSRCodeBiasSignalElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -73470,7 +74745,7 @@ impl Codec for SSRCodeBiasSignalElementR15 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -73514,6 +74789,13 @@ impl Codec for SSRCodeBiasSignalElementR15 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl SSRCodeBiasSignalElementR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_integrity_code_bias_bounds_r17.is_none()
     }
 }
 
@@ -73664,7 +74946,7 @@ pub struct GNSSSSRURAR16 {
 
 impl Codec for GNSSSSRURAR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -73699,7 +74981,7 @@ impl Codec for GNSSSSRURAR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -73766,6 +75048,13 @@ impl Codec for GNSSSSRURAR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSSRURAR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_provider_info_r19.is_none()
     }
 }
 
@@ -73889,7 +75178,7 @@ pub struct GNSSSSRPhaseBiasR16 {
 
 impl Codec for GNSSSSRPhaseBiasR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -73924,7 +75213,7 @@ impl Codec for GNSSSSRPhaseBiasR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -73991,6 +75280,13 @@ impl Codec for GNSSSSRPhaseBiasR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSSRPhaseBiasR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_provider_info_r19.is_none()
     }
 }
 
@@ -74132,7 +75428,7 @@ pub struct SSRPhaseBiasSignalElementR16 {
 
 impl Codec for SSRPhaseBiasSignalElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.phase_bias_integer_indicator_r16.is_some());
@@ -74161,7 +75457,7 @@ impl Codec for SSRPhaseBiasSignalElementR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -74224,6 +75520,13 @@ impl Codec for SSRPhaseBiasSignalElementR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl SSRPhaseBiasSignalElementR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_integrity_phase_bias_bounds_r17.is_none()
     }
 }
 
@@ -74378,7 +75681,10 @@ pub struct GNSSSSRSTECCorrectionR16 {
 
 impl Codec for GNSSSSRSTECCorrectionR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -74419,7 +75725,7 @@ impl Codec for GNSSSSRSTECCorrectionR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -74427,7 +75733,7 @@ impl Codec for GNSSSSRSTECCorrectionR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -74511,6 +75817,13 @@ impl Codec for GNSSSSRSTECCorrectionR16 {
     }
 }
 
+impl GNSSSSRSTECCorrectionR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.stec_integrity_parameters_r17.is_none()
+    }
+}
+
 /// `GNSS-SSR-STEC-Correction-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSSSRSTECCorrectionR16Group1 {
@@ -74544,6 +75857,13 @@ impl Codec for GNSSSSRSTECCorrectionR16Group1 {
         Ok(Self {
             stec_integrity_parameters_r17,
         })
+    }
+}
+
+impl GNSSSSRSTECCorrectionR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_provider_info_r19.is_none()
     }
 }
 
@@ -74609,7 +75929,7 @@ pub struct STECSatElementR16 {
 
 impl Codec for STECSatElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.stec_c01_r16.is_some());
@@ -74650,7 +75970,7 @@ impl Codec for STECSatElementR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -74737,6 +76057,13 @@ impl Codec for STECSatElementR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl STECSatElementR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.stec_integrity_error_bounds_r17.is_none()
     }
 }
 
@@ -74996,7 +76323,10 @@ pub struct GNSSSSRGriddedCorrectionR16 {
 
 impl Codec for GNSSSSRGriddedCorrectionR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.tropospheric_delay_quality_indicator_r16.is_some());
@@ -75043,7 +76373,7 @@ impl Codec for GNSSSSRGriddedCorrectionR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -75051,7 +76381,7 @@ impl Codec for GNSSSSRGriddedCorrectionR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -75148,6 +76478,14 @@ impl Codec for GNSSSSRGriddedCorrectionR16 {
     }
 }
 
+impl GNSSSSRGriddedCorrectionR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_gridded_correction_integrity_parameters_r17
+            .is_none()
+    }
+}
+
 /// `GNSS-SSR-GriddedCorrection-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSSSRGriddedCorrectionR16Group1 {
@@ -75190,6 +76528,13 @@ impl Codec for GNSSSSRGriddedCorrectionR16Group1 {
         Ok(Self {
             ssr_gridded_correction_integrity_parameters_r17,
         })
+    }
+}
+
+impl GNSSSSRGriddedCorrectionR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_provider_info_r19.is_none()
     }
 }
 
@@ -75334,7 +76679,7 @@ pub struct TropospericDelayCorrectionR16 {
 
 impl Codec for TropospericDelayCorrectionR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -75351,7 +76696,7 @@ impl Codec for TropospericDelayCorrectionR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -75396,6 +76741,13 @@ impl Codec for TropospericDelayCorrectionR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl TropospericDelayCorrectionR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.tropo_delay_integrity_error_bounds_r17.is_none()
     }
 }
 
@@ -77381,7 +78733,7 @@ pub struct GNSSSSRSatellitePCVResidualsR18 {
 
 impl Codec for GNSSSSRSatellitePCVResidualsR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -77404,7 +78756,7 @@ impl Codec for GNSSSSRSatellitePCVResidualsR18 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -77458,6 +78810,13 @@ impl Codec for GNSSSSRSatellitePCVResidualsR18 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSSRSatellitePCVResidualsR18Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_provider_info_r19.is_none()
     }
 }
 
@@ -77675,7 +79034,7 @@ pub struct AGNSSRequestAssistanceData {
 
 impl Codec for AGNSSRequestAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.gnss_common_assist_data_req.is_some());
@@ -77698,7 +79057,7 @@ impl Codec for AGNSSRequestAssistanceData {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -77764,6 +79123,13 @@ impl Codec for AGNSSRequestAssistanceData {
     }
 }
 
+impl AGNSSRequestAssistanceDataGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_periodic_assist_data_req_r15.is_none()
+    }
+}
+
 /// `A-GNSS-RequestAssistanceData group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AGNSSRequestAssistanceDataGroup1 {
@@ -77826,10 +79192,10 @@ pub struct GNSSCommonAssistDataReq {
 impl Codec for GNSSCommonAssistDataReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 4] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -77859,7 +79225,7 @@ impl Codec for GNSSCommonAssistDataReq {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -77867,7 +79233,7 @@ impl Codec for GNSSCommonAssistDataReq {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -77875,7 +79241,7 @@ impl Codec for GNSSCommonAssistDataReq {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -77883,7 +79249,7 @@ impl Codec for GNSSCommonAssistDataReq {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -77985,6 +79351,14 @@ impl Codec for GNSSCommonAssistDataReq {
     }
 }
 
+impl GNSSCommonAssistDataReqGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_rtk_reference_station_info_req_r15.is_none()
+            && self.gnss_rtk_auxiliary_station_data_req_r15.is_none()
+    }
+}
+
 /// `GNSS-CommonAssistDataReq group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSCommonAssistDataReqGroup1 {
@@ -78043,6 +79417,13 @@ impl Codec for GNSSCommonAssistDataReqGroup1 {
     }
 }
 
+impl GNSSCommonAssistDataReqGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_correction_points_req_r16.is_none()
+    }
+}
+
 /// `GNSS-CommonAssistDataReq group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSCommonAssistDataReqGroup2 {
@@ -78076,6 +79457,14 @@ impl Codec for GNSSCommonAssistDataReqGroup2 {
         Ok(Self {
             gnss_ssr_correction_points_req_r16,
         })
+    }
+}
+
+impl GNSSCommonAssistDataReqGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_integrity_service_parameters_req_r17.is_none()
+            && self.gnss_integrity_service_alert_req_r17.is_none()
     }
 }
 
@@ -78133,6 +79522,13 @@ impl Codec for GNSSCommonAssistDataReqGroup3 {
             gnss_integrity_service_parameters_req_r17,
             gnss_integrity_service_alert_req_r17,
         })
+    }
+}
+
+impl GNSSCommonAssistDataReqGroup4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_iod_update_req_r18.is_none()
     }
 }
 
@@ -78217,11 +79613,11 @@ pub struct GNSSGenericAssistDataReqElement {
 impl Codec for GNSSGenericAssistDataReqElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 5] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
-            self.group5.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group5.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -78299,7 +79695,7 @@ impl Codec for GNSSGenericAssistDataReqElement {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -78307,7 +79703,7 @@ impl Codec for GNSSGenericAssistDataReqElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -78315,7 +79711,7 @@ impl Codec for GNSSGenericAssistDataReqElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -78323,7 +79719,7 @@ impl Codec for GNSSGenericAssistDataReqElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -78331,7 +79727,7 @@ impl Codec for GNSSGenericAssistDataReqElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group5 {
+            if let Some(v) = self.group5.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group5"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -78533,6 +79929,13 @@ impl Codec for GNSSGenericAssistDataReqElement {
     }
 }
 
+impl GNSSGenericAssistDataReqElementGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.bds_differential_corrections_req_r12.is_none() && self.bds_grid_model_req_r12.is_none()
+    }
+}
+
 /// `GNSS-GenericAssistDataReqElement group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSGenericAssistDataReqElementGroup1 {
@@ -78586,6 +79989,20 @@ impl Codec for GNSSGenericAssistDataReqElementGroup1 {
             bds_differential_corrections_req_r12,
             bds_grid_model_req_r12,
         })
+    }
+}
+
+impl GNSSGenericAssistDataReqElementGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_rtk_observations_req_r15.is_none()
+            && self.glo_rtk_bias_information_req_r15.is_none()
+            && self.gnss_rtk_mac_correction_differences_req_r15.is_none()
+            && self.gnss_rtk_residuals_req_r15.is_none()
+            && self.gnss_rtk_fkp_gradients_req_r15.is_none()
+            && self.gnss_ssr_orbit_corrections_req_r15.is_none()
+            && self.gnss_ssr_clock_corrections_req_r15.is_none()
+            && self.gnss_ssr_code_bias_req_r15.is_none()
     }
 }
 
@@ -78766,6 +80183,18 @@ impl Codec for GNSSGenericAssistDataReqElementGroup2 {
     }
 }
 
+impl GNSSGenericAssistDataReqElementGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_ura_req_r16.is_none()
+            && self.gnss_ssr_phase_bias_req_r16.is_none()
+            && self.gnss_ssr_stec_correction_req_r16.is_none()
+            && self.gnss_ssr_gridded_correction_req_r16.is_none()
+            && self.navic_differential_corrections_req_r16.is_none()
+            && self.navic_grid_model_req_r16.is_none()
+    }
+}
+
 /// `GNSS-GenericAssistDataReqElement group 3`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSGenericAssistDataReqElementGroup3 {
@@ -78902,6 +80331,15 @@ impl Codec for GNSSGenericAssistDataReqElementGroup3 {
     }
 }
 
+impl GNSSGenericAssistDataReqElementGroup4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_orbit_corrections_set2_req_r17.is_none()
+            && self.gnss_ssr_clock_corrections_set2_req_r17.is_none()
+            && self.gnss_ssr_ura_set2_req_r17.is_none()
+    }
+}
+
 /// `GNSS-GenericAssistDataReqElement group 4`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSGenericAssistDataReqElementGroup4 {
@@ -78977,6 +80415,14 @@ impl Codec for GNSSGenericAssistDataReqElementGroup4 {
             gnss_ssr_clock_corrections_set2_req_r17,
             gnss_ssr_ura_set2_req_r17,
         })
+    }
+}
+
+impl GNSSGenericAssistDataReqElementGroup5 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_los_nlos_gridded_indications_req_r18.is_none()
+            && self.gnss_ssr_satellite_pcv_residuals_req_r18.is_none()
     }
 }
 
@@ -79072,10 +80518,10 @@ pub struct GNSSPeriodicAssistDataReqR15 {
 impl Codec for GNSSPeriodicAssistDataReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 4] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -79134,7 +80580,7 @@ impl Codec for GNSSPeriodicAssistDataReqR15 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -79142,7 +80588,7 @@ impl Codec for GNSSPeriodicAssistDataReqR15 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -79150,7 +80596,7 @@ impl Codec for GNSSPeriodicAssistDataReqR15 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -79158,7 +80604,7 @@ impl Codec for GNSSPeriodicAssistDataReqR15 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -79315,6 +80761,16 @@ impl Codec for GNSSPeriodicAssistDataReqR15 {
     }
 }
 
+impl GNSSPeriodicAssistDataReqR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_periodic_ura_req_r16.is_none()
+            && self.gnss_ssr_periodic_phase_bias_req_r16.is_none()
+            && self.gnss_ssr_periodic_stec_correction_req_r16.is_none()
+            && self.gnss_ssr_periodic_gridded_correction_req_r16.is_none()
+    }
+}
+
 /// `GNSS-PeriodicAssistDataReq-r15 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSPeriodicAssistDataReqR15Group1 {
@@ -79413,6 +80869,13 @@ impl Codec for GNSSPeriodicAssistDataReqR15Group1 {
     }
 }
 
+impl GNSSPeriodicAssistDataReqR15Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_integrity_periodic_service_alert_req_r17.is_none()
+    }
+}
+
 /// `GNSS-PeriodicAssistDataReq-r15 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSPeriodicAssistDataReqR15Group2 {
@@ -79447,6 +80910,18 @@ impl Codec for GNSSPeriodicAssistDataReqR15Group2 {
         Ok(Self {
             gnss_integrity_periodic_service_alert_req_r17,
         })
+    }
+}
+
+impl GNSSPeriodicAssistDataReqR15Group3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_periodic_orbit_corrections_set2_req_r17
+            .is_none()
+            && self
+                .gnss_ssr_periodic_clock_corrections_set2_req_r17
+                .is_none()
+            && self.gnss_ssr_periodic_ura_set2_req_r17.is_none()
     }
 }
 
@@ -79539,6 +81014,13 @@ impl Codec for GNSSPeriodicAssistDataReqR15Group3 {
             gnss_ssr_periodic_clock_corrections_set2_req_r17,
             gnss_ssr_periodic_ura_set2_req_r17,
         })
+    }
+}
+
+impl GNSSPeriodicAssistDataReqR15Group4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_periodic_iod_update_req_r18.is_none()
     }
 }
 
@@ -79727,7 +81209,10 @@ pub struct GNSSIonosphericModelReq {
 
 impl Codec for GNSSIonosphericModelReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.klobuchar_model_req.is_some());
@@ -79739,7 +81224,7 @@ impl Codec for GNSSIonosphericModelReq {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -79747,7 +81232,7 @@ impl Codec for GNSSIonosphericModelReq {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -79811,6 +81296,13 @@ impl Codec for GNSSIonosphericModelReq {
     }
 }
 
+impl GNSSIonosphericModelReqGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.klobuchar_model2_req_r16.is_none()
+    }
+}
+
 /// `GNSS-IonosphericModelReq group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSIonosphericModelReqGroup1 {
@@ -79839,6 +81331,13 @@ impl Codec for GNSSIonosphericModelReqGroup1 {
         Ok(Self {
             klobuchar_model2_req_r16,
         })
+    }
+}
+
+impl GNSSIonosphericModelReqGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ne_quick_model2_req_r19.is_none()
     }
 }
 
@@ -79922,7 +81421,7 @@ pub struct GNSSRTKReferenceStationInfoReqR15 {
 
 impl Codec for GNSSRTKReferenceStationInfoReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.station_id_r15.is_some());
@@ -79951,7 +81450,7 @@ impl Codec for GNSSRTKReferenceStationInfoReqR15 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -80015,6 +81514,13 @@ impl Codec for GNSSRTKReferenceStationInfoReqR15 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSRTKReferenceStationInfoReqR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.equal_integer_ambiguity_level_req_r19.is_none()
     }
 }
 
@@ -80596,7 +82102,7 @@ pub struct SatListRelatedDataElement {
 
 impl Codec for SatListRelatedDataElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.clock_model_id.is_some());
@@ -80625,7 +82131,7 @@ impl Codec for SatListRelatedDataElement {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -80693,6 +82199,13 @@ impl Codec for SatListRelatedDataElement {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl SatListRelatedDataElementGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.clock_model_id_ext_r19.is_none() && self.orbit_model_id_ext_r19.is_none()
     }
 }
 
@@ -80771,7 +82284,7 @@ pub struct ReqNavListInfo {
 
 impl Codec for ReqNavListInfo {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.clock_model_id_pref_list.is_some());
@@ -80812,7 +82325,7 @@ impl Codec for ReqNavListInfo {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -80903,6 +82416,14 @@ impl Codec for ReqNavListInfo {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl ReqNavListInfoGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.clock_model_id_pref_list_ext_r19.is_none()
+            && self.orbit_model_id_pref_list_ext_r19.is_none()
     }
 }
 
@@ -81234,7 +82755,7 @@ pub struct GNSSAlmanacReq {
 
 impl Codec for GNSSAlmanacReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.model_id.is_some());
@@ -81245,7 +82766,7 @@ impl Codec for GNSSAlmanacReq {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -81287,6 +82808,13 @@ impl Codec for GNSSAlmanacReq {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSAlmanacReqGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.model_id_ext_r19.is_none()
     }
 }
 
@@ -82006,7 +83534,7 @@ pub struct GNSSSSROrbitCorrectionsReqR15 {
 
 impl Codec for GNSSSSROrbitCorrectionsReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.stored_nav_list_r15.is_some());
@@ -82023,7 +83551,7 @@ impl Codec for GNSSSSROrbitCorrectionsReqR15 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -82078,6 +83606,13 @@ impl Codec for GNSSSSROrbitCorrectionsReqR15 {
     }
 }
 
+impl GNSSSSROrbitCorrectionsReqR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.orbit_integrity_req_r17.is_none()
+    }
+}
+
 /// `GNSS-SSR-OrbitCorrectionsReq-r15 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSSSROrbitCorrectionsReqR15Group1 {
@@ -82090,7 +83625,7 @@ impl Codec for GNSSSSROrbitCorrectionsReqR15Group1 {
         w.bit(self.orbit_integrity_req_r17.is_some());
         if let Some(v) = &self.orbit_integrity_req_r17 {
             w.enter(Segment::Field("orbit-IntegrityReq-r17"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -82127,7 +83662,7 @@ pub struct GNSSSSRClockCorrectionsReqR15 {
 
 impl Codec for GNSSSSRClockCorrectionsReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.stored_nav_list_r15.is_some());
@@ -82144,7 +83679,7 @@ impl Codec for GNSSSSRClockCorrectionsReqR15 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -82196,6 +83731,14 @@ impl Codec for GNSSSSRClockCorrectionsReqR15 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSSRClockCorrectionsReqR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.clock_integrity_parameters_req_r17.is_none()
+            && self.ssr_integrity_clock_bounds_req_r17.is_none()
     }
 }
 
@@ -82322,7 +83865,7 @@ pub struct GNSSSSRCodeBiasReqR15 {
 
 impl Codec for GNSSSSRCodeBiasReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.stored_nav_list_r15.is_some());
@@ -82345,7 +83888,7 @@ impl Codec for GNSSSSRCodeBiasReqR15 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -82403,6 +83946,13 @@ impl Codec for GNSSSSRCodeBiasReqR15 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSSRCodeBiasReqR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_integrity_code_bias_bounds_req_r17.is_none()
     }
 }
 
@@ -82512,7 +84062,7 @@ pub struct GNSSSSRPhaseBiasReqR16 {
 
 impl Codec for GNSSSSRPhaseBiasReqR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.stored_nav_list_r16.is_some());
@@ -82535,7 +84085,7 @@ impl Codec for GNSSSSRPhaseBiasReqR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -82593,6 +84143,13 @@ impl Codec for GNSSSSRPhaseBiasReqR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSSRPhaseBiasReqR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_integrity_phase_bias_bounds_req_r17.is_none()
     }
 }
 
@@ -82669,12 +84226,12 @@ pub struct GNSSSSRSTECCorrectionReqR16 {
 
 impl Codec for GNSSSSRSTECCorrectionReqR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -82707,6 +84264,13 @@ impl Codec for GNSSSSRSTECCorrectionReqR16 {
     }
 }
 
+impl GNSSSSRSTECCorrectionReqR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.stec_integrity_req_r17.is_none()
+    }
+}
+
 /// `GNSS-SSR-STEC-CorrectionReq-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSSSRSTECCorrectionReqR16Group1 {
@@ -82719,7 +84283,7 @@ impl Codec for GNSSSSRSTECCorrectionReqR16Group1 {
         w.bit(self.stec_integrity_req_r17.is_some());
         if let Some(v) = &self.stec_integrity_req_r17 {
             w.enter(Segment::Field("stec-IntegrityReq-r17"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -82754,12 +84318,12 @@ pub struct GNSSSSRGriddedCorrectionReqR16 {
 
 impl Codec for GNSSSSRGriddedCorrectionReqR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -82790,6 +84354,13 @@ impl Codec for GNSSSSRGriddedCorrectionReqR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSSRGriddedCorrectionReqR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gridded_correction_integrity_req_r17.is_none()
     }
 }
 
@@ -84829,7 +86400,7 @@ pub struct GNSSSatMeasElement {
 
 impl Codec for GNSSSatMeasElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.carrier_quality_ind.is_some());
@@ -84888,7 +86459,7 @@ impl Codec for GNSSSatMeasElement {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -85001,6 +86572,16 @@ impl Codec for GNSSSatMeasElement {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSatMeasElementGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.adr_msb_r15.is_none()
+            && self.adr_sign_r15.is_none()
+            && self.adr_rm_serror_r15.is_none()
+            && self.delta_code_phase_r15.is_none()
     }
 }
 
@@ -85182,7 +86763,7 @@ pub struct GNSSLocationInformation {
 
 impl Codec for GNSSLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -85199,7 +86780,7 @@ impl Codec for GNSSLocationInformation {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -85243,6 +86824,13 @@ impl Codec for GNSSLocationInformation {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSLocationInformationGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ha_gnss_metrics_r17.is_none()
     }
 }
 
@@ -85510,7 +87098,10 @@ pub struct GNSSPositioningInstructions {
 
 impl Codec for GNSSPositioningInstructions {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -85545,7 +87136,7 @@ impl Codec for GNSSPositioningInstructions {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -85553,7 +87144,7 @@ impl Codec for GNSSPositioningInstructions {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -85628,6 +87219,13 @@ impl Codec for GNSSPositioningInstructions {
     }
 }
 
+impl GNSSPositioningInstructionsGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ha_gnss_req_r15.is_none()
+    }
+}
+
 /// `GNSS-PositioningInstructions group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSPositioningInstructionsGroup1 {
@@ -85659,6 +87257,13 @@ impl Codec for GNSSPositioningInstructionsGroup1 {
             None
         };
         Ok(Self { ha_gnss_req_r15 })
+    }
+}
+
+impl GNSSPositioningInstructionsGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ha_gnss_metrics_req_r17.is_none()
     }
 }
 
@@ -85772,10 +87377,10 @@ pub struct AGNSSProvideCapabilities {
 impl Codec for AGNSSProvideCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 4] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -85811,7 +87416,7 @@ impl Codec for AGNSSProvideCapabilities {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -85819,7 +87424,7 @@ impl Codec for AGNSSProvideCapabilities {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -85827,7 +87432,7 @@ impl Codec for AGNSSProvideCapabilities {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -85835,7 +87440,7 @@ impl Codec for AGNSSProvideCapabilities {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -85946,6 +87551,14 @@ impl Codec for AGNSSProvideCapabilities {
     }
 }
 
+impl AGNSSProvideCapabilitiesGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.periodical_reporting_not_supported_r14.is_none()
+            && self.idle_state_for_measurements_r14.is_none()
+    }
+}
+
 /// `A-GNSS-ProvideCapabilities group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AGNSSProvideCapabilitiesGroup1 {
@@ -86003,6 +87616,13 @@ impl Codec for AGNSSProvideCapabilitiesGroup1 {
     }
 }
 
+impl AGNSSProvideCapabilitiesGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.periodic_assistance_data_r15.is_none()
+    }
+}
+
 /// `A-GNSS-ProvideCapabilities group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AGNSSProvideCapabilitiesGroup2 {
@@ -86015,7 +87635,7 @@ impl Codec for AGNSSProvideCapabilitiesGroup2 {
         w.bit(self.periodic_assistance_data_r15.is_some());
         if let Some(v) = &self.periodic_assistance_data_r15 {
             w.enter(Segment::Field("periodicAssistanceData-r15"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -86036,6 +87656,13 @@ impl Codec for AGNSSProvideCapabilitiesGroup2 {
         Ok(Self {
             periodic_assistance_data_r15,
         })
+    }
+}
+
+impl AGNSSProvideCapabilitiesGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.scheduled_location_request_supported_r17.is_none()
     }
 }
 
@@ -86073,6 +87700,13 @@ impl Codec for AGNSSProvideCapabilitiesGroup3 {
         Ok(Self {
             scheduled_location_request_supported_r17,
         })
+    }
+}
+
+impl AGNSSProvideCapabilitiesGroup4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.periodic_reporting_interval_ms_support_r18.is_none()
     }
 }
 
@@ -86168,7 +87802,10 @@ pub struct GNSSSupportElement {
 
 impl Codec for GNSSSupportElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.sbas_ids.is_some());
@@ -86215,7 +87852,7 @@ impl Codec for GNSSSupportElement {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -86223,7 +87860,7 @@ impl Codec for GNSSSupportElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -86322,6 +87959,13 @@ impl Codec for GNSSSupportElement {
     }
 }
 
+impl GNSSSupportElementGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.adr_enhancements_support_r15.is_none() && self.ha_gnss_modes_r15.is_none()
+    }
+}
+
 /// `GNSS-SupportElement group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSSupportElementGroup1 {
@@ -86375,6 +88019,13 @@ impl Codec for GNSSSupportElementGroup1 {
             adr_enhancements_support_r15,
             ha_gnss_modes_r15,
         })
+    }
+}
+
+impl GNSSSupportElementGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ha_gnss_metrics_support_r17.is_none()
     }
 }
 
@@ -86625,9 +88276,9 @@ pub struct GNSSCommonAssistanceDataSupport {
 impl Codec for GNSSCommonAssistanceDataSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -86657,7 +88308,7 @@ impl Codec for GNSSCommonAssistanceDataSupport {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -86665,7 +88316,7 @@ impl Codec for GNSSCommonAssistanceDataSupport {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -86673,7 +88324,7 @@ impl Codec for GNSSCommonAssistanceDataSupport {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -86772,6 +88423,14 @@ impl Codec for GNSSCommonAssistanceDataSupport {
     }
 }
 
+impl GNSSCommonAssistanceDataSupportGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_rtk_reference_station_info_support_r15.is_none()
+            && self.gnss_rtk_auxiliary_station_data_support_r15.is_none()
+    }
+}
+
 /// `GNSS-CommonAssistanceDataSupport group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSCommonAssistanceDataSupportGroup1 {
@@ -86827,6 +88486,14 @@ impl Codec for GNSSCommonAssistanceDataSupportGroup1 {
             gnss_rtk_reference_station_info_support_r15,
             gnss_rtk_auxiliary_station_data_support_r15,
         })
+    }
+}
+
+impl GNSSCommonAssistanceDataSupportGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_integrity_service_parameters_support_r17.is_none()
+            && self.gnss_integrity_service_alert_support_r17.is_none()
     }
 }
 
@@ -86890,6 +88557,13 @@ impl Codec for GNSSCommonAssistanceDataSupportGroup2 {
             gnss_integrity_service_parameters_support_r17,
             gnss_integrity_service_alert_support_r17,
         })
+    }
+}
+
+impl GNSSCommonAssistanceDataSupportGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_iod_update_support_r18.is_none()
     }
 }
 
@@ -87043,7 +88717,7 @@ impl Codec for GNSSIonosphericModelSupport {
         {
             let v = &self.iono_model;
             w.enter(Segment::Field("ionoModel"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
@@ -87114,12 +88788,12 @@ pub struct GNSSRTKReferenceStationInfoSupportR15 {
 
 impl Codec for GNSSRTKReferenceStationInfoSupportR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -87152,6 +88826,13 @@ impl Codec for GNSSRTKReferenceStationInfoSupportR15 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSRTKReferenceStationInfoSupportR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.equal_integer_ambiguity_level_req_support_r19.is_none()
     }
 }
 
@@ -87382,11 +89063,11 @@ pub struct GNSSGenericAssistDataSupportElement {
 impl Codec for GNSSGenericAssistDataSupportElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 5] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
-            self.group5.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group5.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -87458,7 +89139,7 @@ impl Codec for GNSSGenericAssistDataSupportElement {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -87466,7 +89147,7 @@ impl Codec for GNSSGenericAssistDataSupportElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -87474,7 +89155,7 @@ impl Codec for GNSSGenericAssistDataSupportElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -87482,7 +89163,7 @@ impl Codec for GNSSGenericAssistDataSupportElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -87490,7 +89171,7 @@ impl Codec for GNSSGenericAssistDataSupportElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group5 {
+            if let Some(v) = self.group5.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group5"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -87693,6 +89374,14 @@ impl Codec for GNSSGenericAssistDataSupportElement {
     }
 }
 
+impl GNSSGenericAssistDataSupportElementGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.bds_differential_corrections_support_r12.is_none()
+            && self.bds_grid_model_support_r12.is_none()
+    }
+}
+
 /// `GNSS-GenericAssistDataSupportElement group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSGenericAssistDataSupportElementGroup1 {
@@ -87747,6 +89436,22 @@ impl Codec for GNSSGenericAssistDataSupportElementGroup1 {
             bds_differential_corrections_support_r12,
             bds_grid_model_support_r12,
         })
+    }
+}
+
+impl GNSSGenericAssistDataSupportElementGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_rtk_observations_support_r15.is_none()
+            && self.glo_rtk_bias_information_support_r15.is_none()
+            && self
+                .gnss_rtk_mac_correction_differences_support_r15
+                .is_none()
+            && self.gnss_rtk_residuals_support_r15.is_none()
+            && self.gnss_rtk_fkp_gradients_support_r15.is_none()
+            && self.gnss_ssr_orbit_corrections_support_r15.is_none()
+            && self.gnss_ssr_clock_corrections_support_r15.is_none()
+            && self.gnss_ssr_code_bias_support_r15.is_none()
     }
 }
 
@@ -87935,6 +89640,18 @@ impl Codec for GNSSGenericAssistDataSupportElementGroup2 {
     }
 }
 
+impl GNSSGenericAssistDataSupportElementGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_ura_support_r16.is_none()
+            && self.gnss_ssr_phase_bias_support_r16.is_none()
+            && self.gnss_ssr_stec_correction_support_r16.is_none()
+            && self.gnss_ssr_gridded_correction_support_r16.is_none()
+            && self.navic_differential_corrections_support_r16.is_none()
+            && self.navic_grid_model_support_r16.is_none()
+    }
+}
+
 /// `GNSS-GenericAssistDataSupportElement group 3`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSGenericAssistDataSupportElementGroup3 {
@@ -88073,6 +89790,15 @@ impl Codec for GNSSGenericAssistDataSupportElementGroup3 {
     }
 }
 
+impl GNSSGenericAssistDataSupportElementGroup4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_ssr_orbit_corrections_set2_support_r17.is_none()
+            && self.gnss_ssr_clock_corrections_set2_support_r17.is_none()
+            && self.gnss_ssr_ura_set2_support_r17.is_none()
+    }
+}
+
 /// `GNSS-GenericAssistDataSupportElement group 4`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSGenericAssistDataSupportElementGroup4 {
@@ -88148,6 +89874,14 @@ impl Codec for GNSSGenericAssistDataSupportElementGroup4 {
             gnss_ssr_clock_corrections_set2_support_r17,
             gnss_ssr_ura_set2_support_r17,
         })
+    }
+}
+
+impl GNSSGenericAssistDataSupportElementGroup5 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_los_nlos_gridded_indications_support_r18.is_none()
+            && self.gnss_ssr_satellite_pcv_residuals_support_r18.is_none()
     }
 }
 
@@ -88322,24 +90056,24 @@ pub struct GNSSNavigationModelSupport {
 
 impl Codec for GNSSNavigationModelSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.clock_model.is_some());
         w.bit(self.orbit_model.is_some());
         if let Some(v) = &self.clock_model {
             w.enter(Segment::Field("clockModel"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.orbit_model {
             w.enter(Segment::Field("orbitModel"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -88396,6 +90130,13 @@ impl Codec for GNSSNavigationModelSupport {
     }
 }
 
+impl GNSSNavigationModelSupportGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.clock_model_ext_r19.is_none() && self.orbit_model_ext_r19.is_none()
+    }
+}
+
 /// `GNSS-NavigationModelSupport group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSNavigationModelSupportGroup1 {
@@ -88411,12 +90152,12 @@ impl Codec for GNSSNavigationModelSupportGroup1 {
         w.bit(self.orbit_model_ext_r19.is_some());
         if let Some(v) = &self.clock_model_ext_r19 {
             w.enter(Segment::Field("clockModelExt-r19"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.orbit_model_ext_r19 {
             w.enter(Segment::Field("orbitModelExt-r19"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -88647,18 +90388,18 @@ pub struct GNSSAlmanacSupport {
 
 impl Codec for GNSSAlmanacSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.almanac_model.is_some());
         if let Some(v) = &self.almanac_model {
             w.enter(Segment::Field("almanacModel"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -88703,6 +90444,13 @@ impl Codec for GNSSAlmanacSupport {
     }
 }
 
+impl GNSSAlmanacSupportGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.almanac_model_ext_r19.is_none()
+    }
+}
+
 /// `GNSS-AlmanacSupport group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSAlmanacSupportGroup1 {
@@ -88715,7 +90463,7 @@ impl Codec for GNSSAlmanacSupportGroup1 {
         w.bit(self.almanac_model_ext_r19.is_some());
         if let Some(v) = &self.almanac_model_ext_r19 {
             w.enter(Segment::Field("almanacModelExt-r19"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -88756,7 +90504,7 @@ impl Codec for GNSSUTCModelSupport {
         w.bit(self.utc_model.is_some());
         if let Some(v) = &self.utc_model {
             w.enter(Segment::Field("utc-Model"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
@@ -89172,12 +90920,12 @@ pub struct GNSSSSROrbitCorrectionsSupportR15 {
 
 impl Codec for GNSSSSROrbitCorrectionsSupportR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -89211,6 +90959,13 @@ impl Codec for GNSSSSROrbitCorrectionsSupportR15 {
     }
 }
 
+impl GNSSSSROrbitCorrectionsSupportR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.orbit_integrity_sup_r17.is_none()
+    }
+}
+
 /// `GNSS-SSR-OrbitCorrectionsSupport-r15 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSSSROrbitCorrectionsSupportR15Group1 {
@@ -89223,7 +90978,7 @@ impl Codec for GNSSSSROrbitCorrectionsSupportR15Group1 {
         w.bit(self.orbit_integrity_sup_r17.is_some());
         if let Some(v) = &self.orbit_integrity_sup_r17 {
             w.enter(Segment::Field("orbit-IntegritySup-r17"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -89258,12 +91013,12 @@ pub struct GNSSSSRClockCorrectionsSupportR15 {
 
 impl Codec for GNSSSSRClockCorrectionsSupportR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -89294,6 +91049,14 @@ impl Codec for GNSSSSRClockCorrectionsSupportR15 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSSRClockCorrectionsSupportR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.clock_integrity_parameter_support_r17.is_none()
+            && self.ssr_integrity_clock_bounds_support_r17.is_none()
     }
 }
 
@@ -89416,7 +91179,7 @@ pub struct GNSSSSRCodeBiasSupportR15 {
 
 impl Codec for GNSSSSRCodeBiasSupportR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -89427,7 +91190,7 @@ impl Codec for GNSSSSRCodeBiasSupportR15 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -89464,6 +91227,13 @@ impl Codec for GNSSSSRCodeBiasSupportR15 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSSRCodeBiasSupportR15Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_integrity_code_bias_bounds_sup_r17.is_none()
     }
 }
 
@@ -89571,7 +91341,7 @@ pub struct GNSSSSRPhaseBiasSupportR16 {
 
 impl Codec for GNSSSSRPhaseBiasSupportR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -89582,7 +91352,7 @@ impl Codec for GNSSSSRPhaseBiasSupportR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -89619,6 +91389,13 @@ impl Codec for GNSSSSRPhaseBiasSupportR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSSRPhaseBiasSupportR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ssr_integrity_phase_bias_bounds_sup_r17.is_none()
     }
 }
 
@@ -89696,12 +91473,12 @@ pub struct GNSSSSRSTECCorrectionSupportR16 {
 
 impl Codec for GNSSSSRSTECCorrectionSupportR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -89735,6 +91512,13 @@ impl Codec for GNSSSSRSTECCorrectionSupportR16 {
     }
 }
 
+impl GNSSSSRSTECCorrectionSupportR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.stec_integrity_sup_r17.is_none()
+    }
+}
+
 /// `GNSS-SSR-STEC-CorrectionSupport-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSSSRSTECCorrectionSupportR16Group1 {
@@ -89747,7 +91531,7 @@ impl Codec for GNSSSSRSTECCorrectionSupportR16Group1 {
         w.bit(self.stec_integrity_sup_r17.is_some());
         if let Some(v) = &self.stec_integrity_sup_r17 {
             w.enter(Segment::Field("stec-IntegritySup-r17"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -89782,12 +91566,12 @@ pub struct GNSSSSRGriddedCorrectionSupportR16 {
 
 impl Codec for GNSSSSRGriddedCorrectionSupportR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -89819,6 +91603,13 @@ impl Codec for GNSSSSRGriddedCorrectionSupportR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSSRGriddedCorrectionSupportR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gridded_correction_integrity_sup_r17.is_none()
     }
 }
 
@@ -89971,12 +91762,12 @@ pub struct GNSSSSROrbitCorrectionsSet2SupportR17 {
 
 impl Codec for GNSSSSROrbitCorrectionsSet2SupportR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -90012,6 +91803,13 @@ impl Codec for GNSSSSROrbitCorrectionsSet2SupportR17 {
     }
 }
 
+impl GNSSSSROrbitCorrectionsSet2SupportR17Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ref_eph_support_r19.is_none()
+    }
+}
+
 /// `GNSS-SSR-OrbitCorrectionsSet2Support-r17 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSSSROrbitCorrectionsSet2SupportR17Group1 {
@@ -90024,7 +91822,7 @@ impl Codec for GNSSSSROrbitCorrectionsSet2SupportR17Group1 {
         w.bit(self.ref_eph_support_r19.is_some());
         if let Some(v) = &self.ref_eph_support_r19 {
             w.enter(Segment::Field("refEphSupport-r19"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -90059,12 +91857,12 @@ pub struct GNSSSSRClockCorrectionsSet2SupportR17 {
 
 impl Codec for GNSSSSRClockCorrectionsSet2SupportR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -90100,6 +91898,13 @@ impl Codec for GNSSSSRClockCorrectionsSet2SupportR17 {
     }
 }
 
+impl GNSSSSRClockCorrectionsSet2SupportR17Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ref_eph_support_r19.is_none()
+    }
+}
+
 /// `GNSS-SSR-ClockCorrectionsSet2Support-r17 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSSSRClockCorrectionsSet2SupportR17Group1 {
@@ -90112,7 +91917,7 @@ impl Codec for GNSSSSRClockCorrectionsSet2SupportR17Group1 {
         w.bit(self.ref_eph_support_r19.is_some());
         if let Some(v) = &self.ref_eph_support_r19 {
             w.enter(Segment::Field("refEphSupport-r19"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -90147,12 +91952,12 @@ pub struct GNSSSSRURASet2SupportR17 {
 
 impl Codec for GNSSSSRURASet2SupportR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -90185,6 +91990,13 @@ impl Codec for GNSSSSRURASet2SupportR17 {
     }
 }
 
+impl GNSSSSRURASet2SupportR17Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ref_eph_support_r19.is_none()
+    }
+}
+
 /// `GNSS-SSR-URA-Set2Support-r17 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GNSSSSRURASet2SupportR17Group1 {
@@ -90197,7 +92009,7 @@ impl Codec for GNSSSSRURASet2SupportR17Group1 {
         w.bit(self.ref_eph_support_r19.is_some());
         if let Some(v) = &self.ref_eph_support_r19 {
             w.enter(Segment::Field("refEphSupport-r19"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -90542,7 +92354,7 @@ pub struct GNSSTargetDeviceErrorCauses {
 
 impl Codec for GNSSTargetDeviceErrorCauses {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(
@@ -90559,7 +92371,7 @@ impl Codec for GNSSTargetDeviceErrorCauses {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -90634,6 +92446,13 @@ impl Codec for GNSSTargetDeviceErrorCauses {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSTargetDeviceErrorCausesGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.remote_ue_indication_r18.is_none()
     }
 }
 
@@ -90899,7 +92718,7 @@ impl Codec for GNSSIDBitmap {
         {
             let v = &self.gnss_ids;
             w.enter(Segment::Field("gnss-ids"));
-            w.bit_string(Size::range(1, 16), v)?;
+            w.bit_string(Size::range(1, 16), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
@@ -91248,7 +93067,7 @@ pub struct GNSSSignalID {
 
 impl Codec for GNSSSignalID {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -91259,7 +93078,7 @@ impl Codec for GNSSSignalID {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -91296,6 +93115,13 @@ impl Codec for GNSSSignalID {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSignalIDGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_signal_id_ext_r15.is_none()
     }
 }
 
@@ -91348,7 +93174,7 @@ pub struct GNSSSignalIDs {
 
 impl Codec for GNSSSignalIDs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -91359,7 +93185,7 @@ impl Codec for GNSSSignalIDs {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -91396,6 +93222,13 @@ impl Codec for GNSSSignalIDs {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl GNSSSignalIDsGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.gnss_signal_ids_ext_r15.is_none()
     }
 }
 
@@ -91655,7 +93488,7 @@ impl Codec for SBASIDs {
         {
             let v = &self.sbas_ids;
             w.enter(Segment::Field("sbas-IDs"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
@@ -91919,9 +93752,9 @@ pub struct MeasuredResultsElement {
 impl Codec for MeasuredResultsElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -91969,7 +93802,7 @@ impl Codec for MeasuredResultsElement {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -91977,7 +93810,7 @@ impl Codec for MeasuredResultsElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -91985,7 +93818,7 @@ impl Codec for MeasuredResultsElement {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -92106,6 +93939,13 @@ impl Codec for MeasuredResultsElement {
     }
 }
 
+impl MeasuredResultsElementGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.arfcn_eutra_v9a0.is_none()
+    }
+}
+
 /// `MeasuredResultsElement group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MeasuredResultsElementGroup1 {
@@ -92137,6 +93977,16 @@ impl Codec for MeasuredResultsElementGroup1 {
             None
         };
         Ok(Self { arfcn_eutra_v9a0 })
+    }
+}
+
+impl MeasuredResultsElementGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nrsrp_result_r14.is_none()
+            && self.nrsrq_result_r14.is_none()
+            && self.carrier_freq_offset_nb_r14.is_none()
+            && self.hyper_sfn_r14.is_none()
     }
 }
 
@@ -92236,6 +94086,13 @@ impl Codec for MeasuredResultsElementGroup2 {
     }
 }
 
+impl MeasuredResultsElementGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.rsrp_result_v1470.is_none() && self.rsrq_result_v1470.is_none()
+    }
+}
+
 /// `MeasuredResultsElement group 3`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MeasuredResultsElementGroup3 {
@@ -92309,7 +94166,7 @@ impl Codec for ECIDRequestLocationInformation {
         {
             let v = &self.requested_measurements;
             w.enter(Segment::Field("requestedMeasurements"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
@@ -92359,22 +94216,22 @@ pub struct ECIDProvideCapabilities {
 impl Codec for ECIDProvideCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 4] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
             let v = &self.ecid_meas_supported;
             w.enter(Segment::Field("ecid-MeasSupported"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -92382,7 +94239,7 @@ impl Codec for ECIDProvideCapabilities {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -92390,7 +94247,7 @@ impl Codec for ECIDProvideCapabilities {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -92398,7 +94255,7 @@ impl Codec for ECIDProvideCapabilities {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -92459,6 +94316,13 @@ impl Codec for ECIDProvideCapabilities {
     }
 }
 
+impl ECIDProvideCapabilitiesGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ue_rx_tx_sup_tdd_r13.is_none()
+    }
+}
+
 /// `ECID-ProvideCapabilities group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ECIDProvideCapabilitiesGroup1 {
@@ -92492,6 +94356,15 @@ impl Codec for ECIDProvideCapabilitiesGroup1 {
         Ok(Self {
             ue_rx_tx_sup_tdd_r13,
         })
+    }
+}
+
+impl ECIDProvideCapabilitiesGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.periodical_reporting_r14.is_none()
+            && self.triggered_reporting_r14.is_none()
+            && self.idle_state_for_measurements_r14.is_none()
     }
 }
 
@@ -92572,6 +94445,13 @@ impl Codec for ECIDProvideCapabilitiesGroup2 {
     }
 }
 
+impl ECIDProvideCapabilitiesGroup3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.scheduled_location_request_supported_r17.is_none()
+    }
+}
+
 /// `ECID-ProvideCapabilities group 3`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ECIDProvideCapabilitiesGroup3 {
@@ -92606,6 +94486,13 @@ impl Codec for ECIDProvideCapabilitiesGroup3 {
         Ok(Self {
             scheduled_location_request_supported_r17,
         })
+    }
+}
+
+impl ECIDProvideCapabilitiesGroup4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.periodic_reporting_interval_ms_support_r18.is_none()
     }
 }
 
@@ -92927,7 +94814,7 @@ pub struct ECIDTargetDeviceErrorCauses {
 
 impl Codec for ECIDTargetDeviceErrorCauses {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.rsrp_measurement_not_possible.is_some());
@@ -92941,7 +94828,7 @@ impl Codec for ECIDTargetDeviceErrorCauses {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -93014,6 +94901,14 @@ impl Codec for ECIDTargetDeviceErrorCauses {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl ECIDTargetDeviceErrorCausesGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nrsrp_measurement_not_possible_r14.is_none()
+            && self.nrsrq_measurement_not_possible_r14.is_none()
     }
 }
 
@@ -93277,7 +95172,7 @@ pub struct MBSBeaconMeasElementR13 {
 
 impl Codec for MBSBeaconMeasElementR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -93300,7 +95195,7 @@ impl Codec for MBSBeaconMeasElementR13 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -93354,6 +95249,13 @@ impl Codec for MBSBeaconMeasElementR13 {
     }
 }
 
+impl MBSBeaconMeasElementR13Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.rssi_r14.is_none()
+    }
+}
+
 /// `MBS-BeaconMeasElement-r13 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MBSBeaconMeasElementR13Group1 {
@@ -93401,7 +95303,7 @@ pub struct TBSRequestLocationInformationR13 {
 
 impl Codec for TBSRequestLocationInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -93412,7 +95314,7 @@ impl Codec for TBSRequestLocationInformationR13 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -93453,6 +95355,14 @@ impl Codec for TBSRequestLocationInformationR13 {
     }
 }
 
+impl TBSRequestLocationInformationR13Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.mbs_assistance_availability_r14.is_none()
+            && self.mbs_requested_measurements_r14.is_none()
+    }
+}
+
 /// `TBS-RequestLocationInformation-r13 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TBSRequestLocationInformationR13Group1 {
@@ -93473,7 +95383,7 @@ impl Codec for TBSRequestLocationInformationR13Group1 {
         }
         if let Some(v) = &self.mbs_requested_measurements_r14 {
             w.enter(Segment::Field("mbsRequestedMeasurements-r14"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -93527,21 +95437,21 @@ pub struct TBSProvideCapabilitiesR13 {
 impl Codec for TBSProvideCapabilitiesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
             let v = &self.tbs_modes_r13;
             w.enter(Segment::Field("tbs-Modes-r13"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -93549,7 +95459,7 @@ impl Codec for TBSProvideCapabilitiesR13 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -93557,7 +95467,7 @@ impl Codec for TBSProvideCapabilitiesR13 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -93611,6 +95521,16 @@ impl Codec for TBSProvideCapabilitiesR13 {
     }
 }
 
+impl TBSProvideCapabilitiesR13Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.mbs_assistance_data_support_list_r14.is_none()
+            && self.periodical_reporting_supported_r14.is_none()
+            && self.mbs_config_support_r14.is_none()
+            && self.mbs_idle_state_for_measurements_r14.is_none()
+    }
+}
+
 /// `TBS-ProvideCapabilities-r13 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TBSProvideCapabilitiesR13Group1 {
@@ -93643,7 +95563,7 @@ impl Codec for TBSProvideCapabilitiesR13Group1 {
         }
         if let Some(v) = &self.mbs_config_support_r14 {
             w.enter(Segment::Field("mbs-ConfigSupport-r14"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.mbs_idle_state_for_measurements_r14 {
@@ -93708,6 +95628,13 @@ impl Codec for TBSProvideCapabilitiesR13Group1 {
     }
 }
 
+impl TBSProvideCapabilitiesR13Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.scheduled_location_request_supported_r17.is_none()
+    }
+}
+
 /// `TBS-ProvideCapabilities-r13 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TBSProvideCapabilitiesR13Group2 {
@@ -93742,6 +95669,13 @@ impl Codec for TBSProvideCapabilitiesR13Group2 {
         Ok(Self {
             scheduled_location_request_supported_r17,
         })
+    }
+}
+
+impl TBSProvideCapabilitiesR13Group3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.periodic_reporting_interval_ms_support_r18.is_none()
     }
 }
 
@@ -94685,7 +96619,7 @@ pub struct SensorProvideLocationInformationR13 {
 
 impl Codec for SensorProvideLocationInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.sensor_measurement_information_r13.is_some());
@@ -94702,7 +96636,7 @@ impl Codec for SensorProvideLocationInformationR13 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -94762,6 +96696,13 @@ impl Codec for SensorProvideLocationInformationR13 {
     }
 }
 
+impl SensorProvideLocationInformationR13Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.sensor_motion_information_r15.is_none()
+    }
+}
+
 /// `Sensor-ProvideLocationInformation-r13 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SensorProvideLocationInformationR13Group1 {
@@ -94815,7 +96756,10 @@ pub struct SensorMeasurementInformationR13 {
 
 impl Codec for SensorMeasurementInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.measurement_reference_time_r13.is_some());
@@ -94832,7 +96776,7 @@ impl Codec for SensorMeasurementInformationR13 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -94840,7 +96784,7 @@ impl Codec for SensorMeasurementInformationR13 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -94906,6 +96850,13 @@ impl Codec for SensorMeasurementInformationR13 {
     }
 }
 
+impl SensorMeasurementInformationR13Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.uncertainty_r14.is_none()
+    }
+}
+
 /// `Sensor-MeasurementInformation-r13 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SensorMeasurementInformationR13Group1 {
@@ -94937,6 +96888,13 @@ impl Codec for SensorMeasurementInformationR13Group1 {
             None
         };
         Ok(Self { uncertainty_r14 })
+    }
+}
+
+impl SensorMeasurementInformationR13Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.adjustment_r16.is_none()
     }
 }
 
@@ -95743,9 +97701,9 @@ pub struct SensorRequestLocationInformationR13 {
 impl Codec for SensorRequestLocationInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -95757,7 +97715,7 @@ impl Codec for SensorRequestLocationInformationR13 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -95765,7 +97723,7 @@ impl Codec for SensorRequestLocationInformationR13 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -95773,7 +97731,7 @@ impl Codec for SensorRequestLocationInformationR13 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -95836,6 +97794,13 @@ impl Codec for SensorRequestLocationInformationR13 {
     }
 }
 
+impl SensorRequestLocationInformationR13Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.assistance_availability_r14.is_none()
+    }
+}
+
 /// `Sensor-RequestLocationInformation-r13 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SensorRequestLocationInformationR13Group1 {
@@ -95872,6 +97837,13 @@ impl Codec for SensorRequestLocationInformationR13Group1 {
     }
 }
 
+impl SensorRequestLocationInformationR13Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.sensor_motion_information_req_r15.is_none()
+    }
+}
+
 /// `Sensor-RequestLocationInformation-r13 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SensorRequestLocationInformationR13Group2 {
@@ -95905,6 +97877,13 @@ impl Codec for SensorRequestLocationInformationR13Group2 {
         Ok(Self {
             sensor_motion_information_req_r15,
         })
+    }
+}
+
+impl SensorRequestLocationInformationR13Group3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.adjustment_req_r16.is_none()
     }
 }
 
@@ -95964,23 +97943,23 @@ pub struct SensorProvideCapabilitiesR13 {
 impl Codec for SensorProvideCapabilitiesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 5] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
-            self.group5.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group5.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
             let v = &self.sensor_modes_r13;
             w.enter(Segment::Field("sensor-Modes-r13"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -95988,7 +97967,7 @@ impl Codec for SensorProvideCapabilitiesR13 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -95996,7 +97975,7 @@ impl Codec for SensorProvideCapabilitiesR13 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -96004,7 +97983,7 @@ impl Codec for SensorProvideCapabilitiesR13 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -96012,7 +97991,7 @@ impl Codec for SensorProvideCapabilitiesR13 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group5 {
+            if let Some(v) = self.group5.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group5"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -96077,6 +98056,15 @@ impl Codec for SensorProvideCapabilitiesR13 {
             group5,
             unknown_extensions,
         })
+    }
+}
+
+impl SensorProvideCapabilitiesR13Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.sensor_assistance_data_support_list_r14.is_none()
+            && self.periodical_reporting_supported_r14.is_none()
+            && self.idle_state_for_measurements_r14.is_none()
     }
 }
 
@@ -96158,6 +98146,13 @@ impl Codec for SensorProvideCapabilitiesR13Group1 {
     }
 }
 
+impl SensorProvideCapabilitiesR13Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.sensor_motion_information_sup_r15.is_none()
+    }
+}
+
 /// `Sensor-ProvideCapabilities-r13 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SensorProvideCapabilitiesR13Group2 {
@@ -96192,6 +98187,13 @@ impl Codec for SensorProvideCapabilitiesR13Group2 {
         Ok(Self {
             sensor_motion_information_sup_r15,
         })
+    }
+}
+
+impl SensorProvideCapabilitiesR13Group3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.adjustment_supported_r16.is_none()
     }
 }
 
@@ -96231,6 +98233,13 @@ impl Codec for SensorProvideCapabilitiesR13Group3 {
     }
 }
 
+impl SensorProvideCapabilitiesR13Group4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.scheduled_location_request_supported_r17.is_none()
+    }
+}
+
 /// `Sensor-ProvideCapabilities-r13 group 4`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SensorProvideCapabilitiesR13Group4 {
@@ -96265,6 +98274,13 @@ impl Codec for SensorProvideCapabilitiesR13Group4 {
         Ok(Self {
             scheduled_location_request_supported_r17,
         })
+    }
+}
+
+impl SensorProvideCapabilitiesR13Group5 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.periodic_reporting_interval_ms_support_r18.is_none()
     }
 }
 
@@ -96389,12 +98405,12 @@ pub struct SensorAssistanceDataSupportListR14 {
 
 impl Codec for SensorAssistanceDataSupportListR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -96426,6 +98442,14 @@ impl Codec for SensorAssistanceDataSupportListR14 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl SensorAssistanceDataSupportListR14Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.validity_period_supported_v1520.is_none()
+            && self.validity_area_supported_v1520.is_none()
     }
 }
 
@@ -96886,7 +98910,7 @@ pub struct SensorAssistanceDataListR14 {
 
 impl Codec for SensorAssistanceDataListR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.ref_position_r14.is_some());
@@ -96909,7 +98933,7 @@ impl Codec for SensorAssistanceDataListR14 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -96970,6 +98994,13 @@ impl Codec for SensorAssistanceDataListR14 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl SensorAssistanceDataListR14Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.period_v1520.is_none() && self.area_v1520.is_none()
     }
 }
 
@@ -97866,18 +99897,18 @@ pub struct WLANRequestLocationInformationR13 {
 
 impl Codec for WLANRequestLocationInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
             let v = &self.requested_measurements_r13;
             w.enter(Segment::Field("requestedMeasurements-r13"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -97915,6 +99946,13 @@ impl Codec for WLANRequestLocationInformationR13 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl WLANRequestLocationInformationR13Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.assistance_availability_r14.is_none()
     }
 }
 
@@ -97974,27 +100012,27 @@ pub struct WLANProvideCapabilitiesR13 {
 impl Codec for WLANProvideCapabilitiesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
             let v = &self.wlan_modes_r13;
             w.enter(Segment::Field("wlan-Modes-r13"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         {
             let v = &self.wlan_meas_supported_r13;
             w.enter(Segment::Field("wlan-MeasSupported-r13"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -98002,7 +100040,7 @@ impl Codec for WLANProvideCapabilitiesR13 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -98010,7 +100048,7 @@ impl Codec for WLANProvideCapabilitiesR13 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -98071,6 +100109,15 @@ impl Codec for WLANProvideCapabilitiesR13 {
     }
 }
 
+impl WLANProvideCapabilitiesR13Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.wlan_ap_ad_supported_r14.is_none()
+            && self.periodical_reporting_supported_r14.is_none()
+            && self.idle_state_for_measurements_r14.is_none()
+    }
+}
+
 /// `WLAN-ProvideCapabilities-r13 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct WLANProvideCapabilitiesR13Group1 {
@@ -98090,7 +100137,7 @@ impl Codec for WLANProvideCapabilitiesR13Group1 {
         w.bit(self.idle_state_for_measurements_r14.is_some());
         if let Some(v) = &self.wlan_ap_ad_supported_r14 {
             w.enter(Segment::Field("wlan-AP-AD-Supported-r14"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.periodical_reporting_supported_r14 {
@@ -98148,6 +100195,13 @@ impl Codec for WLANProvideCapabilitiesR13Group1 {
     }
 }
 
+impl WLANProvideCapabilitiesR13Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.scheduled_location_request_supported_r17.is_none()
+    }
+}
+
 /// `WLAN-ProvideCapabilities-r13 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct WLANProvideCapabilitiesR13Group2 {
@@ -98182,6 +100236,13 @@ impl Codec for WLANProvideCapabilitiesR13Group2 {
         Ok(Self {
             scheduled_location_request_supported_r17,
         })
+    }
+}
+
+impl WLANProvideCapabilitiesR13Group3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.periodic_reporting_interval_ms_support_r18.is_none()
     }
 }
 
@@ -98352,7 +100413,7 @@ pub struct WLANLocationServerErrorCausesR13 {
 
 impl Codec for WLANLocationServerErrorCausesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -98363,7 +100424,7 @@ impl Codec for WLANLocationServerErrorCausesR13 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -98401,6 +100462,13 @@ impl Codec for WLANLocationServerErrorCausesR13 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl WLANLocationServerErrorCausesR13Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ap_location_data_unavailable_r14.is_none()
     }
 }
 
@@ -99540,7 +101608,7 @@ impl Codec for WLANRequestAssistanceDataR14 {
         {
             let v = &self.requested_ad_r14;
             w.enter(Segment::Field("requestedAD-r14"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.visible_aps_r14 {
@@ -99649,7 +101717,7 @@ pub struct BTProvideLocationInformationR13 {
 
 impl Codec for BTProvideLocationInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.bt_measurement_information_r13.is_some());
@@ -99666,7 +101734,7 @@ impl Codec for BTProvideLocationInformationR13 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -99721,6 +101789,13 @@ impl Codec for BTProvideLocationInformationR13 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl BTProvideLocationInformationR13Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.bt_ao_a_config_r18.is_none()
     }
 }
 
@@ -100008,7 +102083,7 @@ pub struct BTMeasurementInformationR13 {
 
 impl Codec for BTMeasurementInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.measurement_reference_time_r13.is_some());
@@ -100031,7 +102106,7 @@ impl Codec for BTMeasurementInformationR13 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -100094,6 +102169,13 @@ impl Codec for BTMeasurementInformationR13 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl BTMeasurementInformationR13Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.bt_measurement_list_r18.is_none()
     }
 }
 
@@ -100336,18 +102418,18 @@ pub struct BTRequestLocationInformationR13 {
 
 impl Codec for BTRequestLocationInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
             let v = &self.requested_measurements_r13;
             w.enter(Segment::Field("requestedMeasurements-r13"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -100388,6 +102470,13 @@ impl Codec for BTRequestLocationInformationR13 {
     }
 }
 
+impl BTRequestLocationInformationR13Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.bt_requested_ao_a_config_r18.is_none() && self.bt_suggested_ao_a_config_r18.is_none()
+    }
+}
+
 /// `BT-RequestLocationInformation-r13 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BTRequestLocationInformationR13Group1 {
@@ -100403,7 +102492,7 @@ impl Codec for BTRequestLocationInformationR13Group1 {
         w.bit(self.bt_suggested_ao_a_config_r18.is_some());
         if let Some(v) = &self.bt_requested_ao_a_config_r18 {
             w.enter(Segment::Field("bt-requestedAoA-Config-r18"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.bt_suggested_ao_a_config_r18 {
@@ -100688,27 +102777,27 @@ pub struct BTProvideCapabilitiesR13 {
 impl Codec for BTProvideCapabilitiesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
             let v = &self.bt_modes_r13;
             w.enter(Segment::Field("bt-Modes-r13"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         {
             let v = &self.bt_meas_supported_r13;
             w.enter(Segment::Field("bt-MeasSupported-r13"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -100716,7 +102805,7 @@ impl Codec for BTProvideCapabilitiesR13 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -100724,7 +102813,7 @@ impl Codec for BTProvideCapabilitiesR13 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -100785,6 +102874,14 @@ impl Codec for BTProvideCapabilitiesR13 {
     }
 }
 
+impl BTProvideCapabilitiesR13Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.idle_state_for_measurements_r14.is_none()
+            && self.periodical_reporting_supported_r14.is_none()
+    }
+}
+
 /// `BT-ProvideCapabilities-r13 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BTProvideCapabilitiesR13Group1 {
@@ -100842,6 +102939,13 @@ impl Codec for BTProvideCapabilitiesR13Group1 {
     }
 }
 
+impl BTProvideCapabilitiesR13Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.scheduled_location_request_supported_r17.is_none()
+    }
+}
+
 /// `BT-ProvideCapabilities-r13 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BTProvideCapabilitiesR13Group2 {
@@ -100876,6 +102980,13 @@ impl Codec for BTProvideCapabilitiesR13Group2 {
         Ok(Self {
             scheduled_location_request_supported_r17,
         })
+    }
+}
+
+impl BTProvideCapabilitiesR13Group3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.bt_ao_a_r18.is_none() && self.periodic_reporting_interval_ms_support_r18.is_none()
     }
 }
 
@@ -102341,7 +104452,7 @@ impl Codec for BTRequestAssistanceDataR18 {
         {
             let v = &self.requested_ad_r18;
             w.enter(Segment::Field("requestedAD-r18"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
@@ -102384,7 +104495,7 @@ pub struct NRULProvideCapabilitiesR16 {
 
 impl Codec for NRULProvideCapabilitiesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -102395,7 +104506,7 @@ impl Codec for NRULProvideCapabilitiesR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -102432,6 +104543,13 @@ impl Codec for NRULProvideCapabilitiesR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRULProvideCapabilitiesR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ue_teg_capability_r17.is_none()
     }
 }
 
@@ -103090,7 +105208,7 @@ impl Codec for NRECIDRequestLocationInformationR16 {
         {
             let v = &self.requested_measurements_r16;
             w.enter(Segment::Field("requestedMeasurements-r16"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
@@ -103139,7 +105257,10 @@ pub struct NRECIDProvideCapabilitiesR16 {
 
 impl Codec for NRECIDProvideCapabilitiesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.periodical_reporting_r16.is_some());
@@ -103147,7 +105268,7 @@ impl Codec for NRECIDProvideCapabilitiesR16 {
         {
             let v = &self.nr_ecid_meas_supported_r16;
             w.enter(Segment::Field("nr-ECID-MeasSupported-r16"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.periodical_reporting_r16 {
@@ -103162,7 +105283,7 @@ impl Codec for NRECIDProvideCapabilitiesR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -103170,7 +105291,7 @@ impl Codec for NRECIDProvideCapabilitiesR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -103241,6 +105362,14 @@ impl Codec for NRECIDProvideCapabilitiesR16 {
     }
 }
 
+impl NRECIDProvideCapabilitiesR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ten_ms_unit_response_time_r17.is_none()
+            && self.scheduled_location_request_supported_r17.is_none()
+    }
+}
+
 /// `NR-ECID-ProvideCapabilities-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRECIDProvideCapabilitiesR16Group1 {
@@ -103296,6 +105425,13 @@ impl Codec for NRECIDProvideCapabilitiesR16Group1 {
             ten_ms_unit_response_time_r17,
             scheduled_location_request_supported_r17,
         })
+    }
+}
+
+impl NRECIDProvideCapabilitiesR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.periodic_reporting_interval_ms_support_r18.is_none()
     }
 }
 
@@ -103595,7 +105731,7 @@ pub struct NRECIDTargetDeviceErrorCausesR16 {
 
 impl Codec for NRECIDTargetDeviceErrorCausesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.ss_rsrp_measurement_not_possible_r16.is_some());
@@ -103610,7 +105746,7 @@ impl Codec for NRECIDTargetDeviceErrorCausesR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -103696,6 +105832,13 @@ impl Codec for NRECIDTargetDeviceErrorCausesR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRECIDTargetDeviceErrorCausesR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.remote_ue_indication_r18.is_none()
     }
 }
 
@@ -103816,7 +105959,10 @@ pub struct NRDLTDOAProvideAssistanceDataR16 {
 
 impl Codec for NRDLTDOAProvideAssistanceDataR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_dl_prs_assistance_data_r16.is_some());
@@ -103851,7 +105997,7 @@ impl Codec for NRDLTDOAProvideAssistanceDataR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -103859,7 +106005,7 @@ impl Codec for NRDLTDOAProvideAssistanceDataR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -103955,6 +106101,17 @@ impl Codec for NRDLTDOAProvideAssistanceDataR16 {
             group2,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLTDOAProvideAssistanceDataR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_on_demand_dl_prs_configurations_r17.is_none()
+            && self
+                .nr_on_demand_dl_prs_configurations_selected_index_list_r17
+                .is_none()
+            && self.assistance_data_validity_area_r17.is_none()
     }
 }
 
@@ -104073,6 +106230,13 @@ impl Codec for NRDLTDOAProvideAssistanceDataR16Group1 {
     }
 }
 
+impl NRDLTDOAProvideAssistanceDataR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_periodic_assist_data_r18.is_none()
+    }
+}
+
 /// `NR-DL-TDOA-ProvideAssistanceData-r16 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLTDOAProvideAssistanceDataR16Group2 {
@@ -104126,7 +106290,10 @@ pub struct NRDLTDOARequestAssistanceDataR16 {
 
 impl Codec for NRDLTDOARequestAssistanceDataR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_phys_cell_id_r16.is_some());
@@ -104138,12 +106305,12 @@ impl Codec for NRDLTDOARequestAssistanceDataR16 {
         {
             let v = &self.nr_ad_type_r16;
             w.enter(Segment::Field("nr-AdType-r16"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -104151,7 +106318,7 @@ impl Codec for NRDLTDOARequestAssistanceDataR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -104212,6 +106379,16 @@ impl Codec for NRDLTDOARequestAssistanceDataR16 {
     }
 }
 
+impl NRDLTDOARequestAssistanceDataR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_pos_calc_assistance_request_r17.is_none()
+            && self.nr_on_demand_dl_prs_request_r17.is_none()
+            && self.nr_dl_prs_expected_ao_d_or_ao_a_request_r17.is_none()
+            && self.pre_configured_assistance_data_request_r17.is_none()
+    }
+}
+
 /// `NR-DL-TDOA-RequestAssistanceData-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLTDOARequestAssistanceDataR16Group1 {
@@ -104235,7 +106412,7 @@ impl Codec for NRDLTDOARequestAssistanceDataR16Group1 {
         w.bit(self.pre_configured_assistance_data_request_r17.is_some());
         if let Some(v) = &self.nr_pos_calc_assistance_request_r17 {
             w.enter(Segment::Field("nr-PosCalcAssistanceRequest-r17"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.nr_on_demand_dl_prs_request_r17 {
@@ -104312,6 +106489,14 @@ impl Codec for NRDLTDOARequestAssistanceDataR16Group1 {
     }
 }
 
+impl NRDLTDOARequestAssistanceDataR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_periodic_assist_data_req_r18.is_none()
+            && self.nr_integrity_assistance_request_r18.is_none()
+    }
+}
+
 /// `NR-DL-TDOA-RequestAssistanceData-r16 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLTDOARequestAssistanceDataR16Group2 {
@@ -104332,7 +106517,7 @@ impl Codec for NRDLTDOARequestAssistanceDataR16Group2 {
         }
         if let Some(v) = &self.nr_integrity_assistance_request_r18 {
             w.enter(Segment::Field("nr-IntegrityAssistanceRequest-r18"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -104438,7 +106623,7 @@ pub struct NRDLTDOAProvideLocationInformationR16 {
 
 impl Codec for NRDLTDOAProvideLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_dl_tdoa_signal_measurement_information_r16.is_some());
@@ -104463,7 +106648,7 @@ impl Codec for NRDLTDOAProvideLocationInformationR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -104535,6 +106720,14 @@ impl Codec for NRDLTDOAProvideLocationInformationR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLTDOAProvideLocationInformationR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_tdoa_signal_measurement_instances_r17.is_none()
+            && self.nr_dl_tdoa_location_information_instances_r17.is_none()
     }
 }
 
@@ -104646,7 +106839,7 @@ pub struct NRDLTDOASignalMeasurementInformationR16 {
 
 impl Codec for NRDLTDOASignalMeasurementInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -104669,7 +106862,7 @@ impl Codec for NRDLTDOASignalMeasurementInformationR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -104724,6 +106917,13 @@ impl Codec for NRDLTDOASignalMeasurementInformationR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLTDOASignalMeasurementInformationR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ue_rx_teg_timing_error_margin_r17.is_none()
     }
 }
 
@@ -104803,7 +107003,10 @@ pub struct NRDLTDOAMeasElementR16 {
 
 impl Codec for NRDLTDOAMeasElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_phys_cell_id_r16.is_some());
@@ -104892,7 +107095,7 @@ impl Codec for NRDLTDOAMeasElementR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -104900,7 +107103,7 @@ impl Codec for NRDLTDOAMeasElementR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -105082,6 +107285,17 @@ impl Codec for NRDLTDOAMeasElementR16 {
     }
 }
 
+impl NRDLTDOAMeasElementR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ue_rx_teg_id_r17.is_none()
+            && self.nr_dl_prs_first_path_rsrp_result_r17.is_none()
+            && self.nr_los_nlos_indicator_r17.is_none()
+            && self.nr_additional_path_list_ext_r17.is_none()
+            && self.nr_dl_tdoa_additional_measurements_ext_r17.is_none()
+    }
+}
+
 /// `NR-DL-TDOA-MeasElement-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLTDOAMeasElementR16Group1 {
@@ -105226,6 +107440,20 @@ impl Codec for NRDLTDOAMeasElementR16Group1 {
             nr_additional_path_list_ext_r17,
             nr_dl_tdoa_additional_measurements_ext_r17,
         })
+    }
+}
+
+impl NRDLTDOAMeasElementR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_meas_based_on_aggregated_resources_r18.is_none()
+            && self.nr_aggregated_dl_prs_resource_info_list_r18.is_none()
+            && self.nr_rscpd_r18.is_none()
+            && self.nr_phase_quality_r18.is_none()
+            && self.nr_rscpd_add_measurement_samples_r18.is_none()
+            && self
+                .nr_report_dl_prs_meas_based_on_single_or_multi_hop_rx_r18
+                .is_none()
     }
 }
 
@@ -105766,7 +107994,10 @@ pub struct NRDLTDOAAdditionalMeasurementElementR16 {
 
 impl Codec for NRDLTDOAAdditionalMeasurementElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_dl_prs_resource_id_r16.is_some());
@@ -105819,7 +108050,7 @@ impl Codec for NRDLTDOAAdditionalMeasurementElementR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -105827,7 +108058,7 @@ impl Codec for NRDLTDOAAdditionalMeasurementElementR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -105949,6 +108180,16 @@ impl Codec for NRDLTDOAAdditionalMeasurementElementR16 {
     }
 }
 
+impl NRDLTDOAAdditionalMeasurementElementR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ue_rx_teg_id_r17.is_none()
+            && self.nr_dl_prs_first_path_rsrp_result_diff_r17.is_none()
+            && self.nr_los_nlos_indicator_per_resource_r17.is_none()
+            && self.nr_additional_path_list_ext_r17.is_none()
+    }
+}
+
 /// `NR-DL-TDOA-AdditionalMeasurementElement-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLTDOAAdditionalMeasurementElementR16Group1 {
@@ -106058,6 +108299,22 @@ impl Codec for NRDLTDOAAdditionalMeasurementElementR16Group1 {
             nr_los_nlos_indicator_per_resource_r17,
             nr_additional_path_list_ext_r17,
         })
+    }
+}
+
+impl NRDLTDOAAdditionalMeasurementElementR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_meas_based_on_aggregated_resources_r18.is_none()
+            && self.nr_aggregated_dl_prs_resource_info_list_r18.is_none()
+            && self.nr_rscpd_r18.is_none()
+            && self.nr_phase_quality_r18.is_none()
+            && self
+                .nr_rscpd_additional_measurements_add_samples_r18
+                .is_none()
+            && self
+                .nr_report_dl_prs_meas_based_on_single_or_multi_hop_rx_r18
+                .is_none()
     }
 }
 
@@ -106634,7 +108891,7 @@ pub struct NRDLTDOALocationInformationR16 {
 
 impl Codec for NRDLTDOALocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.measurement_reference_time_r16.is_some());
@@ -106645,7 +108902,7 @@ impl Codec for NRDLTDOALocationInformationR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -106691,6 +108948,13 @@ impl Codec for NRDLTDOALocationInformationR16 {
     }
 }
 
+impl NRDLTDOALocationInformationR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.location_coordinates_r17.is_none() && self.location_source_r17.is_none()
+    }
+}
+
 /// `NR-DL-TDOA-LocationInformation-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLTDOALocationInformationR16Group1 {
@@ -106711,7 +108975,7 @@ impl Codec for NRDLTDOALocationInformationR16Group1 {
         }
         if let Some(v) = &self.location_source_r17 {
             w.enter(Segment::Field("locationSource-r17"));
-            w.bit_string(Size::range(1, 16), v)?;
+            w.bit_string(Size::range(1, 16), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -106833,7 +109097,10 @@ pub struct NRDLTDOARequestLocationInformationR16 {
 
 impl Codec for NRDLTDOARequestLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_dl_prs_rstd_measurement_info_request_r16.is_some());
@@ -106847,7 +109114,7 @@ impl Codec for NRDLTDOARequestLocationInformationR16 {
         {
             let v = &self.nr_requested_measurements_r16;
             w.enter(Segment::Field("nr-RequestedMeasurements-r16"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         {
@@ -106868,7 +109135,7 @@ impl Codec for NRDLTDOARequestLocationInformationR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -106876,7 +109143,7 @@ impl Codec for NRDLTDOARequestLocationInformationR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -106970,6 +109237,17 @@ impl Codec for NRDLTDOARequestLocationInformationR16 {
             group2,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLTDOARequestLocationInformationR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ue_rx_teg_request_r17.is_none()
+            && self.nr_los_nlos_indicator_request_r17.is_none()
+            && self.additional_paths_ext_r17.is_none()
+            && self.additional_paths_dl_prs_rsrp_request_r17.is_none()
+            && self.multi_meas_in_same_report_r17.is_none()
     }
 }
 
@@ -107094,6 +109372,14 @@ impl Codec for NRDLTDOARequestLocationInformationR16Group1 {
             additional_paths_dl_prs_rsrp_request_r17,
             multi_meas_in_same_report_r17,
         })
+    }
+}
+
+impl NRDLTDOARequestLocationInformationR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_prs_joint_measurement_request_r18.is_none()
+            && self.nr_dl_prs_rx_hopping_request_r18.is_none()
     }
 }
 
@@ -107597,7 +109883,10 @@ pub struct NRDLTDOAReportConfigR16 {
 
 impl Codec for NRDLTDOAReportConfigR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.max_dl_prs_rstd_measurements_per_trp_pair_r16.is_some());
@@ -107614,7 +109903,7 @@ impl Codec for NRDLTDOAReportConfigR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -107622,7 +109911,7 @@ impl Codec for NRDLTDOAReportConfigR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -107685,6 +109974,16 @@ impl Codec for NRDLTDOAReportConfigR16 {
             group2,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLTDOAReportConfigR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.measure_same_dl_prs_resource_with_different_rx_tegs_r17
+            .is_none()
+            && self.reduced_dl_prs_processing_samples_r17.is_none()
+            && self.lower_rx_beam_sweeping_factor_fr2_r17.is_none()
     }
 }
 
@@ -107772,6 +110071,14 @@ impl Codec for NRDLTDOAReportConfigR16Group1 {
             reduced_dl_prs_processing_samples_r17,
             lower_rx_beam_sweeping_factor_fr2_r17,
         })
+    }
+}
+
+impl NRDLTDOAReportConfigR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.timing_reporting_granularity_factor_ext_r18.is_none()
+            && self.nr_dl_prs_measurement_time_windows_config_r18.is_none()
     }
 }
 
@@ -107979,10 +110286,10 @@ pub struct NRDLTDOAProvideCapabilitiesR16 {
 impl Codec for NRDLTDOAProvideCapabilitiesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 4] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -108030,7 +110337,7 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -108038,7 +110345,7 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -108046,7 +110353,7 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -108054,7 +110361,7 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -108171,6 +110478,23 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16 {
     }
 }
 
+impl NRDLTDOAProvideCapabilitiesR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ten_ms_unit_response_time_r17.is_none()
+            && self.nr_pos_calc_assistance_support_r17.is_none()
+            && self.nr_los_nlos_assistance_data_support_r17.is_none()
+            && self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r17.is_none()
+            && self.nr_dl_tdoa_on_demand_dl_prs_support_r17.is_none()
+            && self.nr_los_nlos_indicator_support_r17.is_none()
+            && self.additional_paths_ext_support_r17.is_none()
+            && self.scheduled_location_request_supported_r17.is_none()
+            && self.nr_dl_prs_assistance_data_validity_r17.is_none()
+            && self.multi_meas_in_same_meas_report_r17.is_none()
+            && self.mg_activation_request_r17.is_none()
+    }
+}
+
 /// `NR-DL-TDOA-ProvideCapabilities-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLTDOAProvideCapabilitiesR16Group1 {
@@ -108224,7 +110548,7 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16Group1 {
         }
         if let Some(v) = &self.nr_pos_calc_assistance_support_r17 {
             w.enter(Segment::Field("nr-PosCalcAssistanceSupport-r17"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.nr_los_nlos_assistance_data_support_r17 {
@@ -108234,7 +110558,7 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16Group1 {
         }
         if let Some(v) = &self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r17 {
             w.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r17"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.nr_dl_tdoa_on_demand_dl_prs_support_r17 {
@@ -108426,6 +110750,13 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16Group1 {
     }
 }
 
+impl NRDLTDOAProvideCapabilitiesR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.pos_meas_gap_support_r17.is_none()
+    }
+}
+
 /// `NR-DL-TDOA-ProvideCapabilities-r16 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLTDOAProvideCapabilitiesR16Group2 {
@@ -108459,6 +110790,14 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16Group2 {
         Ok(Self {
             pos_meas_gap_support_r17,
         })
+    }
+}
+
+impl NRDLTDOAProvideCapabilitiesR16Group3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.multi_location_estimate_in_same_meas_report_r17
+            .is_none()
     }
 }
 
@@ -108503,6 +110842,17 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16Group3 {
     }
 }
 
+impl NRDLTDOAProvideCapabilitiesR16Group4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.location_coordinate_types_r18.is_none()
+            && self.periodic_assistance_data_r18.is_none()
+            && self.nr_integrity_assistance_support_r18.is_none()
+            && self.nr_dl_tdoa_on_demand_prs_for_bwa_support_r18.is_none()
+            && self.periodic_reporting_interval_ms_support_r18.is_none()
+    }
+}
+
 /// `NR-DL-TDOA-ProvideCapabilities-r16 group 4`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLTDOAProvideCapabilitiesR16Group4 {
@@ -108534,12 +110884,12 @@ impl Codec for NRDLTDOAProvideCapabilitiesR16Group4 {
         }
         if let Some(v) = &self.periodic_assistance_data_r18 {
             w.enter(Segment::Field("periodicAssistanceData-r18"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.nr_integrity_assistance_support_r18 {
             w.enter(Segment::Field("nr-IntegrityAssistanceSupport-r18"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.nr_dl_tdoa_on_demand_prs_for_bwa_support_r18 {
@@ -108996,7 +111346,7 @@ pub struct NRDLTDOAMeasurementCapabilityR16 {
 
 impl Codec for NRDLTDOAMeasurementCapabilityR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.support_of_dl_prs_rsrp_meas_fr1_r16.is_some());
@@ -109025,7 +111375,7 @@ impl Codec for NRDLTDOAMeasurementCapabilityR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -109094,6 +111444,14 @@ impl Codec for NRDLTDOAMeasurementCapabilityR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLTDOAMeasurementCapabilityR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ue_teg_capability_r17.is_none()
+            && self.dl_tdoa_meas_capability_band_list_r17.is_none()
     }
 }
 
@@ -109236,7 +111594,10 @@ pub struct DLTDOAMeasCapabilityPerBandR17 {
 
 impl Codec for DLTDOAMeasCapabilityPerBandR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.support_of_dl_prs_first_path_rsrp_r17.is_some());
@@ -109259,7 +111620,7 @@ impl Codec for DLTDOAMeasCapabilityPerBandR17 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -109267,7 +111628,7 @@ impl Codec for DLTDOAMeasCapabilityPerBandR17 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -109337,6 +111698,29 @@ impl Codec for DLTDOAMeasCapabilityPerBandR17 {
             group2,
             unknown_extensions,
         })
+    }
+}
+
+impl DLTDOAMeasCapabilityPerBandR17Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.support_of_dl_prs_bwa_rrc_connected_r18.is_none()
+            && self.support_of_dl_prs_bwa_rrc_inactive_r18.is_none()
+            && self.support_of_dl_prs_bwa_rrc_idle_r18.is_none()
+            && self.nr_dl_prs_rscpd_rrc_connected_r18.is_none()
+            && self
+                .assoc_single_rstd_with_up_to_nsample_rscpd_r18
+                .is_none()
+            && self.nr_dl_prs_rscpd_measurement_rrc_idle_r18.is_none()
+            && self
+                .support_of_ue_based_carrier_phase_positioning_r18
+                .is_none()
+            && self.support_of_symbol_time_stamp_for_rscpd_r18.is_none()
+            && self
+                .support_of_finer_timing_report_granularity_for_prs_meas_r18
+                .is_none()
+            && self.support_of_measurements_in_time_window_r18.is_none()
+            && self.support_of_prs_measurement_rrc_idle_r18.is_none()
     }
 }
 
@@ -109451,7 +111835,7 @@ impl Codec for DLTDOAMeasCapabilityPerBandR17Group1 {
         }
         if let Some(v) = &self.support_of_measurements_in_time_window_r18 {
             w.enter(Segment::Field("supportOfMeasurementsInTimeWindow-r18"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.support_of_prs_measurement_rrc_idle_r18 {
@@ -109616,6 +112000,13 @@ impl Codec for DLTDOAMeasCapabilityPerBandR17Group1 {
             support_of_measurements_in_time_window_r18,
             support_of_prs_measurement_rrc_idle_r18,
         })
+    }
+}
+
+impl DLTDOAMeasCapabilityPerBandR17Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_prs_rscpd_rrc_inactive_r18.is_none()
     }
 }
 
@@ -110194,7 +112585,7 @@ pub struct NRDLTDOATargetDeviceErrorCausesR16 {
 
 impl Codec for NRDLTDOATargetDeviceErrorCausesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -110205,7 +112596,7 @@ impl Codec for NRDLTDOATargetDeviceErrorCausesR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -110244,6 +112635,13 @@ impl Codec for NRDLTDOATargetDeviceErrorCausesR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLTDOATargetDeviceErrorCausesR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.remote_ue_indication_r18.is_none()
     }
 }
 
@@ -110376,7 +112774,10 @@ pub struct NRDLAoDProvideAssistanceDataR16 {
 
 impl Codec for NRDLAoDProvideAssistanceDataR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_dl_prs_assistance_data_r16.is_some());
@@ -110411,7 +112812,7 @@ impl Codec for NRDLAoDProvideAssistanceDataR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -110419,7 +112820,7 @@ impl Codec for NRDLAoDProvideAssistanceDataR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -110515,6 +112916,18 @@ impl Codec for NRDLAoDProvideAssistanceDataR16 {
             group2,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLAoDProvideAssistanceDataR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_prs_beam_info_r17.is_none()
+            && self.nr_on_demand_dl_prs_configurations_r17.is_none()
+            && self
+                .nr_on_demand_dl_prs_configurations_selected_index_list_r17
+                .is_none()
+            && self.assistance_data_validity_area_r17.is_none()
     }
 }
 
@@ -110683,6 +113096,13 @@ impl Codec for NRDLAoDProvideAssistanceDataR16Group1 {
     }
 }
 
+impl NRDLAoDProvideAssistanceDataR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_periodic_assist_data_r19.is_none()
+    }
+}
+
 /// `NR-DL-AoD-ProvideAssistanceData-r16 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAoDProvideAssistanceDataR16Group2 {
@@ -110736,7 +113156,10 @@ pub struct NRDLAoDRequestAssistanceDataR16 {
 
 impl Codec for NRDLAoDRequestAssistanceDataR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_phys_cell_id_r16.is_some());
@@ -110748,12 +113171,12 @@ impl Codec for NRDLAoDRequestAssistanceDataR16 {
         {
             let v = &self.nr_ad_type_r16;
             w.enter(Segment::Field("nr-AdType-r16"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -110761,7 +113184,7 @@ impl Codec for NRDLAoDRequestAssistanceDataR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -110822,6 +113245,18 @@ impl Codec for NRDLAoDRequestAssistanceDataR16 {
     }
 }
 
+impl NRDLAoDRequestAssistanceDataR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_pos_calc_assistance_request_r17.is_none()
+            && self.nr_dl_prs_expected_ao_d_or_ao_a_request_r17.is_none()
+            && self.nr_dl_prs_beam_info_request_r17.is_none()
+            && self.nr_on_demand_dl_prs_request_r17.is_none()
+            && self.pre_configured_assistance_data_request_r17.is_none()
+            && self.nr_integrity_assistance_request_r18.is_none()
+    }
+}
+
 /// `NR-DL-AoD-RequestAssistanceData-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAoDRequestAssistanceDataR16Group1 {
@@ -110852,7 +113287,7 @@ impl Codec for NRDLAoDRequestAssistanceDataR16Group1 {
         w.bit(self.nr_integrity_assistance_request_r18.is_some());
         if let Some(v) = &self.nr_pos_calc_assistance_request_r17 {
             w.enter(Segment::Field("nr-PosCalcAssistanceRequest-r17"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.nr_dl_prs_expected_ao_d_or_ao_a_request_r17 {
@@ -110877,7 +113312,7 @@ impl Codec for NRDLAoDRequestAssistanceDataR16Group1 {
         }
         if let Some(v) = &self.nr_integrity_assistance_request_r18 {
             w.enter(Segment::Field("nr-IntegrityAssistanceRequest-r18"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -110960,6 +113395,13 @@ impl Codec for NRDLAoDRequestAssistanceDataR16Group1 {
             pre_configured_assistance_data_request_r17,
             nr_integrity_assistance_request_r18,
         })
+    }
+}
+
+impl NRDLAoDRequestAssistanceDataR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_periodic_assist_data_req_r19.is_none()
     }
 }
 
@@ -111093,7 +113535,7 @@ pub struct NRDLAoDProvideLocationInformationR16 {
 
 impl Codec for NRDLAoDProvideLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_dl_ao_d_signal_measurement_information_r16.is_some());
@@ -111116,7 +113558,7 @@ impl Codec for NRDLAoDProvideLocationInformationR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -111186,6 +113628,14 @@ impl Codec for NRDLAoDProvideLocationInformationR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLAoDProvideLocationInformationR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_ao_d_signal_measurement_instances_r17.is_none()
+            && self.nr_dl_ao_d_location_information_instances_r17.is_none()
     }
 }
 
@@ -111376,7 +113826,10 @@ pub struct NRDLAoDMeasElementR16 {
 
 impl Codec for NRDLAoDMeasElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_phys_cell_id_r16.is_some());
@@ -111447,7 +113900,7 @@ impl Codec for NRDLAoDMeasElementR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -111455,7 +113908,7 @@ impl Codec for NRDLAoDMeasElementR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -111609,6 +114062,15 @@ impl Codec for NRDLAoDMeasElementR16 {
     }
 }
 
+impl NRDLAoDMeasElementR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_prs_first_path_rsrp_result_r17.is_none()
+            && self.nr_los_nlos_indicator_r17.is_none()
+            && self.nr_dl_ao_d_additional_measurements_ext_r17.is_none()
+    }
+}
+
 /// `NR-DL-AoD-MeasElement-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAoDMeasElementR16Group1 {
@@ -111698,6 +114160,14 @@ impl Codec for NRDLAoDMeasElementR16Group1 {
             nr_los_nlos_indicator_r17,
             nr_dl_ao_d_additional_measurements_ext_r17,
         })
+    }
+}
+
+impl NRDLAoDMeasElementR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_report_dl_prs_meas_based_on_single_or_multi_hop_rx_r18
+            .is_none()
     }
 }
 
@@ -111975,7 +114445,7 @@ pub struct NRDLAoDAdditionalMeasurementElementR17 {
 
 impl Codec for NRDLAoDAdditionalMeasurementElementR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_dl_prs_resource_id_r17.is_some());
@@ -112022,7 +114492,7 @@ impl Codec for NRDLAoDAdditionalMeasurementElementR17 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -112138,6 +114608,14 @@ impl Codec for NRDLAoDAdditionalMeasurementElementR17 {
     }
 }
 
+impl NRDLAoDAdditionalMeasurementElementR17Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_report_dl_prs_meas_based_on_single_or_multi_hop_rx_r18
+            .is_none()
+    }
+}
+
 /// `NR-DL-AoD-AdditionalMeasurementElement-r17 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAoDAdditionalMeasurementElementR17Group1 {
@@ -112228,7 +114706,7 @@ pub struct NRDLAoDLocationInformationR16 {
 
 impl Codec for NRDLAoDLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.measurement_reference_time_r16.is_some());
@@ -112239,7 +114717,7 @@ impl Codec for NRDLAoDLocationInformationR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -112285,6 +114763,13 @@ impl Codec for NRDLAoDLocationInformationR16 {
     }
 }
 
+impl NRDLAoDLocationInformationR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.location_coordinates_r17.is_none() && self.location_source_r17.is_none()
+    }
+}
+
 /// `NR-DL-AoD-LocationInformation-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAoDLocationInformationR16Group1 {
@@ -112305,7 +114790,7 @@ impl Codec for NRDLAoDLocationInformationR16Group1 {
         }
         if let Some(v) = &self.location_source_r17 {
             w.enter(Segment::Field("locationSource-r17"));
-            w.bit_string(Size::range(1, 16), v)?;
+            w.bit_string(Size::range(1, 16), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -112420,7 +114905,10 @@ pub struct NRDLAoDRequestLocationInformationR16 {
 
 impl Codec for NRDLAoDRequestLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -112437,7 +114925,7 @@ impl Codec for NRDLAoDRequestLocationInformationR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -112445,7 +114933,7 @@ impl Codec for NRDLAoDRequestLocationInformationR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -112505,6 +114993,13 @@ impl Codec for NRDLAoDRequestLocationInformationR16 {
     }
 }
 
+impl NRDLAoDRequestLocationInformationR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.multi_meas_in_same_report_r17.is_none()
+    }
+}
+
 /// `NR-DL-AoD-RequestLocationInformation-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAoDRequestLocationInformationR16Group1 {
@@ -112540,6 +115035,13 @@ impl Codec for NRDLAoDRequestLocationInformationR16Group1 {
         Ok(Self {
             multi_meas_in_same_report_r17,
         })
+    }
+}
+
+impl NRDLAoDRequestLocationInformationR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_prs_rx_hopping_request_r18.is_none()
     }
 }
 
@@ -112778,7 +115280,10 @@ pub struct NRDLAoDReportConfigR16 {
 
 impl Codec for NRDLAoDReportConfigR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.max_dl_prs_rsrp_measurements_per_trp_r16.is_some());
@@ -112789,7 +115294,7 @@ impl Codec for NRDLAoDReportConfigR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -112797,7 +115302,7 @@ impl Codec for NRDLAoDReportConfigR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -112847,6 +115352,17 @@ impl Codec for NRDLAoDReportConfigR16 {
             group2,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLAoDReportConfigR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.max_dl_prs_rsrp_measurements_per_trp_r17.is_none()
+            && self.max_dl_prs_rsrpp_measurements_per_trp_r17.is_none()
+            && self.nr_los_nlos_indicator_request_r17.is_none()
+            && self.reduced_dl_prs_processing_samples_r17.is_none()
+            && self.lower_rx_beam_sweeping_factor_fr2_r17.is_none()
     }
 }
 
@@ -112968,6 +115484,13 @@ impl Codec for NRDLAoDReportConfigR16Group1 {
             reduced_dl_prs_processing_samples_r17,
             lower_rx_beam_sweeping_factor_fr2_r17,
         })
+    }
+}
+
+impl NRDLAoDReportConfigR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_prs_measurement_time_windows_config_r18.is_none()
     }
 }
 
@@ -113169,11 +115692,11 @@ pub struct NRDLAoDProvideCapabilitiesR16 {
 impl Codec for NRDLAoDProvideCapabilitiesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 5] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
-            self.group4.is_some(),
-            self.group5.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group4.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group5.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -113215,7 +115738,7 @@ impl Codec for NRDLAoDProvideCapabilitiesR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -113223,7 +115746,7 @@ impl Codec for NRDLAoDProvideCapabilitiesR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -113231,7 +115754,7 @@ impl Codec for NRDLAoDProvideCapabilitiesR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -113239,7 +115762,7 @@ impl Codec for NRDLAoDProvideCapabilitiesR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group4 {
+            if let Some(v) = self.group4.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group4"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -113247,7 +115770,7 @@ impl Codec for NRDLAoDProvideCapabilitiesR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group5 {
+            if let Some(v) = self.group5.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group5"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -113360,6 +115883,24 @@ impl Codec for NRDLAoDProvideCapabilitiesR16 {
     }
 }
 
+impl NRDLAoDProvideCapabilitiesR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ten_ms_unit_response_time_r17.is_none()
+            && self.nr_pos_calc_assistance_support_r17.is_none()
+            && self.nr_los_nlos_assistance_data_support_r17.is_none()
+            && self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r17.is_none()
+            && self.dl_prs_resource_priority_subset_sup_r17.is_none()
+            && self.nr_dl_prs_beam_info_sup_r17.is_none()
+            && self.nr_dl_ao_d_on_demand_dl_prs_support_r17.is_none()
+            && self.nr_los_nlos_indicator_support_r17.is_none()
+            && self.scheduled_location_request_supported_r17.is_none()
+            && self.nr_dl_prs_assistance_data_validity_r17.is_none()
+            && self.multi_meas_in_same_meas_report_r17.is_none()
+            && self.mg_activation_request_r17.is_none()
+    }
+}
+
 /// `NR-DL-AoD-ProvideCapabilities-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAoDProvideCapabilitiesR16Group1 {
@@ -113417,7 +115958,7 @@ impl Codec for NRDLAoDProvideCapabilitiesR16Group1 {
         }
         if let Some(v) = &self.nr_pos_calc_assistance_support_r17 {
             w.enter(Segment::Field("nr-PosCalcAssistanceSupport-r17"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.nr_los_nlos_assistance_data_support_r17 {
@@ -113427,7 +115968,7 @@ impl Codec for NRDLAoDProvideCapabilitiesR16Group1 {
         }
         if let Some(v) = &self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r17 {
             w.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r17"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.dl_prs_resource_priority_subset_sup_r17 {
@@ -113635,6 +116176,13 @@ impl Codec for NRDLAoDProvideCapabilitiesR16Group1 {
     }
 }
 
+impl NRDLAoDProvideCapabilitiesR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.pos_meas_gap_support_r17.is_none()
+    }
+}
+
 /// `NR-DL-AoD-ProvideCapabilities-r16 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAoDProvideCapabilitiesR16Group2 {
@@ -113668,6 +116216,14 @@ impl Codec for NRDLAoDProvideCapabilitiesR16Group2 {
         Ok(Self {
             pos_meas_gap_support_r17,
         })
+    }
+}
+
+impl NRDLAoDProvideCapabilitiesR16Group3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.multi_location_estimate_in_same_meas_report_r17
+            .is_none()
     }
 }
 
@@ -113712,6 +116268,15 @@ impl Codec for NRDLAoDProvideCapabilitiesR16Group3 {
     }
 }
 
+impl NRDLAoDProvideCapabilitiesR16Group4 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.location_coordinate_types_r18.is_none()
+            && self.nr_integrity_assistance_support_r18.is_none()
+            && self.periodic_reporting_interval_ms_support_r18.is_none()
+    }
+}
+
 /// `NR-DL-AoD-ProvideCapabilities-r16 group 4`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAoDProvideCapabilitiesR16Group4 {
@@ -113736,7 +116301,7 @@ impl Codec for NRDLAoDProvideCapabilitiesR16Group4 {
         }
         if let Some(v) = &self.nr_integrity_assistance_support_r18 {
             w.enter(Segment::Field("nr-IntegrityAssistanceSupport-r18"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.periodic_reporting_interval_ms_support_r18 {
@@ -113790,6 +116355,13 @@ impl Codec for NRDLAoDProvideCapabilitiesR16Group4 {
     }
 }
 
+impl NRDLAoDProvideCapabilitiesR16Group5 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.periodic_assistance_data_r19.is_none()
+    }
+}
+
 /// `NR-DL-AoD-ProvideCapabilities-r16 group 5`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAoDProvideCapabilitiesR16Group5 {
@@ -113802,7 +116374,7 @@ impl Codec for NRDLAoDProvideCapabilitiesR16Group5 {
         w.bit(self.periodic_assistance_data_r19.is_some());
         if let Some(v) = &self.periodic_assistance_data_r19 {
             w.enter(Segment::Field("periodicAssistanceData-r19"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -114171,7 +116743,7 @@ pub struct NRDLAoDMeasurementCapabilityR16 {
 
 impl Codec for NRDLAoDMeasurementCapabilityR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -114200,7 +116772,7 @@ impl Codec for NRDLAoDMeasurementCapabilityR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -114261,6 +116833,14 @@ impl Codec for NRDLAoDMeasurementCapabilityR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLAoDMeasurementCapabilityR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.max_dl_prs_rsrp_measurement_fr1_v1730.is_none()
+            && self.max_dl_prs_rsrp_measurement_fr2_v1730.is_none()
     }
 }
 
@@ -114404,7 +116984,10 @@ pub struct DLAoDMeasCapabilityPerBandR16 {
 
 impl Codec for DLAoDMeasCapabilityPerBandR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.simul_nr_dl_ao_d_dl_tdoa_r16.is_some());
@@ -114427,7 +117010,7 @@ impl Codec for DLAoDMeasCapabilityPerBandR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -114435,7 +117018,7 @@ impl Codec for DLAoDMeasCapabilityPerBandR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -114508,6 +117091,14 @@ impl Codec for DLAoDMeasCapabilityPerBandR16 {
     }
 }
 
+impl DLAoDMeasCapabilityPerBandR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.max_dl_prs_first_path_rsrp_meas_per_trp_r17.is_none()
+            && self.dl_prs_meas_rrc_inactive_r17.is_none()
+    }
+}
+
 /// `DL-AoD-MeasCapabilityPerBand-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DLAoDMeasCapabilityPerBandR16Group1 {
@@ -114567,6 +117158,14 @@ impl Codec for DLAoDMeasCapabilityPerBandR16Group1 {
     }
 }
 
+impl DLAoDMeasCapabilityPerBandR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.support_of_measurements_in_time_window_r18.is_none()
+            && self.support_of_prs_measurement_rrc_idle_r18.is_none()
+    }
+}
+
 /// `DL-AoD-MeasCapabilityPerBand-r16 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DLAoDMeasCapabilityPerBandR16Group2 {
@@ -114583,7 +117182,7 @@ impl Codec for DLAoDMeasCapabilityPerBandR16Group2 {
         w.bit(self.support_of_prs_measurement_rrc_idle_r18.is_some());
         if let Some(v) = &self.support_of_measurements_in_time_window_r18 {
             w.enter(Segment::Field("supportOfMeasurementsInTimeWindow-r18"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.support_of_prs_measurement_rrc_idle_r18 {
@@ -114973,7 +117572,7 @@ pub struct NRDLAoDTargetDeviceErrorCausesR16 {
 
 impl Codec for NRDLAoDTargetDeviceErrorCausesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -114984,7 +117583,7 @@ impl Codec for NRDLAoDTargetDeviceErrorCausesR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -115022,6 +117621,13 @@ impl Codec for NRDLAoDTargetDeviceErrorCausesR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLAoDTargetDeviceErrorCausesR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.remote_ue_indication_r18.is_none()
     }
 }
 
@@ -115150,7 +117756,7 @@ pub struct NRMultiRTTProvideAssistanceDataR16 {
 
 impl Codec for NRMultiRTTProvideAssistanceDataR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_dl_prs_assistance_data_r16.is_some());
@@ -115179,7 +117785,7 @@ impl Codec for NRMultiRTTProvideAssistanceDataR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -115256,6 +117862,17 @@ impl Codec for NRMultiRTTProvideAssistanceDataR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRMultiRTTProvideAssistanceDataR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_on_demand_dl_prs_configurations_r17.is_none()
+            && self
+                .nr_on_demand_dl_prs_configurations_selected_index_list_r17
+                .is_none()
+            && self.assistance_data_validity_area_r17.is_none()
     }
 }
 
@@ -115389,7 +118006,7 @@ pub struct NRMultiRTTRequestAssistanceDataR16 {
 
 impl Codec for NRMultiRTTRequestAssistanceDataR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_phys_cell_id_r16.is_some());
@@ -115401,12 +118018,12 @@ impl Codec for NRMultiRTTRequestAssistanceDataR16 {
         {
             let v = &self.nr_ad_type_r16;
             w.enter(Segment::Field("nr-AdType-r16"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -115457,6 +118074,15 @@ impl Codec for NRMultiRTTRequestAssistanceDataR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRMultiRTTRequestAssistanceDataR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_on_demand_dl_prs_request_r17.is_none()
+            && self.nr_dl_prs_expected_ao_d_or_ao_a_request_r17.is_none()
+            && self.pre_configured_assistance_data_request_r17.is_none()
     }
 }
 
@@ -115608,7 +118234,7 @@ pub struct NRMultiRTTProvideLocationInformationR16 {
 
 impl Codec for NRMultiRTTProvideLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(
@@ -115630,7 +118256,7 @@ impl Codec for NRMultiRTTProvideLocationInformationR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -115689,6 +118315,13 @@ impl Codec for NRMultiRTTProvideLocationInformationR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRMultiRTTProvideLocationInformationR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_multi_rtt_signal_measurement_instances_r17.is_none()
     }
 }
 
@@ -115766,7 +118399,10 @@ pub struct NRMultiRTTSignalMeasurementInformationR16 {
 
 impl Codec for NRMultiRTTSignalMeasurementInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_nta_offset_r16.is_some());
@@ -115789,7 +118425,7 @@ impl Codec for NRMultiRTTSignalMeasurementInformationR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -115797,7 +118433,7 @@ impl Codec for NRMultiRTTSignalMeasurementInformationR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -115869,6 +118505,13 @@ impl Codec for NRMultiRTTSignalMeasurementInformationR16 {
     }
 }
 
+impl NRMultiRTTSignalMeasurementInformationR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_srs_tx_teg_set_r17.is_none()
+    }
+}
+
 /// `NR-Multi-RTT-SignalMeasurementInformation-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRMultiRTTSignalMeasurementInformationR16Group1 {
@@ -115917,6 +118560,15 @@ impl Codec for NRMultiRTTSignalMeasurementInformationR16Group1 {
         Ok(Self {
             nr_srs_tx_teg_set_r17,
         })
+    }
+}
+
+impl NRMultiRTTSignalMeasurementInformationR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ue_rx_teg_timing_error_margin_r17.is_none()
+            && self.nr_ue_tx_teg_timing_error_margin_r17.is_none()
+            && self.nr_ue_rx_tx_teg_timing_error_margin_r17.is_none()
     }
 }
 
@@ -116076,7 +118728,10 @@ pub struct NRMultiRTTMeasElementR16 {
 
 impl Codec for NRMultiRTTMeasElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_phys_cell_id_r16.is_some());
@@ -116165,7 +118820,7 @@ impl Codec for NRMultiRTTMeasElementR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -116173,7 +118828,7 @@ impl Codec for NRMultiRTTMeasElementR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -116356,6 +119011,17 @@ impl Codec for NRMultiRTTMeasElementR16 {
     }
 }
 
+impl NRMultiRTTMeasElementR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ue_rx_tx_teg_info_r17.is_none()
+            && self.nr_dl_prs_first_path_rsrp_result_r17.is_none()
+            && self.nr_los_nlos_indicator_r17.is_none()
+            && self.nr_additional_path_list_ext_r17.is_none()
+            && self.nr_multi_rtt_additional_measurements_ext_r17.is_none()
+    }
+}
+
 /// `NR-Multi-RTT-MeasElement-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRMultiRTTMeasElementR16Group1 {
@@ -116501,6 +119167,21 @@ impl Codec for NRMultiRTTMeasElementR16Group1 {
             nr_additional_path_list_ext_r17,
             nr_multi_rtt_additional_measurements_ext_r17,
         })
+    }
+}
+
+impl NRMultiRTTMeasElementR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_meas_based_on_aggregated_resources_r18.is_none()
+            && self.nr_aggregated_dl_prs_resource_info_list_r18.is_none()
+            && self.nr_rscp_r18.is_none()
+            && self.nr_phase_quality_r18.is_none()
+            && self.nr_rscp_add_sample_measurements_r18.is_none()
+            && self
+                .nr_report_dl_prs_meas_based_on_single_or_multi_hop_rx_r18
+                .is_none()
+            && self.nr_ntn_ue_rx_tx_measurements_r18.is_none()
     }
 }
 
@@ -117063,7 +119744,10 @@ pub struct NRMultiRTTAdditionalMeasurementElementR16 {
 
 impl Codec for NRMultiRTTAdditionalMeasurementElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.nr_dl_prs_resource_id_r16.is_some());
@@ -117116,7 +119800,7 @@ impl Codec for NRMultiRTTAdditionalMeasurementElementR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -117124,7 +119808,7 @@ impl Codec for NRMultiRTTAdditionalMeasurementElementR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -117247,6 +119931,16 @@ impl Codec for NRMultiRTTAdditionalMeasurementElementR16 {
     }
 }
 
+impl NRMultiRTTAdditionalMeasurementElementR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ue_rx_tx_teg_info_r17.is_none()
+            && self.nr_dl_prs_first_path_rsrp_result_diff_r17.is_none()
+            && self.nr_los_nlos_indicator_per_resource_r17.is_none()
+            && self.nr_additional_path_list_ext_r17.is_none()
+    }
+}
+
 /// `NR-Multi-RTT-AdditionalMeasurementElement-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRMultiRTTAdditionalMeasurementElementR16Group1 {
@@ -117356,6 +120050,23 @@ impl Codec for NRMultiRTTAdditionalMeasurementElementR16Group1 {
             nr_los_nlos_indicator_per_resource_r17,
             nr_additional_path_list_ext_r17,
         })
+    }
+}
+
+impl NRMultiRTTAdditionalMeasurementElementR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_meas_based_on_aggregated_resources_r18.is_none()
+            && self.nr_aggregated_dl_prs_resource_info_list_r18.is_none()
+            && self.nr_rscp_r18.is_none()
+            && self.nr_phase_quality_r18.is_none()
+            && self
+                .nr_rscp_additional_measurements_add_sample_r18
+                .is_none()
+            && self
+                .nr_report_dl_prs_meas_based_on_single_or_multi_hop_rx_r18
+                .is_none()
+            && self.nr_ntn_ue_rx_tx_measurements_r18.is_none()
     }
 }
 
@@ -118368,9 +121079,9 @@ pub struct NRMultiRTTRequestLocationInformationR16 {
 impl Codec for NRMultiRTTRequestLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -118389,7 +121100,7 @@ impl Codec for NRMultiRTTRequestLocationInformationR16 {
         {
             let v = &self.nr_requested_measurements_r16;
             w.enter(Segment::Field("nr-RequestedMeasurements-r16"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         {
@@ -118411,7 +121122,7 @@ impl Codec for NRMultiRTTRequestLocationInformationR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -118419,7 +121130,7 @@ impl Codec for NRMultiRTTRequestLocationInformationR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -118427,7 +121138,7 @@ impl Codec for NRMultiRTTRequestLocationInformationR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -118525,6 +121236,25 @@ impl Codec for NRMultiRTTRequestLocationInformationR16 {
             group3,
             unknown_extensions,
         })
+    }
+}
+
+impl NRMultiRTTRequestLocationInformationR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ue_rx_tx_teg_request_r17.is_none()
+            && self
+                .measure_same_dl_prs_resource_with_different_rx_tx_tegs_r17
+                .is_none()
+            && self
+                .measure_same_dl_prs_resource_with_different_rx_tegs_r17
+                .is_none()
+            && self.reduced_dl_prs_processing_samples_r17.is_none()
+            && self.nr_los_nlos_indicator_request_r17.is_none()
+            && self.additional_paths_ext_r17.is_none()
+            && self.additional_paths_dl_prs_rsrp_request_r17.is_none()
+            && self.multi_meas_in_same_report_r17.is_none()
+            && self.lower_rx_beam_sweeping_factor_fr2_r17.is_none()
     }
 }
 
@@ -118746,6 +121476,16 @@ impl Codec for NRMultiRTTRequestLocationInformationR16Group1 {
     }
 }
 
+impl NRMultiRTTRequestLocationInformationR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_dl_prs_rx_hopping_request_r18.is_none()
+            && self.timing_reporting_granularity_factor_ext_r18.is_none()
+            && self.nr_dl_prs_joint_measurement_request_r18.is_none()
+            && self.nr_dl_prs_measurement_time_windows_config_r18.is_none()
+    }
+}
+
 /// `NR-Multi-RTT-RequestLocationInformation-r16 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRMultiRTTRequestLocationInformationR16Group2 {
@@ -118860,6 +121600,13 @@ impl Codec for NRMultiRTTRequestLocationInformationR16Group2 {
             nr_dl_prs_joint_measurement_request_r18,
             nr_dl_prs_measurement_time_windows_config_r18,
         })
+    }
+}
+
+impl NRMultiRTTRequestLocationInformationR16Group3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ntn_ue_rx_tx_measurements_request_r18.is_none()
     }
 }
 
@@ -119595,9 +122342,9 @@ pub struct NRMultiRTTProvideCapabilitiesR16 {
 impl Codec for NRMultiRTTProvideCapabilitiesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
         let present: [bool; 3] = [
-            self.group1.is_some(),
-            self.group2.is_some(),
-            self.group3.is_some(),
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group3.as_ref().is_some_and(|g| !g.is_empty()),
         ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -119645,7 +122392,7 @@ impl Codec for NRMultiRTTProvideCapabilitiesR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -119653,7 +122400,7 @@ impl Codec for NRMultiRTTProvideCapabilitiesR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -119661,7 +122408,7 @@ impl Codec for NRMultiRTTProvideCapabilitiesR16 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group3 {
+            if let Some(v) = self.group3.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group3"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -119770,6 +122517,22 @@ impl Codec for NRMultiRTTProvideCapabilitiesR16 {
     }
 }
 
+impl NRMultiRTTProvideCapabilitiesR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ten_ms_unit_response_time_r17.is_none()
+            && self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r17.is_none()
+            && self.nr_multi_rtt_on_demand_dl_prs_support_r17.is_none()
+            && self.nr_ue_rx_tx_teg_id_reporting_support_r17.is_none()
+            && self.nr_los_nlos_indicator_support_r17.is_none()
+            && self.additional_paths_ext_support_r17.is_none()
+            && self.scheduled_location_request_supported_r17.is_none()
+            && self.nr_dl_prs_assistance_data_validity_r17.is_none()
+            && self.multi_meas_in_same_meas_report_r17.is_none()
+            && self.mg_activation_request_r17.is_none()
+    }
+}
+
 /// `NR-Multi-RTT-ProvideCapabilities-r16 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRMultiRTTProvideCapabilitiesR16Group1 {
@@ -119820,7 +122583,7 @@ impl Codec for NRMultiRTTProvideCapabilitiesR16Group1 {
         }
         if let Some(v) = &self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r17 {
             w.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r17"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.nr_multi_rtt_on_demand_dl_prs_support_r17 {
@@ -119830,7 +122593,7 @@ impl Codec for NRMultiRTTProvideCapabilitiesR16Group1 {
         }
         if let Some(v) = &self.nr_ue_rx_tx_teg_id_reporting_support_r17 {
             w.enter(Segment::Field("nr-UE-RxTx-TEG-ID-ReportingSupport-r17"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.nr_los_nlos_indicator_support_r17 {
@@ -120002,6 +122765,13 @@ impl Codec for NRMultiRTTProvideCapabilitiesR16Group1 {
     }
 }
 
+impl NRMultiRTTProvideCapabilitiesR16Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.pos_meas_gap_support_r17.is_none()
+    }
+}
+
 /// `NR-Multi-RTT-ProvideCapabilities-r16 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRMultiRTTProvideCapabilitiesR16Group2 {
@@ -120036,6 +122806,15 @@ impl Codec for NRMultiRTTProvideCapabilitiesR16Group2 {
         Ok(Self {
             pos_meas_gap_support_r17,
         })
+    }
+}
+
+impl NRMultiRTTProvideCapabilitiesR16Group3 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_multi_rtt_on_demand_prs_for_bwa_support_r18
+            .is_none()
+            && self.periodic_reporting_interval_ms_support_r18.is_none()
     }
 }
 
@@ -120442,7 +123221,7 @@ pub struct NRMultiRTTMeasurementCapabilityR16 {
 
 impl Codec for NRMultiRTTMeasurementCapabilityR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.max_nr_of_rx_tx_meas_fr1_r16.is_some());
@@ -120483,7 +123262,7 @@ impl Codec for NRMultiRTTMeasurementCapabilityR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -120587,6 +123366,14 @@ impl Codec for NRMultiRTTMeasurementCapabilityR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRMultiRTTMeasurementCapabilityR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.nr_ue_teg_capability_r17.is_none()
+            && self.multi_rtt_meas_capability_band_list_r17.is_none()
     }
 }
 
@@ -120777,7 +123564,7 @@ pub struct MultiRTTMeasCapabilityPerBandR17 {
 
 impl Codec for MultiRTTMeasCapabilityPerBandR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.support_of_dl_prs_first_path_rsrp_r17.is_some());
@@ -120800,7 +123587,7 @@ impl Codec for MultiRTTMeasCapabilityPerBandR17 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -120862,6 +123649,25 @@ impl Codec for MultiRTTMeasCapabilityPerBandR17 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl MultiRTTMeasCapabilityPerBandR17Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.support_of_dl_prs_bwa_rrc_connected_r18.is_none()
+            && self.support_of_dl_prs_bwa_rrc_inactive_r18.is_none()
+            && self.nr_ntn_meas_and_report_r18.is_none()
+            && self.nr_dl_prs_rscp_rrc_connected_r18.is_none()
+            && self.nr_dl_prs_rscp_rrc_inactive_r18.is_none()
+            && self
+                .assoc_single_rx_tx_with_up_to_nsample_rscp_r18
+                .is_none()
+            && self.support_of_symbol_time_stamp_for_rscp_r18.is_none()
+            && self
+                .support_of_finer_timing_report_granularity_for_prs_meas_r18
+                .is_none()
+            && self.support_of_measurements_in_time_window_r18.is_none()
     }
 }
 
@@ -120958,7 +123764,7 @@ impl Codec for MultiRTTMeasCapabilityPerBandR17Group1 {
         }
         if let Some(v) = &self.support_of_measurements_in_time_window_r18 {
             w.enter(Segment::Field("supportOfMeasurementsInTimeWindow-r18"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -121554,7 +124360,7 @@ pub struct NRMultiRTTTargetDeviceErrorCausesR16 {
 
 impl Codec for NRMultiRTTTargetDeviceErrorCausesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         {
@@ -121565,7 +124371,7 @@ impl Codec for NRMultiRTTTargetDeviceErrorCausesR16 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -121605,6 +124411,13 @@ impl Codec for NRMultiRTTTargetDeviceErrorCausesR16 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRMultiRTTTargetDeviceErrorCausesR16Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.remote_ue_indication_r18.is_none()
     }
 }
 
@@ -122005,12 +124818,12 @@ impl Codec for NRDLAIMLRequestAssistanceDataR19 {
         }
         if let Some(v) = &self.nr_position_calculation_assistance_req_r19 {
             w.enter(Segment::Field("nr-PositionCalculationAssistanceReq-r19"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.nr_integrity_assistance_req_r19 {
             w.enter(Segment::Field("nr-IntegrityAssistanceReq-r19"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
@@ -122342,7 +125155,7 @@ impl Codec for NRDLAIMLLocationInformationR19 {
         }
         if let Some(v) = &self.location_source_r19 {
             w.enter(Segment::Field("locationSource-r19"));
-            w.bit_string(Size::range(1, 16), v)?;
+            w.bit_string(Size::range(1, 16), &v.trimmed(1))?;
             w.leave();
         }
         if extended {
@@ -122654,7 +125467,7 @@ impl Codec for NRDLAIMLProvideCapabilitiesR19 {
         }
         if let Some(v) = &self.nr_pos_calc_assistance_support_r19 {
             w.enter(Segment::Field("nr-PosCalcAssistanceSupport-r19"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.nr_los_nlos_assistance_data_support_r19 {
@@ -122664,7 +125477,7 @@ impl Codec for NRDLAIMLProvideCapabilitiesR19 {
         }
         if let Some(v) = &self.nr_dl_prs_expected_ao_d_or_ao_a_sup_r19 {
             w.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-Sup-r19"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.nr_dl_aiml_on_demand_dl_prs_support_r19 {
@@ -122691,7 +125504,7 @@ impl Codec for NRDLAIMLProvideCapabilitiesR19 {
         }
         if let Some(v) = &self.nr_integrity_assistance_support_r19 {
             w.enter(Segment::Field("nr-IntegrityAssistanceSupport-r19"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.nr_dl_aiml_capability_per_band_list_r19 {
@@ -123195,7 +126008,10 @@ pub struct NRDLAIMLCapabilityPerBandR19 {
 
 impl Codec for NRDLAIMLCapabilityPerBandR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.simul_dl_aiml_and_dl_tdoa_r19.is_some());
@@ -123248,7 +126064,7 @@ impl Codec for NRDLAIMLCapabilityPerBandR19 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -123256,7 +126072,7 @@ impl Codec for NRDLAIMLCapabilityPerBandR19 {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -123389,6 +126205,13 @@ impl Codec for NRDLAIMLCapabilityPerBandR19 {
     }
 }
 
+impl NRDLAIMLCapabilityPerBandR19Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.inference_time_per_pfl_r19.is_none() && self.dummy.is_none()
+    }
+}
+
 /// `NR-DL-AIML-CapabilityPerBand-r19 group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAIMLCapabilityPerBandR19Group1 {
@@ -123446,6 +126269,13 @@ impl Codec for NRDLAIMLCapabilityPerBandR19Group1 {
     }
 }
 
+impl NRDLAIMLCapabilityPerBandR19Group2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.ue_rx_tegs_support_r19.is_none()
+    }
+}
+
 /// `NR-DL-AIML-CapabilityPerBand-r19 group 2`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NRDLAIMLCapabilityPerBandR19Group2 {
@@ -123458,7 +126288,7 @@ impl Codec for NRDLAIMLCapabilityPerBandR19Group2 {
         w.bit(self.ue_rx_tegs_support_r19.is_some());
         if let Some(v) = &self.ue_rx_tegs_support_r19 {
             w.enter(Segment::Field("ue-RxTEGs-Support-r19"));
-            w.bit_string(Size::range(1, 4), v)?;
+            w.bit_string(Size::range(1, 4), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -123936,7 +126766,7 @@ pub struct NRDLAIMLPRSProcessingCapabilityPerBandR19 {
 
 impl Codec for NRDLAIMLPRSProcessingCapabilityPerBandR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.prs_processing_window_type1_a_r19.is_some());
@@ -124052,7 +126882,7 @@ impl Codec for NRDLAIMLPRSProcessingCapabilityPerBandR19 {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -124255,6 +127085,16 @@ impl Codec for NRDLAIMLPRSProcessingCapabilityPerBandR19 {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl NRDLAIMLPRSProcessingCapabilityPerBandR19Group1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.supported_dl_prs_processing_samples_r19.is_none()
+            && self
+                .supported_lower_rx_beam_sweeping_factor_fr2_r19
+                .is_none()
     }
 }
 

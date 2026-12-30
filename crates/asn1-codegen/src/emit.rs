@@ -98,7 +98,7 @@ impl<'a> Emitter<'a> {
             }
             Type::BitString { .. } => "BitString".to_owned(),
             Type::OctetString(_) => "Vec<u8>".to_owned(),
-            Type::VisibleString(_) => "String".to_owned(),
+            Type::VisibleString(_) | Type::UtcTime => "String".to_owned(),
             Type::SequenceOf { element, .. } => {
                 let item =
                     self.rust_type(element, &format!("{name}Item"), &format!("{asn} item"))?;
@@ -111,6 +111,15 @@ impl<'a> Emitter<'a> {
                 name.to_owned()
             }
         })
+    }
+
+    /// The Rust value of a `DEFAULT`; the specifications give defaults to `ENUMERATED` components only.
+    fn default_value(&self, ty: &'a Type, name: &str, value: &str) -> Result<String> {
+        ensure!(
+            matches!(ty, Type::Enumerated { .. }),
+            "DEFAULT {value} on a type that is not an inline ENUMERATED"
+        );
+        Ok(format!("{name}::{}", type_name(value)))
     }
 
     /// Statements that encode `v`, a reference to a value of type `ty`.
@@ -132,9 +141,21 @@ impl<'a> Emitter<'a> {
                 };
                 format!("w.constrained({v}, {min}, {max})?;\n")
             }
+            // a named bit list is sent in its shortest form (X.691 16.3)
+            Type::BitString { size, named } if !named.is_empty() => {
+                let min = match size {
+                    Some(r) => self.family.range(r)?.0,
+                    None => 0,
+                };
+                format!(
+                    "w.bit_string({}, &{v}.trimmed({min}))?;\n",
+                    self.size(size.as_ref())?
+                )
+            }
             Type::BitString { size, .. } => {
                 format!("w.bit_string({}, {v})?;\n", self.size(size.as_ref())?)
             }
+            Type::UtcTime => format!("w.string(Size::ANY, Alphabet::VISIBLE, {v})?;\n"),
             Type::OctetString(size) => {
                 format!("w.octet_string({}, {v})?;\n", self.size(size.as_ref())?)
             }
@@ -185,6 +206,7 @@ impl<'a> Emitter<'a> {
                 "r.string({}, Alphabet::VISIBLE)?",
                 self.size(size.as_ref())?
             ),
+            Type::UtcTime => "r.string(Size::ANY, Alphabet::VISIBLE)?".to_owned(),
             Type::SequenceOf { size, element } => {
                 // the element of an aliased list is named after the alias, not after this use
                 let item_name = match ty {
@@ -238,7 +260,7 @@ impl<'a> Emitter<'a> {
     ) -> Result<()> {
         enum Addendum<'m> {
             Single(&'m Member, String),
-            Group(String),
+            Group(String, bool),
         }
         let mut fields = String::new();
         let mut used = BTreeSet::from(["unknown_extensions".to_owned()]);
@@ -294,7 +316,8 @@ impl<'a> Emitter<'a> {
                     }
                     write!(fields, "{}pub {field}: Option<{child}>,\n", doc(&text))?;
                     pending_groups.push((child.clone(), format!("{asn} group {groups}"), members));
-                    additions.push((field, Addendum::Group(child)));
+                    let all_optional = members.iter().all(|m| m.optional || m.default.is_some());
+                    additions.push((field, Addendum::Group(child, all_optional)));
                 }
             }
         }
@@ -309,9 +332,15 @@ impl<'a> Emitter<'a> {
         // encoder
         let mut enc = String::new();
         if extensible {
+            // a group none of whose components is there is not sent (X.691 19.9)
             let present: Vec<String> = additions
                 .iter()
-                .map(|(f, _)| format!("self.{f}.is_some()"))
+                .map(|(f, a)| match a {
+                    Addendum::Group(_, true) => {
+                        format!("self.{f}.as_ref().is_some_and(|g| !g.is_empty())")
+                    }
+                    _ => format!("self.{f}.is_some()"),
+                })
                 .collect();
             write!(
                 enc,
@@ -321,9 +350,17 @@ impl<'a> Emitter<'a> {
             )?;
         }
         for (_, field, _, _) in &optionals {
-            writeln!(enc, "w.bit(self.{field}.is_some());")?;
+            let default = root_members.iter().find(|m| field_name(&m.name) == *field);
+            match default.and_then(|m| Some((m, m.default.as_ref()?))) {
+                Some((m, d)) => {
+                    let child = format!("{name}{}", type_name(&m.name));
+                    let value = self.default_value(&m.ty, &child, d)?;
+                    writeln!(enc, "w.bit(self.{field}.is_some_and(|v| v != {value}));")?;
+                }
+                None => writeln!(enc, "w.bit(self.{field}.is_some());")?,
+            }
         }
-        for (member, field, _, optional) in &root {
+        for (member, field, child, optional) in &root {
             if matches!(self.family.resolve(&member.ty)?, Type::Null) {
                 continue;
             }
@@ -332,7 +369,14 @@ impl<'a> Emitter<'a> {
                 "w.enter(Segment::Field(\"{}\"));\n{body}w.leave();\n",
                 member.name
             );
-            if *optional {
+            if let Some(default) = &member.default {
+                // a value equal to the default is not sent (X.691 19.5)
+                let value = self.default_value(&member.ty, child, default)?;
+                write!(
+                    enc,
+                    "if let Some(v) = self.{field}.as_ref().filter(|v| **v != {value}) {{\n{body}}}\n"
+                )?;
+            } else if *optional {
                 write!(enc, "if let Some(v) = &self.{field} {{\n{body}}}\n")?;
             } else {
                 write!(enc, "{{\nlet v = &self.{field};\n{body}}}\n")?;
@@ -349,13 +393,25 @@ impl<'a> Emitter<'a> {
                         self.encode(&member.ty, "v")?,
                         matches!(self.family.resolve(&member.ty)?, Type::Null),
                     ),
-                    Addendum::Group(_) => (field.clone(), "v.encode(w)?;\n".to_owned(), false),
+                    Addendum::Group(..) => (field.clone(), "v.encode(w)?;\n".to_owned(), false),
                 };
-                let (binding, v) = if null { ("_", "") } else { ("v", "") };
+                let guard = match a {
+                    Addendum::Group(_, true) => ".filter(|g| !g.is_empty())",
+                    _ => "",
+                };
+                let (opening, w) = if null {
+                    (format!("if self.{field}.is_some() {{\n"), "_")
+                } else if guard.is_empty() {
+                    (format!("if let Some(v) = &self.{field} {{\n"), "w")
+                } else {
+                    (
+                        format!("if let Some(v) = self.{field}.as_ref(){guard} {{\n"),
+                        "w",
+                    )
+                };
                 write!(
                     enc,
-                    "if let Some({binding}) = &self.{field} {{{v}\nw.enter(Segment::Field(\"{label}\"));\nw.open_type(|{}| {{\n{body}Ok(())\n}})?;\nw.leave();\n}}\n",
-                    if null { "_" } else { "w" }
+                    "{opening}w.enter(Segment::Field(\"{label}\"));\nw.open_type(|{w}| {{\n{body}Ok(())\n}})?;\nw.leave();\n}}\n"
                 )?;
             }
             enc.push_str("w.unknown_extensions(&self.unknown_extensions)?;\n}\n");
@@ -404,7 +460,7 @@ impl<'a> Emitter<'a> {
                     Addendum::Single(member, child) => {
                         (member.name.clone(), self.decode(&member.ty, child)?)
                     }
-                    Addendum::Group(child) => (field.clone(), format!("{child}::decode(r)?")),
+                    Addendum::Group(child, _) => (field.clone(), format!("{child}::decode(r)?")),
                 };
                 let reader = if value == "()" { "_" } else { "r" };
                 write!(
@@ -434,6 +490,17 @@ impl<'a> Emitter<'a> {
 
         // the groups: sequences without extension marker
         for (child, desc, group) in pending_groups {
+            if group.iter().all(|m| m.optional || m.default.is_some()) {
+                let none: Vec<String> = group
+                    .iter()
+                    .map(|m| format!("self.{}.is_none()", field_name(&m.name)))
+                    .collect();
+                write!(
+                    self.out,
+                    "impl {child} {{\n/// Whether no component is there; such a group is not sent.\npub fn is_empty(&self) -> bool {{\n{}\n}}\n}}\n\n",
+                    none.join(" && ")
+                )?;
+            }
             self.sequence(&child, &desc, group, false, &[])?;
         }
         Ok(())

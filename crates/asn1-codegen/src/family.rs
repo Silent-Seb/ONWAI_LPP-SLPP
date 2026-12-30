@@ -116,7 +116,7 @@ impl Family {
             Ok(())
         };
         match ty {
-            Type::Boolean | Type::Null | Type::Enumerated { .. } => Ok(()),
+            Type::Boolean | Type::Null | Type::UtcTime | Type::Enumerated { .. } => Ok(()),
             Type::Integer(r) | Type::OctetString(r) | Type::VisibleString(r) => range(r),
             Type::BitString { size, .. } => range(size),
             Type::SequenceOf { size, element } => {

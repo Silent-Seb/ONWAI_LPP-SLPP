@@ -1864,7 +1864,7 @@ pub struct CommonIEsProvideLocationInformation {
 
 impl Codec for CommonIEsProvideLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.location_estimate.is_some());
@@ -1899,7 +1899,7 @@ impl Codec for CommonIEsProvideLocationInformation {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -1992,6 +1992,13 @@ impl Codec for CommonIEsProvideLocationInformation {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl CommonIEsProvideLocationInformationGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.location_time_stamp.is_none()
     }
 }
 
@@ -4241,7 +4248,7 @@ pub struct RelativeVelocityWithUncertainty {
 
 impl Codec for RelativeVelocityWithUncertainty {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.radial_velocity_component.is_some());
@@ -4258,7 +4265,7 @@ impl Codec for RelativeVelocityWithUncertainty {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -4313,6 +4320,14 @@ impl Codec for RelativeVelocityWithUncertainty {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl RelativeVelocityWithUncertaintyGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.azimuth_rate_of_change_direction.is_none()
+            && self.elevation_rate_of_change_direction.is_none()
     }
 }
 

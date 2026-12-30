@@ -169,7 +169,7 @@ pub struct SLPRSCapabilityPerBand {
 
 impl Codec for SLPRSCapabilityPerBand {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.sl_prs_common_proc_capability_per_band.is_some());
@@ -282,7 +282,7 @@ impl Codec for SLPRSCapabilityPerBand {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -525,6 +525,13 @@ impl Codec for SLPRSCapabilityPerBand {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl SLPRSCapabilityPerBandGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.sl_prs_report_tx_arp_id.is_none()
     }
 }
 
@@ -2065,7 +2072,7 @@ impl Codec for CommonSLPRSMethodsIEsRequestAssistanceData {
         w.bit(self.sl_prs_assistance_data_info_req.is_some());
         if let Some(v) = &self.sl_prs_assistance_data_info_req {
             w.enter(Segment::Field("sl-PRS-AssistanceDataInfoReq"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if extended {

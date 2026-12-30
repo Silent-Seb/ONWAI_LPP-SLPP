@@ -7,3 +7,4 @@
 - `asn1-codegen`: parser and model; every definition of both specifications parses and resolves (step 3).
 - `lpp-types`: every LPP type generated, with its encoding; `cargo xtask gen | check` (step 4).
 - `slpp-types`: every SLPP type generated (step 5).
+- Sampled vectors, comparison with `asn1tools` and `tshark`; empty extension groups, default values and named bit lists are now sent as X.691 requires (step 6).

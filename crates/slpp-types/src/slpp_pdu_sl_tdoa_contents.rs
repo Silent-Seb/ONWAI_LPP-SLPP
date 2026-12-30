@@ -69,17 +69,17 @@ impl Codec for SLTDOAProvideCapabilities {
         {
             let v = &self.positioning_modes;
             w.enter(Segment::Field("positioningModes"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.ten_ms_unit_response_time {
             w.enter(Segment::Field("tenMsUnitResponseTime"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.periodical_reporting {
             w.enter(Segment::Field("periodicalReporting"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.scheduled_location_request_supported {
@@ -229,7 +229,10 @@ pub struct SLTDOACapabilityPerBand {
 
 impl Codec for SLTDOACapabilityPerBand {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.sl_prs_rstd_meas.is_some());
@@ -246,7 +249,7 @@ impl Codec for SLTDOACapabilityPerBand {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -254,7 +257,7 @@ impl Codec for SLTDOACapabilityPerBand {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -318,6 +321,13 @@ impl Codec for SLTDOACapabilityPerBand {
     }
 }
 
+impl SLTDOACapabilityPerBandGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.measurements_for_multiple_arp_ids_rx.is_none()
+    }
+}
+
 /// `SL-TDOA-CapabilityPerBand group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SLTDOACapabilityPerBandGroup1 {
@@ -352,6 +362,13 @@ impl Codec for SLTDOACapabilityPerBandGroup1 {
         Ok(Self {
             measurements_for_multiple_arp_ids_rx,
         })
+    }
+}
+
+impl SLTDOACapabilityPerBandGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.freq_band_indicator_nr.is_none()
     }
 }
 
@@ -703,7 +720,7 @@ pub struct SLTDOARequestLocationInformation {
 
 impl Codec for SLTDOARequestLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.sl_arp_info_request.is_some());
@@ -744,7 +761,7 @@ impl Codec for SLTDOARequestLocationInformation {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -847,6 +864,13 @@ impl Codec for SLTDOARequestLocationInformation {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl SLTDOARequestLocationInformationGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.max_number_of_measurements_per_arp.is_none()
     }
 }
 
@@ -1276,7 +1300,7 @@ pub struct SLTDOAMeasElement {
 
 impl Codec for SLTDOAMeasElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 1] = [self.group1.is_some()];
+        let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.application_layer_id.is_some());
@@ -1347,7 +1371,7 @@ impl Codec for SLTDOAMeasElement {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -1506,6 +1530,13 @@ impl Codec for SLTDOAMeasElement {
             group1,
             unknown_extensions,
         })
+    }
+}
+
+impl SLTDOAMeasElementGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.sl_tdoa_additional_measurements.is_none()
     }
 }
 

@@ -71,3 +71,27 @@ fn truncated_and_random_input_is_an_error_or_a_value() {
         let _ = slpp_types::reencode("SLPP-Message", &flipped);
     }
 }
+
+/// The committed encodings, which `tools/compare_asn1tools.py` also checks with an independent implementation.
+#[test]
+fn committed_vectors_decode_and_encode() {
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../testdata/vectors.txt");
+    let text = std::fs::read_to_string(path).unwrap();
+    let mut count = 0;
+    for line in text.lines() {
+        let fields: Vec<&str> = line.split(' ').collect();
+        let ["slpp", name, hex] = fields[..] else {
+            continue;
+        };
+        let bytes: Vec<u8> = (0..hex.len() / 2)
+            .map(|i| u8::from_str_radix(&hex[2 * i..2 * i + 2], 16).unwrap())
+            .collect();
+        assert_eq!(
+            slpp_types::reencode(name, &bytes),
+            Some(Ok(bytes.clone())),
+            "{line}"
+        );
+        count += 1;
+    }
+    assert!(count > 300);
+}

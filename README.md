@@ -86,6 +86,8 @@ onwai-lpp encode  --lpp|--slpp <file>
 - Real captures, if available. **None is local today.**
 - Fuzzing of the decoders.
 
+How it is checked today: [`docs/verification.md`](docs/verification.md).
+
 ## Steps
 
 One commit each; nothing is pushed unless asked.
@@ -96,7 +98,7 @@ One commit each; nothing is pushed unless asked.
 - [x] 3 `asn1-codegen`: parser and model; every definition of both specifications parses.
 - [x] 4 Emitter and `lpp-types`.
 - [x] 5 `slpp-types`.
-- [ ] 6 Comparison with `asn1tools` and `tshark`; committed vectors.
+- [x] 6 Comparison with `asn1tools` and `tshark`; committed vectors.
 - [ ] 7 Facade: decode and encode with field paths in errors; unknown extensions kept.
 - [ ] 8 Checks: presence conditions, header fields, clause 5.4 error rules.
 - [ ] 9 LPP segmentation (4.3.5): splitting marks and reassembly of a given list of segments, without timers.

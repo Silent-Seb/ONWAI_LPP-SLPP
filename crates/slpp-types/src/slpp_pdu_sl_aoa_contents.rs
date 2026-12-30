@@ -69,17 +69,17 @@ impl Codec for SLAoAProvideCapabilities {
         {
             let v = &self.positioning_modes;
             w.enter(Segment::Field("positioningModes"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.ten_ms_unit_response_time {
             w.enter(Segment::Field("tenMsUnitResponseTime"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.periodical_reporting {
             w.enter(Segment::Field("periodicalReporting"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.scheduled_location_request_supported {
@@ -229,14 +229,17 @@ pub struct SLAoACapabilityPerBand {
 
 impl Codec for SLAoACapabilityPerBand {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
-        let present: [bool; 2] = [self.group1.is_some(), self.group2.is_some()];
+        let present: [bool; 2] = [
+            self.group1.as_ref().is_some_and(|g| !g.is_empty()),
+            self.group2.as_ref().is_some_and(|g| !g.is_empty()),
+        ];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
         w.bit(self.sl_ao_a_meas.is_some());
         w.bit(self.dummy.is_some());
         if let Some(v) = &self.sl_ao_a_meas {
             w.enter(Segment::Field("sl-AoA-Meas"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.dummy {
@@ -246,7 +249,7 @@ impl Codec for SLAoACapabilityPerBand {
         }
         if extended {
             w.extension_presence(&present, &self.unknown_extensions)?;
-            if let Some(v) = &self.group1 {
+            if let Some(v) = self.group1.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group1"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -254,7 +257,7 @@ impl Codec for SLAoACapabilityPerBand {
                 })?;
                 w.leave();
             }
-            if let Some(v) = &self.group2 {
+            if let Some(v) = self.group2.as_ref().filter(|g| !g.is_empty()) {
                 w.enter(Segment::Field("group2"));
                 w.open_type(|w| {
                     v.encode(w)?;
@@ -318,6 +321,13 @@ impl Codec for SLAoACapabilityPerBand {
     }
 }
 
+impl SLAoACapabilityPerBandGroup1 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.measurements_for_multiple_arp_ids_rx.is_none()
+    }
+}
+
 /// `SL-AoA-CapabilityPerBand group 1`
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SLAoACapabilityPerBandGroup1 {
@@ -352,6 +362,13 @@ impl Codec for SLAoACapabilityPerBandGroup1 {
         Ok(Self {
             measurements_for_multiple_arp_ids_rx,
         })
+    }
+}
+
+impl SLAoACapabilityPerBandGroup2 {
+    /// Whether no component is there; such a group is not sent.
+    pub fn is_empty(&self) -> bool {
+        self.freq_band_indicator_nr.is_none()
     }
 }
 

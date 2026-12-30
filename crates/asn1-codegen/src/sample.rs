@@ -127,13 +127,30 @@ impl Sampler<'_> {
                 let bytes: Vec<u8> = (0..n.div_ceil(8))
                     .map(|_| self.rng.below(256) as u8)
                     .collect();
-                let v = BitString::new(bytes, n).map_err(failed)?;
+                let mut v = BitString::new(bytes, n).map_err(failed)?;
+                if let Type::BitString { named, .. } = ty
+                    && !named.is_empty()
+                {
+                    v = v.trimmed(usize::try_from(size.min)?);
+                }
                 w.bit_string(size, &v).map_err(failed)?;
             }
             Type::OctetString(size) => {
                 let (size, n) = self.size(size.as_ref(), depth)?;
                 let v: Vec<u8> = (0..n).map(|_| self.rng.below(256) as u8).collect();
                 w.octet_string(size, &v).map_err(failed)?;
+            }
+            Type::UtcTime => {
+                let v = format!(
+                    "{:02}{:02}{:02}{:02}{:02}{:02}Z",
+                    self.rng.below(50),
+                    1 + self.rng.below(12),
+                    1 + self.rng.below(28),
+                    self.rng.below(24),
+                    self.rng.below(60),
+                    self.rng.below(60)
+                );
+                w.string(Size::ANY, Alphabet::VISIBLE, &v).map_err(failed)?;
             }
             Type::VisibleString(size) => {
                 let (size, n) = self.size(size.as_ref(), depth)?;
@@ -162,11 +179,23 @@ impl Sampler<'_> {
         Ok(())
     }
 
-    /// The value of `ty` as the open type of an extension addition.
-    fn open(&mut self, w: &mut Writer, ty: &Type, depth: u32) -> Result<()> {
+    /// The octets of the open type of a value of `ty`.
+    fn open(&mut self, ty: &Type, depth: u32) -> Result<Vec<u8>> {
         let mut inner = Writer::new();
         self.value(ty, depth, &mut inner)?;
-        w.open_type_octets(&inner.finish()).map_err(failed)
+        Ok(inner.finish())
+    }
+
+    /// The open type of an extension addition; `None` for a group without any component.
+    fn addition(&mut self, addition: &Addition, depth: u32) -> Result<Option<Vec<u8>>> {
+        Ok(match addition {
+            Addition::Single(member) => Some(self.open(&member.ty, depth)?),
+            Addition::Group { members, .. } => {
+                let mut inner = Writer::new();
+                let present = self.components(members, depth, &mut inner)?;
+                present.then(|| inner.finish())
+            }
+        })
     }
 
     fn unknown_octets(&mut self) -> Vec<u8> {
@@ -179,7 +208,8 @@ impl Sampler<'_> {
         depth < DEPTH && self.rng.chance(if depth < 3 { 50 } else { 20 })
     }
 
-    fn components(&mut self, root: &[Member], depth: u32, w: &mut Writer) -> Result<()> {
+    /// The components of a sequence, without extension parts; returns whether any is there.
+    fn components(&mut self, root: &[Member], depth: u32, w: &mut Writer) -> Result<bool> {
         let present: Vec<bool> = root
             .iter()
             .map(|m| {
@@ -193,13 +223,40 @@ impl Sampler<'_> {
             }
         }
         for (m, _) in root.iter().zip(&present).filter(|(_, p)| **p) {
-            self.value(&m.ty, depth + 1, w)?;
+            match (&m.default, &m.ty) {
+                // a value equal to the default is never sent (19.5): pick another one
+                (
+                    Some(default),
+                    Type::Enumerated {
+                        root, extensible, ..
+                    },
+                ) => {
+                    let others: Vec<u64> = (0..root.len() as u64)
+                        .filter(|&i| &root[i as usize] != default)
+                        .collect();
+                    let i = others[self.rng.below(others.len() as u64) as usize];
+                    w.index(Index::Root(i), root.len() as u64, *extensible)
+                        .map_err(failed)?;
+                }
+                _ => self.value(&m.ty, depth + 1, w)?,
+            }
         }
-        Ok(())
+        Ok(present.contains(&true))
     }
 
     fn sequence(&mut self, m: &Members, depth: u32, w: &mut Writer) -> Result<()> {
-        let known: Vec<bool> = m.additions.iter().map(|_| self.present(depth)).collect();
+        // the additions are written first: a group that comes out empty is absent (19.9)
+        let mut known = Vec::new();
+        let mut octets = Vec::new();
+        for addition in &m.additions {
+            let value = if self.present(depth) {
+                self.addition(addition, depth + 1)?
+            } else {
+                None
+            };
+            known.push(value.is_some());
+            octets.extend(value);
+        }
         // additions of a "later version" follow the known ones in the bit map
         let mut unknown = Vec::new();
         if m.extensible && self.options.unknown && self.rng.chance(10) {
@@ -217,15 +274,8 @@ impl Sampler<'_> {
         }
         let bitmap: Vec<bool> = known.iter().chain(&unknown).copied().collect();
         w.extension_bitmap(&bitmap).map_err(failed)?;
-        for (addition, _) in m.additions.iter().zip(&known).filter(|(_, p)| **p) {
-            match addition {
-                Addition::Single(member) => self.open(w, &member.ty, depth + 1)?,
-                Addition::Group { members, .. } => {
-                    let mut inner = Writer::new();
-                    self.components(members, depth + 1, &mut inner)?;
-                    w.open_type_octets(&inner.finish()).map_err(failed)?;
-                }
-            }
+        for value in &octets {
+            w.open_type_octets(value).map_err(failed)?;
         }
         for _ in unknown.iter().filter(|p| **p) {
             let octets = self.unknown_octets();
@@ -247,7 +297,8 @@ impl Sampler<'_> {
             let i = self.rng.below(additions.len() as u64) as usize;
             w.index(Index::Extension(i as u64), roots, true)
                 .map_err(failed)?;
-            return self.open(w, &additions[i].ty, depth + 1);
+            let octets = self.open(&additions[i].ty, depth + 1)?;
+            return w.open_type_octets(&octets).map_err(failed);
         }
         let i = self.rng.below(roots) as usize;
         w.index(Index::Root(i as u64), roots, m.extensible)

@@ -63,6 +63,8 @@ pub enum Type {
     },
     OctetString(Option<Range>),
     VisibleString(Option<Range>),
+    /// The useful type of X.680: encoded as an unconstrained `VisibleString` (X.691 10.6.5).
+    UtcTime,
     Sequence(Members),
     Choice(Members),
     SequenceOf {

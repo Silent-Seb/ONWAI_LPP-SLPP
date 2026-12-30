@@ -25,7 +25,7 @@ impl Codec for RSPPMetadata {
         {
             let v = &self.ue_role_list;
             w.enter(Segment::Field("ue-RoleList"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.known_location_available {

@@ -174,8 +174,7 @@ impl Parser {
                 Type::OctetString(self.size()?)
             }
             "VisibleString" => Type::VisibleString(self.size()?),
-            // a useful type of X.680, encoded as the VisibleString it is defined as (X.691 10.6.5)
-            "UTCTime" => Type::VisibleString(None),
+            "UTCTime" => Type::UtcTime,
             "SEQUENCE" => {
                 if self.eat("{") {
                     Type::Sequence(self.members()?)

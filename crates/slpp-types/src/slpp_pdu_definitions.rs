@@ -3859,7 +3859,7 @@ impl Codec for ScheduledLocationTimeSupportPerMode {
         w.bit(self.relative_time.is_some());
         if let Some(v) = &self.utc_time {
             w.enter(Segment::Field("utcTime"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.gnss_time {
@@ -3869,12 +3869,12 @@ impl Codec for ScheduledLocationTimeSupportPerMode {
         }
         if let Some(v) = &self.nr_time {
             w.enter(Segment::Field("nrTime"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         if let Some(v) = &self.relative_time {
             w.enter(Segment::Field("relativeTime"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
@@ -3948,13 +3948,13 @@ impl Codec for ScheduledLocationTimeSupportPerModeGnssTime {
         {
             let v = &self.pos_modes;
             w.enter(Segment::Field("posModes"));
-            w.bit_string(Size::range(1, 8), v)?;
+            w.bit_string(Size::range(1, 8), &v.trimmed(1))?;
             w.leave();
         }
         {
             let v = &self.gnss_time_ids;
             w.enter(Segment::Field("gnss-TimeIDs"));
-            w.bit_string(Size::range(1, 16), v)?;
+            w.bit_string(Size::range(1, 16), &v.trimmed(1))?;
             w.leave();
         }
         Ok(())
