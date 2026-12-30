@@ -1,0 +1,16 @@
+NR-DiscoveryMessageMetaDataContents DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+-- TAG-NR-DISCOVERYMESSAGEMETADATACONTENTS-STOP
+-- TAG-RSPP-METADATA-START
+
+RSPP-Metadata ::= SEQUENCE {
+    ue-RoleList               BIT STRING { sl-anchorUE(0), sl-ServerUE(1), sl-TargetUE(2) } (SIZE (1..8)),
+    knownLocationAvailable    ENUMERATED {true}                                                      OPTIONAL,
+    ...
+}
+
+-- TAG-RSPP-METADATA-STOP
+
+END

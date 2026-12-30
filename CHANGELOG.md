@@ -2,3 +2,4 @@
 
 ## Unreleased
 - Repository, plan and specification list (step 0).
+- `cargo xtask extract-asn`: the ten ASN.1 modules of TS 37.355 and TS 38.355 in `specs/asn1`, pinned by hash (step 1).

@@ -1,0 +1,29 @@
+# Where the ASN.1 comes from. The Word documents are not vendored; the modules extracted from them are committed in `specs/asn1/`
+# (see NOTICE.md). `cargo xtask extract-asn --specs <dir>` rewrites them; `git diff specs/asn1` must then be empty.
+[lpp]
+spec = "TS 37.355"
+version = "19.4.0"
+file = "37355-j40.docx"
+sha256 = "bd4567aca372301fb531c479a046e3285934bf307453877669059aa62f8c9186"
+definitions = 889
+
+[lpp.modules]
+"LPP-PDU-Definitions" = "9bbb59378e7273d299f6bb2de87bc9f433b85fc6cba0748ffe33f71795010333"
+"LPP-Broadcast-Definitions" = "4844c0eb36cd76c5a7376234fa1290b1e43d119195a09ffdfb5f9b84343ecca0"
+
+[slpp]
+spec = "TS 38.355"
+version = "19.2.0"
+file = "38355-j20.docx"
+sha256 = "8371673f6dd651c8133ec36d05707556eb3beb1c26e4f306774df5f9b58683ef"
+definitions = 172
+
+[slpp.modules]
+"SLPP-PDU-Definitions" = "76288da6caa4ad3b8c8a0f3b43a5c4f15def5b989bba4f67648d7027fa6a45a9"
+"SLPP-PDU-CommonContents" = "853f08d5964d2b30f1a9db768617ad7ab87904ffb9bb784c5022868b8f59a81d"
+"SLPP-PDU-CommonSL-PRS-MethodsContents" = "4081f123ab9a2343afffee284c114898036620b676da23f3ed175ef69b460d70"
+"SLPP-PDU-SL-AoA-Contents" = "d6bf5d0b1c035749591f52075541d56de9307e631e1f6c0c29d74c6c8e3c8b0e"
+"SLPP-PDU-SL-RTT-Contents" = "6a6e507dc4a355f690ac33c6abefa860fc08f413cc05ae1b2b1479af411ba14c"
+"SLPP-PDU-SL-TDOA-Contents" = "efe6c7cbe339629ab7566025e0ffa98bc93b8fd0e615fe6fdb2679a564a19df9"
+"SLPP-PDU-SL-TOA-Contents" = "da956af9d25d8d3c4a042bf1f0588a04b4a0ad6fd41abe3534531d3ab72d57f8"
+"NR-DiscoveryMessageMetaDataContents" = "88ca5f66aa8c7c561edc73b639b290cb254f1dc9036b584e5493c012badf52c9"

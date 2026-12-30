@@ -1,0 +1,368 @@
+SLPP-PDU-CommonContents DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+IMPORTS
+    ARFCN-ValueNR,
+    NCGI,
+    NR-PhysCellID,
+    SL-TimeStamp
+FROM
+    SLPP-PDU-Definitions;
+
+-- TAG-SLPP-PDU-COMMON-CONTENTS-STOP
+-- TAG-COMMONIESREQUESTCAPABILITIES-START
+
+CommonIEsRequestCapabilities ::= SEQUENCE {
+    ...
+}
+
+-- TAG-COMMONIESREQUESTCAPABILITIES-STOP
+-- TAG-COMMONIESPROVIDECAPABILITIES-START
+
+CommonIEsProvideCapabilities ::= SEQUENCE {
+    ...
+}
+-- TAG-COMMONIESPROVIDECAPABILITIES-STOP
+-- TAG-COMMONIESREQUESTASSISTANCEDATA-START
+
+CommonIEsRequestAssistanceData ::= SEQUENCE {
+    ...
+}
+-- TAG-COMMONIESREQUESTASSISTANCEDATA-STOP
+-- TAG-COMMONIESPROVIDEASSISTANCEDATA-START
+
+CommonIEsProvideAssistanceData ::= SEQUENCE {
+    ...
+}
+
+-- TAG-COMMONIESPROVIDEASSISTANCEDATA-STOP
+-- TAG-COMMONIESREQUESTLOCATIONINFORMATION-START
+
+CommonIEsRequestLocationInformation ::= SEQUENCE {
+    locationInformationType                 LocationInformationType,
+    periodicalReporting                     PeriodicalReportingCriteria OPTIONAL,
+    additionalInformation                   AdditionalInformation       OPTIONAL,
+    qos                                     QoS                         OPTIONAL,
+    environment                             Environment                 OPTIONAL,
+    scheduledLocationTime                   ScheduledLocationTime       OPTIONAL,
+    locationCoordinateTypes                 LocationCoordinateTypes     OPTIONAL,
+    velocityTypes                           VelocityTypes               OPTIONAL,
+    ...
+}
+
+LocationInformationType ::= ENUMERATED { locationEstimateRequired, locationMeasurementsRequired, locationEstimatePreferred,
+                                         locationMeasurementsPreferred, rangeEstimateRequired, rangeMeasurementsRequired,
+                                         rangeEstimatePreferred, rangeMeasurementsPreferred, directionEstimateRequired,
+                                         directionMeasurementsRequired, directionEstimatePreferred, directionMeasurementsPreferred,
+                                         rangeDirectionEstimateRequired, rangeDirectionMeasurementsRequired,
+                                         rangeDirectionEstimatePreferred, rangeDirectionMeasurementsPreferred,
+                                         relativeLocationEstimateRequired, relativeLocationMeasurementsRequired,
+                                         relativeLocationEstimatePreferred, relativeLocationMeasurementsPreferred, spare12, spare11,
+                                         spare10, spare9, spare8, spare7, spare6, spare5, spare4, spare3, spare2, spare1 }
+
+PeriodicalReportingCriteria ::= SEQUENCE {
+    reportingAmount                 ENUMERATED { ra2, ra4, ra8, ra16, ra32, ra64, ra-Infinity },
+    reportingInterval               ENUMERATED { ri1, ri2, ri4, ri8, ri10, ri16, ri20, ri32, ri64}
+}
+
+AdditionalInformation ::= ENUMERATED { onlyReturnInformationRequested, mayReturnAdditionalInformation}
+
+QoS ::= SEQUENCE {
+    horizontalAccuracy              HorizontalAccuracy    OPTIONAL,
+    verticalCoordinateRequest       BOOLEAN,
+    verticalAccuracy                VerticalAccuracy      OPTIONAL,
+    rangeAccuracy                   RangeAccuracy         OPTIONAL,
+    azimuthAccuracy                 AzimuthAccuracy       OPTIONAL,
+    elevationAccuracy               ElevationAccuracy     OPTIONAL,
+    responseTime                    ResponseTime          OPTIONAL,
+    velocityRequest                 BOOLEAN
+}
+
+HorizontalAccuracy ::= SEQUENCE {
+    accuracy               INTEGER(0..255),
+    confidence             INTEGER(0..100)
+}
+
+VerticalAccuracy ::= SEQUENCE {
+    accuracy             INTEGER(0..255),
+    confidence           INTEGER(0..100)
+}
+
+RangeAccuracy ::= SEQUENCE {
+    accuracy          INTEGER(0..127),
+    confidence        INTEGER(0..100)
+}
+AzimuthAccuracy ::= SEQUENCE {
+    accuracy            INTEGER(0..127),
+    confidence          INTEGER(0..100)
+}
+
+ElevationAccuracy ::= SEQUENCE {
+    accuracy              INTEGER(0..127),
+    confidence            INTEGER(0..100)
+}
+
+ResponseTime ::= SEQUENCE {
+    time             INTEGER (1..128),
+    tenMilliSeconds  ENUMERATED { true}    OPTIONAL
+}
+
+Environment ::= ENUMERATED { badArea, notBadArea, mixedArea}
+
+ScheduledLocationTime ::= SEQUENCE {
+    utc-Time                  UTCTime                                       OPTIONAL,
+    gnss-Time                 SEQUENCE {
+        gnss-TOD-Msec              INTEGER (0..3599999),
+        gnss-TimeID                GNSS-ID
+    }                                                                       OPTIONAL,
+    nr-Time                   SEQUENCE {
+        nr-PhysCellID             NR-PhysCellID,
+        nr-ARFCN                  ARFCN-ValueNR,
+        nr-CellGlobalID           NCGI                                      OPTIONAL,
+        nr-SFN                    INTEGER (0..1023),
+        nr-Slot                   CHOICE {
+            scs15                     INTEGER (0..9),
+            scs30                     INTEGER (0..19),
+            scs60                     INTEGER (0..39),
+            scs120                    INTEGER (0..79)
+        }                                                                   OPTIONAL
+    }                                                                       OPTIONAL,
+    relativeTime              INTEGER (1..1024)                             OPTIONAL
+}
+
+GNSS-ID ::= ENUMERATED{ gps, sbas, qzss, galileo, glonass, bds, navic, spare1}
+
+LocationCoordinateTypes ::= SEQUENCE {
+    ellipsoidPoint                                          BOOLEAN,
+    ellipsoidPointWithUncertaintyCircle                     BOOLEAN,
+    ellipsoidPointWithUncertaintyEllipse                    BOOLEAN,
+    polygon                                                 BOOLEAN,
+    ellipsoidPointWithAltitude                              BOOLEAN,
+    ellipsoidPointWithAltitudeAndUncertaintyEllipsoid       BOOLEAN,
+    ellipsoidArc                                            BOOLEAN,
+    relative2D-LocationWithUncertaintyEllipse               BOOLEAN,
+    relative3D-LocationWithUncertaintyEllipsoid             BOOLEAN,
+    rangeAndDirection-range                                 BOOLEAN,
+    rangeAndDirection-azimuth                               BOOLEAN,
+    rangeAndDirection-elevation                             BOOLEAN,
+    ...
+}
+
+VelocityTypes ::= SEQUENCE {
+    horizontalVelocity                                      BOOLEAN,
+    horizontalWithVerticalVelocity                          BOOLEAN,
+    horizontalVelocityWithUncertainty                       BOOLEAN,
+    horizontalWithVerticalVelocityAndUncertainty            BOOLEAN,
+    relativeVelocityWithUncertainty                         BOOLEAN,
+    ...
+}
+
+-- TAG-COMMONIESREQUESTLOCATIONINFORMATION-STOP
+-- TAG-COMMONIESPROVIDELOCATIONINFORMATION-START
+
+CommonIEsProvideLocationInformation ::= SEQUENCE {
+    locationEstimate                        LocationCoordinates            OPTIONAL, -- locationTargetUe-sl-pos
+    rangeAndOrDirection                     RangeAndOrDirection            OPTIONAL,
+    velocityEstimate                        Velocity                       OPTIONAL,
+    relativeLocationEstimate                RelativeLocationCoordinates    OPTIONAL,
+    locationError                           LocationError                  OPTIONAL,
+    ...,
+    [[
+    locationTimeStamp                       SL-TimeStamp                   OPTIONAL
+    ]]
+}
+
+LocationCoordinates ::= CHOICE {
+    ellipsoidPoint                                      EllipsoidPoint,
+    ellipsoidPointWithUncertaintyCircle                 EllipsoidPointWithUncertaintyCircle,
+    ellipsoidPointWithUncertaintyEllipse                EllipsoidPointWithUncertaintyEllipse,
+    polygon                                             Polygon,
+    ellipsoidPointWithAltitude                          EllipsoidPointWithAltitude,
+    ellipsoidPointWithAltitudeAndUncertaintyEllipsoid   EllipsoidPointWithAltitudeAndUncertaintyEllipsoid,
+    ellipsoidArc                                        EllipsoidArc
+}
+
+RelativeLocationCoordinates ::= CHOICE {
+    relative2D-LocationWithUncertaintyEllipse                                      Relative2D-LocationWithUncertaintyEllipse,
+    relative3D-LocationWithUncertaintyEllipsoid                                    Relative3D-LocationWithUncertaintyEllipsoid,
+    ...
+}
+
+Relative2D-LocationWithUncertaintyEllipse ::=   SEQUENCE {
+    x                                               INTEGER (-134217728..134217727),   -- 28 bit field
+    y                                               INTEGER (-134217728..134217727),   -- 28 bit field
+    uncertaintySemiMajor                            INTEGER (0..255),
+    uncertaintySemiMinor                            INTEGER (0..255),
+    orientationMajorAxis                            INTEGER (0..179),
+    confidence                                      INTEGER (0..100)
+}
+
+Relative3D-LocationWithUncertaintyEllipsoid ::= SEQUENCE {
+    x                                               INTEGER (-134217728..134217727),     -- 28 bit field
+    y                                               INTEGER (-134217728..134217727),     -- 28 bit field
+    z                                               INTEGER (-16777216..16777215),       -- 25 bit field
+    uncertaintySemiMajor                            INTEGER (0..255),
+    uncertaintySemiMinor                            INTEGER (0..255),
+    orientationMajorAxis                            INTEGER (0..179),
+    uncertaintyAltitude                             INTEGER (0..255),
+    confidence                                      INTEGER (0..100)
+}
+
+Velocity ::= CHOICE {
+    horizontalVelocity                              HorizontalVelocity,
+    horizontalWithVerticalVelocity                  HorizontalWithVerticalVelocity,
+    horizontalVelocityWithUncertainty               HorizontalVelocityWithUncertainty,
+    horizontalWithVerticalVelocityAndUncertainty    HorizontalWithVerticalVelocityAndUncertainty,
+    relativeVelocityWithUncertainty                 RelativeVelocityWithUncertainty
+}
+
+LocationError ::= SEQUENCE {
+    locationfailurecause        LocationFailureCause
+}
+
+LocationFailureCause ::= ENUMERATED { undefined, requestedMethodNotSupported, positionMethodFailure, periodicLocationMeasurementsNotAvailable}
+
+EllipsoidPoint ::= SEQUENCE {
+    latitudeSign        ENUMERATED {north, south},
+    degreesLatitude     INTEGER (0..8388607),        -- 23 bit field
+    degreesLongitude    INTEGER (-8388608..8388607)  -- 24 bit field
+}
+
+EllipsoidPointWithUncertaintyCircle ::= SEQUENCE {
+    latitudeSign                             ENUMERATED {north, south},
+    degreesLatitude                          INTEGER (0..8388607),        -- 23 bit field
+    degreesLongitude                         INTEGER (-8388608..8388607), -- 24 bit field
+    uncertainty                              INTEGER (0..127)
+}
+
+EllipsoidPointWithUncertaintyEllipse ::= SEQUENCE {
+    latitudeSign                             ENUMERATED {north, south},
+    degreesLatitude                          INTEGER (0..8388607),        -- 23 bit field
+    degreesLongitude                         INTEGER (-8388608..8388607), -- 24 bit field
+    uncertaintySemiMajor                     INTEGER (0..127),
+    uncertaintySemiMinor                     INTEGER (0..127),
+    orientationMajorAxis                     INTEGER (0..179),
+    confidence                               INTEGER (0..100)
+}
+
+EllipsoidPointWithAltitude ::= SEQUENCE {
+    latitudeSign                   ENUMERATED {north, south},
+    degreesLatitude                INTEGER (0..8388607),        -- 23 bit field
+    degreesLongitude               INTEGER (-8388608..8388607), -- 24 bit field
+    altitudeDirection              ENUMERATED {height, depth},
+    altitude                       INTEGER (0..32767)           -- 15 bit field
+}
+
+EllipsoidPointWithAltitudeAndUncertaintyEllipsoid ::= SEQUENCE {
+    latitudeSign                                          ENUMERATED {north, south},
+    degreesLatitude                                       INTEGER (0..8388607),        -- 23 bit field
+    degreesLongitude                                      INTEGER (-8388608..8388607), -- 24 bit field
+    altitudeDirection                                     ENUMERATED {height, depth},
+    altitude                                              INTEGER (0..32767),          -- 15 bit field
+    uncertaintySemiMajor                                  INTEGER (0..127),
+    uncertaintySemiMinor                                  INTEGER (0..127),
+    orientationMajorAxis                                  INTEGER (0..179),
+    uncertaintyAltitude                                   INTEGER (0..127),
+    confidence                                            INTEGER (0..100)
+}
+
+EllipsoidArc ::= SEQUENCE {
+    latitudeSign                ENUMERATED {north, south},
+    degreesLatitude             INTEGER (0..8388607),        -- 23 bit field
+    degreesLongitude            INTEGER (-8388608..8388607), -- 24 bit field
+    innerRadius                 INTEGER (0..65535),          -- 16 bit field,
+    uncertaintyRadius           INTEGER (0..127),
+    offsetAngle                 INTEGER (0..179),
+    includedAngle               INTEGER (0..179),
+    confidence                  INTEGER (0..100)
+}
+
+RangeAndOrDirection ::= SEQUENCE {
+    range                   Range       OPTIONAL,
+    azimuth                 Azimuth     OPTIONAL,
+    elevation               Elevation   OPTIONAL
+}
+
+Range ::= SEQUENCE {
+    rangeResult                  INTEGER (0..134217727),
+    uncertainty                  INTEGER (0..255),
+    confidence                   INTEGER (0..100)             OPTIONAL
+}
+
+Azimuth ::= SEQUENCE {
+    azimuthResult                INTEGER (0..3599),
+    uncertainty                  INTEGER (0..127),
+    confidence                   INTEGER (0..100)             OPTIONAL
+}
+
+Elevation ::= SEQUENCE {
+    elevationResult              INTEGER (0..1800),
+    uncertainty                  INTEGER (0..63),
+    confidence                   INTEGER (0..100)             OPTIONAL
+}
+
+HorizontalVelocity ::= SEQUENCE {
+    bearing               INTEGER(0..359),
+    horizontalSpeed       INTEGER(0..2047)
+}
+
+HorizontalWithVerticalVelocity ::= SEQUENCE {
+    bearing                            INTEGER(0..359),
+    horizontalSpeed                    INTEGER(0..2047),
+    verticalDirection                  ENUMERATED{upward, downward},
+    verticalSpeed                      INTEGER(0..255)
+}
+
+HorizontalVelocityWithUncertainty ::= SEQUENCE {
+    bearing                               INTEGER(0..359),
+    horizontalSpeed                       INTEGER(0..2047),
+    uncertaintySpeed                      INTEGER(0..255)
+}
+
+HorizontalWithVerticalVelocityAndUncertainty ::= SEQUENCE {
+    bearing                                          INTEGER(0..359),
+    horizontalSpeed                                  INTEGER(0..2047),
+    verticalDirection                                ENUMERATED{upward, downward},
+    verticalSpeed                                    INTEGER(0..255),
+    horizontalUncertaintySpeed                       INTEGER(0..255),
+    verticalUncertaintySpeed                         INTEGER(0..255)
+}
+
+Polygon ::= SEQUENCE (SIZE (3..15)) OF PolygonPoints
+
+PolygonPoints ::= SEQUENCE {
+    latitudeSign      ENUMERATED {north, south},
+    degreesLatitude   INTEGER (0..8388607),        -- 23 bit field
+    degreesLongitude  INTEGER (-8388608..8388607)  -- 24 bit field
+}
+
+RelativeVelocityWithUncertainty ::=        SEQUENCE {
+    radialVelocityComponent                    SEQUENCE {
+        unitsRadialVelocity                        ENUMERATED { mPerS, cmPerS, ... },
+        radialVelocity                             INTEGER (-2048..2047),
+        uncertaintyRadialVelocity                  INTEGER (0..255),
+        confidenceUncertaintyRadialVelocity        INTEGER (0..100)
+    }                                                                                             OPTIONAL,
+    transverseVelocityComponent                SEQUENCE {
+        unitsTransverseVelocity                    ENUMERATED { degPerSec1, degPerSec0-1, ... },
+        azimuth                                    SEQUENCE {
+            azimuthRateOfChange                        INTEGER (0..1023),
+            uncertaintyAzimuthRateOfChange             INTEGER (0..255),
+            confidenceUncertaintyAzimuthRateOfChange   INTEGER (0..100)
+        }                                                                                         OPTIONAL,
+        elevation                       SEQUENCE {
+            elevationRateOfChange                      INTEGER (0..1023),
+            uncertaintyElevationRateOfChange           INTEGER (0..255),
+            confidenceUncertaintyElevationRateOfChange INTEGER (0..100)
+        }                                                                                         OPTIONAL
+    }                                                                                             OPTIONAL,
+    ...,
+    [[
+    azimuthRateOfChangeDirection               ENUMERATED {anticlockwise}                         OPTIONAL,
+    elevationRateOfChangeDirection             ENUMERATED {downward}                              OPTIONAL
+    ]]
+}
+
+-- TAG-COMMONIESPROVIDELOCATIONINFORMATION-STOP
+
+END

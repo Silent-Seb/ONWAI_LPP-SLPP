@@ -1,0 +1,179 @@
+SLPP-PDU-SL-TDOA-Contents DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+IMPORTS
+    LOS-NLOS-Indicator,
+    PositioningModes,
+    SL-RTD-Info,
+    SL-TimeStamp,
+    SL-TimingQuality,
+    maxNrOfUEs,
+    ScheduledLocationTimeSupportPerMode,
+    nrMaxBands
+
+FROM
+    SLPP-PDU-Definitions
+
+    LocationCoordinateTypes,
+    VelocityTypes
+
+FROM
+    SLPP-PDU-CommonContents;
+
+-- TAG-SLPP-PDU-SL-TDOA-CONTENTS-STOP
+-- TAG-SL-TDOA-REQUESTCAPABILITIES-START
+
+SL-TDOA-RequestCapabilities ::= SEQUENCE {
+    ...
+}
+
+-- TAG-SL-TDOA-REQUESTCAPABILITIES-STOP
+-- TAG-SL-TDOA-PROVIDECAPABILITIES-START
+
+SL-TDOA-ProvideCapabilities ::= SEQUENCE {
+    positioningModes                     PositioningModes,
+    tenMsUnitResponseTime                PositioningModes                            OPTIONAL,
+    periodicalReporting                  PositioningModes                            OPTIONAL,
+    scheduledLocationRequestSupported    ScheduledLocationTimeSupportPerMode         OPTIONAL,
+    locationCoordinateTypes              LocationCoordinateTypes                     OPTIONAL,
+    velocityTypes                        VelocityTypes                               OPTIONAL,
+    sl-TDOA-CapabilityBandList           SEQUENCE (SIZE (1..nrMaxBands)) OF SL-TDOA-CapabilityPerBand,
+    ...
+}
+
+SL-TDOA-CapabilityPerBand ::=      SEQUENCE {
+    --R1 41-1-7a    SL PRS measurement for SL-RSTD
+    sl-PRS-RSTD-Meas                   ENUMERATED {n1,n2,n3,n4}                      OPTIONAL,
+    dummy                              ENUMERATED { supported }                      OPTIONAL,
+    ...,
+    [[
+    --R1 41-1-19a Report of Rx ARP-ID with SL positioning measurements
+    measurementsForMultipleARP-IDs-Rx  ENUMERATED {n2, n3, n4}                        OPTIONAL
+    ]],
+    [[
+    freqBandIndicatorNR                INTEGER (1..1024)                              OPTIONAL
+    ]]
+}
+
+-- TAG-SL-TDOA-PROVIDECAPABILITIES-STOP
+-- TAG-SL-TDOA-REQUESTASSISTANCEDATA-START
+
+SL-TDOA-RequestAssistanceData ::= SEQUENCE {
+    sl-RTD-InfoRequest                 ENUMERATED { true}                    OPTIONAL,
+    ...
+}
+-- TAG-SL-TDOA-REQUESTASSISTANCEDATA-STOP
+-- TAG-SL-TDOA-PROVIDEASSISTANCEDATA-START
+
+SL-TDOA-ProvideAssistanceData ::= SEQUENCE {
+    sl-RTD-Info                              SL-RTD-Info                                                   OPTIONAL,
+    sl-TDOA-Error                            SL-TDOA-AssistanceDataError                                   OPTIONAL,
+    ...
+}
+
+SL-TDOA-AssistanceDataError ::= ENUMERATED { undefined, assistanceDataNotAvailable, ... }
+
+-- TAG-SL-TDOA-PROVIDEASSISTANCEDATA-STOP
+-- TAG-SL-TDOA-REQUESTLOCATIONINFORMATION-START
+
+SL-TDOA-RequestLocationInformation ::= SEQUENCE {
+    sl-ARP-InfoRequest                     ENUMERATED { true }        OPTIONAL,
+    sl-LOS-NLOS-IndicatorRequest           ENUMERATED { true }        OPTIONAL,
+    sl-PRS-RSRP-Request                    ENUMERATED { true }        OPTIONAL,
+    sl-RSRPP-Request                       ENUMERATED { true }        OPTIONAL,
+    sl-AdditionalPathsRequest              ENUMERATED { true }        OPTIONAL,
+    measurementsForMultipleARP-IDs-Rx      SEQUENCE {
+        requestedARP-IDs-Rx                    BIT STRING (SIZE (4))  OPTIONAL
+    }                                                                 OPTIONAL,
+    ...,
+    [[
+    maxNumberOfMeasurementsPerARP          INTEGER (2..4)             OPTIONAL
+    ]]
+}
+
+-- TAG-SL-TDOA-REQUESTLOCATIONINFORMATION-STOP
+-- TAG-SL-TDOA-PROVIDELOCATIONINFORMATION-START
+
+SL-TDOA-ProvideLocationInformation ::= SEQUENCE {
+    sl-RSTD-ReferenceUE-Info               SEQUENCE {
+        applicationLayerID                     OCTET STRING
+    }                                                                              OPTIONAL,
+    sl-TDOA-SignalMeasurementInformation   SL-TDOA-SignalMeasurementInformation    OPTIONAL,
+    sl-TDOA-Error                          SL-TDOA-LocationInformationError        OPTIONAL,
+    ...
+}
+
+SL-TDOA-SignalMeasurementInformation ::= SEQUENCE {
+    sl-TDOA-MeasList                         SEQUENCE (SIZE(1..maxNrOfUEs)) OF SL-TDOA-MeasElementPerARP-ID-Rx,
+    ...
+}
+
+SL-TDOA-MeasElementPerARP-ID-Rx ::= SEQUENCE (SIZE(1..4)) OF SL-TDOA-MeasElement
+
+SL-TDOA-MeasElement ::= SEQUENCE {
+    applicationLayerID                    OCTET STRING              OPTIONAL,  -- Cond FirstElement
+    los-NLOS-Indicator                    LOS-NLOS-Indicator        OPTIONAL,  -- sl-losNlosIndicator
+    sl-POS-ARP-ID-Rx                      INTEGER (1..4)            OPTIONAL,  -- sl-pos-arpID-Rx
+    sl-PRS-ResourceId                     INTEGER (0..16)           OPTIONAL,  -- sl-PRS-ResourceId
+    sl-PRS-RSRP-Result                    INTEGER (0..126)          OPTIONAL,  -- sl-PRS-RSRP
+    sl-PRS-RSRPP-Result                   INTEGER (0..126)          OPTIONAL,  -- sl-PRS-RSRPP
+    sl-RSTD-Result                        CHOICE {
+        k0                                    INTEGER (0..1970049),
+        k1                                    INTEGER (0..985025),
+        k2                                    INTEGER (0..492513),
+        k3                                    INTEGER (0..246257),
+        k4                                    INTEGER (0..123129),
+        k5                                    INTEGER (0..61565)
+    }                                                                OPTIONAL,  -- sl-PRS-RSTD
+    sl-TDOA-AdditionalPathList            SL-TDOA-AdditionalPathList OPTIONAL,
+    sl-TimeStamp                          SL-TimeStamp               OPTIONAL,  -- sl-Timestamp
+    sl-TimingQuality                      SL-TimingQuality           OPTIONAL,  -- sl-TimingQuality
+    ...,
+    [[
+    sl-TDOA-AdditionalMeasurements        SL-TDOA-AdditionalMeasurements          OPTIONAL
+    ]]
+}
+
+SL-TDOA-AdditionalMeasurements ::= SEQUENCE (SIZE (1..3)) OF SL-TDOA-AdditionalMeasurementElement
+
+SL-TDOA-AdditionalMeasurementElement ::= SEQUENCE {
+    sl-PRS-ResourceId                        INTEGER (0..16)                      OPTIONAL,
+    sl-PRS-RSRP-Result                       INTEGER (0..126)                     OPTIONAL,
+    sl-PRS-RSRPP-Result                      INTEGER (0..126)                     OPTIONAL,
+    sl-RSTD-Result                           CHOICE {
+        k0                                       INTEGER (0..1970049),
+        k1                                       INTEGER (0..985025),
+        k2                                       INTEGER (0..492513),
+        k3                                       INTEGER (0..246257),
+        k4                                       INTEGER (0..123129),
+        k5                                       INTEGER (0..61565)
+    }                                                                             OPTIONAL,
+    los-NLOS-Indicator                       LOS-NLOS-Indicator                   OPTIONAL,
+    sl-TDOA-AdditionalPathList               SL-TDOA-AdditionalPathList           OPTIONAL,
+    sl-TimeStamp                             SL-TimeStamp                         OPTIONAL,
+    sl-TimingQuality                         SL-TimingQuality                     OPTIONAL,
+    ...
+}
+
+SL-TDOA-AdditionalPathList ::= SEQUENCE (SIZE(1..8)) OF SL-TDOA-AdditionalPath
+
+SL-TDOA-AdditionalPath  ::= SEQUENCE {
+    sl-RSTD-AdditionalPathResult          CHOICE {
+        k0                                    INTEGER (0..1970049),
+        k1                                    INTEGER (0..985025),
+        k2                                    INTEGER (0..492513),
+        k3                                    INTEGER (0..246257),
+        k4                                    INTEGER (0..123129),
+        k5                                    INTEGER (0..61565)
+    }                                                               OPTIONAL,  -- additionalPath-SL-PRS-RSTD
+    sl-PRS-AdditionalPathRSRPP-Result      INTEGER (0..126)         OPTIONAL,  -- additionalPath-SL-PRS-RSRPP
+    sl-TimingQuality                       SL-TimingQuality         OPTIONAL,  -- sl-TimingQuality
+    ...
+}
+
+SL-TDOA-LocationInformationError ::= ENUMERATED { undefined, assistanceDataMissing, notAllRequestedMeasurementsPossible, ... }
+
+-- TAG-SL-TDOA-PROVIDELOCATIONINFORMATION-STOP
+
+END

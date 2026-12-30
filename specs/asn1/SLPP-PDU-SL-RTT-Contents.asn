@@ -1,0 +1,170 @@
+SLPP-PDU-SL-RTT-Contents DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+IMPORTS
+    LOS-NLOS-Indicator,
+    PositioningModes,
+    SL-TimeStamp,
+    SL-TimingQuality,
+    maxNrOfUEs,
+    ScheduledLocationTimeSupportPerMode,
+    nrMaxBands
+
+FROM
+    SLPP-PDU-Definitions
+
+    LocationCoordinateTypes,
+    VelocityTypes
+
+FROM
+    SLPP-PDU-CommonContents;
+
+-- TAG-SLPP-PDU-SL-RTT-CONTENTS-STOP
+-- TAG-SL-RTT-REQUESTCAPABILITIES-START
+
+SL-RTT-RequestCapabilities ::= SEQUENCE {
+    ...
+}
+
+-- TAG-SL-RTT-REQUESTCAPABILITIES-STOP
+-- TAG-SL-RTT-PROVIDECAPABILITIES-START
+
+SL-RTT-ProvideCapabilities ::= SEQUENCE {
+    positioningModes                     PositioningModes,
+    tenMsUnitResponseTime                PositioningModes                            OPTIONAL,
+    periodicalReporting                  PositioningModes                            OPTIONAL,
+    scheduledLocationRequestSupported    ScheduledLocationTimeSupportPerMode         OPTIONAL,
+    locationCoordinateTypes              LocationCoordinateTypes                     OPTIONAL,
+    velocityTypes                        VelocityTypes                               OPTIONAL,
+    sl-RTT-CapabilityBandList            SEQUENCE (SIZE (1..nrMaxBands)) OF SL-RTT-CapabilityPerBand,
+    ...
+}
+
+SL-RTT-CapabilityPerBand ::= SEQUENCE {
+    --R1 41-1-7c SL PRS measurement for UE Rx–Tx time difference without Tx time stamp
+    sl-PRS-RxTxTimeDiffWithoutTxTimeStamp ENUMERATED {n1,n2,n3,n4}                        OPTIONAL,
+    --R1 41-1-7d SL PRS measurement for UE Rx–Tx time difference with Tx time stamp
+    sl-PRS-RxTxTimeDiffWithTxTimeStamp    SEQUENCE {
+        numOfMeasForSameSL-PRS                ENUMERATED {n1,n2,n3,n4},
+        maxMeasReportingForDiffSL-PRS         ENUMERATED {n1,n2,n3,n4}
+    }                                                                                     OPTIONAL,
+    dummy                                 ENUMERATED { supported }                        OPTIONAL,
+    ...,
+    [[
+    --R1 41-1-19a Report of Rx ARP-ID with SL positioning measurements
+    measurementsForMultipleARP-IDs-Rx     ENUMERATED {n2, n3, n4}                         OPTIONAL
+    ]],
+    [[
+    freqBandIndicatorNR                   INTEGER (1..1024)                               OPTIONAL
+    ]]
+}
+
+-- TAG-SL-RTT-PROVIDECAPABILITIES-STOP
+-- TAG-SL-RTT-REQUESTASSISTANCEDATA-START
+
+SL-RTT-RequestAssistanceData ::= SEQUENCE {
+    ...
+}
+-- TAG-SL-RTT-REQUESTASSISTANCEDATA-STOP
+-- TAG-SL-RTT-PROVIDEASSISTANCEDATA-START
+
+SL-RTT-ProvideAssistanceData ::= SEQUENCE {
+    ...
+}
+
+-- TAG-SL-RTT-PROVIDEASSISTANCEDATA-STOP
+-- TAG-SL-RTT-REQUESTLOCATIONINFORMATION-START
+
+SL-RTT-RequestLocationInformation ::= SEQUENCE {
+    sl-ARP-InfoRequest                    ENUMERATED { true }              OPTIONAL,
+    sl-LOS-NLOS-IndicatorRequest          ENUMERATED { true }              OPTIONAL,
+    sl-PRS-RSRP-Request                   ENUMERATED { true }              OPTIONAL,
+    sl-RSRPP-Request                      ENUMERATED { true }              OPTIONAL,
+    sl-AdditionalPathsRequest             ENUMERATED { true }              OPTIONAL,
+    dummy                                 ENUMERATED { true }              OPTIONAL,
+    multipleSL-PRS-RxTxTimeDiffRequest    SEQUENCE {
+        diffSL-PRS-Receptions                 ENUMERATED { n2, n3, n4 }    OPTIONAL,
+        diffSL-PRS-Transmissions              ENUMERATED { n2, n3, n4 }    OPTIONAL
+    }                                                                      OPTIONAL,
+    measurementsForMultipleARP-IDs-Rx     SEQUENCE {
+        requestedARP-IDs-Rx                   BIT STRING (SIZE (4))        OPTIONAL
+    }                                                                      OPTIONAL,
+    associatedSL-PRS-TxTimeStampRequest   ENUMERATED { true }              OPTIONAL,
+    ...
+}
+
+-- TAG-SL-RTT-REQUESTLOCATIONINFORMATION-STOP
+-- TAG-SL-RTT-PROVIDELOCATIONINFORMATION-START
+
+SL-RTT-ProvideLocationInformation ::= SEQUENCE {
+    sl-RTT-SignalMeasurementInformation   SL-RTT-SignalMeasurementInformation    OPTIONAL,
+    sl-RTT-Error                          SL-RTT-LocationInformationError        OPTIONAL,
+    ...
+}
+
+SL-RTT-MeasElementPerARP-ID-Rx ::= SEQUENCE (SIZE(1..4)) OF SL-RTT-MeasElement
+
+SL-RTT-SignalMeasurementInformation ::= SEQUENCE {
+    sl-RTT-MeasList                         SEQUENCE (SIZE(1..maxNrOfUEs)) OF SL-RTT-MeasElementPerARP-ID-Rx,
+    ...
+}
+
+SL-RTT-MeasElement ::= SEQUENCE {
+    applicationLayerID                    OCTET STRING              OPTIONAL,  -- Cond FirstElement
+    los-NLOS-Indicator                    LOS-NLOS-Indicator        OPTIONAL,  -- sl-losNlosIndicator
+    sl-POS-ARP-ID-Rx                      INTEGER (1..4)            OPTIONAL,  -- sl-pos-arpID-Rx
+    sl-PRS-RxTxTimeDiffMeasResult         SL-PRS-RxTxTimeDiffMeasResult,
+    ...
+}
+
+SL-PRS-RxTxTimeDiffMeasResult ::= CHOICE {
+    single-SL-PRS-RxTxTimeDiff        SL-PRS-RxTxTimeDiffResult,
+    multiple-SL-PRS-RxTxTimeDiff          SEQUENCE {
+        sameSL-PRS-TxAndDiffSL-PRS-Rx         SEQUENCE (SIZE (2..4)) OF SL-PRS-RxTxTimeDiffResult    OPTIONAL,
+        sameSL-PRS-RxAndDiffSL-PRS-Tx         SEQUENCE (SIZE (2..4)) OF SL-PRS-RxTxTimeDiffResult    OPTIONAL
+    },
+    ...
+}
+
+SL-PRS-RxTxTimeDiffResult ::= SEQUENCE {
+    sl-PRS-ResourceId             INTEGER (0..16)               OPTIONAL,  -- sl-PRS-ResourceId
+    sl-PRS-RxTxTimeDiffResult         CHOICE {
+        k0                                INTEGER (0..1970049),
+        k1                                INTEGER (0..985025),
+        k2                                INTEGER (0..492513),
+        k3                                INTEGER (0..246257),
+        k4                                INTEGER (0..123129),
+        k5                                INTEGER (0..61565)
+    }                                                           OPTIONAL,  -- sl-PRS-RxTxTimeDiff
+    sl-PRS-RSRP-Result            INTEGER (0..126)              OPTIONAL,  -- sl-PRS-RSRP
+    sl-PRS-RSRPP-Result           INTEGER (0..126)              OPTIONAL,  -- sl-PRS-RSRPP
+    sl-RTT-AdditionalPathList     SL-RTT-AdditionalPathList     OPTIONAL,
+    sl-TimeStamp                  SL-TimeStamp                  OPTIONAL,  -- sl-Timestamp
+    sl-TimingQuality              SL-TimingQuality              OPTIONAL,  -- sl-TimingQuality
+    tx-TimeInfo                   SL-TimeStamp                  OPTIONAL,  -- tx-Time-Info
+    ...
+
+}
+
+SL-RTT-AdditionalPathList ::= SEQUENCE (SIZE(1..8)) OF SL-RTT-AdditionalPath
+
+SL-RTT-AdditionalPath  ::= SEQUENCE {
+    sl-PRS-RxTxTimeDiffAdditionalPathResult    CHOICE {
+        k0                                         INTEGER (0..8191),
+        k1                                         INTEGER (0..4095),
+        k2                                         INTEGER (0..2047),
+        k3                                         INTEGER (0..1023),
+        k4                                         INTEGER (0..511),
+        k5                                         INTEGER (0..255)
+    }                                                                   OPTIONAL,  -- additionalPath-SL-PRS-Rx-Tx-TimeDiff
+    sl-PRS-AdditionalPathRSRPP-Result          INTEGER (0..126)         OPTIONAL,  -- additionalPath-SL-PRS-RSRPP
+    sl-TimingQuality                           SL-TimingQuality         OPTIONAL,  -- sl-TimingQuality
+    ...
+}
+
+SL-RTT-LocationInformationError ::= ENUMERATED { undefined, assistanceDataMissing, notAllRequestedMeasurementsPossible, ... }
+
+-- TAG-SL-RTT-PROVIDELOCATIONINFORMATION-STOP
+
+END

@@ -1,6 +1,7 @@
 # Handover notes for the implementation (2026-12-30)
 
-State: step 0 of the README checklist is done. The plan has not been explicitly approved yet; confirm with the user before step 1.
+State: steps 0 and 1 of the README checklist are done (the plan was approved by continuing with step 1). Next: step 2, which needs
+ITU-T X.691 (not local).
 Read `CLAUDE.md` and `README.md` first.
 
 ## Decisions
@@ -8,7 +9,9 @@ Read `CLAUDE.md` and `README.md` first.
 - The GitHub repository `Silent-Seb/ONWAI_LPP-SLPP` is private.
 
 ## Measured in the ASN.1
-- TS 37.355: 456 `ASN1START` blocks, two modules (`LPP-PDU-Definitions`, `LPP-Broadcast-Definitions`), 884 assignments.
+- TS 37.355: 456 `ASN1START` blocks, two modules (`LPP-PDU-Definitions`, `LPP-Broadcast-Definitions`), 889 assignments (an earlier
+  count of 884 missed the five whose type starts on the line after `::=`).
+- Some ASN.1 lines of TS 37.355 do not have the code paragraph style, and names use Word non-breaking hyphens; the extractor handles both.
 - TS 38.355: 77 blocks, eight modules, 172 assignments.
 - Neither has `CLASS`, parameterised types, `CONTAINING` or `WITH COMPONENTS`. Both use extension markers and `[[ ]]` groups heavily.
 - LPP root type: `LPP-Message`. Its body is a `CHOICE` of `c1` and `messageClassExtension`.

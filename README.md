@@ -3,7 +3,8 @@
 A Rust library for the 3GPP positioning protocols **LPP** (LTE Positioning Protocol, TS 37.355, used with 4G and 5G) and **SLPP**
 (Sidelink Positioning Protocol, TS 38.355): decode, encode and verification.
 
-> **Status: planned, nothing is implemented yet.** This file holds the scope, the layout, the planned API and the step checklist.
+> **Status: in progress; no codec yet.** The ASN.1 is extracted (step 1). This file holds the scope, the layout, the planned API and the
+> step checklist.
 
 ## Scope
 
@@ -47,7 +48,8 @@ ONWAI_LPP-SLPP/
   docs/  fuzz/  testdata/
 ```
 
-Only `crates/onwai-lpp-slpp` exists today, as an empty crate.
+Today there are `specs/asn1`, `codegen/`, `tools/`, `asn1-codegen` (extraction only), `xtask` (`extract-asn` only) and
+`onwai-lpp-slpp` (empty).
 
 ## Planned use
 
@@ -88,7 +90,7 @@ onwai-lpp encode  --lpp|--slpp <file>
 One commit each; nothing is pushed unless asked.
 
 - [x] 0 Repository, plan, specifications listed.
-- [ ] 1 `tools/` and `cargo xtask extract-asn`: ASN.1 into `specs/asn1`, hashes pinned, count of definitions checked.
+- [x] 1 `tools/` and `cargo xtask extract-asn`: ASN.1 into `specs/asn1`, hashes pinned, count of definitions checked.
 - [ ] 2 `uper`: the encoding rules, with vectors worked from X.691.
 - [ ] 3 `asn1-codegen`: parser and model; every definition of both specifications parses.
 - [ ] 4 Emitter and `lpp-types`.
@@ -105,6 +107,8 @@ One commit each; nothing is pushed unless asked.
 
 ```sh
 cargo test --workspace
+# only to re-extract the ASN.1; <dir> holds the two Word documents of docs/specs.md
+cargo xtask extract-asn --specs <dir>
 ```
 
 Rust 1.100.0 (`rust-toolchain.toml`). Licence: Apache-2.0.

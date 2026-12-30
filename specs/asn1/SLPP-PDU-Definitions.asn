@@ -1,0 +1,407 @@
+SLPP-PDU-Definitions DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+IMPORTS
+    CommonIEsRequestCapabilities,
+    CommonIEsProvideCapabilities,
+    CommonIEsRequestAssistanceData,
+    CommonIEsProvideAssistanceData,
+    CommonIEsRequestLocationInformation,
+    CommonIEsProvideLocationInformation
+
+FROM
+    SLPP-PDU-CommonContents
+
+    CommonSL-PRS-MethodsIEsRequestCapabilities,
+    CommonSL-PRS-MethodsIEsProvideCapabilities,
+    CommonSL-PRS-MethodsIEsRequestAssistanceData,
+    CommonSL-PRS-MethodsIEsProvideAssistanceData,
+    CommonSL-PRS-MethodsIEsRequestLocationInformation,
+    CommonSL-PRS-MethodsIEsProvideLocationInformation
+
+FROM
+    SLPP-PDU-CommonSL-PRS-MethodsContents
+
+    SL-AoA-RequestCapabilities,
+    SL-AoA-ProvideCapabilities,
+    SL-AoA-RequestAssistanceData,
+    SL-AoA-ProvideAssistanceData,
+    SL-AoA-RequestLocationInformation,
+    SL-AoA-ProvideLocationInformation
+
+FROM
+    SLPP-PDU-SL-AoA-Contents
+
+    SL-RTT-RequestCapabilities,
+    SL-RTT-ProvideCapabilities,
+    SL-RTT-RequestAssistanceData,
+    SL-RTT-ProvideAssistanceData,
+    SL-RTT-RequestLocationInformation,
+    SL-RTT-ProvideLocationInformation
+
+FROM
+    SLPP-PDU-SL-RTT-Contents
+
+    SL-TDOA-RequestCapabilities,
+    SL-TDOA-ProvideCapabilities,
+    SL-TDOA-RequestAssistanceData,
+    SL-TDOA-ProvideAssistanceData,
+    SL-TDOA-RequestLocationInformation,
+    SL-TDOA-ProvideLocationInformation
+
+FROM
+    SLPP-PDU-SL-TDOA-Contents
+
+    SL-TOA-RequestCapabilities,
+    SL-TOA-ProvideCapabilities,
+    SL-TOA-RequestAssistanceData,
+    SL-TOA-ProvideAssistanceData,
+    SL-TOA-RequestLocationInformation,
+    SL-TOA-ProvideLocationInformation
+
+FROM
+    SLPP-PDU-SL-TOA-Contents;
+
+-- TAG-SLPP-PDU-DEFINITIONS-STOP
+-- TAG-SLPP-MESSAGE-START
+
+SLPP-Message ::=            SEQUENCE {
+    applicationLayerID          OCTET STRING        OPTIONAL,
+    transactionID               INTEGER (0..255)    OPTIONAL,
+    endTransaction              BOOLEAN,
+    sequenceNumber              SequenceNumber      OPTIONAL,
+    sessionID                   SessionID           OPTIONAL,
+    acknowledgement             Acknowledgement     OPTIONAL,
+    slpp-MessageBody            SLPP-MessageBody    OPTIONAL,
+    nonCriticalExtension        SEQUENCE {}         OPTIONAL
+}
+
+SequenceNumber ::= INTEGER (0..255)
+SessionID ::= OCTET STRING (SIZE (6))
+
+Acknowledgement ::= SEQUENCE {
+    ackRequested        BOOLEAN,
+    ackIndicator        SequenceNumber        OPTIONAL
+}
+
+-- TAG-SLPP-MESSAGE-STOP
+-- TAG-SLPP-MESSAGEBODY-START
+
+SLPP-MessageBody ::= CHOICE {
+    c1                          CHOICE {
+        requestCapabilities         RequestCapabilities,
+        provideCapabilities         ProvideCapabilities,
+        requestAssistanceData       RequestAssistanceData,
+        provideAssistanceData       ProvideAssistanceData,
+        requestLocationInformation  RequestLocationInformation,
+        provideLocationInformation  ProvideLocationInformation,
+        abort                       Abort,
+        error                       Error,
+        spare8 NULL, spare7 NULL, spare6 NULL, spare5 NULL, spare4 NULL, spare3 NULL, spare2 NULL, spare1 NULL
+    },
+    messageClassExtension    SEQUENCE {}
+}
+
+-- TAG-SLPP-MESSAGEBODY-STOP
+-- TAG-REQUESTCAPABILITIES-START
+
+RequestCapabilities ::= SEQUENCE {
+    criticalExtensions      CHOICE {
+        requestCapabilities         RequestCapabilities-IEs,
+        criticalExtensionsFuture    SEQUENCE {}
+    }
+}
+
+RequestCapabilities-IEs ::= SEQUENCE {
+    commonIEsRequestCapabilities                  OCTET STRING    OPTIONAL, -- Containing CommonIEsRequestCapabilities
+    commonSL-PRS-MethodsIEsRequestCapabilities    OCTET STRING    OPTIONAL, -- Containing CommonSL-PRS-MethodsIEsRequestCapabilities
+    sl-AoA-RequestCapabilities                    OCTET STRING    OPTIONAL, -- Containing SL-AoA-RequestCapabilities
+    sl-RTT-RequestCapabilities                    OCTET STRING    OPTIONAL, -- Containing SL-RTT-RequestCapabilities
+    sl-TDOA-RequestCapabilities                   OCTET STRING    OPTIONAL, -- Containing SL-TDOA-RequestCapabilities
+    sl-TOA-RequestCapabilities                    OCTET STRING    OPTIONAL, -- Containing SL-TOA-RequestCapabilities
+    lateNonCriticalExtension                      OCTET STRING    OPTIONAL,
+    nonCriticalExtension                          SEQUENCE {}     OPTIONAL
+
+}
+
+-- TAG-REQUESTCAPABILITIES-STOP
+-- TAG-PROVIDECAPABILITIES-START
+
+ProvideCapabilities ::= SEQUENCE {
+    criticalExtensions      CHOICE {
+        provideCapabilities         ProvideCapabilities-IEs,
+        criticalExtensionsFuture    SEQUENCE {}
+    }
+}
+
+ProvideCapabilities-IEs ::= SEQUENCE {
+    commonIEsProvideCapabilities                  OCTET STRING    OPTIONAL, -- Containing CommonIEsProvideCapabilities
+    commonSL-PRS-MethodsIEsProvideCapabilities    OCTET STRING    OPTIONAL, -- Containing CommonSL-PRS-MethodsIEsProvideCapabilities
+    sl-AoA-ProvideCapabilities                    OCTET STRING    OPTIONAL, -- Containing SL-AoA-ProvideCapabilities
+    sl-RTT-ProvideCapabilities                    OCTET STRING    OPTIONAL, -- Containing SL-RTT-ProvideCapabilities
+    sl-TDOA-ProvideCapabilities                   OCTET STRING    OPTIONAL, -- Containing SL-TDOA-ProvideCapabilities
+    sl-TOA-ProvideCapabilities                    OCTET STRING    OPTIONAL, -- Containing SL-TOA-ProvideCapabilities
+    lateNonCriticalExtension                      OCTET STRING    OPTIONAL,
+    nonCriticalExtension                          SEQUENCE {}     OPTIONAL
+
+}
+
+-- TAG-PROVIDECAPABILITIES-STOP
+-- TAG-REQUESTASSISTANCEDATA-START
+
+RequestAssistanceData ::= SEQUENCE {
+    criticalExtensions        CHOICE {
+        requestAssistanceData     RequestAssistanceData-IEs,
+        criticalExtensionsFuture  SEQUENCE {}
+    }
+}
+
+RequestAssistanceData-IEs ::= SEQUENCE {
+    commonIEsRequestAssistanceData                  OCTET STRING    OPTIONAL, -- Containing CommonIEsRequestAssistanceData
+    commonSL-PRS-MethodsIEsRequestAssistanceData    OCTET STRING    OPTIONAL, -- Containing CommonSL-PRS-MethodsIEsRequestAssistanceData
+    sl-AoA-RequestAssistanceData                    OCTET STRING    OPTIONAL, -- Containing SL-AoA-RequestAssistanceData
+    sl-RTT-RequestAssistanceData                    OCTET STRING    OPTIONAL, -- Containing SL-RTT-RequestAssistanceData
+    sl-TDOA-RequestAssistanceData                   OCTET STRING    OPTIONAL, -- Containing SL-TDOA-RequestAssistanceData
+    sl-TOA-RequestAssistanceData                    OCTET STRING    OPTIONAL, -- Containing SL-TOA-RequestAssistanceData
+    lateNonCriticalExtension                        OCTET STRING    OPTIONAL,
+    nonCriticalExtension                            SEQUENCE {}     OPTIONAL
+}
+
+-- TAG-REQUESTASSISTANCEDATA-STOP
+-- TAG-PROVIDEASSISTANCEDATA-START
+
+ProvideAssistanceData ::= SEQUENCE {
+    criticalExtensions        CHOICE {
+        provideAssistanceData     ProvideAssistanceData-IEs,
+        criticalExtensionsFuture  SEQUENCE {}
+    }
+}
+
+ProvideAssistanceData-IEs ::= SEQUENCE {
+    commonIEsProvideAssistanceData                  OCTET STRING    OPTIONAL, -- Containing CommonIEsProvideAssistanceData
+    commonSL-PRS-MethodsIEsProvideAssistanceData    OCTET STRING    OPTIONAL, -- Containing CommonSL-PRS-MethodsIEsProvideAssistanceData
+    sl-AoA-ProvideAssistanceData                    OCTET STRING    OPTIONAL, -- Containing SL-AoA-ProvideAssistanceData
+    sl-RTT-ProvideAssistanceData                    OCTET STRING    OPTIONAL, -- Containing SL-RTT-ProvideAssistanceData
+    sl-TDOA-ProvideAssistanceData                   OCTET STRING    OPTIONAL, -- Containing SL-TDOA-ProvideAssistanceData
+    sl-TOA-ProvideAssistanceData                    OCTET STRING    OPTIONAL, -- Containing SL-TOA-ProvideAssistanceData
+    lateNonCriticalExtension                        OCTET STRING    OPTIONAL,
+    nonCriticalExtension                            SEQUENCE {}     OPTIONAL
+}
+
+-- TAG-PROVIDEASSISTANCEDATA-STOP
+-- TAG-REQUESTLOCATIONINFORMATION-START
+
+RequestLocationInformation ::= SEQUENCE {
+    criticalExtensions             CHOICE {
+        requestLocationInformation     RequestLocationInformation-IEs,
+        criticalExtensionsFuture       SEQUENCE {}
+    }
+}
+
+RequestLocationInformation-IEs ::= SEQUENCE {
+    commonIEsRequestLocationInformation                  OCTET STRING    OPTIONAL, -- Containing CommonIEsRequestLocationInformation
+    commonSL-PRS-MethodsIEsRequestLocationInformation    OCTET STRING    OPTIONAL, -- Containing CommonSL-PRS-MethodsIEsRequestLocationInformation
+    sl-AoA-RequestLocationInformation                    OCTET STRING    OPTIONAL, -- Containing SL-AoA-RequestLocationInformation
+    sl-RTT-RequestLocationInformation                    OCTET STRING    OPTIONAL, -- Containing SL-RTT-RequestLocationInformation
+    sl-TDOA-RequestLocationInformation                   OCTET STRING    OPTIONAL, -- Containing SL-TDOA-RequestLocationInformation
+    sl-TOA-RequestLocationInformation                    OCTET STRING    OPTIONAL, -- Containing SL-TOA-RequestLocationInformation
+    lateNonCriticalExtension                             OCTET STRING    OPTIONAL,
+    nonCriticalExtension                                 SEQUENCE {}     OPTIONAL
+}
+
+-- TAG-REQUESTLOCATIONINFORMATION-STOP
+-- TAG-PROVIDELOCATIONINFORMATION-START
+
+ProvideLocationInformation ::= SEQUENCE {
+    criticalExtensions             CHOICE {
+        provideLocationInformation    ProvideLocationInformation-IEs,
+        criticalExtensionsFuture      SEQUENCE {}
+    }
+}
+
+ProvideLocationInformation-IEs ::= SEQUENCE {
+    commonIEsProvideLocationInformation                  OCTET STRING    OPTIONAL, -- Containing CommonIEsProvideLocationInformation
+    commonSL-PRS-MethodsIEsProvideLocationInformation    OCTET STRING    OPTIONAL, -- Containing CommonSL-PRS-MethodsIEsProvideLocationInformation
+    sl-AoA-ProvideLocationInformation                    OCTET STRING    OPTIONAL, -- Containing SL-AoA-ProvideLocationInformation
+    sl-RTT-ProvideLocationInformation                    OCTET STRING    OPTIONAL, -- Containing SL-RTT-ProvideLocationInformation
+    sl-TDOA-ProvideLocationInformation                   OCTET STRING    OPTIONAL, -- Containing SL-TDOA-ProvideLocationInformation
+    sl-TOA-ProvideLocationInformation                    OCTET STRING    OPTIONAL, -- Containing SL-TOA-ProvideLocationInformation
+    lateNonCriticalExtension                             OCTET STRING    OPTIONAL,
+    nonCriticalExtension                                 SEQUENCE {}     OPTIONAL
+}
+
+-- TAG-PROVIDELOCATIONINFORMATION-STOP
+-- TAG-ABORT-START
+
+Abort ::= SEQUENCE {
+    criticalExtensions    CHOICE {
+        abort                       Abort-IEs,
+        criticalExtensionsFuture    SEQUENCE {}
+    }
+}
+
+Abort-IEs ::= SEQUENCE {
+    commonIEsAbort             CommonIEsAbort  OPTIONAL,
+    lateNonCriticalExtension   OCTET STRING    OPTIONAL,
+    nonCriticalExtension       SEQUENCE {}     OPTIONAL
+}
+
+-- TAG-ABORT-STOP
+-- TAG-ERROR-START
+
+Error ::= CHOICE {
+    criticalExtensions    CHOICE {
+        error                       Error-IEs,
+        criticalExtensionsFuture    SEQUENCE {}
+    }
+}
+
+Error-IEs ::= SEQUENCE {
+    commonIEsError              CommonIEsError  OPTIONAL,
+    lateNonCriticalExtension    OCTET STRING    OPTIONAL,
+    nonCriticalExtension        SEQUENCE {}     OPTIONAL
+}
+-- TAG-ERROR-STOP
+-- TAG-ARFCN-VALUENR-START
+
+ARFCN-ValueNR ::= INTEGER (0..3279165)
+
+-- TAG-ARFCN-VALUENR-STOP
+-- TAG-COMMONIESABORT-START
+
+CommonIEsAbort ::= SEQUENCE {
+    abortCause        ENUMERATED { undefined, stopPeriodicReporting }
+}
+
+-- TAG-COMMONIESABORT-STOP
+-- TAG-COMMONIESERROR-START
+
+CommonIEsError ::= SEQUENCE {
+    errorCause         ENUMERATED { undefined, slppMessageHeaderError, slppMessageBodyError, incorrectDataValue }
+}
+
+-- TAG-COMMONIESERROR-STOP
+-- TAG-GNSS-ID-BITMAP-START
+
+GNSS-ID-Bitmap ::= BIT STRING { gps (0), sbas (1), qzss (2), galileo (3), glonass (4), bds (5), navic (6) } (SIZE (1..16))
+
+-- TAG-GNSS-ID-BITMAP-STOP
+-- TAG-LCS-GCS-TRANSLATION-START
+
+LCS-GCS-Translation ::= SEQUENCE {
+    alpha                    INTEGER (0..3599),
+    beta                     INTEGER (0..3599),
+    gamma                    INTEGER (0..3599)
+}
+-- TAG-LCS-GCS-TRANSLATION-STOP
+-- TAG-LOS-NLOS-INDICATOR-START
+
+LOS-NLOS-Indicator ::= SEQUENCE {
+    indicator              CHOICE {
+        soft                   INTEGER (0..10),
+        hard                   BOOLEAN
+    }
+}
+
+-- TAG-LOS-NLOS-INDICATOR-STOP
+-- TAG-NCGI-START
+
+NCGI ::= SEQUENCE {
+    mcc                SEQUENCE (SIZE (3))     OF INTEGER (0..9),
+    mnc                SEQUENCE (SIZE (2..3))  OF INTEGER (0..9),
+    nr-CellIdentity    BIT STRING (SIZE (36))
+}
+
+-- TAG-NCGI-STOP
+-- TAG-NR-PHYSCELLID-START
+
+NR-PhysCellID ::= INTEGER (0..1007)
+
+-- TAG-NR-PHYSCELLID-STOP
+-- TAG-POSITIONINGMODES-START
+
+PositioningModes ::= BIT STRING { sl-TargetUE-Based (0), sl-TargetUE-Assisted (1) } (SIZE (1..8))
+
+-- TAG-POSITIONINGMODES-STOP
+-- TAG-SL-RTD-INFO-START
+
+SL-RTD-Info ::= SEQUENCE ( SIZE (1.. maxNrOfUEs)) OF RTD-InfoListPerAnchorUE
+
+RTD-InfoListPerAnchorUE ::= SEQUENCE {
+    applicationLayerID          OCTET STRING,
+    referenceRTD-Info           ReferenceRTD-Info                  OPTIONAL,
+    rtd-BetweenAnchorUEs        CHOICE {
+        subframeOffset              INTEGER (0..1966079),
+        sl-OffsetDFN                INTEGER (0..1000)
+    }                                                              OPTIONAL,
+    rtd-Quality                 SL-TimingQuality                   OPTIONAL,
+    syncSourceType              ENUMERATED { gnss, gNB-eNB, ue}    OPTIONAL
+}
+
+ReferenceRTD-Info ::= SEQUENCE {
+    syncSourceType        ENUMERATED { gnss, gNB-eNB, ue},
+    applicationLayerID    OCTET STRING                       OPTIONAL,
+    nrCell-Identify       SEQUENCE {
+        nr-PhysCellID             NR-PhysCellID              OPTIONAL,
+        nr-ARFCN                  ARFCN-ValueNR              OPTIONAL,
+        nr-CellGlobalID           NCGI                       OPTIONAL
+    }                                                        OPTIONAL
+}
+
+-- TAG-SL-RTD-INFO-STOP
+-- TAG-SL-TIMESTAMP-START
+
+SL-TimeStamp ::= CHOICE {
+    dfn-Time                    SEQUENCE {
+        syncSourceType              ENUMERATED { gnss, ue}    OPTIONAL,
+        applicationLayerID          OCTET STRING              OPTIONAL,
+        dfn                         INTEGER (0.. 1023),
+        nr-Slot                     CHOICE {
+            scs15                       INTEGER (0..9),
+            scs30                       INTEGER (0..19),
+            scs60                       INTEGER (0..39),
+            scs120                      INTEGER (0..79)
+        }
+    },
+    sfn-Time                    SEQUENCE {
+        nr-PhysCellID               NR-PhysCellID             OPTIONAL,
+        nr-ARFCN                    ARFCN-ValueNR             OPTIONAL,
+        nr-CellGlobalID             NCGI                      OPTIONAL,
+        nr-SFN                      INTEGER (0..1023),
+        nr-Slot                     CHOICE {
+            scs15                       INTEGER (0..9),
+            scs30                       INTEGER (0..19),
+            scs60                       INTEGER (0..39),
+            scs120                      INTEGER (0..79)
+        }
+    }
+}
+-- TAG-SL-TIMESTAMP-STOP
+-- TAG-SL-TIMINGQUALITY-START
+
+SL-TimingQuality ::= SEQUENCE {
+    timingQualityValue        INTEGER (0..31),
+    timingQualityResolution   ENUMERATED {mdot1, m1, m10, m30}
+}
+-- TAG-SL-TIMINGQUALITY-STOP
+-- TAG-SCHEDULEDLOCATIONTIMESUPPORTPERMODE-START
+
+ScheduledLocationTimeSupportPerMode ::= SEQUENCE {
+    utcTime                                 PositioningModes                              OPTIONAL,
+    gnssTime                                SEQUENCE {
+        posModes                                PositioningModes,
+        gnss-TimeIDs                            GNSS-ID-Bitmap
+    }                                                                                     OPTIONAL,
+    nrTime                                  PositioningModes                              OPTIONAL,
+    relativeTime                            PositioningModes                              OPTIONAL
+}
+-- TAG-SCHEDULEDLOCATIONTIMESUPPORTPERMODE-STOP
+-- TAG-MULTIPLICITY-AND-TYPE-CONSTRAINT-DEFINITIONS-START
+
+maxNrOfUEs                                  INTEGER ::= 256        -- Max number of Tx UEs or Rx UEs
+nrMaxBands                                  INTEGER ::= 1024       -- Maximum number of supported bands in UE capability
+
+-- TAG-MULTIPLICITY-AND-TYPE-CONSTRAINT-DEFINITIONS-STOP
+
+END

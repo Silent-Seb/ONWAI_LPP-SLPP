@@ -1,0 +1,156 @@
+SLPP-PDU-SL-AoA-Contents DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+IMPORTS
+    LCS-GCS-Translation,
+    LOS-NLOS-Indicator,
+    PositioningModes,
+    SL-TimeStamp,
+    SL-TimingQuality,
+    maxNrOfUEs,
+    ScheduledLocationTimeSupportPerMode,
+    nrMaxBands
+FROM
+    SLPP-PDU-Definitions
+
+    LocationCoordinateTypes,
+    VelocityTypes
+FROM
+    SLPP-PDU-CommonContents;
+
+-- TAG-SLPP-PDU-SL-AOA-CONTENTS-STOP
+-- TAG-SL-AOA-REQUESTCAPABILITIES-START
+
+SL-AoA-RequestCapabilities ::= SEQUENCE {
+    ...
+}
+
+-- TAG-SL-AOA-REQUESTCAPABILITIES-STOP
+-- TAG-SL-AOA-PROVIDECAPABILITIES-START
+
+SL-AoA-ProvideCapabilities ::= SEQUENCE {
+    positioningModes                     PositioningModes,
+    tenMsUnitResponseTime                PositioningModes                             OPTIONAL,
+    periodicalReporting                  PositioningModes                             OPTIONAL,
+    scheduledLocationRequestSupported    ScheduledLocationTimeSupportPerMode          OPTIONAL,
+    locationCoordinateTypes              LocationCoordinateTypes                      OPTIONAL,
+    velocityTypes                        VelocityTypes                                OPTIONAL,
+    sl-AoA-CapabilityBandList            SEQUENCE (SIZE (1..nrMaxBands)) OF SL-AoA-CapabilityPerBand,
+    ...
+}
+
+SL-AoA-CapabilityPerBand ::= SEQUENCE {
+    --R1 41-1-7g SL PRS measurement for SL AoA
+    sl-AoA-Meas                        BIT STRING { gcs (0), lcsWithTranslation (1), lcsWithoutTranslation (2) } (SIZE (1..8))
+                                                                                      OPTIONAL,
+    dummy                              ENUMERATED { supported }                       OPTIONAL,
+    ...,
+    [[
+    --R1 41-1-19a Report of Rx ARP-ID with SL positioning measurements
+    measurementsForMultipleARP-IDs-Rx  ENUMERATED {n2, n3, n4}                        OPTIONAL
+    ]],
+    [[
+    freqBandIndicatorNR                INTEGER (1..1024)                              OPTIONAL
+    ]]
+}
+
+-- TAG-SL-AOA-PROVIDECAPABILITIES-STOP
+-- TAG-SL-AOA-REQUESTASSISTANCEDATA-START
+
+SL-AoA-RequestAssistanceData ::= SEQUENCE {
+    expectedSL-ElevationAoA-AndUncertainty          ENUMERATED { true}                           OPTIONAL,
+    ...
+}
+-- TAG-SL-AOA-REQUESTASSISTANCEDATA-STOP
+-- TAG-SL-AOA-PROVIDEASSISTANCEDATA-START
+
+SL-AoA-ProvideAssistanceData ::= SEQUENCE {
+    sl-AoA-AssistanceDataInfo        SEQUENCE (SIZE (1..maxNrOfUEs)) OF SL-AoA-AssistanceData     OPTIONAL,
+    sl-AoA-Error                     SL-AoA-AssistanceDataError                                   OPTIONAL,
+    ...
+}
+
+SL-AoA-AssistanceData ::= SEQUENCE {
+    applicationLayerID                           OCTET STRING,
+    expectedSL-AoA                               SEQUENCE {
+        expectedSL-AzimuthAoA                        INTEGER(0..3599),                  -- expected-SL-AoA-and-Uncertainty
+        expectedSL-AzimuthAoA-Uncertainty            INTEGER (0..60)         OPTIONAL,
+        expectedSL-ElevationAoA                      INTEGER(0..1800)        OPTIONAL,  -- expected-SL-AoA-and-Uncertainty
+        expectedSL-ElevationAoA-Uncertainty          INTEGER(0..30)          OPTIONAL
+    },
+    lcs-GCS-TranslationParameter                 LCS-GCS-Translation         OPTIONAL,
+    ...
+}
+
+SL-AoA-AssistanceDataError ::= ENUMERATED { undefined, assistanceDataNotAvailable, ... }
+
+-- TAG-SL-AoA-PROVIDEASSISTANCEDATA-STOP
+-- TAG-SL-AOA-REQUESTLOCATIONINFORMATION-START
+
+SL-AoA-RequestLocationInformation ::= SEQUENCE {
+    sl-AoA-Request                        ENUMERATED { aoa, zoa, both},
+    measurementReportingType              ENUMERATED { gcs, lcsWithTranslation, lcsWithoutTranslation }    OPTIONAL,
+    measurementsForMultipleARP-IDs-Rx     SEQUENCE {
+        requestedARP-IDs-Rx                   BIT STRING (SIZE (4))                                        OPTIONAL
+    }                                                                                                      OPTIONAL,
+    sl-ARP-InfoRequest                    ENUMERATED { true }                                              OPTIONAL,
+    sl-LOS-NLOS-IndicatorRequest          ENUMERATED { true }                                              OPTIONAL,
+    sl-PRS-RSRP-Request                   ENUMERATED { true }                                              OPTIONAL,
+    sl-RSRPP-Request                      ENUMERATED { true }                                              OPTIONAL,
+    sl-AdditionalPathsRequest             ENUMERATED { true }                                              OPTIONAL,
+    ...
+}
+
+-- TAG-SL-AOA-REQUESTLOCATIONINFORMATION-STOP
+-- TAG-SL-AOA-PROVIDELOCATIONINFORMATION-START
+
+SL-AoA-ProvideLocationInformation ::= SEQUENCE {
+    sl-AoA-SignalMeasurementInformation   SL-AoA-SignalMeasurementInformation    OPTIONAL,
+    sl-AoA-Error                          SL-AoA-LocationInformationError        OPTIONAL,
+    ...
+}
+
+SL-AoA-SignalMeasurementInformation ::= SEQUENCE {
+    sl-AoA-MeasList                         SEQUENCE (SIZE(1.. maxNrOfUEs)) OF SL-AoA-MeasElementPerARP-ID-Rx,
+    ...
+}
+
+SL-AoA-MeasElementPerARP-ID-Rx ::= SEQUENCE (SIZE(1..4)) OF SL-AoA-MeasElement
+
+SL-AoA-MeasElement ::= SEQUENCE {
+    applicationLayerID                    OCTET STRING              OPTIONAL,  -- Cond FirstElement
+    sl-LCS-GCS-Translation                LCS-GCS-Translation       OPTIONAL,  -- Cond FirstElement
+    los-NLOS-Indicator                    LOS-NLOS-Indicator        OPTIONAL,  -- sl-losNlosIndicator
+    sl-AngleQuality                       MeasurementAngleQuality   OPTIONAL,  -- sl-AngleQuality
+    sl-AoA-AdditionalPathList             SL-AoA-AdditionalPathList OPTIONAL,
+    sl-AzimuthAoA-Result                  INTEGER (0..3599)         OPTIONAL,  -- sl-PRS-AoA
+    sl-POS-ARP-ID-Rx                      INTEGER (1..4)            OPTIONAL,  -- sl-pos-arpID-Rx
+    sl-PRS-ResourceId                     INTEGER (0..16)           OPTIONAL,  -- sl-PRS-ResourceId
+    sl-PRS-RSRP-Result                    INTEGER (0..126)          OPTIONAL,  -- sl-PRS-RSRP
+    sl-PRS-RSRPP-Result                   INTEGER (0..126)          OPTIONAL,  -- sl-PRS-RSRPP
+    sl-TimeStamp                          SL-TimeStamp              OPTIONAL,  -- sl-Timestamp
+    sl-ElevationAoA-Result                INTEGER (0..1800)         OPTIONAL,  -- sl-PRS-AoA
+    ...
+}
+
+SL-AoA-AdditionalPathList ::= SEQUENCE (SIZE(1..2)) OF SL-AoA-AdditionalPath
+
+SL-AoA-AdditionalPath  ::= SEQUENCE {
+    sl-AngleQuality                            MeasurementAngleQuality   OPTIONAL,  -- sl-AngleQuality
+    sl-AzimuthAoA-AdditionalPathResult         INTEGER (0..3599)         OPTIONAL,  -- additionalPath-SL-PRS-AoA
+    sl-ElevationAoA-AdditionalPathResult       INTEGER (0..1800)         OPTIONAL,  -- additionalPath-SL-PRS-AoA
+    sl-PRS-AdditionalPathRSRPP-Result          INTEGER (0..126)          OPTIONAL,  -- additionalPath-SL-PRS-RSRPP
+    ...
+}
+
+MeasurementAngleQuality ::= SEQUENCE {
+    azimuthQuality              INTEGER (0..255),
+    elevationQuality            INTEGER (0..255)        OPTIONAL
+}
+
+SL-AoA-LocationInformationError ::= ENUMERATED { undefined, assistanceDataMissing, notAllRequestedMeasurementsPossible, ... }
+
+-- TAG-SL-AOA-PROVIDELOCATIONINFORMATION-STOP
+
+END
