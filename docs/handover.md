@@ -1,11 +1,11 @@
 # Handover notes for the implementation (2026-12-30)
 
-State: steps 0 to 11 of the README checklist are done. Left: step 12, in ONWAI_NAS, after this repository is pushed.
+State: steps 0 to 12 of the README checklist are done.
 Open points are in `open-items.md`. Read `CLAUDE.md` and `README.md` first.
 
 ## Decisions
 - LPP and SLPP live here, not in ONWAI_NAS. Same way of working as ONWAI_NAS: plan, README, one commit per step, push only when asked.
-- The GitHub repository `Silent-Seb/ONWAI_LPP-SLPP` is private.
+- The GitHub repository `Silent-Seb/ONWAI_LPP-SLPP` is public (since 2026-12-30).
 
 ## Measured in the ASN.1
 - TS 37.355: 456 `ASN1START` blocks, two modules (`LPP-PDU-Definitions`, `LPP-Broadcast-Definitions`), 889 assignments (an earlier
@@ -21,5 +21,6 @@ Open points are in `open-items.md`. Read `CLAUDE.md` and `README.md` first.
   given in `ASN1TOOLS_PATH`.
 - `ONWAI_ngap` has an ASN.1 parser and generator, for NGAP's dialect and aligned PER only; useful as background for layout.
 
-## Later, in ONWAI_NAS (step 12)
-LPP travels in the 5GS payload container and in the EPS generic NAS message container. That change is made from the ONWAI_NAS side.
+## In ONWAI_NAS (step 12)
+LPP travels in the 5GS payload container and in the EPS generic NAS message container. ONWAI_NAS decodes both, and SLPP in the
+5GS payload container, behind its feature `lpp`, with this library pinned by commit.

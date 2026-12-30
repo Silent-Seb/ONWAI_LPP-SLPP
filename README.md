@@ -116,7 +116,7 @@ One commit each; nothing is pushed unless asked.
 - [x] 9 LPP segmentation (4.3.5): splitting marks and reassembly of a given list of segments, without timers.
 - [x] 10 `onwai-lpp` command line.
 - [x] 11 Fuzz targets, property tests, documentation.
-- [ ] 12 ONWAI_NAS decodes the LPP containers with this library (a change in that repository, after this one is pushed).
+- [x] 12 ONWAI_NAS decodes the LPP containers with this library (in that repository, behind its feature `lpp`).
 
 ## Building
 
