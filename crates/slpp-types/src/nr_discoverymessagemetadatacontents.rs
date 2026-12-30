@@ -18,6 +18,7 @@ pub struct RSPPMetadata {
 
 impl Codec for RSPPMetadata {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);

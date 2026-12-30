@@ -14,6 +14,7 @@ pub struct CommonIEsRequestCapabilities {
 
 impl Codec for CommonIEsRequestCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -44,6 +45,7 @@ pub struct CommonIEsProvideCapabilities {
 
 impl Codec for CommonIEsProvideCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -74,6 +76,7 @@ pub struct CommonIEsRequestAssistanceData {
 
 impl Codec for CommonIEsRequestAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -104,6 +107,7 @@ pub struct CommonIEsProvideAssistanceData {
 
 impl Codec for CommonIEsProvideAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -150,6 +154,7 @@ pub struct CommonIEsRequestLocationInformation {
 
 impl Codec for CommonIEsRequestLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -471,6 +476,7 @@ pub struct PeriodicalReportingCriteria {
 
 impl Codec for PeriodicalReportingCriteria {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.reporting_amount;
             w.enter(Segment::Field("reportingAmount"));
@@ -661,6 +667,7 @@ pub struct QoS {
 
 impl Codec for QoS {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.horizontal_accuracy.is_some());
         w.bit(self.vertical_accuracy.is_some());
         w.bit(self.range_accuracy.is_some());
@@ -815,6 +822,7 @@ pub struct HorizontalAccuracy {
 
 impl Codec for HorizontalAccuracy {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.accuracy;
             w.enter(Segment::Field("accuracy"));
@@ -861,6 +869,7 @@ pub struct VerticalAccuracy {
 
 impl Codec for VerticalAccuracy {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.accuracy;
             w.enter(Segment::Field("accuracy"));
@@ -907,6 +916,7 @@ pub struct RangeAccuracy {
 
 impl Codec for RangeAccuracy {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.accuracy;
             w.enter(Segment::Field("accuracy"));
@@ -953,6 +963,7 @@ pub struct AzimuthAccuracy {
 
 impl Codec for AzimuthAccuracy {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.accuracy;
             w.enter(Segment::Field("accuracy"));
@@ -999,6 +1010,7 @@ pub struct ElevationAccuracy {
 
 impl Codec for ElevationAccuracy {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.accuracy;
             w.enter(Segment::Field("accuracy"));
@@ -1045,6 +1057,7 @@ pub struct ResponseTime {
 
 impl Codec for ResponseTime {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ten_milli_seconds.is_some());
         {
             let v = &self.time;
@@ -1156,6 +1169,7 @@ pub struct ScheduledLocationTime {
 
 impl Codec for ScheduledLocationTime {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.utc_time.is_some());
         w.bit(self.gnss_time.is_some());
         w.bit(self.nr_time.is_some());
@@ -1248,6 +1262,7 @@ pub struct ScheduledLocationTimeGnssTime {
 
 impl Codec for ScheduledLocationTimeGnssTime {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.gnss_tod_msec;
             w.enter(Segment::Field("gnss-TOD-Msec"));
@@ -1300,6 +1315,7 @@ pub struct ScheduledLocationTimeNrTime {
 
 impl Codec for ScheduledLocationTimeNrTime {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_cell_global_id.is_some());
         w.bit(self.nr_slot.is_some());
         {
@@ -1545,6 +1561,7 @@ pub struct LocationCoordinateTypes {
 
 impl Codec for LocationCoordinateTypes {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1751,6 +1768,7 @@ pub struct VelocityTypes {
 
 impl Codec for VelocityTypes {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1864,6 +1882,7 @@ pub struct CommonIEsProvideLocationInformation {
 
 impl Codec for CommonIEsProvideLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -2011,6 +2030,7 @@ pub struct CommonIEsProvideLocationInformationGroup1 {
 
 impl Codec for CommonIEsProvideLocationInformationGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.location_time_stamp.is_some());
         if let Some(v) = &self.location_time_stamp {
             w.enter(Segment::Field("locationTimeStamp"));
@@ -2265,6 +2285,7 @@ pub struct Relative2DLocationWithUncertaintyEllipse {
 
 impl Codec for Relative2DLocationWithUncertaintyEllipse {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.x;
             w.enter(Segment::Field("x"));
@@ -2375,6 +2396,7 @@ pub struct Relative3DLocationWithUncertaintyEllipsoid {
 
 impl Codec for Relative3DLocationWithUncertaintyEllipsoid {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.x;
             w.enter(Segment::Field("x"));
@@ -2591,6 +2613,7 @@ pub struct LocationError {
 
 impl Codec for LocationError {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.locationfailurecause;
             w.enter(Segment::Field("locationfailurecause"));
@@ -2662,6 +2685,7 @@ pub struct EllipsoidPoint {
 
 impl Codec for EllipsoidPoint {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.latitude_sign;
             w.enter(Segment::Field("latitudeSign"));
@@ -2753,6 +2777,7 @@ pub struct EllipsoidPointWithUncertaintyCircle {
 
 impl Codec for EllipsoidPointWithUncertaintyCircle {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.latitude_sign;
             w.enter(Segment::Field("latitudeSign"));
@@ -2863,6 +2888,7 @@ pub struct EllipsoidPointWithUncertaintyEllipse {
 
 impl Codec for EllipsoidPointWithUncertaintyEllipse {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.latitude_sign;
             w.enter(Segment::Field("latitudeSign"));
@@ -3008,6 +3034,7 @@ pub struct EllipsoidPointWithAltitude {
 
 impl Codec for EllipsoidPointWithAltitude {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.latitude_sign;
             w.enter(Segment::Field("latitudeSign"));
@@ -3165,6 +3192,7 @@ pub struct EllipsoidPointWithAltitudeAndUncertaintyEllipsoid {
 
 impl Codec for EllipsoidPointWithAltitudeAndUncertaintyEllipsoid {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.latitude_sign;
             w.enter(Segment::Field("latitudeSign"));
@@ -3383,6 +3411,7 @@ pub struct EllipsoidArc {
 
 impl Codec for EllipsoidArc {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.latitude_sign;
             w.enter(Segment::Field("latitudeSign"));
@@ -3537,6 +3566,7 @@ pub struct RangeAndOrDirection {
 
 impl Codec for RangeAndOrDirection {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.range.is_some());
         w.bit(self.azimuth.is_some());
         w.bit(self.elevation.is_some());
@@ -3613,6 +3643,7 @@ pub struct Range {
 
 impl Codec for Range {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.confidence.is_some());
         {
             let v = &self.range_result;
@@ -3679,6 +3710,7 @@ pub struct Azimuth {
 
 impl Codec for Azimuth {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.confidence.is_some());
         {
             let v = &self.azimuth_result;
@@ -3745,6 +3777,7 @@ pub struct Elevation {
 
 impl Codec for Elevation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.confidence.is_some());
         {
             let v = &self.elevation_result;
@@ -3809,6 +3842,7 @@ pub struct HorizontalVelocity {
 
 impl Codec for HorizontalVelocity {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.bearing;
             w.enter(Segment::Field("bearing"));
@@ -3859,6 +3893,7 @@ pub struct HorizontalWithVerticalVelocity {
 
 impl Codec for HorizontalWithVerticalVelocity {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.bearing;
             w.enter(Segment::Field("bearing"));
@@ -3961,6 +3996,7 @@ pub struct HorizontalVelocityWithUncertainty {
 
 impl Codec for HorizontalVelocityWithUncertainty {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.bearing;
             w.enter(Segment::Field("bearing"));
@@ -4028,6 +4064,7 @@ pub struct HorizontalWithVerticalVelocityAndUncertainty {
 
 impl Codec for HorizontalWithVerticalVelocityAndUncertainty {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.bearing;
             w.enter(Segment::Field("bearing"));
@@ -4159,6 +4196,7 @@ pub struct PolygonPoints {
 
 impl Codec for PolygonPoints {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.latitude_sign;
             w.enter(Segment::Field("latitudeSign"));
@@ -4251,6 +4289,7 @@ pub struct RelativeVelocityWithUncertainty {
 
 impl Codec for RelativeVelocityWithUncertainty {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -4347,6 +4386,7 @@ pub struct RelativeVelocityWithUncertaintyGroup1 {
 
 impl Codec for RelativeVelocityWithUncertaintyGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.azimuth_rate_of_change_direction.is_some());
         w.bit(self.elevation_rate_of_change_direction.is_some());
         if let Some(v) = &self.azimuth_rate_of_change_direction {
@@ -4410,6 +4450,7 @@ pub struct RelativeVelocityWithUncertaintyRadialVelocityComponent {
 
 impl Codec for RelativeVelocityWithUncertaintyRadialVelocityComponent {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.units_radial_velocity;
             w.enter(Segment::Field("unitsRadialVelocity"));
@@ -4488,6 +4529,7 @@ pub struct RelativeVelocityWithUncertaintyTransverseVelocityComponent {
 
 impl Codec for RelativeVelocityWithUncertaintyTransverseVelocityComponent {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.azimuth.is_some());
         w.bit(self.elevation.is_some());
         {
@@ -4677,6 +4719,7 @@ pub struct RelativeVelocityWithUncertaintyTransverseVelocityComponentAzimuth {
 
 impl Codec for RelativeVelocityWithUncertaintyTransverseVelocityComponentAzimuth {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.azimuth_rate_of_change;
             w.enter(Segment::Field("azimuthRateOfChange"));
@@ -4738,6 +4781,7 @@ pub struct RelativeVelocityWithUncertaintyTransverseVelocityComponentElevation {
 
 impl Codec for RelativeVelocityWithUncertaintyTransverseVelocityComponentElevation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.elevation_rate_of_change;
             w.enter(Segment::Field("elevationRateOfChange"));

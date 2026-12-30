@@ -14,6 +14,7 @@ pub struct SLTDOARequestCapabilities {
 
 impl Codec for SLTDOARequestCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -58,6 +59,7 @@ pub struct SLTDOAProvideCapabilities {
 
 impl Codec for SLTDOAProvideCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -229,6 +231,7 @@ pub struct SLTDOACapabilityPerBand {
 
 impl Codec for SLTDOACapabilityPerBand {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -338,6 +341,7 @@ pub struct SLTDOACapabilityPerBandGroup1 {
 
 impl Codec for SLTDOACapabilityPerBandGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.measurements_for_multiple_arp_ids_rx.is_some());
         if let Some(v) = &self.measurements_for_multiple_arp_ids_rx {
             w.enter(Segment::Field("measurementsForMultipleARP-IDs-Rx"));
@@ -381,6 +385,7 @@ pub struct SLTDOACapabilityPerBandGroup2 {
 
 impl Codec for SLTDOACapabilityPerBandGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.freq_band_indicator_nr.is_some());
         if let Some(v) = &self.freq_band_indicator_nr {
             w.enter(Segment::Field("freqBandIndicatorNR"));
@@ -511,6 +516,7 @@ pub struct SLTDOARequestAssistanceData {
 
 impl Codec for SLTDOARequestAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -589,6 +595,7 @@ pub struct SLTDOAProvideAssistanceData {
 
 impl Codec for SLTDOAProvideAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -723,6 +730,7 @@ pub struct SLTDOARequestLocationInformation {
 
 impl Codec for SLTDOARequestLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -886,6 +894,7 @@ pub struct SLTDOARequestLocationInformationGroup1 {
 
 impl Codec for SLTDOARequestLocationInformationGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.max_number_of_measurements_per_arp.is_some());
         if let Some(v) = &self.max_number_of_measurements_per_arp {
             w.enter(Segment::Field("maxNumberOfMeasurementsPerARP"));
@@ -1042,6 +1051,7 @@ pub struct SLTDOARequestLocationInformationMeasurementsForMultipleARPIDsRx {
 
 impl Codec for SLTDOARequestLocationInformationMeasurementsForMultipleARPIDsRx {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.requested_arp_ids_rx.is_some());
         if let Some(v) = &self.requested_arp_ids_rx {
             w.enter(Segment::Field("requestedARP-IDs-Rx"));
@@ -1084,6 +1094,7 @@ pub struct SLTDOAProvideLocationInformation {
 
 impl Codec for SLTDOAProvideLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1170,6 +1181,7 @@ pub struct SLTDOAProvideLocationInformationSlRSTDReferenceUEInfo {
 
 impl Codec for SLTDOAProvideLocationInformationSlRSTDReferenceUEInfo {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.application_layer_id;
             w.enter(Segment::Field("applicationLayerID"));
@@ -1203,6 +1215,7 @@ pub struct SLTDOASignalMeasurementInformation {
 
 impl Codec for SLTDOASignalMeasurementInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1303,6 +1316,7 @@ pub struct SLTDOAMeasElement {
 
 impl Codec for SLTDOAMeasElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1552,6 +1566,7 @@ pub struct SLTDOAMeasElementGroup1 {
 
 impl Codec for SLTDOAMeasElementGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sl_tdoa_additional_measurements.is_some());
         if let Some(v) = &self.sl_tdoa_additional_measurements {
             w.enter(Segment::Field("sl-TDOA-AdditionalMeasurements"));
@@ -1726,6 +1741,7 @@ pub struct SLTDOAAdditionalMeasurementElement {
 
 impl Codec for SLTDOAAdditionalMeasurementElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -2030,6 +2046,7 @@ pub struct SLTDOAAdditionalPath {
 
 impl Codec for SLTDOAAdditionalPath {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);

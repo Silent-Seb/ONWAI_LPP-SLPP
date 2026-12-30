@@ -22,6 +22,7 @@ pub struct LPPMessage {
 
 impl Codec for LPPMessage {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.transaction_id.is_some());
         w.bit(self.sequence_number.is_some());
         w.bit(self.acknowledgement.is_some());
@@ -130,6 +131,7 @@ pub struct Acknowledgement {
 
 impl Codec for Acknowledgement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ack_indicator.is_some());
         {
             let v = &self.ack_requested;
@@ -403,7 +405,8 @@ impl Codec for LPPMessageBodyC1 {
 pub struct LPPMessageBodyMessageClassExtension {}
 
 impl Codec for LPPMessageBodyMessageClassExtension {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -425,6 +428,7 @@ pub struct LPPTransactionID {
 
 impl Codec for LPPTransactionID {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -520,6 +524,7 @@ pub struct RequestCapabilities {
 
 impl Codec for RequestCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.critical_extensions;
             w.enter(Segment::Field("criticalExtensions"));
@@ -647,7 +652,8 @@ impl Codec for RequestCapabilitiesCriticalExtensionsC1 {
 pub struct RequestCapabilitiesCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for RequestCapabilitiesCriticalExtensionsCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -681,6 +687,7 @@ pub struct RequestCapabilitiesR9IEs {
 
 impl Codec for RequestCapabilitiesR9IEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -883,6 +890,7 @@ pub struct RequestCapabilitiesR9IEsGroup1 {
 
 impl Codec for RequestCapabilitiesR9IEsGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sensor_request_capabilities_r13.is_some());
         w.bit(self.tbs_request_capabilities_r13.is_some());
         w.bit(self.wlan_request_capabilities_r13.is_some());
@@ -992,6 +1000,7 @@ pub struct RequestCapabilitiesR9IEsGroup2 {
 
 impl Codec for RequestCapabilitiesR9IEsGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ecid_request_capabilities_r16.is_some());
         w.bit(self.nr_multi_rtt_request_capabilities_r16.is_some());
         w.bit(self.nr_dl_aod_request_capabilities_r16.is_some());
@@ -1107,6 +1116,7 @@ pub struct RequestCapabilitiesR9IEsGroup3 {
 
 impl Codec for RequestCapabilitiesR9IEsGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_aiml_request_capabilities_r19.is_some());
         if let Some(v) = &self.nr_dl_aiml_request_capabilities_r19 {
             w.enter(Segment::Field("nr-DL-AIML-RequestCapabilities-r19"));
@@ -1143,6 +1153,7 @@ pub struct ProvideCapabilities {
 
 impl Codec for ProvideCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.critical_extensions;
             w.enter(Segment::Field("criticalExtensions"));
@@ -1270,7 +1281,8 @@ impl Codec for ProvideCapabilitiesCriticalExtensionsC1 {
 pub struct ProvideCapabilitiesCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for ProvideCapabilitiesCriticalExtensionsCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -1304,6 +1316,7 @@ pub struct ProvideCapabilitiesR9IEs {
 
 impl Codec for ProvideCapabilitiesR9IEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -1506,6 +1519,7 @@ pub struct ProvideCapabilitiesR9IEsGroup1 {
 
 impl Codec for ProvideCapabilitiesR9IEsGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sensor_provide_capabilities_r13.is_some());
         w.bit(self.tbs_provide_capabilities_r13.is_some());
         w.bit(self.wlan_provide_capabilities_r13.is_some());
@@ -1615,6 +1629,7 @@ pub struct ProvideCapabilitiesR9IEsGroup2 {
 
 impl Codec for ProvideCapabilitiesR9IEsGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ecid_provide_capabilities_r16.is_some());
         w.bit(self.nr_multi_rtt_provide_capabilities_r16.is_some());
         w.bit(self.nr_dl_aod_provide_capabilities_r16.is_some());
@@ -1730,6 +1745,7 @@ pub struct ProvideCapabilitiesR9IEsGroup3 {
 
 impl Codec for ProvideCapabilitiesR9IEsGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_aiml_provide_capabilities_r19.is_some());
         if let Some(v) = &self.nr_dl_aiml_provide_capabilities_r19 {
             w.enter(Segment::Field("nr-DL-AIML-ProvideCapabilities-r19"));
@@ -1766,6 +1782,7 @@ pub struct RequestAssistanceData {
 
 impl Codec for RequestAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.critical_extensions;
             w.enter(Segment::Field("criticalExtensions"));
@@ -1893,7 +1910,8 @@ impl Codec for RequestAssistanceDataCriticalExtensionsC1 {
 pub struct RequestAssistanceDataCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for RequestAssistanceDataCriticalExtensionsCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -1927,6 +1945,7 @@ pub struct RequestAssistanceDataR9IEs {
 
 impl Codec for RequestAssistanceDataR9IEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 4] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -2124,6 +2143,7 @@ pub struct RequestAssistanceDataR9IEsGroup1 {
 
 impl Codec for RequestAssistanceDataR9IEsGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sensor_request_assistance_data_r14.is_some());
         w.bit(self.tbs_request_assistance_data_r14.is_some());
         w.bit(self.wlan_request_assistance_data_r14.is_some());
@@ -2209,6 +2229,7 @@ pub struct RequestAssistanceDataR9IEsGroup2 {
 
 impl Codec for RequestAssistanceDataR9IEsGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_multi_rtt_request_assistance_data_r16.is_some());
         w.bit(self.nr_dl_aod_request_assistance_data_r16.is_some());
         w.bit(self.nr_dl_tdoa_request_assistance_data_r16.is_some());
@@ -2289,6 +2310,7 @@ pub struct RequestAssistanceDataR9IEsGroup3 {
 
 impl Codec for RequestAssistanceDataR9IEsGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.bt_request_assistance_data_r18.is_some());
         if let Some(v) = &self.bt_request_assistance_data_r18 {
             w.enter(Segment::Field("bt-RequestAssistanceData-r18"));
@@ -2332,6 +2354,7 @@ pub struct RequestAssistanceDataR9IEsGroup4 {
 
 impl Codec for RequestAssistanceDataR9IEsGroup4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_aiml_request_assistance_data_r19.is_some());
         if let Some(v) = &self.nr_dl_aiml_request_assistance_data_r19 {
             w.enter(Segment::Field("nr-DL-AIML-RequestAssistanceData-r19"));
@@ -2368,6 +2391,7 @@ pub struct ProvideAssistanceData {
 
 impl Codec for ProvideAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.critical_extensions;
             w.enter(Segment::Field("criticalExtensions"));
@@ -2495,7 +2519,8 @@ impl Codec for ProvideAssistanceDataCriticalExtensionsC1 {
 pub struct ProvideAssistanceDataCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for ProvideAssistanceDataCriticalExtensionsCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -2529,6 +2554,7 @@ pub struct ProvideAssistanceDataR9IEs {
 
 impl Codec for ProvideAssistanceDataR9IEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 4] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -2726,6 +2752,7 @@ pub struct ProvideAssistanceDataR9IEsGroup1 {
 
 impl Codec for ProvideAssistanceDataR9IEsGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sensor_provide_assistance_data_r14.is_some());
         w.bit(self.tbs_provide_assistance_data_r14.is_some());
         w.bit(self.wlan_provide_assistance_data_r14.is_some());
@@ -2811,6 +2838,7 @@ pub struct ProvideAssistanceDataR9IEsGroup2 {
 
 impl Codec for ProvideAssistanceDataR9IEsGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_multi_rtt_provide_assistance_data_r16.is_some());
         w.bit(self.nr_dl_aod_provide_assistance_data_r16.is_some());
         w.bit(self.nr_dl_tdoa_provide_assistance_data_r16.is_some());
@@ -2891,6 +2919,7 @@ pub struct ProvideAssistanceDataR9IEsGroup3 {
 
 impl Codec for ProvideAssistanceDataR9IEsGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.bt_provide_assistance_data_r18.is_some());
         if let Some(v) = &self.bt_provide_assistance_data_r18 {
             w.enter(Segment::Field("bt-ProvideAssistanceData-r18"));
@@ -2934,6 +2963,7 @@ pub struct ProvideAssistanceDataR9IEsGroup4 {
 
 impl Codec for ProvideAssistanceDataR9IEsGroup4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_aiml_provide_assistance_data_r19.is_some());
         if let Some(v) = &self.nr_dl_aiml_provide_assistance_data_r19 {
             w.enter(Segment::Field("nr-DL-AIML-ProvideAssistanceData-r19"));
@@ -2970,6 +3000,7 @@ pub struct RequestLocationInformation {
 
 impl Codec for RequestLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.critical_extensions;
             w.enter(Segment::Field("criticalExtensions"));
@@ -3100,7 +3131,8 @@ impl Codec for RequestLocationInformationCriticalExtensionsC1 {
 pub struct RequestLocationInformationCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for RequestLocationInformationCriticalExtensionsCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -3134,6 +3166,7 @@ pub struct RequestLocationInformationR9IEs {
 
 impl Codec for RequestLocationInformationR9IEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -3340,6 +3373,7 @@ pub struct RequestLocationInformationR9IEsGroup1 {
 
 impl Codec for RequestLocationInformationR9IEsGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sensor_request_location_information_r13.is_some());
         w.bit(self.tbs_request_location_information_r13.is_some());
         w.bit(self.wlan_request_location_information_r13.is_some());
@@ -3448,6 +3482,7 @@ pub struct RequestLocationInformationR9IEsGroup2 {
 
 impl Codec for RequestLocationInformationR9IEsGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ecid_request_location_information_r16.is_some());
         w.bit(self.nr_multi_rtt_request_location_information_r16.is_some());
         w.bit(self.nr_dl_aod_request_location_information_r16.is_some());
@@ -3553,6 +3588,7 @@ pub struct RequestLocationInformationR9IEsGroup3 {
 
 impl Codec for RequestLocationInformationR9IEsGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_aiml_request_location_information_r19.is_some());
         if let Some(v) = &self.nr_dl_aiml_request_location_information_r19 {
             w.enter(Segment::Field("nr-DL-AIML-RequestLocationInformation-r19"));
@@ -3590,6 +3626,7 @@ pub struct ProvideLocationInformation {
 
 impl Codec for ProvideLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.critical_extensions;
             w.enter(Segment::Field("criticalExtensions"));
@@ -3720,7 +3757,8 @@ impl Codec for ProvideLocationInformationCriticalExtensionsC1 {
 pub struct ProvideLocationInformationCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for ProvideLocationInformationCriticalExtensionsCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -3754,6 +3792,7 @@ pub struct ProvideLocationInformationR9IEs {
 
 impl Codec for ProvideLocationInformationR9IEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -3960,6 +3999,7 @@ pub struct ProvideLocationInformationR9IEsGroup1 {
 
 impl Codec for ProvideLocationInformationR9IEsGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sensor_provide_location_information_r13.is_some());
         w.bit(self.tbs_provide_location_information_r13.is_some());
         w.bit(self.wlan_provide_location_information_r13.is_some());
@@ -4068,6 +4108,7 @@ pub struct ProvideLocationInformationR9IEsGroup2 {
 
 impl Codec for ProvideLocationInformationR9IEsGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ecid_provide_location_information_r16.is_some());
         w.bit(self.nr_multi_rtt_provide_location_information_r16.is_some());
         w.bit(self.nr_dl_aod_provide_location_information_r16.is_some());
@@ -4173,6 +4214,7 @@ pub struct ProvideLocationInformationR9IEsGroup3 {
 
 impl Codec for ProvideLocationInformationR9IEsGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_aiml_provide_location_information_r19.is_some());
         if let Some(v) = &self.nr_dl_aiml_provide_location_information_r19 {
             w.enter(Segment::Field("nr-DL-AIML-ProvideLocationInformation-r19"));
@@ -4210,6 +4252,7 @@ pub struct Abort {
 
 impl Codec for Abort {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.critical_extensions;
             w.enter(Segment::Field("criticalExtensions"));
@@ -4337,7 +4380,8 @@ impl Codec for AbortCriticalExtensionsC1 {
 pub struct AbortCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for AbortCriticalExtensionsCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -4359,6 +4403,7 @@ pub struct AbortR9IEs {
 
 impl Codec for AbortR9IEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.epdu_abort.is_some()];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -4485,7 +4530,8 @@ impl Codec for Error {
 pub struct ErrorCriticalExtensionsFuture {}
 
 impl Codec for ErrorCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -4507,6 +4553,7 @@ pub struct ErrorR9IEs {
 
 impl Codec for ErrorR9IEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.epdu_error.is_some()];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -4591,6 +4638,7 @@ pub struct AccessTypes {
 
 impl Codec for AccessTypes {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -4655,6 +4703,7 @@ pub struct CarrierFreqNBR14 {
 
 impl Codec for CarrierFreqNBR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -4826,6 +4875,7 @@ pub struct CellGlobalIdEUTRAAndUTRA {
 
 impl Codec for CellGlobalIdEUTRAAndUTRA {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -4886,6 +4936,7 @@ pub struct CellGlobalIdEUTRAAndUTRAPlmnIdentity {
 
 impl Codec for CellGlobalIdEUTRAAndUTRAPlmnIdentity {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.mcc;
             w.enter(Segment::Field("mcc"));
@@ -5011,6 +5062,7 @@ pub struct CellGlobalIdGERAN {
 
 impl Codec for CellGlobalIdGERAN {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -5084,6 +5136,7 @@ pub struct CellGlobalIdGERANPlmnIdentity {
 
 impl Codec for CellGlobalIdGERANPlmnIdentity {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.mcc;
             w.enter(Segment::Field("mcc"));
@@ -5159,6 +5212,7 @@ pub struct ECGI {
 
 impl Codec for ECGI {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.mcc;
             w.enter(Segment::Field("mcc"));
@@ -5250,6 +5304,7 @@ pub struct EllipsoidPoint {
 
 impl Codec for EllipsoidPoint {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.latitude_sign;
             w.enter(Segment::Field("latitudeSign"));
@@ -5341,6 +5396,7 @@ pub struct EllipsoidPointWithUncertaintyCircle {
 
 impl Codec for EllipsoidPointWithUncertaintyCircle {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.latitude_sign;
             w.enter(Segment::Field("latitudeSign"));
@@ -5451,6 +5507,7 @@ pub struct EllipsoidPointWithUncertaintyEllipse {
 
 impl Codec for EllipsoidPointWithUncertaintyEllipse {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.latitude_sign;
             w.enter(Segment::Field("latitudeSign"));
@@ -5596,6 +5653,7 @@ pub struct EllipsoidPointWithAltitude {
 
 impl Codec for EllipsoidPointWithAltitude {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.latitude_sign;
             w.enter(Segment::Field("latitudeSign"));
@@ -5753,6 +5811,7 @@ pub struct EllipsoidPointWithAltitudeAndUncertaintyEllipsoid {
 
 impl Codec for EllipsoidPointWithAltitudeAndUncertaintyEllipsoid {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.latitude_sign;
             w.enter(Segment::Field("latitudeSign"));
@@ -5971,6 +6030,7 @@ pub struct EllipsoidArc {
 
 impl Codec for EllipsoidArc {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.latitude_sign;
             w.enter(Segment::Field("latitudeSign"));
@@ -6129,6 +6189,7 @@ pub struct EPDU {
 
 impl Codec for EPDU {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.e_pdu_identifier;
             w.enter(Segment::Field("ePDU-Identifier"));
@@ -6177,6 +6238,7 @@ pub struct EPDUIdentifier {
 
 impl Codec for EPDUIdentifier {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -6272,6 +6334,7 @@ pub struct HAEllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoidR16 {
 
 impl Codec for HAEllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoidR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.degrees_latitude_r16;
             w.enter(Segment::Field("degreesLatitude-r16"));
@@ -6445,6 +6508,7 @@ pub struct HAEllipsoidPointWithScalableUncertaintyEllipseR16 {
 
 impl Codec for HAEllipsoidPointWithScalableUncertaintyEllipseR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.degrees_latitude_r16;
             w.enter(Segment::Field("degreesLatitude-r16"));
@@ -6564,6 +6628,7 @@ pub struct HighAccuracyEllipsoidPointWithUncertaintyEllipseR15 {
 
 impl Codec for HighAccuracyEllipsoidPointWithUncertaintyEllipseR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.degrees_latitude_r15;
             w.enter(Segment::Field("degreesLatitude-r15"));
@@ -6676,6 +6741,7 @@ pub struct HighAccuracyEllipsoidPointWithAltitudeAndUncertaintyEllipsoidR15 {
 
 impl Codec for HighAccuracyEllipsoidPointWithAltitudeAndUncertaintyEllipsoidR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.degrees_latitude_r15;
             w.enter(Segment::Field("degreesLatitude-r15"));
@@ -6813,6 +6879,7 @@ pub struct HorizontalVelocity {
 
 impl Codec for HorizontalVelocity {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.bearing;
             w.enter(Segment::Field("bearing"));
@@ -6863,6 +6930,7 @@ pub struct HorizontalWithVerticalVelocity {
 
 impl Codec for HorizontalWithVerticalVelocity {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.bearing;
             w.enter(Segment::Field("bearing"));
@@ -6965,6 +7033,7 @@ pub struct HorizontalVelocityWithUncertainty {
 
 impl Codec for HorizontalVelocityWithUncertainty {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.bearing;
             w.enter(Segment::Field("bearing"));
@@ -7032,6 +7101,7 @@ pub struct HorizontalWithVerticalVelocityAndUncertainty {
 
 impl Codec for HorizontalWithVerticalVelocityAndUncertainty {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.bearing;
             w.enter(Segment::Field("bearing"));
@@ -7171,6 +7241,7 @@ pub struct Local2dPointWithUncertaintyEllipseR18 {
 
 impl Codec for Local2dPointWithUncertaintyEllipseR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.local_origin_r18;
             w.enter(Segment::Field("localOrigin-r18"));
@@ -7356,6 +7427,7 @@ pub struct Local3dPointWithUncertaintyEllipsoidR18 {
 
 impl Codec for Local3dPointWithUncertaintyEllipsoidR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.v_confidence_r18.is_some());
         {
             let v = &self.local_origin_r18;
@@ -7584,6 +7656,7 @@ pub struct LocationCoordinateTypes {
 
 impl Codec for LocationCoordinateTypes {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -7773,6 +7846,7 @@ pub struct LocationCoordinateTypesGroup1 {
 
 impl Codec for LocationCoordinateTypesGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.high_accuracy_ellipsoid_point_with_uncertainty_ellipse_r15
                 .is_some(),
@@ -7859,6 +7933,7 @@ pub struct LocationCoordinateTypesGroup2 {
 
 impl Codec for LocationCoordinateTypesGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.ha_ellipsoid_point_with_scalable_uncertainty_ellipse_r16
                 .is_some(),
@@ -7942,6 +8017,7 @@ pub struct LocationCoordinateTypesGroup3 {
 
 impl Codec for LocationCoordinateTypesGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.local2d_point_with_uncertainty_ellipse_r18.is_some());
         w.bit(self.local3d_point_with_uncertainty_ellipsoid_r18.is_some());
         if let Some(v) = &self.local2d_point_with_uncertainty_ellipse_r18 {
@@ -8002,6 +8078,7 @@ pub struct NCGIR15 {
 
 impl Codec for NCGIR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.mcc_r15;
             w.enter(Segment::Field("mcc-r15"));
@@ -8096,6 +8173,7 @@ pub struct PeriodicAssistanceDataControlParametersR15 {
 
 impl Codec for PeriodicAssistanceDataControlParametersR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -8165,6 +8243,7 @@ pub struct PeriodicAssistanceDataControlParametersR15Group1 {
 
 impl Codec for PeriodicAssistanceDataControlParametersR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.update_capabilities_r15.is_some());
         if let Some(v) = &self.update_capabilities_r15 {
             w.enter(Segment::Field("updateCapabilities-r15"));
@@ -8205,6 +8284,7 @@ pub struct PeriodicSessionIDR15 {
 
 impl Codec for PeriodicSessionIDR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -8303,6 +8383,7 @@ pub struct PeriodicReportingIntervalMsSupportR18 {
 
 impl Codec for PeriodicReportingIntervalMsSupportR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -8393,6 +8474,7 @@ pub struct PeriodicReportingIntervalMsSupportPerModeR18 {
 
 impl Codec for PeriodicReportingIntervalMsSupportPerModeR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -8510,6 +8592,7 @@ pub struct PolygonPoints {
 
 impl Codec for PolygonPoints {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.latitude_sign;
             w.enter(Segment::Field("latitudeSign"));
@@ -8597,6 +8680,7 @@ pub struct PositioningModes {
 
 impl Codec for PositioningModes {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -8652,6 +8736,7 @@ pub struct ScheduledLocationTimeSupportR17 {
 
 impl Codec for ScheduledLocationTimeSupportR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -8880,6 +8965,7 @@ pub struct ScheduledLocationTimeSupportPerModeR17 {
 
 impl Codec for ScheduledLocationTimeSupportPerModeR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -9004,6 +9090,7 @@ pub struct ScheduledLocationTimeSupportPerModeR17GnssTimeR17 {
 
 impl Codec for ScheduledLocationTimeSupportPerModeR17GnssTimeR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.pos_modes_r17;
             w.enter(Segment::Field("posModes-r17"));
@@ -9084,6 +9171,7 @@ pub struct VelocityTypes {
 
 impl Codec for VelocityTypes {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -9176,6 +9264,7 @@ pub struct CommonIEsRequestCapabilities {
 
 impl Codec for CommonIEsRequestCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -9248,6 +9337,7 @@ pub struct CommonIEsRequestCapabilitiesGroup1 {
 
 impl Codec for CommonIEsRequestCapabilitiesGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.lpp_message_segmentation_req_r14.is_some());
         if let Some(v) = &self.lpp_message_segmentation_req_r14 {
             w.enter(Segment::Field("lpp-message-segmentation-req-r14"));
@@ -9292,6 +9382,7 @@ pub struct CommonIEsRequestCapabilitiesGroup2 {
 
 impl Codec for CommonIEsRequestCapabilitiesGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.remote_ue_indication_req_r18.is_some());
         if let Some(v) = &self.remote_ue_indication_req_r18 {
             w.enter(Segment::Field("remoteUE-IndicationReq-r18"));
@@ -9356,6 +9447,7 @@ pub struct CommonIEsProvideCapabilities {
 
 impl Codec for CommonIEsProvideCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -9430,6 +9522,7 @@ pub struct CommonIEsProvideCapabilitiesGroup1 {
 
 impl Codec for CommonIEsProvideCapabilitiesGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.segmentation_info_r14.is_some());
         w.bit(self.lpp_message_segmentation_r14.is_some());
         if let Some(v) = &self.segmentation_info_r14 {
@@ -9497,6 +9590,7 @@ pub struct CommonIEsProvideCapabilitiesGroup2 {
 
 impl Codec for CommonIEsProvideCapabilitiesGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.remote_ue_indication_r18.is_some());
         w.bit(
             self.location_estimate_and_measurement_reporting_r18
@@ -9589,6 +9683,7 @@ pub struct CommonIEsRequestAssistanceData {
 
 impl Codec for CommonIEsRequestAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -9681,6 +9776,7 @@ pub struct CommonIEsRequestAssistanceDataGroup1 {
 
 impl Codec for CommonIEsRequestAssistanceDataGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.segmentation_info_r14.is_some());
         if let Some(v) = &self.segmentation_info_r14 {
             w.enter(Segment::Field("segmentationInfo-r14"));
@@ -9726,6 +9822,7 @@ pub struct CommonIEsRequestAssistanceDataGroup2 {
 
 impl Codec for CommonIEsRequestAssistanceDataGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.periodic_assistance_data_req_r15.is_some());
         w.bit(self.primary_cell_id_r15.is_some());
         if let Some(v) = &self.periodic_assistance_data_req_r15 {
@@ -9784,6 +9881,7 @@ pub struct CommonIEsProvideAssistanceData {
 
 impl Codec for CommonIEsProvideAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -9858,6 +9956,7 @@ pub struct CommonIEsProvideAssistanceDataGroup1 {
 
 impl Codec for CommonIEsProvideAssistanceDataGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.segmentation_info_r14.is_some());
         if let Some(v) = &self.segmentation_info_r14 {
             w.enter(Segment::Field("segmentationInfo-r14"));
@@ -9901,6 +10000,7 @@ pub struct CommonIEsProvideAssistanceDataGroup2 {
 
 impl Codec for CommonIEsProvideAssistanceDataGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.periodic_assistance_data_r15.is_some());
         if let Some(v) = &self.periodic_assistance_data_r15 {
             w.enter(Segment::Field("periodicAssistanceData-r15"));
@@ -9961,6 +10061,7 @@ pub struct CommonIEsRequestLocationInformation {
 
 impl Codec for CommonIEsRequestLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 4] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -10216,6 +10317,7 @@ pub struct CommonIEsRequestLocationInformationGroup1 {
 
 impl Codec for CommonIEsRequestLocationInformationGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.message_size_limit_nb_r14.is_some());
         if let Some(v) = &self.message_size_limit_nb_r14 {
             w.enter(Segment::Field("messageSizeLimitNB-r14"));
@@ -10259,6 +10361,7 @@ pub struct CommonIEsRequestLocationInformationGroup2 {
 
 impl Codec for CommonIEsRequestLocationInformationGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.segmentation_info_r14.is_some());
         if let Some(v) = &self.segmentation_info_r14 {
             w.enter(Segment::Field("segmentationInfo-r14"));
@@ -10304,6 +10407,7 @@ pub struct CommonIEsRequestLocationInformationGroup3 {
 
 impl Codec for CommonIEsRequestLocationInformationGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.scheduled_location_time_r17.is_some());
         w.bit(self.target_integrity_risk_r17.is_some());
         if let Some(v) = &self.scheduled_location_time_r17 {
@@ -10365,6 +10469,7 @@ pub struct CommonIEsRequestLocationInformationGroup4 {
 
 impl Codec for CommonIEsRequestLocationInformationGroup4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.periodical_reporting_ext_r18.is_some());
         if let Some(v) = &self.periodical_reporting_ext_r18 {
             w.enter(Segment::Field("periodicalReportingExt-r18"));
@@ -10450,6 +10555,7 @@ pub struct PeriodicalReportingCriteria {
 
 impl Codec for PeriodicalReportingCriteria {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.reporting_amount
                 .is_some_and(|v| v != PeriodicalReportingCriteriaReportingAmount::RaInfinity),
@@ -10622,6 +10728,7 @@ pub struct PeriodicalReportingCriteriaExtR18 {
 
 impl Codec for PeriodicalReportingCriteriaExtR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -10745,6 +10852,7 @@ pub struct TriggeredReportingCriteria {
 
 impl Codec for TriggeredReportingCriteria {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -10854,6 +10962,7 @@ pub struct QoS {
 
 impl Codec for QoS {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -11006,6 +11115,7 @@ pub struct QoSGroup1 {
 
 impl Codec for QoSGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.response_time_nb_r14.is_some());
         if let Some(v) = &self.response_time_nb_r14 {
             w.enter(Segment::Field("responseTimeNB-r14"));
@@ -11051,6 +11161,7 @@ pub struct QoSGroup2 {
 
 impl Codec for QoSGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.horizontal_accuracy_ext_r15.is_some());
         w.bit(self.vertical_accuracy_ext_r15.is_some());
         if let Some(v) = &self.horizontal_accuracy_ext_r15 {
@@ -11109,6 +11220,7 @@ pub struct HorizontalAccuracy {
 
 impl Codec for HorizontalAccuracy {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -11171,6 +11283,7 @@ pub struct VerticalAccuracy {
 
 impl Codec for VerticalAccuracy {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -11233,6 +11346,7 @@ pub struct HorizontalAccuracyExtR15 {
 
 impl Codec for HorizontalAccuracyExtR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -11295,6 +11409,7 @@ pub struct VerticalAccuracyExtR15 {
 
 impl Codec for VerticalAccuracyExtR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -11359,6 +11474,7 @@ pub struct ResponseTime {
 
 impl Codec for ResponseTime {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -11444,6 +11560,7 @@ pub struct ResponseTimeGroup1 {
 
 impl Codec for ResponseTimeGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.response_time_early_fix_r12.is_some());
         if let Some(v) = &self.response_time_early_fix_r12 {
             w.enter(Segment::Field("responseTimeEarlyFix-r12"));
@@ -11487,6 +11604,7 @@ pub struct ResponseTimeGroup2 {
 
 impl Codec for ResponseTimeGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.unit_r15.is_some());
         if let Some(v) = &self.unit_r15 {
             w.enter(Segment::Field("unit-r15"));
@@ -11562,6 +11680,7 @@ pub struct ResponseTimeNBR14 {
 
 impl Codec for ResponseTimeNBR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -11647,6 +11766,7 @@ pub struct ResponseTimeNBR14Group1 {
 
 impl Codec for ResponseTimeNBR14Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.unit_nb_r15.is_some());
         if let Some(v) = &self.unit_nb_r15 {
             w.enter(Segment::Field("unitNB-r15"));
@@ -11751,6 +11871,7 @@ pub struct MessageSizeLimitNBR14 {
 
 impl Codec for MessageSizeLimitNBR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -11807,6 +11928,7 @@ pub struct ScheduledLocationTimeR17 {
 
 impl Codec for ScheduledLocationTimeR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.utc_time_r17.is_some());
         w.bit(self.gnss_time_r17.is_some());
         w.bit(self.network_time_r17.is_some());
@@ -11899,6 +12021,7 @@ pub struct ScheduledLocationTimeR17GnssTimeR17 {
 
 impl Codec for ScheduledLocationTimeR17GnssTimeR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.gnss_tod_msec_r17;
             w.enter(Segment::Field("gnss-TOD-msec-r17"));
@@ -12014,6 +12137,7 @@ pub struct ScheduledLocationTimeR17NetworkTimeR17EUtraTimeR17 {
 
 impl Codec for ScheduledLocationTimeR17NetworkTimeR17EUtraTimeR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.lte_cell_global_id_r17.is_some());
         {
             let v = &self.lte_phys_cell_id_r17;
@@ -12097,6 +12221,7 @@ pub struct ScheduledLocationTimeR17NetworkTimeR17NrTimeR17 {
 
 impl Codec for ScheduledLocationTimeR17NetworkTimeR17NrTimeR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_cell_global_id_r17.is_some());
         w.bit(self.nr_slot_r17.is_some());
         {
@@ -12283,6 +12408,7 @@ pub struct CommonIEsProvideLocationInformation {
 
 impl Codec for CommonIEsProvideLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 4] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -12453,6 +12579,7 @@ pub struct CommonIEsProvideLocationInformationGroup1 {
 
 impl Codec for CommonIEsProvideLocationInformationGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.early_fix_report_r12.is_some());
         if let Some(v) = &self.early_fix_report_r12 {
             w.enter(Segment::Field("earlyFixReport-r12"));
@@ -12498,6 +12625,7 @@ pub struct CommonIEsProvideLocationInformationGroup2 {
 
 impl Codec for CommonIEsProvideLocationInformationGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.location_source_r13.is_some());
         w.bit(self.location_timestamp_r13.is_some());
         if let Some(v) = &self.location_source_r13 {
@@ -12559,6 +12687,7 @@ pub struct CommonIEsProvideLocationInformationGroup3 {
 
 impl Codec for CommonIEsProvideLocationInformationGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.segmentation_info_r14.is_some());
         if let Some(v) = &self.segmentation_info_r14 {
             w.enter(Segment::Field("segmentationInfo-r14"));
@@ -12602,6 +12731,7 @@ pub struct CommonIEsProvideLocationInformationGroup4 {
 
 impl Codec for CommonIEsProvideLocationInformationGroup4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.integrity_info_r17.is_some());
         if let Some(v) = &self.integrity_info_r17 {
             w.enter(Segment::Field("integrityInfo-r17"));
@@ -13036,6 +13166,7 @@ pub struct LocationError {
 
 impl Codec for LocationError {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -13160,6 +13291,7 @@ pub struct IntegrityInfoR17 {
 
 impl Codec for IntegrityInfoR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -13241,6 +13373,7 @@ pub struct CommonIEsAbort {
 
 impl Codec for CommonIEsAbort {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.abort_cause;
             w.enter(Segment::Field("abortCause"));
@@ -13317,6 +13450,7 @@ pub struct CommonIEsError {
 
 impl Codec for CommonIEsError {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.error_cause;
             w.enter(Segment::Field("errorCause"));
@@ -13406,6 +13540,7 @@ pub struct NRCellIDsR17 {
 
 impl Codec for NRCellIDsR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -13496,6 +13631,7 @@ pub struct DLPRSIDInfoR16 {
 
 impl Codec for DLPRSIDInfoR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_prs_resource_id_list_r16.is_some());
         w.bit(self.nr_dl_prs_resource_set_id_r16.is_some());
         {
@@ -13590,6 +13726,7 @@ pub struct LCSGCSTranslationParameterR16 {
 
 impl Codec for LCSGCSTranslationParameterR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -13721,6 +13858,7 @@ pub struct LocalOriginR18 {
 
 impl Codec for LocalOriginR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -13805,6 +13943,7 @@ pub struct LOSNLOSIndicatorR17 {
 
 impl Codec for LOSNLOSIndicatorR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -14026,6 +14165,7 @@ pub struct NRAdditionalPathR16 {
 
 impl Codec for NRAdditionalPathR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -14111,6 +14251,7 @@ pub struct NRAdditionalPathR16Group1 {
 
 impl Codec for NRAdditionalPathR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_prs_rsrpp_r17.is_some());
         if let Some(v) = &self.nr_dl_prs_rsrpp_r17 {
             w.enter(Segment::Field("nr-DL-PRS-RSRPP-r17"));
@@ -14379,6 +14520,7 @@ pub struct NRAggregatedDLPRSResourceInfoElementR18 {
 
 impl Codec for NRAggregatedDLPRSResourceInfoElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -14473,6 +14615,7 @@ pub struct NRDLPRSAssistanceDataR16 {
 
 impl Codec for NRDLPRSAssistanceDataR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -14601,6 +14744,7 @@ pub struct NRDLPRSAssistanceDataR16Group1 {
 
 impl Codec for NRDLPRSAssistanceDataR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_prs_aggregation_info_r18.is_some());
         if let Some(v) = &self.nr_dl_prs_aggregation_info_r18 {
             w.enter(Segment::Field("nr-DL-PRS-AggregationInfo-r18"));
@@ -14671,6 +14815,7 @@ pub struct NRDLPRSAssistanceDataPerFreqR16 {
 
 impl Codec for NRDLPRSAssistanceDataPerFreqR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -14764,6 +14909,7 @@ pub struct NRDLPRSAssistanceDataPerTRPR16 {
 
 impl Codec for NRDLPRSAssistanceDataPerTRPR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -14957,6 +15103,7 @@ pub struct NRDLPRSAssistanceDataPerTRPR16Group1 {
 
 impl Codec for NRDLPRSAssistanceDataPerTRPR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.prs_only_tp_r16.is_some());
         if let Some(v) = &self.prs_only_tp_r16 {
             w.enter(Segment::Field("prs-OnlyTP-r16"));
@@ -14998,6 +15145,7 @@ pub struct NRDLPRSAssistanceDataPerTRPR16Group2 {
 
 impl Codec for NRDLPRSAssistanceDataPerTRPR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_prs_expected_aod_or_aoa_r17.is_some());
         if let Some(v) = &self.nr_dl_prs_expected_aod_or_aoa_r17 {
             w.enter(Segment::Field("nr-DL-PRS-ExpectedAoD-or-AoA-r17"));
@@ -15070,6 +15218,7 @@ pub struct NRDLPRSPositioningFrequencyLayerR16 {
 
 impl Codec for NRDLPRSPositioningFrequencyLayerR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -15302,6 +15451,7 @@ pub struct NRDLPRSSFN0OffsetR16 {
 
 impl Codec for NRDLPRSSFN0OffsetR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -15414,6 +15564,7 @@ pub struct NRDLPRSExpectedAoDOrAoAR17ExpectedAoDR17 {
 
 impl Codec for NRDLPRSExpectedAoDOrAoAR17ExpectedAoDR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.expected_dl_azimuth_aod_unc_r17.is_some());
         w.bit(self.expected_dl_zenith_aod_unc_r17.is_some());
         {
@@ -15500,6 +15651,7 @@ pub struct NRDLPRSExpectedAoDOrAoAR17ExpectedAoAR17 {
 
 impl Codec for NRDLPRSExpectedAoDOrAoAR17ExpectedAoAR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.expected_dl_azimuth_aoa_unc_r17.is_some());
         w.bit(self.expected_dl_zenith_aoa_unc_r17.is_some());
         {
@@ -15590,6 +15742,7 @@ pub struct NRDLPRSAggregationElementR18 {
 
 impl Codec for NRDLPRSAggregationElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.nr_dl_prs_frequency_layer_index_r18;
             w.enter(Segment::Field("nr-DL-PRS-FrequencyLayerIndex-r18"));
@@ -15667,6 +15820,7 @@ pub struct NRDLPRSBeamInfoPerTRPR16 {
 
 impl Codec for NRDLPRSBeamInfoPerTRPR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -15866,6 +16020,7 @@ pub struct DLPRSBeamInfoElementR16 {
 
 impl Codec for DLPRSBeamInfoElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -15987,6 +16142,7 @@ pub struct DLPRSBeamInfoElementR16Group1 {
 
 impl Codec for DLPRSBeamInfoElementR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_integrity_beam_info_bounds_r18.is_some());
         if let Some(v) = &self.nr_integrity_beam_info_bounds_r18 {
             w.enter(Segment::Field("nr-IntegrityBeamInfoBounds-r18"));
@@ -16031,6 +16187,7 @@ pub struct NRIntegrityBeamInfoBoundsR18 {
 
 impl Codec for NRIntegrityBeamInfoBoundsR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -16132,6 +16289,7 @@ pub struct NRDLPRSExpectedLOSNLOSAssistancePerTRPR17 {
 
 impl Codec for NRDLPRSExpectedLOSNLOSAssistancePerTRPR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -16327,6 +16485,7 @@ pub struct NRDLPRSInfoR16 {
 
 impl Codec for NRDLPRSInfoR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -16407,6 +16566,7 @@ pub struct NRDLPRSResourceSetR16 {
 
 impl Codec for NRDLPRSResourceSetR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -16747,6 +16907,7 @@ pub struct DLPRSMutingOption1R16 {
 
 impl Codec for DLPRSMutingOption1R16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -16855,6 +17016,7 @@ pub struct DLPRSMutingOption2R16 {
 
 impl Codec for DLPRSMutingOption2R16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -17037,6 +17199,7 @@ pub struct NRDLPRSResourceR16 {
 
 impl Codec for NRDLPRSResourceR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -17192,6 +17355,7 @@ pub struct NRDLPRSResourceR16Group1 {
 
 impl Codec for NRDLPRSResourceR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.dl_prs_resource_priority_subset_r17.is_some());
         if let Some(v) = &self.dl_prs_resource_priority_subset_r17 {
             w.enter(Segment::Field("dl-PRS-ResourcePrioritySubset-r17"));
@@ -17250,6 +17414,7 @@ pub struct NRDLPRSResourceR16Group2 {
 
 impl Codec for NRDLPRSResourceR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.dl_prs_resource_symbol_offset_v1800.is_some());
         if let Some(v) = &self.dl_prs_resource_symbol_offset_v1800 {
             w.enter(Segment::Field("dl-PRS-ResourceSymbolOffset-v1800"));
@@ -17431,6 +17596,7 @@ pub struct DLPRSQCLInfoR16SsbR16 {
 
 impl Codec for DLPRSQCLInfoR16SsbR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.pci_r16;
             w.enter(Segment::Field("pci-r16"));
@@ -17490,6 +17656,7 @@ pub struct DLPRSQCLInfoR16DlPRSR16 {
 
 impl Codec for DLPRSQCLInfoR16DlPRSR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.qcl_dl_prs_resource_id_r16;
             w.enter(Segment::Field("qcl-DL-PRS-ResourceID-r16"));
@@ -18766,6 +18933,7 @@ pub struct NRDLPRSResourcePriorityItemR17 {
 
 impl Codec for NRDLPRSResourcePriorityItemR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -18849,6 +19017,7 @@ pub struct NRDLPRSMeasurementTimeWindowsConfigElementR18 {
 
 impl Codec for NRDLPRSMeasurementTimeWindowsConfigElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -19200,6 +19369,7 @@ pub struct NRSelectedDLPRSIndexPerTRPR18 {
 
 impl Codec for NRSelectedDLPRSIndexPerTRPR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -19287,6 +19457,7 @@ pub struct NRDLPRSProcessingCapabilityR16 {
 
 impl Codec for NRDLPRSProcessingCapabilityR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -19401,6 +19572,7 @@ pub struct NRDLPRSProcessingCapabilityR16Group1 {
 
 impl Codec for NRDLPRSProcessingCapabilityR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.dummy.is_some());
         if let Some(v) = &self.dummy {
             w.enter(Segment::Field("dummy"));
@@ -19512,6 +19684,7 @@ pub struct PRSProcessingCapabilityPerBandR16 {
 
 impl Codec for PRSProcessingCapabilityPerBandR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 4] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -19728,6 +19901,7 @@ pub struct PRSProcessingCapabilityPerBandR16Group1 {
 
 impl Codec for PRSProcessingCapabilityPerBandR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.supported_dl_prs_processing_samples_rrc_connected_r17
                 .is_some(),
@@ -19964,6 +20138,7 @@ pub struct PRSProcessingCapabilityPerBandR16Group2 {
 
 impl Codec for PRSProcessingCapabilityPerBandR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.supported_dl_prs_processing_samples_rrc_inactive_r17
                 .is_some(),
@@ -20016,6 +20191,7 @@ pub struct PRSProcessingCapabilityPerBandR16Group3 {
 
 impl Codec for PRSProcessingCapabilityPerBandR16Group3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.prs_measurement_without_mg_r17.is_some());
         if let Some(v) = &self.prs_measurement_without_mg_r17 {
             w.enter(Segment::Field("prs-MeasurementWithoutMG-r17"));
@@ -20129,6 +20305,7 @@ pub dl_prs_measurement_with_rx_fh_rrc_connected_r18: Option<DLPRSMeasurementWith
 
 impl Codec for PRSProcessingCapabilityPerBandR16Group4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.max_num_of_one_symbol_prs_res_processed_per_slot_rrc_inactive_r18
                 .is_some(),
@@ -20639,6 +20816,7 @@ pub unknown_extensions: Extensions,
 
 impl Codec for PRSProcessingCapabilityPerBandR16DurationOfPRSProcessingR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -20715,6 +20893,7 @@ pub struct PRSProcessingCapabilityPerBandR16MaxNumOfDLPRSResProcessedPerSlotR16 
 
 impl Codec for PRSProcessingCapabilityPerBandR16MaxNumOfDLPRSResProcessedPerSlotR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -20858,6 +21037,7 @@ pub struct PRSProcessingCapabilityPerBandR16MaxNumOfDLPRSResProcessedPerSlotR16G
 
 impl Codec for PRSProcessingCapabilityPerBandR16MaxNumOfDLPRSResProcessedPerSlotR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.scs15_v1690.is_some());
         w.bit(self.scs30_v1690.is_some());
         w.bit(self.scs60_v1690.is_some());
@@ -21108,6 +21288,7 @@ pub unknown_extensions: Extensions,
 
 impl Codec for PRSProcessingCapabilityPerBandR16Group1DurationOfPRSProcessingRRCInactiveR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -21180,6 +21361,7 @@ impl Codec
     for PRSProcessingCapabilityPerBandR16Group1MaxNumOfDLPRSResProcessedPerSlotRRCInactiveR17
 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -21392,6 +21574,7 @@ impl Codec
     for PRSProcessingCapabilityPerBandR16Group4MaxNumOfOneSymbolPRSResProcessedPerSlotRRCInactiveR18
 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -21504,6 +21687,7 @@ pub unknown_extensions: Extensions,
 
 impl Codec for PRSProcessingCapabilityPerBandR16Group4MaxNumOfOneSymbolPRSResProcessedPerSlotRRCConnectedR18 {
 fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+w.visit(self);
 let present: [bool; 0] = [];
 let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
 w.bit(extended);
@@ -21612,6 +21796,7 @@ impl Codec
     for PRSProcessingCapabilityPerBandR16Group4PpwMaxNumOfOneSymbolPRSResProcessedPerSlotR18
 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -23691,6 +23876,7 @@ pub struct PRSProcessingCapabilityOutsideMGinPPWperTypeR17 {
 
 impl Codec for PRSProcessingCapabilityOutsideMGinPPWperTypeR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -23824,6 +24010,7 @@ pub struct PRSProcessingCapabilityOutsideMGinPPWperTypeR17Group1 {
 
 impl Codec for PRSProcessingCapabilityOutsideMGinPPWperTypeR17Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ppw_max_num_of_dl_bandwidth_r17.is_some());
         if let Some(v) = &self.ppw_max_num_of_dl_bandwidth_r17 {
             w.enter(Segment::Field("ppw-maxNumOfDL-Bandwidth-r17"));
@@ -23928,6 +24115,7 @@ pub ppw_duration_of_prs_processing_symbols_t_r17: PRSProcessingCapabilityOutside
 
 impl Codec for PRSProcessingCapabilityOutsideMGinPPWperTypeR17PpwDurationOfPRSProcessing1R17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.ppw_duration_of_prs_processing_symbols_n_r17;
             w.enter(Segment::Field("ppw-durationOfPRS-ProcessingSymbolsN-r17"));
@@ -23974,6 +24162,7 @@ pub ppw_duration_of_prs_processing_symbols_t2_r17: PRSProcessingCapabilityOutsid
 
 impl Codec for PRSProcessingCapabilityOutsideMGinPPWperTypeR17PpwDurationOfPRSProcessing2R17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.ppw_duration_of_prs_processing_symbols_n2_r17;
             w.enter(Segment::Field("ppw-durationOfPRS-ProcessingSymbolsN2-r17"));
@@ -24028,6 +24217,7 @@ impl Codec
     for PRSProcessingCapabilityOutsideMGinPPWperTypeR17PpwMaxNumOfDLPRSResProcessedPerSlotR17
 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -24813,6 +25003,7 @@ pub struct PRSBWATwoContiguousIntrabandInMGR18 {
 
 impl Codec for PRSBWATwoContiguousIntrabandInMGR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.maximum_of_two_aggregated_dl_prs_bandwidth_fr1_r18
                 .is_some(),
@@ -25189,6 +25380,7 @@ pub prs_duration_of_two_prs_bwa_processing_symbols_t_r18: PRSBWATwoContiguousInt
 
 impl Codec for PRSBWATwoContiguousIntrabandInMGR18PrsDurationOfTwoPRSBWAProcessingR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.prs_duration_of_two_prs_bwa_processing_symbols_n_r18;
             w.enter(Segment::Field(
@@ -25251,6 +25443,7 @@ pub struct PRSBWATwoContiguousIntrabandInMGR18MaxNumOfAggregatedDLPRSResourcePer
 
 impl Codec for PRSBWATwoContiguousIntrabandInMGR18MaxNumOfAggregatedDLPRSResourcePerSlotFR1R18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.scs15_r18.is_some());
         w.bit(self.scs30_r18.is_some());
         w.bit(self.scs60_r18.is_some());
@@ -25329,6 +25522,7 @@ pub struct PRSBWATwoContiguousIntrabandInMGR18MaxNumOfAggregatedDLPRSResourcePer
 
 impl Codec for PRSBWATwoContiguousIntrabandInMGR18MaxNumOfAggregatedDLPRSResourcePerSlotFR2R18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.scs60_r18.is_some());
         w.bit(self.scs120_r18.is_some());
         if let Some(v) = &self.scs60_r18 {
@@ -25888,6 +26082,7 @@ pub struct PRSBWAThreeContiguousIntrabandInMGR18 {
 
 impl Codec for PRSBWAThreeContiguousIntrabandInMGR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.maximum_of_three_aggregated_dl_prs_bandwidth_fr1_r18
                 .is_some(),
@@ -26308,6 +26503,7 @@ pub prs_duration_of_three_prs_bwa_processing_symbols_t_r18: PRSBWAThreeContiguou
 
 impl Codec for PRSBWAThreeContiguousIntrabandInMGR18PrsDurationOfThreePRSBWAProcessingR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.prs_duration_of_three_prs_bwa_processing_symbols_n_r18;
             w.enter(Segment::Field(
@@ -26370,6 +26566,7 @@ pub struct PRSBWAThreeContiguousIntrabandInMGR18MaxNumOfAggregatedDLPRSResourceP
 
 impl Codec for PRSBWAThreeContiguousIntrabandInMGR18MaxNumOfAggregatedDLPRSResourcePerSlotFR1R18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.scs15_r18.is_some());
         w.bit(self.scs30_r18.is_some());
         w.bit(self.scs60_r18.is_some());
@@ -26448,6 +26645,7 @@ pub struct PRSBWAThreeContiguousIntrabandInMGR18MaxNumOfAggregatedDLPRSResourceP
 
 impl Codec for PRSBWAThreeContiguousIntrabandInMGR18MaxNumOfAggregatedDLPRSResourcePerSlotFR2R18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.scs60_r18.is_some());
         w.bit(self.scs120_r18.is_some());
         if let Some(v) = &self.scs60_r18 {
@@ -27007,6 +27205,7 @@ pub struct DLPRSMeasurementWithRxFHRRCConnectedR18 {
 
 impl Codec for DLPRSMeasurementWithRxFHRRCConnectedR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -27277,6 +27476,7 @@ pub processing_duration_t3_r18: DLPRSMeasurementWithRxFHRRCConnectedR18Processin
 
 impl Codec for DLPRSMeasurementWithRxFHRRCConnectedR18ProcessingDurationR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.processing_prs_symbols_duration_n3_r18;
             w.enter(Segment::Field("processingPRS-SymbolsDurationN3-r18"));
@@ -27576,6 +27776,7 @@ pub struct NRDLPRSQCLProcessingCapabilityR16 {
 
 impl Codec for NRDLPRSQCLProcessingCapabilityR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -27648,6 +27849,7 @@ pub struct DLPRSQCLProcessingCapabilityPerBandR16 {
 
 impl Codec for DLPRSQCLProcessingCapabilityPerBandR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -27791,6 +27993,7 @@ pub struct NRDLPRSResourcesCapabilityR16 {
 
 impl Codec for NRDLPRSResourcesCapabilityR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -27993,6 +28196,7 @@ pub struct DLPRSResourcesCapabilityPerBandR16 {
 
 impl Codec for DLPRSResourcesCapabilityPerBandR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -28197,6 +28401,7 @@ pub struct DLPRSResourcesBandCombinationR16 {
 
 impl Codec for DLPRSResourcesBandCombinationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -28475,6 +28680,7 @@ pub unknown_extensions: Extensions,
 
 impl Codec for DLPRSResourcesBandCombinationR16MaxNrOfDLPRSResourcesAcrossAllFLTRPResourceSetR16Fr1FR2MixR16 {
 fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+w.visit(self);
 let present: [bool; 0] = [];
 let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
 w.bit(extended);
@@ -28668,6 +28874,7 @@ pub struct NRDLPRSTRPTEGInfoPerTRPR17 {
 
 impl Codec for NRDLPRSTRPTEGInfoPerTRPR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -28832,6 +29039,7 @@ pub struct NRDLPRSTRPTEGInfoPerTRPR17Group1 {
 
 impl Codec for NRDLPRSTRPTEGInfoPerTRPR17Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_trp_tx_teg_timing_error_margin_r17.is_some());
         if let Some(v) = &self.nr_trp_tx_teg_timing_error_margin_r17 {
             w.enter(Segment::Field("nr-TRP-TxTEG-TimingErrorMargin-r17"));
@@ -28873,6 +29081,7 @@ pub struct DLPRSTEGInfoElementR17 {
 
 impl Codec for DLPRSTEGInfoElementR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -28922,6 +29131,7 @@ pub struct NRIntegrityRiskParametersR18 {
 
 impl Codec for NRIntegrityRiskParametersR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -29002,6 +29212,7 @@ pub struct NRTRPIntegrityServiceAlertElementR18 {
 
 impl Codec for NRTRPIntegrityServiceAlertElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -29177,6 +29388,7 @@ pub struct NRIntegrityServiceParametersR18 {
 
 impl Codec for NRIntegrityServiceParametersR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -29239,6 +29451,7 @@ pub struct NROnDemandDLPRSConfigurationsR17 {
 
 impl Codec for NROnDemandDLPRSConfigurationsR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -29322,6 +29535,7 @@ pub struct NROnDemandDLPRSConfigurationsR17Group1 {
 
 impl Codec for NROnDemandDLPRSConfigurationsR17Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.on_demand_dl_prs_aggregation_list_r18.is_some());
         if let Some(v) = &self.on_demand_dl_prs_aggregation_list_r18 {
             w.enter(Segment::Field("onDemandDL-PRS-AggregationList-r18"));
@@ -29394,6 +29608,7 @@ pub struct OnDemandDLPRSConfigurationR17 {
 
 impl Codec for OnDemandDLPRSConfigurationR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -29467,6 +29682,7 @@ pub struct DLPRSConfigurationIDR17 {
 
 impl Codec for DLPRSConfigurationIDR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -29534,6 +29750,7 @@ pub struct NROnDemandDLPRSPerFreqLayerR17 {
 
 impl Codec for NROnDemandDLPRSPerFreqLayerR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -30013,6 +30230,7 @@ pub struct DLPRSQCLInformationReqPerTRPR17 {
 
 impl Codec for DLPRSQCLInformationReqPerTRPR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -30146,6 +30364,7 @@ pub struct DLPRSQCLInfoReqR17 {
 
 impl Codec for DLPRSQCLInfoReqR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -30226,6 +30445,7 @@ pub struct DLPRSQCLInfoReqR17Group1 {
 
 impl Codec for DLPRSQCLInfoReqR17Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.dl_prs_qcl_info_rec_per_resource_r17.is_some());
         if let Some(v) = &self.dl_prs_qcl_info_rec_per_resource_r17 {
             w.enter(Segment::Field("dl-prs-QCL-InfoRecPerResource-r17"));
@@ -30327,6 +30547,7 @@ pub struct NROnDemandDLPRSRequestR17 {
 
 impl Codec for NROnDemandDLPRSRequestR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -30487,6 +30708,7 @@ pub struct NROnDemandDLPRSRequestR17Group1 {
 
 impl Codec for NROnDemandDLPRSRequestR17Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.dl_prs_aggregation_id_pref_list_r18.is_some());
         w.bit(self.nr_on_demand_dl_prs_aggregation_req_list_r18.is_some());
         if let Some(v) = &self.dl_prs_aggregation_id_pref_list_r18 {
@@ -30594,6 +30816,7 @@ pub struct NROnDemandDLPRSRequestR17Group2 {
 
 impl Codec for NROnDemandDLPRSRequestR17Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_trp_request_list_r19.is_some());
         if let Some(v) = &self.nr_trp_request_list_r19 {
             w.enter(Segment::Field("nr-TRP-RequestList-r19"));
@@ -30664,6 +30887,7 @@ pub struct DLPRSStartTimeAndDurationR17 {
 
 impl Codec for DLPRSStartTimeAndDurationR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -30738,6 +30962,7 @@ pub struct DLPRSStartTimeAndDurationR17DlPrsDurationR17 {
 
 impl Codec for DLPRSStartTimeAndDurationR17DlPrsDurationR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -30841,6 +31066,7 @@ pub struct TRPRequestInfoElementR19 {
 
 impl Codec for TRPRequestInfoElementR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -30954,6 +31180,7 @@ pub struct NROnDemandDLPRSSupportR17 {
 
 impl Codec for NROnDemandDLPRSSupportR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -31077,6 +31304,7 @@ pub struct NRPeriodicAssistDataR18 {
 
 impl Codec for NRPeriodicAssistDataR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -31149,6 +31377,7 @@ pub struct NRPeriodicAssistDataR18Group1 {
 
 impl Codec for NRPeriodicAssistDataR18Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_periodic_integrity_service_alert_r19.is_some());
         if let Some(v) = &self.nr_periodic_integrity_service_alert_r19 {
             w.enter(Segment::Field("nr-PeriodicIntegrityServiceAlert-r19"));
@@ -31190,6 +31419,7 @@ pub struct NRPeriodicAssistDataReqR18 {
 
 impl Codec for NRPeriodicAssistDataReqR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -31262,6 +31492,7 @@ pub struct NRPeriodicAssistDataReqR18Group1 {
 
 impl Codec for NRPeriodicAssistDataReqR18Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_periodic_integrity_service_alert_req_r19.is_some());
         if let Some(v) = &self.nr_periodic_integrity_service_alert_req_r19 {
             w.enter(Segment::Field("nr-PeriodicIntegrityServiceAlertReq-r19"));
@@ -31303,6 +31534,7 @@ pub struct NRPeriodicControlParamR18 {
 
 impl Codec for NRPeriodicControlParamR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -31373,6 +31605,7 @@ pub struct NRPositionCalculationAssistanceR16 {
 
 impl Codec for NRPositionCalculationAssistanceR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -31572,6 +31805,7 @@ pub struct NRPositionCalculationAssistanceR16Group1 {
 
 impl Codec for NRPositionCalculationAssistanceR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_trp_beam_antenna_info_r17.is_some());
         w.bit(self.nr_dl_prs_expected_los_nlos_assistance_r17.is_some());
         w.bit(self.nr_dl_prs_trp_teg_info_r17.is_some());
@@ -31769,6 +32003,7 @@ pub struct NRPositionCalculationAssistanceR16Group2 {
 
 impl Codec for NRPositionCalculationAssistanceR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_integrity_service_parameters_r18.is_some());
         w.bit(self.nr_integrity_service_alert_r18.is_some());
         w.bit(self.nr_integrity_risk_parameters_r18.is_some());
@@ -31978,6 +32213,7 @@ pub struct NRPositionCalculationAssistanceR16Group3 {
 
 impl Codec for NRPositionCalculationAssistanceR16Group3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_trp_location_info_implicit_r19.is_some());
         if let Some(v) = &self.nr_trp_location_info_implicit_r19 {
             w.enter(Segment::Field("nr-TRP-LocationInfo-Implicit-r19"));
@@ -32035,6 +32271,7 @@ pub struct NRIntegrityParametersTRPLocationInfoR18 {
 
 impl Codec for NRIntegrityParametersTRPLocationInfoR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -32139,6 +32376,7 @@ pub struct NRIntegrityParametersDLPRSBeamInfoR18 {
 
 impl Codec for NRIntegrityParametersDLPRSBeamInfoR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -32186,6 +32424,7 @@ pub struct NRIntegrityParametersRTDInfoR18 {
 
 impl Codec for NRIntegrityParametersRTDInfoR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -32233,6 +32472,7 @@ pub struct NRIntegrityParametersTRPBeamAntennaInfoR18 {
 
 impl Codec for NRIntegrityParametersTRPBeamAntennaInfoR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -32290,6 +32530,7 @@ pub struct NRPRUDLInfoR18 {
 
 impl Codec for NRPRUDLInfoR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -32444,6 +32685,7 @@ pub struct NRPRURSCPMeasElementR18 {
 
 impl Codec for NRPRURSCPMeasElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -32890,6 +33132,7 @@ pub struct NRPRURSCPAdditionalMeasurementElementR18 {
 
 impl Codec for NRPRURSCPAdditionalMeasurementElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -33115,6 +33358,7 @@ pub struct NRRTDInfoR16 {
 
 impl Codec for NRRTDInfoR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -33215,6 +33459,7 @@ pub struct ReferenceTRPRTDInfoR16 {
 
 impl Codec for ReferenceTRPRTDInfoR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -33430,6 +33675,7 @@ pub struct RTDInfoElementR16 {
 
 impl Codec for RTDInfoElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -33577,6 +33823,7 @@ pub struct RTDInfoElementR16Group1 {
 
 impl Codec for RTDInfoElementR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_integrity_rtd_info_bounds_r18.is_some());
         if let Some(v) = &self.nr_integrity_rtd_info_bounds_r18 {
             w.enter(Segment::Field("nr-IntegrityRTD-InfoBounds-r18"));
@@ -33619,6 +33866,7 @@ pub struct NRIntegrityRTDInfoBoundsR18 {
 
 impl Codec for NRIntegrityRTDInfoBoundsR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -33739,6 +33987,7 @@ pub struct NRSelectedDLPRSPerFreqR16 {
 
 impl Codec for NRSelectedDLPRSPerFreqR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -33822,6 +34071,7 @@ pub struct NRSelectedDLPRSIndexPerTRPR16 {
 
 impl Codec for NRSelectedDLPRSIndexPerTRPR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -33903,6 +34153,7 @@ pub struct DLSelectedPRSResourceSetIndexR16 {
 
 impl Codec for DLSelectedPRSResourceSetIndexR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.dl_selected_prs_resource_index_list_r16.is_some());
         {
             let v = &self.nr_dl_selected_prs_resource_set_index_r16;
@@ -33970,6 +34221,7 @@ pub struct DLSelectedPRSResourceIndexR16 {
 
 impl Codec for DLSelectedPRSResourceIndexR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -34031,6 +34283,7 @@ pub struct NRSSBConfigR16 {
 
 impl Codec for NRSSBConfigR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -34344,6 +34597,7 @@ pub struct NRTimeStampR16 {
 
 impl Codec for NRTimeStampR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -34491,6 +34745,7 @@ pub struct NRTimeStampR16Group1 {
 
 impl Codec for NRTimeStampR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_symbol_r18.is_some());
         if let Some(v) = &self.nr_symbol_r18 {
             w.enter(Segment::Field("nr-Symbol-r18"));
@@ -34605,6 +34860,7 @@ pub struct NRTimingQualityR16 {
 
 impl Codec for NRTimingQualityR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -34725,6 +34981,7 @@ pub struct NRTRPBeamAntennaInfoPerTRPR17 {
 
 impl Codec for NRTRPBeamAntennaInfoPerTRPR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -34902,6 +35159,7 @@ pub struct NRTRPBeamAntennaInfoAzimuthElevationR17 {
 
 impl Codec for NRTRPBeamAntennaInfoAzimuthElevationR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -35004,6 +35262,7 @@ pub struct ElevationElementR17 {
 
 impl Codec for ElevationElementR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -35110,6 +35369,7 @@ pub struct BeamPowerElementR17 {
 
 impl Codec for BeamPowerElementR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -35226,6 +35486,7 @@ pub struct BeamPowerElementR17Group1 {
 
 impl Codec for BeamPowerElementR17Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_integrity_beam_power_bounds_r18.is_some());
         if let Some(v) = &self.nr_integrity_beam_power_bounds_r18 {
             w.enter(Segment::Field("nr-IntegrityBeamPowerBounds-r18"));
@@ -35266,6 +35527,7 @@ pub struct NRIntegrityBeamPowerBoundsR18 {
 
 impl Codec for NRIntegrityBeamPowerBoundsR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -35331,6 +35593,7 @@ pub struct NRTRPLocationInfoPerFreqLayerR16 {
 
 impl Codec for NRTRPLocationInfoPerFreqLayerR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -35425,6 +35688,7 @@ pub struct TRPLocationInfoElementR16 {
 
 impl Codec for TRPLocationInfoElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -35618,6 +35882,7 @@ pub struct TRPLocationInfoElementR16Group1 {
 
 impl Codec for TRPLocationInfoElementR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.trp_location_cartesian_r18.is_some());
         w.bit(self.nr_integrity_trp_location_bounds_r18.is_some());
         if let Some(v) = &self.trp_location_cartesian_r18 {
@@ -35678,6 +35943,7 @@ pub struct DLPRSResourceSetsTRPElementR16 {
 
 impl Codec for DLPRSResourceSetsTRPElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -35790,6 +36056,7 @@ pub struct DLPRSResourceSetsTRPElementR16Group1 {
 
 impl Codec for DLPRSResourceSetsTRPElementR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.dl_prs_resource_set_arp_cartesian_r18.is_some());
         w.bit(
             self.nr_integrity_dl_prs_resource_set_arp_location_bounds_r18
@@ -35856,6 +36123,7 @@ pub struct DLPRSResourceARPElementR16 {
 
 impl Codec for DLPRSResourceARPElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -35933,6 +36201,7 @@ pub struct DLPRSResourceARPElementR16Group1 {
 
 impl Codec for DLPRSResourceARPElementR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.dl_prs_resource_arp_location_cartesian_r18.is_some());
         w.bit(
             self.nr_integrity_dl_prs_resource_arp_location_bounds_r18
@@ -36002,6 +36271,7 @@ pub struct NRIntegrityLocationBoundsR18 {
 
 impl Codec for NRIntegrityLocationBoundsR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -36113,6 +36383,7 @@ pub struct NRIntegrityLocationBoundsR18MeanLocationErrorBoundR18 {
 
 impl Codec for NRIntegrityLocationBoundsR18MeanLocationErrorBoundR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.horizontal_r18;
             w.enter(Segment::Field("horizontal-r18"));
@@ -36159,6 +36430,7 @@ pub struct NRIntegrityLocationBoundsR18StdDevLocationErrorBoundR18 {
 
 impl Codec for NRIntegrityLocationBoundsR18StdDevLocationErrorBoundR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.horizontal_r18;
             w.enter(Segment::Field("horizontal-r18"));
@@ -36210,6 +36482,7 @@ pub struct TRPLocationInfoImplicitElementR19 {
 
 impl Codec for TRPLocationInfoImplicitElementR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -36270,6 +36543,7 @@ pub struct NRUETEGCapabilityR17 {
 
 impl Codec for NRUETEGCapabilityR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -36352,6 +36626,7 @@ pub struct NRUETEGIDCapabilityPerBandR17 {
 
 impl Codec for NRUETEGIDCapabilityPerBandR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -36753,6 +37028,7 @@ pub struct NRULSRSCapabilityR16 {
 
 impl Codec for NRULSRSCapabilityR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -36993,6 +37269,7 @@ pub struct SRSCapabilityPerBandR16 {
 
 impl Codec for SRSCapabilityPerBandR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 4] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -37158,6 +37435,7 @@ pub struct SRSCapabilityPerBandR16Group1 {
 
 impl Codec for SRSCapabilityPerBandR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.pos_srs_rrc_inactive_in_initial_ul_bwp_r17.is_some());
         w.bit(
             self.pos_srs_rrc_inactive_outside_initial_ul_bwp_r17
@@ -37265,6 +37543,7 @@ pub struct SRSCapabilityPerBandR16Group2 {
 
 impl Codec for SRSCapabilityPerBandR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.pos_srs_sp_rrc_inactive_in_initial_ul_bwp_r17.is_some());
         if let Some(v) = &self.pos_srs_sp_rrc_inactive_in_initial_ul_bwp_r17 {
             w.enter(Segment::Field("posSRS-SP-RRC-Inactive-InInitialUL-BWP-r17"));
@@ -37341,6 +37620,7 @@ pub struct SRSCapabilityPerBandR16Group3 {
 
 impl Codec for SRSCapabilityPerBandR16Group3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.pos_srs_preconfigured_rrc_inactive_initial_ul_bwp_r18
                 .is_some(),
@@ -37547,6 +37827,7 @@ pub struct SRSCapabilityPerBandR16Group4 {
 
 impl Codec for SRSCapabilityPerBandR16Group4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.pos_srs_tx_fh_rrc_connected_non_red_cap_r19.is_some());
         w.bit(self.pos_srs_tx_fh_rrc_inactive_non_red_cap_r19.is_some());
         if let Some(v) = &self.pos_srs_tx_fh_rrc_connected_non_red_cap_r19 {
@@ -37732,6 +38013,7 @@ pub struct OLPCSRSPosR16 {
 
 impl Codec for OLPCSRSPosR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -37963,6 +38245,7 @@ pub struct SpatialRelationsSRSPosR16 {
 
 impl Codec for SpatialRelationsSRSPosR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -38319,6 +38602,7 @@ pub struct SRSPosResourcesPerBandR16 {
 
 impl Codec for SRSPosResourcesPerBandR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -38472,6 +38756,7 @@ pub struct SRSPosResourcesPerBandR16Group1 {
 
 impl Codec for SRSPosResourcesPerBandR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.pos_srs_bwa_rrc_connected_r18.is_some());
         w.bit(self.pos_srs_bwa_independent_ca_rrc_connected_r18.is_some());
         if let Some(v) = &self.pos_srs_bwa_rrc_connected_r18 {
@@ -38777,6 +39062,7 @@ pub unknown_extensions: Extensions,
 
 impl Codec for PosSRSRRCInactiveInInitialULBWPR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -39357,6 +39643,7 @@ pub unknown_extensions: Extensions,
 
 impl Codec for PosSRSRRCInactiveOutsideInitialULBWPR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -40306,6 +40593,7 @@ pub struct PosSRSSPRRCInactiveInInitialULBWPR17 {
 
 impl Codec for PosSRSSPRRCInactiveInInitialULBWPR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -40523,6 +40811,7 @@ pub struct PosSRSTxFrequencyHoppingRRCConnectedR18 {
 
 impl Codec for PosSRSTxFrequencyHoppingRRCConnectedR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -41178,6 +41467,7 @@ pub struct PosSRSTxFrequencyHoppingRRCInactiveR18 {
 
 impl Codec for PosSRSTxFrequencyHoppingRRCInactiveR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -41768,6 +42058,7 @@ pub struct PosSRSBWARRCConnectedR18 {
 
 impl Codec for PosSRSBWARRCConnectedR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -42653,6 +42944,7 @@ pub struct PosSRSBWAIndependentCARRCConnectedR18 {
 
 impl Codec for PosSRSBWAIndependentCARRCConnectedR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -43684,6 +43976,7 @@ pub struct PosSRSBWARRCInactiveR18 {
 
 impl Codec for PosSRSBWARRCInactiveR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -44558,6 +44851,7 @@ pub struct PosSRSTxFrequencyHoppingRRCConnectedNonRedCapR19 {
 
 impl Codec for PosSRSTxFrequencyHoppingRRCConnectedNonRedCapR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -45239,6 +45533,7 @@ pub struct PosSRSTxFrequencyHoppingRRCInactiveNonRedCapR19 {
 
 impl Codec for PosSRSTxFrequencyHoppingRRCInactiveNonRedCapR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -45820,6 +46115,7 @@ pub struct NRPhaseQualityR18 {
 
 impl Codec for NRPhaseQualityR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -45915,6 +46211,7 @@ pub struct ReferencePointR16 {
 
 impl Codec for ReferencePointR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -46056,6 +46353,7 @@ pub struct RelativeCartesianLocationR18 {
 
 impl Codec for RelativeCartesianLocationR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -46204,6 +46502,7 @@ pub struct XValueR18 {
 
 impl Codec for XValueR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -46271,6 +46570,7 @@ pub struct YValueR18 {
 
 impl Codec for YValueR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -46338,6 +46638,7 @@ pub struct ZValueR18 {
 
 impl Codec for ZValueR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -46413,6 +46714,7 @@ pub struct RelativeLocationR16 {
 
 impl Codec for RelativeLocationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -46612,6 +46914,7 @@ pub struct DeltaLatitudeR16 {
 
 impl Codec for DeltaLatitudeR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -46679,6 +46982,7 @@ pub struct DeltaLongitudeR16 {
 
 impl Codec for DeltaLongitudeR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -46746,6 +47050,7 @@ pub struct DeltaHeightR16 {
 
 impl Codec for DeltaHeightR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -46815,6 +47120,7 @@ pub struct LocationUncertaintyR16 {
 
 impl Codec for LocationUncertaintyR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.horizontal_uncertainty_r16;
             w.enter(Segment::Field("horizontalUncertainty-r16"));
@@ -47061,6 +47367,7 @@ pub struct OTDOAProvideAssistanceData {
 
 impl Codec for OTDOAProvideAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -47202,6 +47509,7 @@ pub struct OTDOAProvideAssistanceDataGroup1 {
 
 impl Codec for OTDOAProvideAssistanceDataGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.otdoa_reference_cell_info_nb_r14.is_some());
         w.bit(self.otdoa_neighbour_cell_info_nb_r14.is_some());
         if let Some(v) = &self.otdoa_reference_cell_info_nb_r14 {
@@ -47291,6 +47599,7 @@ pub struct OTDOAReferenceCellInfo {
 
 impl Codec for OTDOAReferenceCellInfo {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 4] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -47493,6 +47802,7 @@ pub struct OTDOAReferenceCellInfoGroup1 {
 
 impl Codec for OTDOAReferenceCellInfoGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.earfcn_ref_v9a0.is_some());
         if let Some(v) = &self.earfcn_ref_v9a0 {
             w.enter(Segment::Field("earfcnRef-v9a0"));
@@ -47546,6 +47856,7 @@ pub struct OTDOAReferenceCellInfoGroup2 {
 
 impl Codec for OTDOAReferenceCellInfoGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.tp_id_r14.is_some());
         w.bit(self.cp_length_crs_r14.is_some());
         w.bit(self.same_mbsf_nconfig_ref_r14.is_some());
@@ -47676,6 +47987,7 @@ pub struct OTDOAReferenceCellInfoGroup3 {
 
 impl Codec for OTDOAReferenceCellInfoGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_lte_sfn_offset_r15.is_some());
         if let Some(v) = &self.nr_lte_sfn_offset_r15 {
             w.enter(Segment::Field("nr-LTE-SFN-Offset-r15"));
@@ -47721,6 +48033,7 @@ pub struct OTDOAReferenceCellInfoGroup4 {
 
 impl Codec for OTDOAReferenceCellInfoGroup4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.tdd_config_v1520.is_some());
         w.bit(self.nr_lte_fine_timing_offset_r15.is_some());
         if let Some(v) = &self.tdd_config_v1520 {
@@ -47934,6 +48247,7 @@ pub struct PRSInfo {
 
 impl Codec for PRSInfo {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.prs_muting_info_r9.is_some(),
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
@@ -48054,6 +48368,7 @@ pub struct PRSInfoGroup1 {
 
 impl Codec for PRSInfoGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.prs_id_r14.is_some());
         w.bit(self.add_num_dl_frames_r14.is_some());
         w.bit(self.prs_occ_group_len_r14.is_some());
@@ -48561,6 +48876,7 @@ pub struct TDDConfigV1520 {
 
 impl Codec for TDDConfigV1520 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -48686,6 +49002,7 @@ pub struct OTDOANeighbourCellInfoElement {
 
 impl Codec for OTDOANeighbourCellInfoElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -48942,6 +49259,7 @@ pub struct OTDOANeighbourCellInfoElementGroup1 {
 
 impl Codec for OTDOANeighbourCellInfoElementGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.earfcn_v9a0.is_some());
         if let Some(v) = &self.earfcn_v9a0 {
             w.enter(Segment::Field("earfcn-v9a0"));
@@ -48998,6 +49316,7 @@ pub struct OTDOANeighbourCellInfoElementGroup2 {
 
 impl Codec for OTDOANeighbourCellInfoElementGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.tp_id_r14.is_some());
         w.bit(self.prs_only_tp_r14.is_some());
         w.bit(self.cp_length_crs_r14.is_some());
@@ -49146,6 +49465,7 @@ pub struct OTDOANeighbourCellInfoElementGroup3 {
 
 impl Codec for OTDOANeighbourCellInfoElementGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.tdd_config_v1520.is_some());
         if let Some(v) = &self.tdd_config_v1520 {
             w.enter(Segment::Field("tdd-config-v1520"));
@@ -49352,6 +49672,7 @@ pub struct AddPRSconfigNeighbourElementR14 {
 
 impl Codec for AddPRSconfigNeighbourElementR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -49423,6 +49744,7 @@ pub struct OTDOAReferenceCellInfoNBR14 {
 
 impl Codec for OTDOAReferenceCellInfoNBR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -49636,6 +49958,7 @@ pub struct OTDOAReferenceCellInfoNBR14Group1 {
 
 impl Codec for OTDOAReferenceCellInfoNBR14Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nprs_info_type2_v1470.is_some());
         if let Some(v) = &self.nprs_info_type2_v1470 {
             w.enter(Segment::Field("nprsInfo-Type2-v1470"));
@@ -49694,6 +50017,7 @@ pub struct OTDOAReferenceCellInfoNBR14Group2 {
 
 impl Codec for OTDOAReferenceCellInfoNBR14Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.tdd_config_r15.is_some());
         if let Some(v) = &self.tdd_config_r15 {
             w.enter(Segment::Field("tdd-config-r15"));
@@ -49805,6 +50129,7 @@ pub struct NPRSInfoR14 {
 
 impl Codec for NPRSInfoR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -49962,6 +50287,7 @@ pub struct NPRSInfoR14Group1 {
 
 impl Codec for NPRSInfoR14Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.part_a_tdd_r15.is_some());
         if let Some(v) = &self.part_a_tdd_r15 {
             w.enter(Segment::Field("partA-TDD-r15"));
@@ -50028,6 +50354,7 @@ pub struct NPRSInfoR14PartAR14 {
 
 impl Codec for NPRSInfoR14PartAR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -50101,6 +50428,7 @@ pub struct NPRSInfoR14PartBR14 {
 
 impl Codec for NPRSInfoR14PartBR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -50212,6 +50540,7 @@ pub struct NPRSInfoR14PartBR14Group1 {
 
 impl Codec for NPRSInfoR14PartBR14Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sib1_sf_tdd_r15.is_some());
         if let Some(v) = &self.sib1_sf_tdd_r15 {
             w.enter(Segment::Field("sib1-SF-TDD-r15"));
@@ -50250,6 +50579,7 @@ pub struct NPRSInfoR14Group1PartATDDR15 {
 
 impl Codec for NPRSInfoR14Group1PartATDDR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -50941,6 +51271,7 @@ pub struct OTDOANeighbourCellInfoNBR14 {
 
 impl Codec for OTDOANeighbourCellInfoNBR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -51262,6 +51593,7 @@ pub struct OTDOANeighbourCellInfoNBR14Group1 {
 
 impl Codec for OTDOANeighbourCellInfoNBR14Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nprs_info_type2_v1470.is_some());
         if let Some(v) = &self.nprs_info_type2_v1470 {
             w.enter(Segment::Field("nprsInfo-Type2-v1470"));
@@ -51320,6 +51652,7 @@ pub struct OTDOANeighbourCellInfoNBR14Group2 {
 
 impl Codec for OTDOANeighbourCellInfoNBR14Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.tdd_config_r15.is_some());
         if let Some(v) = &self.tdd_config_r15 {
             w.enter(Segment::Field("tdd-config-r15"));
@@ -51429,6 +51762,7 @@ pub struct OTDOARequestAssistanceData {
 
 impl Codec for OTDOARequestAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -51514,6 +51848,7 @@ pub struct OTDOARequestAssistanceDataGroup1 {
 
 impl Codec for OTDOARequestAssistanceDataGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ad_type_r14.is_some());
         if let Some(v) = &self.ad_type_r14 {
             w.enter(Segment::Field("adType-r14"));
@@ -51555,6 +51890,7 @@ pub struct OTDOARequestAssistanceDataGroup2 {
 
 impl Codec for OTDOARequestAssistanceDataGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_phys_cell_id_r15.is_some());
         if let Some(v) = &self.nr_phys_cell_id_r15 {
             w.enter(Segment::Field("nrPhysCellId-r15"));
@@ -51597,6 +51933,7 @@ pub struct OTDOAProvideLocationInformation {
 
 impl Codec for OTDOAProvideLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -51688,6 +52025,7 @@ pub struct OTDOAProvideLocationInformationGroup1 {
 
 impl Codec for OTDOAProvideLocationInformationGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.otdoa_signal_measurement_information_nb_r14.is_some());
         if let Some(v) = &self.otdoa_signal_measurement_information_nb_r14 {
             w.enter(Segment::Field("otdoaSignalMeasurementInformation-NB-r14"));
@@ -51743,6 +52081,7 @@ pub struct OTDOASignalMeasurementInformation {
 
 impl Codec for OTDOASignalMeasurementInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -51942,6 +52281,7 @@ pub struct OTDOASignalMeasurementInformationGroup1 {
 
 impl Codec for OTDOASignalMeasurementInformationGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.earfcn_ref_v9a0.is_some());
         if let Some(v) = &self.earfcn_ref_v9a0 {
             w.enter(Segment::Field("earfcnRef-v9a0"));
@@ -51998,6 +52338,7 @@ pub struct OTDOASignalMeasurementInformationGroup2 {
 
 impl Codec for OTDOASignalMeasurementInformationGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.tp_id_ref_r14.is_some());
         w.bit(self.prs_id_ref_r14.is_some());
         w.bit(self.additional_paths_ref_r14.is_some());
@@ -52146,6 +52487,7 @@ pub struct OTDOASignalMeasurementInformationGroup3 {
 
 impl Codec for OTDOASignalMeasurementInformationGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.motion_time_source_r15.is_some());
         if let Some(v) = &self.motion_time_source_r15 {
             w.enter(Segment::Field("motionTimeSource-r15"));
@@ -52201,6 +52543,7 @@ pub struct NeighbourMeasurementElement {
 
 impl Codec for NeighbourMeasurementElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -52364,6 +52707,7 @@ pub struct NeighbourMeasurementElementGroup1 {
 
 impl Codec for NeighbourMeasurementElementGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.earfcn_neighbour_v9a0.is_some());
         if let Some(v) = &self.earfcn_neighbour_v9a0 {
             w.enter(Segment::Field("earfcnNeighbour-v9a0"));
@@ -52422,6 +52766,7 @@ pub struct NeighbourMeasurementElementGroup2 {
 
 impl Codec for NeighbourMeasurementElementGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.tp_id_neighbour_r14.is_some());
         w.bit(self.prs_id_neighbour_r14.is_some());
         w.bit(self.delta_rstd_r14.is_some());
@@ -52570,6 +52915,7 @@ pub struct NeighbourMeasurementElementGroup3 {
 
 impl Codec for NeighbourMeasurementElementGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.delta_sfn_r15.is_some());
         if let Some(v) = &self.delta_sfn_r15 {
             w.enter(Segment::Field("delta-SFN-r15"));
@@ -52610,6 +52956,7 @@ pub struct MotionTimeSourceR15 {
 
 impl Codec for MotionTimeSourceR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.time_source_r15;
             w.enter(Segment::Field("timeSource-r15"));
@@ -52713,6 +53060,7 @@ pub struct OTDOASignalMeasurementInformationNBR14 {
 
 impl Codec for OTDOASignalMeasurementInformationNBR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -53001,6 +53349,7 @@ pub struct NeighbourMeasurementElementNBR14 {
 
 impl Codec for NeighbourMeasurementElementNBR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -53237,6 +53586,7 @@ pub struct OTDOAMeasQuality {
 
 impl Codec for OTDOAMeasQuality {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -53317,6 +53667,7 @@ pub struct AdditionalPathR14 {
 
 impl Codec for AdditionalPathR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -53386,6 +53737,7 @@ pub struct OTDOARequestLocationInformation {
 
 impl Codec for OTDOARequestLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -53475,6 +53827,7 @@ pub struct OTDOARequestLocationInformationGroup1 {
 
 impl Codec for OTDOARequestLocationInformationGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.multipath_rstd_r14.is_some());
         w.bit(self.max_no_of_rst_dmeas_r14.is_some());
         if let Some(v) = &self.multipath_rstd_r14 {
@@ -53536,6 +53889,7 @@ pub struct OTDOARequestLocationInformationGroup2 {
 
 impl Codec for OTDOARequestLocationInformationGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.motion_measurements_r15.is_some());
         if let Some(v) = &self.motion_measurements_r15 {
             w.enter(Segment::Field("motionMeasurements-r15"));
@@ -53670,6 +54024,7 @@ pub struct OTDOAProvideCapabilities {
 
 impl Codec for OTDOAProvideCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 22] = [
             self.supported_band_list_eutra.is_some(),
             self.supported_band_list_eutra_v9a0.is_some(),
@@ -54618,6 +54973,7 @@ pub struct SupportedBandEUTRA {
 
 impl Codec for SupportedBandEUTRA {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.band_eutra;
             w.enter(Segment::Field("bandEUTRA"));
@@ -54647,6 +55003,7 @@ pub struct SupportedBandEUTRAV9a0 {
 
 impl Codec for SupportedBandEUTRAV9a0 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.band_eutra_v9a0.is_some());
         if let Some(v) = &self.band_eutra_v9a0 {
             w.enter(Segment::Field("bandEUTRA-v9a0"));
@@ -54690,6 +55047,7 @@ pub struct OTDOARequestCapabilities {
 
 impl Codec for OTDOARequestCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -54787,6 +55145,7 @@ pub struct OTDOALocationServerErrorCauses {
 
 impl Codec for OTDOALocationServerErrorCauses {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -54872,6 +55231,7 @@ pub struct OTDOATargetDeviceErrorCauses {
 
 impl Codec for OTDOATargetDeviceErrorCauses {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -54971,6 +55331,7 @@ pub struct AGNSSProvideAssistanceData {
 
 impl Codec for AGNSSProvideAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -55094,6 +55455,7 @@ pub struct AGNSSProvideAssistanceDataGroup1 {
 
 impl Codec for AGNSSProvideAssistanceDataGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_periodic_assist_data_r15.is_some());
         if let Some(v) = &self.gnss_periodic_assist_data_r15 {
             w.enter(Segment::Field("gnss-PeriodicAssistData-r15"));
@@ -55146,6 +55508,7 @@ pub struct GNSSCommonAssistData {
 
 impl Codec for GNSSCommonAssistData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 4] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -55328,6 +55691,7 @@ pub struct GNSSCommonAssistDataGroup1 {
 
 impl Codec for GNSSCommonAssistDataGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_rtk_reference_station_info_r15.is_some());
         w.bit(self.gnss_rtk_common_observation_info_r15.is_some());
         w.bit(self.gnss_rtk_auxiliary_station_data_r15.is_some());
@@ -55407,6 +55771,7 @@ pub struct GNSSCommonAssistDataGroup2 {
 
 impl Codec for GNSSCommonAssistDataGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_ssr_correction_points_r16.is_some());
         if let Some(v) = &self.gnss_ssr_correction_points_r16 {
             w.enter(Segment::Field("gnss-SSR-CorrectionPoints-r16"));
@@ -55453,6 +55818,7 @@ pub struct GNSSCommonAssistDataGroup3 {
 
 impl Codec for GNSSCommonAssistDataGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_integrity_service_parameters_r17.is_some());
         w.bit(self.gnss_integrity_service_alert_r17.is_some());
         if let Some(v) = &self.gnss_integrity_service_parameters_r17 {
@@ -55516,6 +55882,7 @@ pub struct GNSSCommonAssistDataGroup4 {
 
 impl Codec for GNSSCommonAssistDataGroup4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_los_nlos_grid_points_r18.is_some());
         w.bit(self.gnss_ssr_iod_update_r18.is_some());
         if let Some(v) = &self.gnss_los_nlos_grid_points_r18 {
@@ -55605,6 +55972,7 @@ pub struct GNSSGenericAssistDataElement {
 
 impl Codec for GNSSGenericAssistDataElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 5] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -55935,6 +56303,7 @@ pub struct GNSSGenericAssistDataElementGroup1 {
 
 impl Codec for GNSSGenericAssistDataElementGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.bds_differential_corrections_r12.is_some());
         w.bit(self.bds_grid_model_r12.is_some());
         if let Some(v) = &self.bds_differential_corrections_r12 {
@@ -56017,6 +56386,7 @@ pub struct GNSSGenericAssistDataElementGroup2 {
 
 impl Codec for GNSSGenericAssistDataElementGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_rtk_observations_r15.is_some());
         w.bit(self.glo_rtk_bias_information_r15.is_some());
         w.bit(self.gnss_rtk_mac_correction_differences_r15.is_some());
@@ -56202,6 +56572,7 @@ pub struct GNSSGenericAssistDataElementGroup3 {
 
 impl Codec for GNSSGenericAssistDataElementGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_ssr_ura_r16.is_some());
         w.bit(self.gnss_ssr_phase_bias_r16.is_some());
         w.bit(self.gnss_ssr_stec_correction_r16.is_some());
@@ -56341,6 +56712,7 @@ pub struct GNSSGenericAssistDataElementGroup4 {
 
 impl Codec for GNSSGenericAssistDataElementGroup4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_ssr_orbit_corrections_set2_r17.is_some());
         w.bit(self.gnss_ssr_clock_corrections_set2_r17.is_some());
         w.bit(self.gnss_ssr_ura_set2_r17.is_some());
@@ -56423,6 +56795,7 @@ pub struct GNSSGenericAssistDataElementGroup5 {
 
 impl Codec for GNSSGenericAssistDataElementGroup5 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_los_nlos_gridded_indications_r18.is_some());
         w.bit(self.gnss_ssr_satellite_pcv_residuals_r18.is_some());
         if let Some(v) = &self.gnss_los_nlos_gridded_indications_r18 {
@@ -56501,6 +56874,7 @@ pub struct GNSSPeriodicAssistDataR15 {
 
 impl Codec for GNSSPeriodicAssistDataR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 4] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -56768,6 +57142,7 @@ pub struct GNSSPeriodicAssistDataR15Group1 {
 
 impl Codec for GNSSPeriodicAssistDataR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_ssr_periodic_ura_r16.is_some());
         w.bit(self.gnss_ssr_periodic_phase_bias_r16.is_some());
         w.bit(self.gnss_ssr_periodic_stec_correction_r16.is_some());
@@ -56866,6 +57241,7 @@ pub struct GNSSPeriodicAssistDataR15Group2 {
 
 impl Codec for GNSSPeriodicAssistDataR15Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_integrity_periodic_service_alert_r17.is_some());
         if let Some(v) = &self.gnss_integrity_periodic_service_alert_r17 {
             w.enter(Segment::Field("gnss-Integrity-PeriodicServiceAlert-r17"));
@@ -56916,6 +57292,7 @@ pub struct GNSSPeriodicAssistDataR15Group3 {
 
 impl Codec for GNSSPeriodicAssistDataR15Group3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_ssr_periodic_orbit_corrections_set2_r17.is_some());
         w.bit(self.gnss_ssr_periodic_clock_corrections_set2_r17.is_some());
         w.bit(self.gnss_ssr_periodic_ura_set2_r17.is_some());
@@ -56997,6 +57374,7 @@ pub struct GNSSPeriodicAssistDataR15Group4 {
 
 impl Codec for GNSSPeriodicAssistDataR15Group4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_ssr_periodic_iod_update_r18.is_some());
         if let Some(v) = &self.gnss_ssr_periodic_iod_update_r18 {
             w.enter(Segment::Field("gnss-SSR-PeriodicIOD-Update-r18"));
@@ -57039,6 +57417,7 @@ pub struct GNSSReferenceTime {
 
 impl Codec for GNSSReferenceTime {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -57141,6 +57520,7 @@ pub struct GNSSReferenceTimeForOneCell {
 
 impl Codec for GNSSReferenceTimeForOneCell {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -57253,6 +57633,7 @@ pub struct GNSSSystemTime {
 
 impl Codec for GNSSSystemTime {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -57406,6 +57787,7 @@ pub struct GPSTOWAssistElement {
 
 impl Codec for GPSTOWAssistElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -57511,6 +57893,7 @@ pub struct NetworkTime {
 
 impl Codec for NetworkTime {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -57724,6 +58107,7 @@ pub struct NetworkTimeCellIDEUTRA {
 
 impl Codec for NetworkTimeCellIDEUTRA {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -57822,6 +58206,7 @@ pub struct NetworkTimeCellIDEUTRAGroup1 {
 
 impl Codec for NetworkTimeCellIDEUTRAGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.earfcn_v9a0.is_some());
         if let Some(v) = &self.earfcn_v9a0 {
             w.enter(Segment::Field("earfcn-v9a0"));
@@ -57862,6 +58247,7 @@ pub struct NetworkTimeCellIDUTRA {
 
 impl Codec for NetworkTimeCellIDUTRA {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -57944,6 +58330,7 @@ pub struct NetworkTimeCellIDGSM {
 
 impl Codec for NetworkTimeCellIDGSM {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -58026,6 +58413,7 @@ pub struct NetworkTimeCellIDNBIoTR14 {
 
 impl Codec for NetworkTimeCellIDNBIoTR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -58108,6 +58496,7 @@ pub struct NetworkTimeCellIDNrR15 {
 
 impl Codec for NetworkTimeCellIDNrR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -58234,6 +58623,7 @@ pub struct NetworkTimeCellIDUTRAModeFdd {
 
 impl Codec for NetworkTimeCellIDUTRAModeFdd {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -58281,6 +58671,7 @@ pub struct NetworkTimeCellIDUTRAModeTdd {
 
 impl Codec for NetworkTimeCellIDUTRAModeTdd {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -58328,6 +58719,7 @@ pub struct GNSSReferenceLocation {
 
 impl Codec for GNSSReferenceLocation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -58381,6 +58773,7 @@ pub struct GNSSIonosphericModel {
 
 impl Codec for GNSSIonosphericModel {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -58489,6 +58882,7 @@ pub struct GNSSIonosphericModelGroup1 {
 
 impl Codec for GNSSIonosphericModelGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.klobuchar_model2_r16.is_some());
         if let Some(v) = &self.klobuchar_model2_r16 {
             w.enter(Segment::Field("klobucharModel2-r16"));
@@ -58532,6 +58926,7 @@ pub struct GNSSIonosphericModelGroup2 {
 
 impl Codec for GNSSIonosphericModelGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ne_quick_model2_r19.is_some());
         if let Some(v) = &self.ne_quick_model2_r19 {
             w.enter(Segment::Field("neQuickModel2-r19"));
@@ -58588,6 +58983,7 @@ pub struct KlobucharModelParameter {
 
 impl Codec for KlobucharModelParameter {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -58768,6 +59164,7 @@ pub struct KlobucharModelParameterGroup1 {
 
 impl Codec for KlobucharModelParameterGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.alfa2_ext_r19.is_some());
         w.bit(self.alfa3_ext_r19.is_some());
         w.bit(self.beta2_ext_r19.is_some());
@@ -58876,6 +59273,7 @@ pub struct KlobucharModel2ParameterR16 {
 
 impl Codec for KlobucharModel2ParameterR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -59041,6 +59439,7 @@ pub struct NeQuickModelParameter {
 
 impl Codec for NeQuickModelParameter {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -59206,6 +59605,7 @@ pub struct NeQuickModel2ParameterR19 {
 
 impl Codec for NeQuickModel2ParameterR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -59298,6 +59698,7 @@ pub struct NeQuickModel2ParameterElementR19 {
 
 impl Codec for NeQuickModel2ParameterElementR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -59453,6 +59854,7 @@ pub struct GNSSEarthOrientationParameters {
 
 impl Codec for GNSSEarthOrientationParameters {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -59596,6 +59998,7 @@ pub struct GNSSRTKReferenceStationInfoR15 {
 
 impl Codec for GNSSRTKReferenceStationInfoR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -59788,6 +60191,7 @@ pub struct GNSSRTKReferenceStationInfoR15Group1 {
 
 impl Codec for GNSSRTKReferenceStationInfoR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.equal_integer_ambiguity_level_r16.is_some());
         if let Some(v) = &self.equal_integer_ambiguity_level_r16 {
             w.enter(Segment::Field("equalIntegerAmbiguityLevel-r16"));
@@ -59856,6 +60260,7 @@ pub struct AntennaDescriptionR15 {
 
 impl Codec for AntennaDescriptionR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -59955,6 +60360,7 @@ pub struct AntennaReferencePointUncR15 {
 
 impl Codec for AntennaReferencePointUncR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -60075,6 +60481,7 @@ pub struct PhysicalReferenceStationInfoR15 {
 
 impl Codec for PhysicalReferenceStationInfoR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -60245,6 +60652,7 @@ pub struct GNSSRTKCommonObservationInfoR15 {
 
 impl Codec for GNSSRTKCommonObservationInfoR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -60350,6 +60758,7 @@ pub struct GNSSRTKAuxiliaryStationDataR15 {
 
 impl Codec for GNSSRTKAuxiliaryStationDataR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -60467,6 +60876,7 @@ pub struct AuxiliaryStationElementR15 {
 
 impl Codec for AuxiliaryStationElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -60577,6 +60987,7 @@ pub struct AuxARPUncR15 {
 
 impl Codec for AuxARPUncR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -60677,6 +61088,7 @@ pub struct GNSSSSRCorrectionPointsR16 {
 
 impl Codec for GNSSSSRCorrectionPointsR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -60757,6 +61169,7 @@ pub struct GNSSSSRCorrectionPointsR16Group1 {
 
 impl Codec for GNSSSSRCorrectionPointsR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_provider_info_r19.is_some());
         if let Some(v) = &self.ssr_provider_info_r19 {
             w.enter(Segment::Field("ssr-ProviderInfo-r19"));
@@ -60847,6 +61260,7 @@ pub struct GNSSSSRListOfCorrectionPointsR16 {
 
 impl Codec for GNSSSSRListOfCorrectionPointsR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -60937,6 +61351,7 @@ pub struct RelativeLocationElementR16 {
 
 impl Codec for RelativeLocationElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -61009,6 +61424,7 @@ pub struct GNSSSSRArrayOfCorrectionPointsR16 {
 
 impl Codec for GNSSSSRArrayOfCorrectionPointsR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -61141,6 +61557,7 @@ pub struct GNSSIntegrityServiceParametersR17 {
 
 impl Codec for GNSSIntegrityServiceParametersR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -61203,6 +61620,7 @@ pub struct GNSSIntegrityServiceAlertR17 {
 
 impl Codec for GNSSIntegrityServiceAlertR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -61269,6 +61687,7 @@ pub struct GNSSLOSNLOSGridPointsR18 {
 
 impl Codec for GNSSLOSNLOSGridPointsR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -61377,6 +61796,7 @@ pub struct ArrayOfGridPointsR18 {
 
 impl Codec for ArrayOfGridPointsR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -61594,6 +62014,7 @@ pub struct VerticalGridPointsR18 {
 
 impl Codec for VerticalGridPointsR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -61767,6 +62188,7 @@ pub struct GNSSSSRIODUpdateR18 {
 
 impl Codec for GNSSSSRIODUpdateR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -61873,6 +62295,7 @@ pub struct GNSSSSRIODUpdateR18Group1 {
 
 impl Codec for GNSSSSRIODUpdateR18Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_provider_info_r19.is_some());
         if let Some(v) = &self.ssr_provider_info_r19 {
             w.enter(Segment::Field("ssr-ProviderInfo-r19"));
@@ -61926,6 +62349,7 @@ pub struct GNSSTimeModelElement {
 
 impl Codec for GNSSTimeModelElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -62073,6 +62497,7 @@ pub struct GNSSDifferentialCorrections {
 
 impl Codec for GNSSDifferentialCorrections {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -62155,6 +62580,7 @@ pub struct DGNSSSgnTypeElement {
 
 impl Codec for DGNSSSgnTypeElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -62258,6 +62684,7 @@ pub struct DGNSSCorrectionsElement {
 
 impl Codec for DGNSSCorrectionsElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -62395,6 +62822,7 @@ pub struct GNSSNavigationModel {
 
 impl Codec for GNSSNavigationModel {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -62483,6 +62911,7 @@ pub struct GNSSNavModelSatelliteElement {
 
 impl Codec for GNSSNavModelSatelliteElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -62602,6 +63031,7 @@ pub struct GNSSNavModelSatelliteElementGroup1 {
 
 impl Codec for GNSSNavModelSatelliteElementGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sv_health_ext_v1240.is_some());
         if let Some(v) = &self.sv_health_ext_v1240 {
             w.enter(Segment::Field("svHealthExt-v1240"));
@@ -63026,6 +63456,7 @@ pub struct StandardClockModelElement {
 
 impl Codec for StandardClockModelElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -63169,6 +63600,7 @@ pub struct NAVClockModel {
 
 impl Codec for NAVClockModel {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -63296,6 +63728,7 @@ pub struct CNAVClockModel {
 
 impl Codec for CNAVClockModel {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -63559,6 +63992,7 @@ pub struct GLONASSClockModel {
 
 impl Codec for GLONASSClockModel {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -63641,6 +64075,7 @@ pub struct SBASClockModel {
 
 impl Codec for SBASClockModel {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -63726,6 +64161,7 @@ pub struct BDSClockModelR12 {
 
 impl Codec for BDSClockModelR12 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -63858,6 +64294,7 @@ pub struct BDSClockModelR12Group1 {
 
 impl Codec for BDSClockModelR12Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.bds_tgd2_r16.is_some());
         if let Some(v) = &self.bds_tgd2_r16 {
             w.enter(Segment::Field("bdsTgd2-r16"));
@@ -63908,6 +64345,7 @@ pub struct BDSClockModel2R16 {
 
 impl Codec for BDSClockModel2R16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -64060,6 +64498,7 @@ pub struct BDSClockModel2R16Group1 {
 
 impl Codec for BDSClockModel2R16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.bds_tgd_b2ap_r17.is_some());
         w.bit(self.bds_isc_b2ad_r17.is_some());
         if let Some(v) = &self.bds_tgd_b2ap_r17 {
@@ -64121,6 +64560,7 @@ pub struct BDSClockModel2R16Group2 {
 
 impl Codec for BDSClockModel2R16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.bds_tgd_b2b_i_r19.is_some());
         if let Some(v) = &self.bds_tgd_b2b_i_r19 {
             w.enter(Segment::Field("bdsTgdB2bI-r19"));
@@ -64165,6 +64605,7 @@ pub struct NavICClockModelR16 {
 
 impl Codec for NavICClockModelR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -64278,6 +64719,7 @@ pub struct NavICClockModel2R19 {
 
 impl Codec for NavICClockModel2R19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -64446,6 +64888,7 @@ pub struct NavModelKeplerianSet {
 
 impl Codec for NavModelKeplerianSet {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -64724,6 +65167,7 @@ pub struct NavModelNAVKeplerianSet {
 
 impl Codec for NavModelNAVKeplerianSet {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -65014,6 +65458,7 @@ pub struct NavModelNAVKeplerianSetAddNAVparam {
 
 impl Codec for NavModelNAVKeplerianSetAddNAVparam {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.ephem_code_on_l2;
             w.enter(Segment::Field("ephemCodeOnL2"));
@@ -65090,6 +65535,7 @@ pub struct NavModelNAVKeplerianSetAddNAVparamEphemSF1Rsvd {
 
 impl Codec for NavModelNAVKeplerianSetAddNAVparamEphemSF1Rsvd {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.reserved1;
             w.enter(Segment::Field("reserved1"));
@@ -65198,6 +65644,7 @@ pub struct NavModelCNAVKeplerianSet {
 
 impl Codec for NavModelCNAVKeplerianSet {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -65503,6 +65950,7 @@ pub struct NavModelGLONASSECEF {
 
 impl Codec for NavModelGLONASSECEF {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -65726,6 +66174,7 @@ pub struct NavModelSBASECEF {
 
 impl Codec for NavModelSBASECEF {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -65942,6 +66391,7 @@ pub struct NavModelBDSKeplerianSetR12 {
 
 impl Codec for NavModelBDSKeplerianSetR12 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -66246,6 +66696,7 @@ pub struct NavModelBDSKeplerianSet2R16 {
 
 impl Codec for NavModelBDSKeplerianSet2R16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -66559,6 +67010,7 @@ pub struct NavModelNavICKeplerianSetR16 {
 
 impl Codec for NavModelNavICKeplerianSetR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -66850,6 +67302,7 @@ pub struct NavModelNavICKeplerianSet2R19 {
 
 impl Codec for NavModelNavICKeplerianSet2R19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -67131,6 +67584,7 @@ pub struct GNSSRealTimeIntegrity {
 
 impl Codec for GNSSRealTimeIntegrity {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -67198,6 +67652,7 @@ pub struct BadSignalElement {
 
 impl Codec for BadSignalElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -67267,6 +67722,7 @@ pub struct GNSSDataBitAssistance {
 
 impl Codec for GNSSDataBitAssistance {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -67365,6 +67821,7 @@ pub struct GNSSDataBitsSatElement {
 
 impl Codec for GNSSDataBitsSatElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -67445,6 +67902,7 @@ pub struct GNSSDataBitsSgnElement {
 
 impl Codec for GNSSDataBitsSgnElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -67509,6 +67967,7 @@ pub struct GNSSAcquisitionAssistance {
 
 impl Codec for GNSSAcquisitionAssistance {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.confidence_r10.is_some()];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -67622,6 +68081,7 @@ pub struct GNSSAcquisitionAssistElement {
 
 impl Codec for GNSSAcquisitionAssistElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.code_phase1023.is_some(),
             self.doppler_uncertainty_ext_r10.is_some(),
@@ -67866,6 +68326,7 @@ pub struct GNSSAlmanac {
 
 impl Codec for GNSSAlmanac {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -68035,6 +68496,7 @@ pub struct GNSSAlmanacGroup1 {
 
 impl Codec for GNSSAlmanacGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.toa_ext_v1240.is_some());
         w.bit(self.ioda_ext_v1240.is_some());
         if let Some(v) = &self.toa_ext_v1240 {
@@ -68098,6 +68560,7 @@ pub struct GNSSAlmanacGroup2 {
 
 impl Codec for GNSSAlmanacGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.week_number_ext_r16.is_some());
         w.bit(self.toa_ext2_r16.is_some());
         if let Some(v) = &self.week_number_ext_r16 {
@@ -68354,6 +68817,7 @@ pub struct AlmanacKeplerianSet {
 
 impl Codec for AlmanacKeplerianSet {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -68569,6 +69033,7 @@ pub struct AlmanacNAVKeplerianSet {
 
 impl Codec for AlmanacNAVKeplerianSet {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -68760,6 +69225,7 @@ pub struct AlmanacReducedKeplerianSet {
 
 impl Codec for AlmanacReducedKeplerianSet {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -68905,6 +69371,7 @@ pub struct AlmanacReducedKeplerianSetGroup1 {
 
 impl Codec for AlmanacReducedKeplerianSetGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.red_alm_b2b_i_health_r19.is_some());
         if let Some(v) = &self.red_alm_b2b_i_health_r19 {
             w.enter(Segment::Field("redAlmB2bIHealth-r19"));
@@ -68969,6 +69436,7 @@ pub struct AlmanacMidiAlmanacSet {
 
 impl Codec for AlmanacMidiAlmanacSet {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -69192,6 +69660,7 @@ pub struct AlmanacMidiAlmanacSetGroup1 {
 
 impl Codec for AlmanacMidiAlmanacSetGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.midi_alm_b2b_i_health_r19.is_some());
         if let Some(v) = &self.midi_alm_b2b_i_health_r19 {
             w.enter(Segment::Field("midiAlmB2bIHealth-r19"));
@@ -69254,6 +69723,7 @@ pub struct AlmanacGLONASSAlmanacSet {
 
 impl Codec for AlmanacGLONASSAlmanacSet {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -69480,6 +69950,7 @@ pub struct AlmanacECEFSBASAlmanacSet {
 
 impl Codec for AlmanacECEFSBASAlmanacSet {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -69666,6 +70137,7 @@ pub struct AlmanacBDSAlmanacSetR12 {
 
 impl Codec for AlmanacBDSAlmanacSetR12 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -69886,6 +70358,7 @@ pub struct AlmanacNavICAlmanacSetR16 {
 
 impl Codec for AlmanacNavICAlmanacSetR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -70075,6 +70548,7 @@ pub struct AlmanacNavICAlmanacSetR16Group1 {
 
 impl Codec for AlmanacNavICAlmanacSetR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.navic_l5_i0_r16.is_some());
         if let Some(v) = &self.navic_l5_i0_r16 {
             w.enter(Segment::Field("navicL5-i0-r16"));
@@ -70131,6 +70605,7 @@ pub struct AlmanacNavICAlmanacSet2R19 {
 
 impl Codec for AlmanacNavICAlmanacSet2R19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -70440,6 +70915,7 @@ pub struct UTCModelSet1 {
 
 impl Codec for UTCModelSet1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -70596,6 +71072,7 @@ pub struct UTCModelSet2 {
 
 impl Codec for UTCModelSet2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -70767,6 +71244,7 @@ pub struct UTCModelSet2Group1 {
 
 impl Codec for UTCModelSet2Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.utc_w_nlsf_ext_r16.is_some());
         if let Some(v) = &self.utc_w_nlsf_ext_r16 {
             w.enter(Segment::Field("utcWNlsf-ext-r16"));
@@ -70811,6 +71289,7 @@ pub struct UTCModelSet3 {
 
 impl Codec for UTCModelSet3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -70941,6 +71420,7 @@ pub struct UTCModelSet4 {
 
 impl Codec for UTCModelSet4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -71102,6 +71582,7 @@ pub struct UTCModelSet5R12 {
 
 impl Codec for UTCModelSet5R12 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -71351,6 +71832,7 @@ pub struct GNSSIDGPSSatElement {
 
 impl Codec for GNSSIDGPSSatElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -71418,6 +71900,7 @@ pub struct GNSSIDGLONASSSatElement {
 
 impl Codec for GNSSIDGLONASSSatElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -71501,6 +71984,7 @@ pub struct GNSSIDBDSSatElementR16 {
 
 impl Codec for GNSSIDBDSSatElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -71563,6 +72047,7 @@ pub struct BDSDifferentialCorrectionsR12 {
 
 impl Codec for BDSDifferentialCorrectionsR12 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -71643,6 +72128,7 @@ pub struct BDSSgnTypeElementR12 {
 
 impl Codec for BDSSgnTypeElementR12 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -71732,6 +72218,7 @@ pub struct DBDSCorrectionElementR12 {
 
 impl Codec for DBDSCorrectionElementR12 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -71820,6 +72307,7 @@ pub struct BDSGridModelParameterR12 {
 
 impl Codec for BDSGridModelParameterR12 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -71902,6 +72390,7 @@ pub struct GridIonElementR12 {
 
 impl Codec for GridIonElementR12 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -71977,6 +72466,7 @@ pub struct GNSSRTKObservationsR15 {
 
 impl Codec for GNSSRTKObservationsR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -72063,6 +72553,7 @@ pub struct GNSSRTKSatelliteDataElementR15 {
 
 impl Codec for GNSSRTKSatelliteDataElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -72202,6 +72693,7 @@ pub struct GNSSRTKSatelliteSignalDataElementR15 {
 
 impl Codec for GNSSRTKSatelliteSignalDataElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -72347,6 +72839,7 @@ pub struct GLORTKBiasInformationR15 {
 
 impl Codec for GLORTKBiasInformationR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -72489,6 +72982,7 @@ pub struct GNSSRTKMACCorrectionDifferencesR15 {
 
 impl Codec for GNSSRTKMACCorrectionDifferencesR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -72639,6 +73133,7 @@ pub struct RTKCorrectionDifferencesElementR15 {
 
 impl Codec for RTKCorrectionDifferencesElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -72745,6 +73240,7 @@ pub struct GeometricIonosphericCorrectionsDifferencesElementR15 {
 
 impl Codec for GeometricIonosphericCorrectionsDifferencesElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -72875,6 +73371,7 @@ pub struct GNSSRTKResidualsR15 {
 
 impl Codec for GNSSRTKResidualsR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -73025,6 +73522,7 @@ pub struct RTKResidualsElementR15 {
 
 impl Codec for RTKResidualsElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -73145,6 +73643,7 @@ pub struct GNSSRTKFKPGradientsR15 {
 
 impl Codec for GNSSRTKFKPGradientsR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -73282,6 +73781,7 @@ pub struct FKPGradientsElementR15 {
 
 impl Codec for FKPGradientsElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -73406,6 +73906,7 @@ pub struct GNSSSSROrbitCorrectionsR15 {
 
 impl Codec for GNSSSSROrbitCorrectionsR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -73558,6 +74059,7 @@ pub struct GNSSSSROrbitCorrectionsR15Group1 {
 
 impl Codec for GNSSSSROrbitCorrectionsR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.orbit_integrity_parameters_r17.is_some());
         if let Some(v) = &self.orbit_integrity_parameters_r17 {
             w.enter(Segment::Field("orbit-IntegrityParameters-r17"));
@@ -73601,6 +74103,7 @@ pub struct GNSSSSROrbitCorrectionsR15Group2 {
 
 impl Codec for GNSSSSROrbitCorrectionsR15Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_provider_info_r19.is_some());
         if let Some(v) = &self.ssr_provider_info_r19 {
             w.enter(Segment::Field("ssr-ProviderInfo-r19"));
@@ -73692,6 +74195,7 @@ pub struct SSROrbitCorrectionSatelliteElementR15 {
 
 impl Codec for SSROrbitCorrectionSatelliteElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -73868,6 +74372,7 @@ pub struct SSROrbitCorrectionSatelliteElementR15Group1 {
 
 impl Codec for SSROrbitCorrectionSatelliteElementR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_integrity_orbit_bounds_r17.is_some());
         if let Some(v) = &self.ssr_integrity_orbit_bounds_r17 {
             w.enter(Segment::Field("ssr-IntegrityOrbitBounds-r17"));
@@ -73916,6 +74421,7 @@ pub struct ORBITIntegrityParametersR17 {
 
 impl Codec for ORBITIntegrityParametersR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -74045,6 +74551,7 @@ pub struct SSRIntegrityOrbitBoundsR17 {
 
 impl Codec for SSRIntegrityOrbitBoundsR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -74133,6 +74640,7 @@ pub struct RACOrbitalErrorComponentsR17 {
 
 impl Codec for RACOrbitalErrorComponentsR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.radial_r17;
             w.enter(Segment::Field("radial-r17"));
@@ -74202,6 +74710,7 @@ pub struct GNSSSSRClockCorrectionsR15 {
 
 impl Codec for GNSSSSRClockCorrectionsR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -74341,6 +74850,7 @@ pub struct GNSSSSRClockCorrectionsR15Group1 {
 
 impl Codec for GNSSSSRClockCorrectionsR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.clock_integrity_parameters_r17.is_some());
         if let Some(v) = &self.clock_integrity_parameters_r17 {
             w.enter(Segment::Field("clock-IntegrityParameters-r17"));
@@ -74384,6 +74894,7 @@ pub struct GNSSSSRClockCorrectionsR15Group2 {
 
 impl Codec for GNSSSSRClockCorrectionsR15Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_provider_info_r19.is_some());
         if let Some(v) = &self.ssr_provider_info_r19 {
             w.enter(Segment::Field("ssr-ProviderInfo-r19"));
@@ -74433,6 +74944,7 @@ pub struct SSRClockCorrectionSatelliteElementR15 {
 
 impl Codec for SSRClockCorrectionSatelliteElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -74552,6 +75064,7 @@ pub struct SSRClockCorrectionSatelliteElementR15Group1 {
 
 impl Codec for SSRClockCorrectionSatelliteElementR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_integrity_clock_bounds_r17.is_some());
         if let Some(v) = &self.ssr_integrity_clock_bounds_r17 {
             w.enter(Segment::Field("ssr-IntegrityClockBounds-r17"));
@@ -74592,6 +75105,7 @@ pub struct CLOCKIntegrityParametersR17 {
 
 impl Codec for CLOCKIntegrityParametersR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -74658,6 +75172,7 @@ pub struct SSRIntegrityClockBoundsR17 {
 
 impl Codec for SSRIntegrityClockBoundsR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -74752,6 +75267,7 @@ pub struct GNSSSSRCodeBiasR15 {
 
 impl Codec for GNSSSSRCodeBiasR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -74873,6 +75389,7 @@ pub struct GNSSSSRCodeBiasR15Group1 {
 
 impl Codec for GNSSSSRCodeBiasR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_provider_info_r19.is_some());
         if let Some(v) = &self.ssr_provider_info_r19 {
             w.enter(Segment::Field("ssr-ProviderInfo-r19"));
@@ -74916,6 +75433,7 @@ pub struct SSRCodeBiasSatElementR15 {
 
 impl Codec for SSRCodeBiasSatElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -74998,6 +75516,7 @@ pub struct SSRCodeBiasSignalElementR15 {
 
 impl Codec for SSRCodeBiasSignalElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -75078,6 +75597,7 @@ pub struct SSRCodeBiasSignalElementR15Group1 {
 
 impl Codec for SSRCodeBiasSignalElementR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_integrity_code_bias_bounds_r17.is_some());
         if let Some(v) = &self.ssr_integrity_code_bias_bounds_r17 {
             w.enter(Segment::Field("ssr-IntegrityCodeBiasBounds-r17"));
@@ -75122,6 +75642,7 @@ pub struct SSRIntegrityCodeBiasBoundsR17 {
 
 impl Codec for SSRIntegrityCodeBiasBoundsR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -75216,6 +75737,7 @@ pub struct GNSSSSRURAR16 {
 
 impl Codec for GNSSSSRURAR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -75337,6 +75859,7 @@ pub struct GNSSSSRURAR16Group1 {
 
 impl Codec for GNSSSSRURAR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_provider_info_r19.is_some());
         if let Some(v) = &self.ssr_provider_info_r19 {
             w.enter(Segment::Field("ssr-ProviderInfo-r19"));
@@ -75380,6 +75903,7 @@ pub struct SSRURASatElementR16 {
 
 impl Codec for SSRURASatElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -75448,6 +75972,7 @@ pub struct GNSSSSRPhaseBiasR16 {
 
 impl Codec for GNSSSSRPhaseBiasR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -75569,6 +76094,7 @@ pub struct GNSSSSRPhaseBiasR16Group1 {
 
 impl Codec for GNSSSSRPhaseBiasR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_provider_info_r19.is_some());
         if let Some(v) = &self.ssr_provider_info_r19 {
             w.enter(Segment::Field("ssr-ProviderInfo-r19"));
@@ -75612,6 +76138,7 @@ pub struct SSRPhaseBiasSatElementR16 {
 
 impl Codec for SSRPhaseBiasSatElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -75698,6 +76225,7 @@ pub struct SSRPhaseBiasSignalElementR16 {
 
 impl Codec for SSRPhaseBiasSignalElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -75809,6 +76337,7 @@ pub struct SSRPhaseBiasSignalElementR16Group1 {
 
 impl Codec for SSRPhaseBiasSignalElementR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_integrity_phase_bias_bounds_r17.is_some());
         if let Some(v) = &self.ssr_integrity_phase_bias_bounds_r17 {
             w.enter(Segment::Field("ssr-IntegrityPhaseBiasBounds-r17"));
@@ -75853,6 +76382,7 @@ pub struct SSRIntegrityPhaseBiasBoundsR17 {
 
 impl Codec for SSRIntegrityPhaseBiasBoundsR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -75951,6 +76481,7 @@ pub struct GNSSSSRSTECCorrectionR16 {
 
 impl Codec for GNSSSSRSTECCorrectionR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -76103,6 +76634,7 @@ pub struct GNSSSSRSTECCorrectionR16Group1 {
 
 impl Codec for GNSSSSRSTECCorrectionR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.stec_integrity_parameters_r17.is_some());
         if let Some(v) = &self.stec_integrity_parameters_r17 {
             w.enter(Segment::Field("stec-IntegrityParameters-r17"));
@@ -76146,6 +76678,7 @@ pub struct GNSSSSRSTECCorrectionR16Group2 {
 
 impl Codec for GNSSSSRSTECCorrectionR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_provider_info_r19.is_some());
         if let Some(v) = &self.ssr_provider_info_r19 {
             w.enter(Segment::Field("ssr-ProviderInfo-r19"));
@@ -76199,6 +76732,7 @@ pub struct STECSatElementR16 {
 
 impl Codec for STECSatElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -76346,6 +76880,7 @@ pub struct STECSatElementR16Group1 {
 
 impl Codec for STECSatElementR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.stec_integrity_error_bounds_r17.is_some());
         if let Some(v) = &self.stec_integrity_error_bounds_r17 {
             w.enter(Segment::Field("stec-IntegrityErrorBounds-r17"));
@@ -76390,6 +76925,7 @@ pub struct STECIntegrityParametersR17 {
 
 impl Codec for STECIntegrityParametersR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -76493,6 +77029,7 @@ pub struct STECIntegrityErrorBoundsR17 {
 
 impl Codec for STECIntegrityErrorBoundsR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -76593,6 +77130,7 @@ pub struct GNSSSSRGriddedCorrectionR16 {
 
 impl Codec for GNSSSSRGriddedCorrectionR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -76766,6 +77304,7 @@ pub struct GNSSSSRGriddedCorrectionR16Group1 {
 
 impl Codec for GNSSSSRGriddedCorrectionR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.ssr_gridded_correction_integrity_parameters_r17
                 .is_some(),
@@ -76817,6 +77356,7 @@ pub struct GNSSSSRGriddedCorrectionR16Group2 {
 
 impl Codec for GNSSSSRGriddedCorrectionR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_provider_info_r19.is_some());
         if let Some(v) = &self.ssr_provider_info_r19 {
             w.enter(Segment::Field("ssr-ProviderInfo-r19"));
@@ -76860,6 +77400,7 @@ pub struct GridElementR16 {
 
 impl Codec for GridElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -76949,6 +77490,7 @@ pub struct TropospericDelayCorrectionR16 {
 
 impl Codec for TropospericDelayCorrectionR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -77030,6 +77572,7 @@ pub struct TropospericDelayCorrectionR16Group1 {
 
 impl Codec for TropospericDelayCorrectionR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.tropo_delay_integrity_error_bounds_r17.is_some());
         if let Some(v) = &self.tropo_delay_integrity_error_bounds_r17 {
             w.enter(Segment::Field("tropoDelayIntegrityErrorBounds-r17"));
@@ -77073,6 +77616,7 @@ pub struct STECResidualSatElementR16 {
 
 impl Codec for STECResidualSatElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -77187,6 +77731,7 @@ pub struct SSRGriddedCorrectionIntegrityParametersR17 {
 
 impl Codec for SSRGriddedCorrectionIntegrityParametersR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -77306,6 +77851,7 @@ pub struct TropoDelayIntegrityErrorBoundsR17 {
 
 impl Codec for TropoDelayIntegrityErrorBoundsR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -77462,6 +78008,7 @@ pub struct NavICDifferentialCorrectionsR16 {
 
 impl Codec for NavICDifferentialCorrectionsR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -77552,6 +78099,7 @@ pub struct NavICCorrectionElementAutoNavR16 {
 
 impl Codec for NavICCorrectionElementAutoNavR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -77687,6 +78235,7 @@ pub struct NavICEDCR16 {
 
 impl Codec for NavICEDCR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -77801,6 +78350,7 @@ pub struct NavICCDCR16 {
 
 impl Codec for NavICCDCR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -77865,6 +78415,7 @@ pub struct NavICGridModelParameterR16 {
 
 impl Codec for NavICGridModelParameterR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -78016,6 +78567,7 @@ pub struct RegionIgpElementR16 {
 
 impl Codec for RegionIgpElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -78455,6 +79007,7 @@ pub struct GNSSSSROrbitCorrectionsSet2R17 {
 
 impl Codec for GNSSSSROrbitCorrectionsSet2R17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -78552,6 +79105,7 @@ pub struct GNSSSSRClockCorrectionsSet2R17 {
 
 impl Codec for GNSSSSRClockCorrectionsSet2R17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -78649,6 +79203,7 @@ pub struct GNSSSSRURASet2R17 {
 
 impl Codec for GNSSSSRURASet2R17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -78748,6 +79303,7 @@ pub struct GNSSLOSNLOSGriddedIndicationsR18 {
 
 impl Codec for GNSSLOSNLOSGriddedIndicationsR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -78844,6 +79400,7 @@ pub struct GridElementR18 {
 
 impl Codec for GridElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -78916,6 +79473,7 @@ pub struct GNSSLOSInfoElementR18 {
 
 impl Codec for GNSSLOSInfoElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -79012,6 +79570,7 @@ pub struct GNSSSSRSatellitePCVResidualsR18 {
 
 impl Codec for GNSSSSRSatellitePCVResidualsR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -79108,6 +79667,7 @@ pub struct GNSSSSRSatellitePCVResidualsR18Group1 {
 
 impl Codec for GNSSSSRSatellitePCVResidualsR18Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_provider_info_r19.is_some());
         if let Some(v) = &self.ssr_provider_info_r19 {
             w.enter(Segment::Field("ssr-ProviderInfo-r19"));
@@ -79151,6 +79711,7 @@ pub struct SSRSatellitePCVElementR18 {
 
 impl Codec for SSRSatellitePCVElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -79231,6 +79792,7 @@ pub struct SSRSatellitePCVFrequencyElementR18 {
 
 impl Codec for SSRSatellitePCVFrequencyElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -79313,6 +79875,7 @@ pub struct AGNSSRequestAssistanceData {
 
 impl Codec for AGNSSRequestAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -79418,6 +79981,7 @@ pub struct AGNSSRequestAssistanceDataGroup1 {
 
 impl Codec for AGNSSRequestAssistanceDataGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_periodic_assist_data_req_r15.is_some());
         if let Some(v) = &self.gnss_periodic_assist_data_req_r15 {
             w.enter(Segment::Field("gnss-PeriodicAssistDataReq-r15"));
@@ -79470,6 +80034,7 @@ pub struct GNSSCommonAssistDataReq {
 
 impl Codec for GNSSCommonAssistDataReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 4] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -79649,6 +80214,7 @@ pub struct GNSSCommonAssistDataReqGroup1 {
 
 impl Codec for GNSSCommonAssistDataReqGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_rtk_reference_station_info_req_r15.is_some());
         w.bit(self.gnss_rtk_auxiliary_station_data_req_r15.is_some());
         if let Some(v) = &self.gnss_rtk_reference_station_info_req_r15 {
@@ -79712,6 +80278,7 @@ pub struct GNSSCommonAssistDataReqGroup2 {
 
 impl Codec for GNSSCommonAssistDataReqGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_ssr_correction_points_req_r16.is_some());
         if let Some(v) = &self.gnss_ssr_correction_points_req_r16 {
             w.enter(Segment::Field("gnss-SSR-CorrectionPointsReq-r16"));
@@ -79758,6 +80325,7 @@ pub struct GNSSCommonAssistDataReqGroup3 {
 
 impl Codec for GNSSCommonAssistDataReqGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_integrity_service_parameters_req_r17.is_some());
         w.bit(self.gnss_integrity_service_alert_req_r17.is_some());
         if let Some(v) = &self.gnss_integrity_service_parameters_req_r17 {
@@ -79820,6 +80388,7 @@ pub struct GNSSCommonAssistDataReqGroup4 {
 
 impl Codec for GNSSCommonAssistDataReqGroup4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_ssr_iod_update_req_r18.is_some());
         if let Some(v) = &self.gnss_ssr_iod_update_req_r18 {
             w.enter(Segment::Field("gnss-SSR-IOD-UpdateReq-r18"));
@@ -79891,6 +80460,7 @@ pub struct GNSSGenericAssistDataReqElement {
 
 impl Codec for GNSSGenericAssistDataReqElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 5] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -80226,6 +80796,7 @@ pub struct GNSSGenericAssistDataReqElementGroup1 {
 
 impl Codec for GNSSGenericAssistDataReqElementGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.bds_differential_corrections_req_r12.is_some());
         w.bit(self.bds_grid_model_req_r12.is_some());
         if let Some(v) = &self.bds_differential_corrections_req_r12 {
@@ -80308,6 +80879,7 @@ pub struct GNSSGenericAssistDataReqElementGroup2 {
 
 impl Codec for GNSSGenericAssistDataReqElementGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_rtk_observations_req_r15.is_some());
         w.bit(self.glo_rtk_bias_information_req_r15.is_some());
         w.bit(self.gnss_rtk_mac_correction_differences_req_r15.is_some());
@@ -80493,6 +81065,7 @@ pub struct GNSSGenericAssistDataReqElementGroup3 {
 
 impl Codec for GNSSGenericAssistDataReqElementGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_ssr_ura_req_r16.is_some());
         w.bit(self.gnss_ssr_phase_bias_req_r16.is_some());
         w.bit(self.gnss_ssr_stec_correction_req_r16.is_some());
@@ -80632,6 +81205,7 @@ pub struct GNSSGenericAssistDataReqElementGroup4 {
 
 impl Codec for GNSSGenericAssistDataReqElementGroup4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_ssr_orbit_corrections_set2_req_r17.is_some());
         w.bit(self.gnss_ssr_clock_corrections_set2_req_r17.is_some());
         w.bit(self.gnss_ssr_ura_set2_req_r17.is_some());
@@ -80716,6 +81290,7 @@ pub struct GNSSGenericAssistDataReqElementGroup5 {
 
 impl Codec for GNSSGenericAssistDataReqElementGroup5 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_los_nlos_gridded_indications_req_r18.is_some());
         w.bit(self.gnss_ssr_satellite_pcv_residuals_req_r18.is_some());
         if let Some(v) = &self.gnss_los_nlos_gridded_indications_req_r18 {
@@ -80796,6 +81371,7 @@ pub struct GNSSPeriodicAssistDataReqR15 {
 
 impl Codec for GNSSPeriodicAssistDataReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 4] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -81065,6 +81641,7 @@ pub struct GNSSPeriodicAssistDataReqR15Group1 {
 
 impl Codec for GNSSPeriodicAssistDataReqR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_ssr_periodic_ura_req_r16.is_some());
         w.bit(self.gnss_ssr_periodic_phase_bias_req_r16.is_some());
         w.bit(self.gnss_ssr_periodic_stec_correction_req_r16.is_some());
@@ -81164,6 +81741,7 @@ pub struct GNSSPeriodicAssistDataReqR15Group2 {
 
 impl Codec for GNSSPeriodicAssistDataReqR15Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_integrity_periodic_service_alert_req_r17.is_some());
         if let Some(v) = &self.gnss_integrity_periodic_service_alert_req_r17 {
             w.enter(Segment::Field("gnss-Integrity-PeriodicServiceAlertReq-r17"));
@@ -81217,6 +81795,7 @@ pub struct GNSSPeriodicAssistDataReqR15Group3 {
 
 impl Codec for GNSSPeriodicAssistDataReqR15Group3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.gnss_ssr_periodic_orbit_corrections_set2_req_r17
                 .is_some(),
@@ -81312,6 +81891,7 @@ pub struct GNSSPeriodicAssistDataReqR15Group4 {
 
 impl Codec for GNSSPeriodicAssistDataReqR15Group4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_ssr_periodic_iod_update_req_r18.is_some());
         if let Some(v) = &self.gnss_ssr_periodic_iod_update_req_r18 {
             w.enter(Segment::Field("gnss-SSR-PeriodicIOD-UpdateReq-r18"));
@@ -81354,6 +81934,7 @@ pub struct GNSSReferenceTimeReq {
 
 impl Codec for GNSSReferenceTimeReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -81450,6 +82031,7 @@ pub struct GNSSReferenceLocationReq {
 
 impl Codec for GNSSReferenceLocationReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -81488,6 +82070,7 @@ pub struct GNSSIonosphericModelReq {
 
 impl Codec for GNSSIonosphericModelReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -81591,6 +82174,7 @@ pub struct GNSSIonosphericModelReqGroup1 {
 
 impl Codec for GNSSIonosphericModelReqGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.klobuchar_model2_req_r16.is_some());
         Ok(())
     }
@@ -81629,6 +82213,7 @@ pub struct GNSSIonosphericModelReqGroup2 {
 
 impl Codec for GNSSIonosphericModelReqGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ne_quick_model2_req_r19.is_some());
         Ok(())
     }
@@ -81660,6 +82245,7 @@ pub struct GNSSEarthOrientationParametersReq {
 
 impl Codec for GNSSEarthOrientationParametersReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -81700,6 +82286,7 @@ pub struct GNSSRTKReferenceStationInfoReqR15 {
 
 impl Codec for GNSSRTKReferenceStationInfoReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -81813,6 +82400,7 @@ pub struct GNSSRTKReferenceStationInfoReqR15Group1 {
 
 impl Codec for GNSSRTKReferenceStationInfoReqR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.equal_integer_ambiguity_level_req_r19.is_some());
         if let Some(v) = &self.equal_integer_ambiguity_level_req_r19 {
             w.enter(Segment::Field("equalIntegerAmbiguityLevelReq-r19"));
@@ -81875,6 +82463,7 @@ pub struct GNSSRTKAuxiliaryStationDataReqR15 {
 
 impl Codec for GNSSRTKAuxiliaryStationDataReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -81927,6 +82516,7 @@ pub struct GNSSSSRCorrectionPointsReqR16 {
 
 impl Codec for GNSSSSRCorrectionPointsReqR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -81977,6 +82567,7 @@ pub struct GNSSIntegrityServiceParametersReqR17 {
 
 impl Codec for GNSSIntegrityServiceParametersReqR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -82007,6 +82598,7 @@ pub struct GNSSIntegrityServiceAlertReqR17 {
 
 impl Codec for GNSSIntegrityServiceAlertReqR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -82037,6 +82629,7 @@ pub struct GNSSSSRIODUpdateReqR18 {
 
 impl Codec for GNSSSSRIODUpdateReqR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -82074,6 +82667,7 @@ pub struct GNSSTimeModelElementReq {
 
 impl Codec for GNSSTimeModelElementReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -82136,6 +82730,7 @@ pub struct GNSSDifferentialCorrectionsReq {
 
 impl Codec for GNSSDifferentialCorrectionsReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -82267,6 +82862,7 @@ pub struct StoredNavListInfo {
 
 impl Codec for StoredNavListInfo {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -82384,6 +82980,7 @@ pub struct SatListRelatedDataElement {
 
 impl Codec for SatListRelatedDataElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -82502,6 +83099,7 @@ pub struct SatListRelatedDataElementGroup1 {
 
 impl Codec for SatListRelatedDataElementGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.clock_model_id_ext_r19.is_some());
         w.bit(self.orbit_model_id_ext_r19.is_some());
         if let Some(v) = &self.clock_model_id_ext_r19 {
@@ -82566,6 +83164,7 @@ pub struct ReqNavListInfo {
 
 impl Codec for ReqNavListInfo {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -82720,6 +83319,7 @@ pub struct ReqNavListInfoGroup1 {
 
 impl Codec for ReqNavListInfoGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.clock_model_id_pref_list_ext_r19.is_some());
         w.bit(self.orbit_model_id_pref_list_ext_r19.is_some());
         if let Some(v) = &self.clock_model_id_pref_list_ext_r19 {
@@ -82774,6 +83374,7 @@ pub struct GNSSRealTimeIntegrityReq {
 
 impl Codec for GNSSRealTimeIntegrityReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -82814,6 +83415,7 @@ pub struct GNSSDataBitAssistanceReq {
 
 impl Codec for GNSSDataBitAssistanceReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -82941,6 +83543,7 @@ pub struct GNSSDataBitsReqSatElement {
 
 impl Codec for GNSSDataBitsReqSatElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -82988,6 +83591,7 @@ pub struct GNSSAcquisitionAssistanceReq {
 
 impl Codec for GNSSAcquisitionAssistanceReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -83037,6 +83641,7 @@ pub struct GNSSAlmanacReq {
 
 impl Codec for GNSSAlmanacReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -83109,6 +83714,7 @@ pub struct GNSSAlmanacReqGroup1 {
 
 impl Codec for GNSSAlmanacReqGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.model_id_ext_r19.is_some());
         if let Some(v) = &self.model_id_ext_r19 {
             w.enter(Segment::Field("modelID-Ext-r19"));
@@ -83145,6 +83751,7 @@ pub struct GNSSUTCModelReq {
 
 impl Codec for GNSSUTCModelReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -83195,6 +83802,7 @@ pub struct GNSSAuxiliaryInformationReq {
 
 impl Codec for GNSSAuxiliaryInformationReq {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -83227,6 +83835,7 @@ pub struct BDSDifferentialCorrectionsReqR12 {
 
 impl Codec for BDSDifferentialCorrectionsReqR12 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -83272,6 +83881,7 @@ pub struct BDSGridModelReqR12 {
 
 impl Codec for BDSGridModelReqR12 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -83312,6 +83922,7 @@ pub struct GNSSRTKObservationsReqR15 {
 
 impl Codec for GNSSRTKObservationsReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -83416,6 +84027,7 @@ pub struct GLORTKBiasInformationReqR15 {
 
 impl Codec for GLORTKBiasInformationReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -83472,6 +84084,7 @@ pub struct GNSSRTKMACCorrectionDifferencesReqR15 {
 
 impl Codec for GNSSRTKMACCorrectionDifferencesReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -83593,6 +84206,7 @@ pub struct AUXReferenceStationIDElementR15 {
 
 impl Codec for AUXReferenceStationIDElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -83642,6 +84256,7 @@ pub struct GNSSRTKResidualsReqR15 {
 
 impl Codec for GNSSRTKResidualsReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -83729,6 +84344,7 @@ pub struct GNSSRTKFKPGradientsReqR15 {
 
 impl Codec for GNSSRTKFKPGradientsReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -83816,6 +84432,7 @@ pub struct GNSSSSROrbitCorrectionsReqR15 {
 
 impl Codec for GNSSSSROrbitCorrectionsReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -83904,6 +84521,7 @@ pub struct GNSSSSROrbitCorrectionsReqR15Group1 {
 
 impl Codec for GNSSSSROrbitCorrectionsReqR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.orbit_integrity_req_r17.is_some());
         if let Some(v) = &self.orbit_integrity_req_r17 {
             w.enter(Segment::Field("orbit-IntegrityReq-r17"));
@@ -83944,6 +84562,7 @@ pub struct GNSSSSRClockCorrectionsReqR15 {
 
 impl Codec for GNSSSSRClockCorrectionsReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -84037,6 +84656,7 @@ pub struct GNSSSSRClockCorrectionsReqR15Group1 {
 
 impl Codec for GNSSSSRClockCorrectionsReqR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.clock_integrity_parameters_req_r17.is_some());
         w.bit(self.ssr_integrity_clock_bounds_req_r17.is_some());
         if let Some(v) = &self.clock_integrity_parameters_req_r17 {
@@ -84147,6 +84767,7 @@ pub struct GNSSSSRCodeBiasReqR15 {
 
 impl Codec for GNSSSSRCodeBiasReqR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -84248,6 +84869,7 @@ pub struct GNSSSSRCodeBiasReqR15Group1 {
 
 impl Codec for GNSSSSRCodeBiasReqR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_integrity_code_bias_bounds_req_r17.is_some());
         if let Some(v) = &self.ssr_integrity_code_bias_bounds_req_r17 {
             w.enter(Segment::Field("ssr-IntegrityCodeBiasBoundsReq-r17"));
@@ -84308,6 +84930,7 @@ pub struct GNSSSSRURAReqR16 {
 
 impl Codec for GNSSSSRURAReqR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -84344,6 +84967,7 @@ pub struct GNSSSSRPhaseBiasReqR16 {
 
 impl Codec for GNSSSSRPhaseBiasReqR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -84445,6 +85069,7 @@ pub struct GNSSSSRPhaseBiasReqR16Group1 {
 
 impl Codec for GNSSSSRPhaseBiasReqR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_integrity_phase_bias_bounds_req_r17.is_some());
         if let Some(v) = &self.ssr_integrity_phase_bias_bounds_req_r17 {
             w.enter(Segment::Field("ssr-IntegrityPhaseBiasBoundsReq-r17"));
@@ -84508,6 +85133,7 @@ pub struct GNSSSSRSTECCorrectionReqR16 {
 
 impl Codec for GNSSSSRSTECCorrectionReqR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -84562,6 +85188,7 @@ pub struct GNSSSSRSTECCorrectionReqR16Group1 {
 
 impl Codec for GNSSSSRSTECCorrectionReqR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.stec_integrity_req_r17.is_some());
         if let Some(v) = &self.stec_integrity_req_r17 {
             w.enter(Segment::Field("stec-IntegrityReq-r17"));
@@ -84600,6 +85227,7 @@ pub struct GNSSSSRGriddedCorrectionReqR16 {
 
 impl Codec for GNSSSSRGriddedCorrectionReqR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -84656,6 +85284,7 @@ pub struct GNSSSSRGriddedCorrectionReqR16Group1 {
 
 impl Codec for GNSSSSRGriddedCorrectionReqR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gridded_correction_integrity_req_r17.is_some());
         if let Some(v) = &self.gridded_correction_integrity_req_r17 {
             w.enter(Segment::Field("griddedCorrectionIntegrityReq-r17"));
@@ -84721,6 +85350,7 @@ pub struct NavICDifferentialCorrectionsReqR16 {
 
 impl Codec for NavICDifferentialCorrectionsReqR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -84766,6 +85396,7 @@ pub struct NavICGridModelReqR16 {
 
 impl Codec for NavICGridModelReqR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -84800,6 +85431,7 @@ pub struct GNSSSSROrbitCorrectionsSet2ReqR17 {
 
 impl Codec for GNSSSSROrbitCorrectionsSet2ReqR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -84903,6 +85535,7 @@ pub struct GNSSSSRClockCorrectionsSet2ReqR17 {
 
 impl Codec for GNSSSSRClockCorrectionsSet2ReqR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -85004,6 +85637,7 @@ pub struct GNSSSSRURASet2ReqR17 {
 
 impl Codec for GNSSSSRURASet2ReqR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -85095,6 +85729,7 @@ pub struct GNSSLOSNLOSGriddedIndicationsReqR18 {
 
 impl Codec for GNSSLOSNLOSGriddedIndicationsReqR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -85384,6 +86019,7 @@ pub struct GNSSSSRSatellitePCVResidualsReqR18 {
 
 impl Codec for GNSSSSRSatellitePCVResidualsReqR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -85420,6 +86056,7 @@ pub struct AGNSSProvideLocationInformation {
 
 impl Codec for AGNSSProvideLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -85510,6 +86147,7 @@ pub struct GNSSSignalMeasurementInformation {
 
 impl Codec for GNSSSignalMeasurementInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -85593,6 +86231,7 @@ pub struct MeasurementReferenceTime {
 
 impl Codec for MeasurementReferenceTime {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -85829,6 +86468,7 @@ pub struct MeasurementReferenceTimeNetworkTimeEUTRA {
 
 impl Codec for MeasurementReferenceTimeNetworkTimeEUTRA {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -85911,6 +86551,7 @@ pub struct MeasurementReferenceTimeNetworkTimeUTRA {
 
 impl Codec for MeasurementReferenceTimeNetworkTimeUTRA {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -85997,6 +86638,7 @@ pub struct MeasurementReferenceTimeNetworkTimeGSM {
 
 impl Codec for MeasurementReferenceTimeNetworkTimeGSM {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -86112,6 +86754,7 @@ pub struct MeasurementReferenceTimeNetworkTimeNbIoTR14 {
 
 impl Codec for MeasurementReferenceTimeNetworkTimeNbIoTR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -86212,6 +86855,7 @@ pub struct MeasurementReferenceTimeNetworkTimeNrR15 {
 
 impl Codec for MeasurementReferenceTimeNetworkTimeNrR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -86340,6 +86984,7 @@ pub struct MeasurementReferenceTimeNetworkTimeGSMReferenceFrame {
 
 impl Codec for MeasurementReferenceTimeNetworkTimeGSMReferenceFrame {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -86405,6 +87050,7 @@ pub struct MeasurementReferenceTimeNetworkTimeUTRAModeFdd {
 
 impl Codec for MeasurementReferenceTimeNetworkTimeUTRAModeFdd {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -86452,6 +87098,7 @@ pub struct MeasurementReferenceTimeNetworkTimeUTRAModeTdd {
 
 impl Codec for MeasurementReferenceTimeNetworkTimeUTRAModeTdd {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -86504,6 +87151,7 @@ pub struct GNSSMeasurementForOneGNSS {
 
 impl Codec for GNSSMeasurementForOneGNSS {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -86586,6 +87234,7 @@ pub struct GNSSSgnMeasElement {
 
 impl Codec for GNSSSgnMeasElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -86700,6 +87349,7 @@ pub struct GNSSSatMeasElement {
 
 impl Codec for GNSSSatMeasElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -86900,6 +87550,7 @@ pub struct GNSSSatMeasElementGroup1 {
 
 impl Codec for GNSSSatMeasElementGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.adr_msb_r15.is_some());
         w.bit(self.adr_sign_r15.is_some());
         w.bit(self.adr_rm_serror_r15.is_some());
@@ -87066,6 +87717,7 @@ pub struct GNSSLocationInformation {
 
 impl Codec for GNSSLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -87146,6 +87798,7 @@ pub struct GNSSLocationInformationGroup1 {
 
 impl Codec for GNSSLocationInformationGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ha_gnss_metrics_r17.is_some());
         if let Some(v) = &self.ha_gnss_metrics_r17 {
             w.enter(Segment::Field("ha-GNSS-Metrics-r17"));
@@ -87192,6 +87845,7 @@ pub struct HAGNSSMetricsR17 {
 
 impl Codec for HAGNSSMetricsR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -87345,6 +87999,7 @@ pub struct AGNSSRequestLocationInformation {
 
 impl Codec for AGNSSRequestLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -87404,6 +88059,7 @@ pub struct GNSSPositioningInstructions {
 
 impl Codec for GNSSPositioningInstructions {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -87541,6 +88197,7 @@ pub struct GNSSPositioningInstructionsGroup1 {
 
 impl Codec for GNSSPositioningInstructionsGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ha_gnss_req_r15.is_some());
         if let Some(v) = &self.ha_gnss_req_r15 {
             w.enter(Segment::Field("ha-GNSS-Req-r15"));
@@ -87582,6 +88239,7 @@ pub struct GNSSPositioningInstructionsGroup2 {
 
 impl Codec for GNSSPositioningInstructionsGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ha_gnss_metrics_req_r17.is_some());
         if let Some(v) = &self.ha_gnss_metrics_req_r17 {
             w.enter(Segment::Field("ha-GNSS-MetricsReq-r17"));
@@ -87682,6 +88340,7 @@ pub struct AGNSSProvideCapabilities {
 
 impl Codec for AGNSSProvideCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 4] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -87877,6 +88536,7 @@ pub struct AGNSSProvideCapabilitiesGroup1 {
 
 impl Codec for AGNSSProvideCapabilitiesGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.periodical_reporting_not_supported_r14.is_some());
         w.bit(self.idle_state_for_measurements_r14.is_some());
         if let Some(v) = &self.periodical_reporting_not_supported_r14 {
@@ -87938,6 +88598,7 @@ pub struct AGNSSProvideCapabilitiesGroup2 {
 
 impl Codec for AGNSSProvideCapabilitiesGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.periodic_assistance_data_r15.is_some());
         if let Some(v) = &self.periodic_assistance_data_r15 {
             w.enter(Segment::Field("periodicAssistanceData-r15"));
@@ -87981,6 +88642,7 @@ pub struct AGNSSProvideCapabilitiesGroup3 {
 
 impl Codec for AGNSSProvideCapabilitiesGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.scheduled_location_request_supported_r17.is_some());
         if let Some(v) = &self.scheduled_location_request_supported_r17 {
             w.enter(Segment::Field("scheduledLocationRequestSupported-r17"));
@@ -88026,6 +88688,7 @@ pub struct AGNSSProvideCapabilitiesGroup4 {
 
 impl Codec for AGNSSProvideCapabilitiesGroup4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.periodic_reporting_interval_ms_support_r18.is_some());
         if let Some(v) = &self.periodic_reporting_interval_ms_support_r18 {
             w.enter(Segment::Field("periodicReportingIntervalMsSupport-r18"));
@@ -88108,6 +88771,7 @@ pub struct GNSSSupportElement {
 
 impl Codec for GNSSSupportElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -88283,6 +88947,7 @@ pub struct GNSSSupportElementGroup1 {
 
 impl Codec for GNSSSupportElementGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.adr_enhancements_support_r15.is_some());
         w.bit(self.ha_gnss_modes_r15.is_some());
         if let Some(v) = &self.adr_enhancements_support_r15 {
@@ -88344,6 +89009,7 @@ pub struct GNSSSupportElementGroup2 {
 
 impl Codec for GNSSSupportElementGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ha_gnss_metrics_support_r17.is_some());
         if let Some(v) = &self.ha_gnss_metrics_support_r17 {
             w.enter(Segment::Field("ha-gnss-MetricsSupport-r17"));
@@ -88384,6 +89050,7 @@ pub struct GNSSSupportElementFtaMeasSupport {
 
 impl Codec for GNSSSupportElementFtaMeasSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -88494,6 +89161,7 @@ pub struct AssistanceDataSupportList {
 
 impl Codec for AssistanceDataSupportList {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -88581,6 +89249,7 @@ pub struct GNSSCommonAssistanceDataSupport {
 
 impl Codec for GNSSCommonAssistanceDataSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -88748,6 +89417,7 @@ pub struct GNSSCommonAssistanceDataSupportGroup1 {
 
 impl Codec for GNSSCommonAssistanceDataSupportGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_rtk_reference_station_info_support_r15.is_some());
         w.bit(self.gnss_rtk_auxiliary_station_data_support_r15.is_some());
         if let Some(v) = &self.gnss_rtk_reference_station_info_support_r15 {
@@ -88815,6 +89485,7 @@ pub struct GNSSCommonAssistanceDataSupportGroup2 {
 
 impl Codec for GNSSCommonAssistanceDataSupportGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_integrity_service_parameters_support_r17.is_some());
         w.bit(self.gnss_integrity_service_alert_support_r17.is_some());
         if let Some(v) = &self.gnss_integrity_service_parameters_support_r17 {
@@ -88882,6 +89553,7 @@ pub struct GNSSCommonAssistanceDataSupportGroup3 {
 
 impl Codec for GNSSCommonAssistanceDataSupportGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_ssr_iod_update_support_r18.is_some());
         if let Some(v) = &self.gnss_ssr_iod_update_support_r18 {
             w.enter(Segment::Field("gnss-SSR-IOD-UpdateSupport-r18"));
@@ -88922,6 +89594,7 @@ pub struct GNSSReferenceTimeSupport {
 
 impl Codec for GNSSReferenceTimeSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -88985,6 +89658,7 @@ pub struct GNSSReferenceLocationSupport {
 
 impl Codec for GNSSReferenceLocationSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -89017,6 +89691,7 @@ pub struct GNSSIonosphericModelSupport {
 
 impl Codec for GNSSIonosphericModelSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -89062,6 +89737,7 @@ pub struct GNSSEarthOrientationParametersSupport {
 
 impl Codec for GNSSEarthOrientationParametersSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -89094,6 +89770,7 @@ pub struct GNSSRTKReferenceStationInfoSupportR15 {
 
 impl Codec for GNSSRTKReferenceStationInfoSupportR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -89152,6 +89829,7 @@ pub struct GNSSRTKReferenceStationInfoSupportR15Group1 {
 
 impl Codec for GNSSRTKReferenceStationInfoSupportR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.equal_integer_ambiguity_level_req_support_r19.is_some());
         if let Some(v) = &self.equal_integer_ambiguity_level_req_support_r19 {
             w.enter(Segment::Field("equalIntegerAmbiguityLevelReqSupport-r19"));
@@ -89213,6 +89891,7 @@ pub struct GNSSRTKAuxiliaryStationDataSupportR15 {
 
 impl Codec for GNSSRTKAuxiliaryStationDataSupportR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -89243,6 +89922,7 @@ pub struct GNSSIntegrityServiceParametersSupportR17 {
 
 impl Codec for GNSSIntegrityServiceParametersSupportR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -89273,6 +89953,7 @@ pub struct GNSSIntegrityServiceAlertSupportR17 {
 
 impl Codec for GNSSIntegrityServiceAlertSupportR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -89303,6 +89984,7 @@ pub struct GNSSSSRIODUpdateSupportR18 {
 
 impl Codec for GNSSSSRIODUpdateSupportR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -89368,6 +90050,7 @@ pub struct GNSSGenericAssistDataSupportElement {
 
 impl Codec for GNSSGenericAssistDataSupportElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 5] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -89699,6 +90382,7 @@ pub struct GNSSGenericAssistDataSupportElementGroup1 {
 
 impl Codec for GNSSGenericAssistDataSupportElementGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.bds_differential_corrections_support_r12.is_some());
         w.bit(self.bds_grid_model_support_r12.is_some());
         if let Some(v) = &self.bds_differential_corrections_support_r12 {
@@ -89785,6 +90469,7 @@ pub struct GNSSGenericAssistDataSupportElementGroup2 {
 
 impl Codec for GNSSGenericAssistDataSupportElementGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_rtk_observations_support_r15.is_some());
         w.bit(self.glo_rtk_bias_information_support_r15.is_some());
         w.bit(
@@ -89977,6 +90662,7 @@ pub struct GNSSGenericAssistDataSupportElementGroup3 {
 
 impl Codec for GNSSGenericAssistDataSupportElementGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_ssr_ura_support_r16.is_some());
         w.bit(self.gnss_ssr_phase_bias_support_r16.is_some());
         w.bit(self.gnss_ssr_stec_correction_support_r16.is_some());
@@ -90118,6 +90804,7 @@ pub struct GNSSGenericAssistDataSupportElementGroup4 {
 
 impl Codec for GNSSGenericAssistDataSupportElementGroup4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_ssr_orbit_corrections_set2_support_r17.is_some());
         w.bit(self.gnss_ssr_clock_corrections_set2_support_r17.is_some());
         w.bit(self.gnss_ssr_ura_set2_support_r17.is_some());
@@ -90204,6 +90891,7 @@ pub struct GNSSGenericAssistDataSupportElementGroup5 {
 
 impl Codec for GNSSGenericAssistDataSupportElementGroup5 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_los_nlos_gridded_indications_support_r18.is_some());
         w.bit(self.gnss_ssr_satellite_pcv_residuals_support_r18.is_some());
         if let Some(v) = &self.gnss_los_nlos_gridded_indications_support_r18 {
@@ -90264,6 +90952,7 @@ pub struct GNSSTimeModelListSupport {
 
 impl Codec for GNSSTimeModelListSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -90298,6 +90987,7 @@ pub struct GNSSDifferentialCorrectionsSupport {
 
 impl Codec for GNSSDifferentialCorrectionsSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -90362,6 +91052,7 @@ pub struct GNSSNavigationModelSupport {
 
 impl Codec for GNSSNavigationModelSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -90454,6 +91145,7 @@ pub struct GNSSNavigationModelSupportGroup1 {
 
 impl Codec for GNSSNavigationModelSupportGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.clock_model_ext_r19.is_some());
         w.bit(self.orbit_model_ext_r19.is_some());
         if let Some(v) = &self.clock_model_ext_r19 {
@@ -90508,6 +91200,7 @@ pub struct GNSSRealTimeIntegritySupport {
 
 impl Codec for GNSSRealTimeIntegritySupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -90538,6 +91231,7 @@ pub struct GNSSDataBitAssistanceSupport {
 
 impl Codec for GNSSDataBitAssistanceSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -90573,6 +91267,7 @@ pub struct GNSSAcquisitionAssistanceSupport {
 
 impl Codec for GNSSAcquisitionAssistanceSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.confidence_support_r10.is_some(),
             self.doppler_uncertainty_ext_support_r10.is_some(),
@@ -90694,6 +91389,7 @@ pub struct GNSSAlmanacSupport {
 
 impl Codec for GNSSAlmanacSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -90766,6 +91462,7 @@ pub struct GNSSAlmanacSupportGroup1 {
 
 impl Codec for GNSSAlmanacSupportGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.almanac_model_ext_r19.is_some());
         if let Some(v) = &self.almanac_model_ext_r19 {
             w.enter(Segment::Field("almanacModelExt-r19"));
@@ -90804,6 +91501,7 @@ pub struct GNSSUTCModelSupport {
 
 impl Codec for GNSSUTCModelSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -90854,6 +91552,7 @@ pub struct GNSSAuxiliaryInformationSupport {
 
 impl Codec for GNSSAuxiliaryInformationSupport {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -90886,6 +91585,7 @@ pub struct BDSDifferentialCorrectionsSupportR12 {
 
 impl Codec for BDSDifferentialCorrectionsSupportR12 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -90931,6 +91631,7 @@ pub struct BDSGridModelSupportR12 {
 
 impl Codec for BDSGridModelSupportR12 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -90963,6 +91664,7 @@ pub struct GNSSRTKObservationsSupportR15 {
 
 impl Codec for GNSSRTKObservationsSupportR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -91008,6 +91710,7 @@ pub struct GLORTKBiasInformationSupportR15 {
 
 impl Codec for GLORTKBiasInformationSupportR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -91040,6 +91743,7 @@ pub struct GNSSRTKMACCorrectionDifferencesSupportR15 {
 
 impl Codec for GNSSRTKMACCorrectionDifferencesSupportR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -91102,6 +91806,7 @@ pub struct GNSSRTKResidualsSupportR15 {
 
 impl Codec for GNSSRTKResidualsSupportR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -91164,6 +91869,7 @@ pub struct GNSSRTKFKPGradientsSupportR15 {
 
 impl Codec for GNSSRTKFKPGradientsSupportR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -91226,6 +91932,7 @@ pub struct GNSSSSROrbitCorrectionsSupportR15 {
 
 impl Codec for GNSSSSROrbitCorrectionsSupportR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -91281,6 +91988,7 @@ pub struct GNSSSSROrbitCorrectionsSupportR15Group1 {
 
 impl Codec for GNSSSSROrbitCorrectionsSupportR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.orbit_integrity_sup_r17.is_some());
         if let Some(v) = &self.orbit_integrity_sup_r17 {
             w.enter(Segment::Field("orbit-IntegritySup-r17"));
@@ -91319,6 +92027,7 @@ pub struct GNSSSSRClockCorrectionsSupportR15 {
 
 impl Codec for GNSSSSRClockCorrectionsSupportR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -91379,6 +92088,7 @@ pub struct GNSSSSRClockCorrectionsSupportR15Group1 {
 
 impl Codec for GNSSSSRClockCorrectionsSupportR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.clock_integrity_parameter_support_r17.is_some());
         w.bit(self.ssr_integrity_clock_bounds_support_r17.is_some());
         if let Some(v) = &self.clock_integrity_parameter_support_r17 {
@@ -91485,6 +92195,7 @@ pub struct GNSSSSRCodeBiasSupportR15 {
 
 impl Codec for GNSSSSRCodeBiasSupportR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -91553,6 +92264,7 @@ pub struct GNSSSSRCodeBiasSupportR15Group1 {
 
 impl Codec for GNSSSSRCodeBiasSupportR15Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_integrity_code_bias_bounds_sup_r17.is_some());
         if let Some(v) = &self.ssr_integrity_code_bias_bounds_sup_r17 {
             w.enter(Segment::Field("ssr-IntegrityCodeBiasBoundsSup-r17"));
@@ -91613,6 +92325,7 @@ pub struct GNSSSSRURASupportR16 {
 
 impl Codec for GNSSSSRURASupportR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -91647,6 +92360,7 @@ pub struct GNSSSSRPhaseBiasSupportR16 {
 
 impl Codec for GNSSSSRPhaseBiasSupportR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -91715,6 +92429,7 @@ pub struct GNSSSSRPhaseBiasSupportR16Group1 {
 
 impl Codec for GNSSSSRPhaseBiasSupportR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ssr_integrity_phase_bias_bounds_sup_r17.is_some());
         if let Some(v) = &self.ssr_integrity_phase_bias_bounds_sup_r17 {
             w.enter(Segment::Field("ssr-IntegrityPhaseBiasBoundsSup-r17"));
@@ -91779,6 +92494,7 @@ pub struct GNSSSSRSTECCorrectionSupportR16 {
 
 impl Codec for GNSSSSRSTECCorrectionSupportR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -91834,6 +92550,7 @@ pub struct GNSSSSRSTECCorrectionSupportR16Group1 {
 
 impl Codec for GNSSSSRSTECCorrectionSupportR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.stec_integrity_sup_r17.is_some());
         if let Some(v) = &self.stec_integrity_sup_r17 {
             w.enter(Segment::Field("stec-IntegritySup-r17"));
@@ -91872,6 +92589,7 @@ pub struct GNSSSSRGriddedCorrectionSupportR16 {
 
 impl Codec for GNSSSSRGriddedCorrectionSupportR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -91929,6 +92647,7 @@ pub struct GNSSSSRGriddedCorrectionSupportR16Group1 {
 
 impl Codec for GNSSSSRGriddedCorrectionSupportR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gridded_correction_integrity_sup_r17.is_some());
         if let Some(v) = &self.gridded_correction_integrity_sup_r17 {
             w.enter(Segment::Field("griddedCorrectionIntegritySup-r17"));
@@ -91991,6 +92710,7 @@ pub struct NavICDifferentialCorrectionsSupportR16 {
 
 impl Codec for NavICDifferentialCorrectionsSupportR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -92036,6 +92756,7 @@ pub struct NavICGridModelSupportR16 {
 
 impl Codec for NavICGridModelSupportR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -92068,6 +92789,7 @@ pub struct GNSSSSROrbitCorrectionsSet2SupportR17 {
 
 impl Codec for GNSSSSROrbitCorrectionsSet2SupportR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -92125,6 +92847,7 @@ pub struct GNSSSSROrbitCorrectionsSet2SupportR17Group1 {
 
 impl Codec for GNSSSSROrbitCorrectionsSet2SupportR17Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ref_eph_support_r19.is_some());
         if let Some(v) = &self.ref_eph_support_r19 {
             w.enter(Segment::Field("refEphSupport-r19"));
@@ -92163,6 +92886,7 @@ pub struct GNSSSSRClockCorrectionsSet2SupportR17 {
 
 impl Codec for GNSSSSRClockCorrectionsSet2SupportR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -92220,6 +92944,7 @@ pub struct GNSSSSRClockCorrectionsSet2SupportR17Group1 {
 
 impl Codec for GNSSSSRClockCorrectionsSet2SupportR17Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ref_eph_support_r19.is_some());
         if let Some(v) = &self.ref_eph_support_r19 {
             w.enter(Segment::Field("refEphSupport-r19"));
@@ -92258,6 +92983,7 @@ pub struct GNSSSSRURASet2SupportR17 {
 
 impl Codec for GNSSSSRURASet2SupportR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -92312,6 +93038,7 @@ pub struct GNSSSSRURASet2SupportR17Group1 {
 
 impl Codec for GNSSSSRURASet2SupportR17Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ref_eph_support_r19.is_some());
         if let Some(v) = &self.ref_eph_support_r19 {
             w.enter(Segment::Field("refEphSupport-r19"));
@@ -92348,6 +93075,7 @@ pub struct GNSSLOSNLOSGriddedIndicationsSupportR18 {
 
 impl Codec for GNSSLOSNLOSGriddedIndicationsSupportR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -92378,6 +93106,7 @@ pub struct GNSSSSRSatellitePCVResidualsSupportR18 {
 
 impl Codec for GNSSSSRSatellitePCVResidualsSupportR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -92414,6 +93143,7 @@ pub struct AGNSSRequestCapabilities {
 
 impl Codec for AGNSSRequestCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -92552,6 +93282,7 @@ pub struct GNSSLocationServerErrorCauses {
 
 impl Codec for GNSSLocationServerErrorCauses {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -92666,6 +93397,7 @@ pub struct GNSSTargetDeviceErrorCauses {
 
 impl Codec for GNSSTargetDeviceErrorCauses {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -92777,6 +93509,7 @@ pub struct GNSSTargetDeviceErrorCausesGroup1 {
 
 impl Codec for GNSSTargetDeviceErrorCausesGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.remote_ue_indication_r18.is_some());
         if let Some(v) = &self.remote_ue_indication_r18 {
             w.enter(Segment::Field("remoteUE-Indication-r18"));
@@ -92881,6 +93614,7 @@ pub struct GNSSFrequencyIDR15 {
 
 impl Codec for GNSSFrequencyIDR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -92928,6 +93662,7 @@ pub struct GNSSID {
 
 impl Codec for GNSSID {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -93030,6 +93765,7 @@ pub struct GNSSIDBitmap {
 
 impl Codec for GNSSIDBitmap {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -93082,6 +93818,7 @@ pub struct GNSSLinkCombinationsR15 {
 
 impl Codec for GNSSLinkCombinationsR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -93147,6 +93884,7 @@ pub struct SatListElementR15 {
 
 impl Codec for SatListElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -93207,6 +93945,7 @@ pub struct GNSSNetworkIDR15 {
 
 impl Codec for GNSSNetworkIDR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -93256,6 +93995,7 @@ pub struct GNSSPeriodicControlParamR15 {
 
 impl Codec for GNSSPeriodicControlParamR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -93318,6 +94058,7 @@ pub struct GNSSReferenceStationIDR15 {
 
 impl Codec for GNSSReferenceStationIDR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -93385,6 +94126,7 @@ pub struct GNSSSignalID {
 
 impl Codec for GNSSSignalID {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -93452,6 +94194,7 @@ pub struct GNSSSignalIDGroup1 {
 
 impl Codec for GNSSSignalIDGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_signal_id_ext_r15.is_some());
         if let Some(v) = &self.gnss_signal_id_ext_r15 {
             w.enter(Segment::Field("gnss-SignalID-Ext-r15"));
@@ -93492,6 +94235,7 @@ pub struct GNSSSignalIDs {
 
 impl Codec for GNSSSignalIDs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -93559,6 +94303,7 @@ pub struct GNSSSignalIDsGroup1 {
 
 impl Codec for GNSSSignalIDsGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.gnss_signal_ids_ext_r15.is_some());
         if let Some(v) = &self.gnss_signal_ids_ext_r15 {
             w.enter(Segment::Field("gnss-SignalIDs-Ext-r15"));
@@ -93599,6 +94344,7 @@ pub struct GNSSSSRProviderInfoR19 {
 
 impl Codec for GNSSSSRProviderInfoR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -93664,6 +94410,7 @@ pub struct GNSSSubNetworkIDR15 {
 
 impl Codec for GNSSSubNetworkIDR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -93714,6 +94461,7 @@ pub struct SBASID {
 
 impl Codec for SBASID {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -93803,6 +94551,7 @@ pub struct SBASIDs {
 
 impl Codec for SBASIDs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -93850,6 +94599,7 @@ pub struct SVID {
 
 impl Codec for SVID {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -93899,6 +94649,7 @@ pub struct ECIDProvideLocationInformation {
 
 impl Codec for ECIDProvideLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -93971,6 +94722,7 @@ pub struct ECIDSignalMeasurementInformation {
 
 impl Codec for ECIDSignalMeasurementInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -94072,6 +94824,7 @@ pub struct MeasuredResultsElement {
 
 impl Codec for MeasuredResultsElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -94276,6 +95029,7 @@ pub struct MeasuredResultsElementGroup1 {
 
 impl Codec for MeasuredResultsElementGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.arfcn_eutra_v9a0.is_some());
         if let Some(v) = &self.arfcn_eutra_v9a0 {
             w.enter(Segment::Field("arfcnEUTRA-v9a0"));
@@ -94326,6 +95080,7 @@ pub struct MeasuredResultsElementGroup2 {
 
 impl Codec for MeasuredResultsElementGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nrsrp_result_r14.is_some());
         w.bit(self.nrsrq_result_r14.is_some());
         w.bit(self.carrier_freq_offset_nb_r14.is_some());
@@ -94425,6 +95180,7 @@ pub struct MeasuredResultsElementGroup3 {
 
 impl Codec for MeasuredResultsElementGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.rsrp_result_v1470.is_some());
         w.bit(self.rsrq_result_v1470.is_some());
         if let Some(v) = &self.rsrp_result_v1470 {
@@ -94481,6 +95237,7 @@ pub struct ECIDRequestLocationInformation {
 
 impl Codec for ECIDRequestLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -94536,6 +95293,7 @@ pub struct ECIDProvideCapabilities {
 
 impl Codec for ECIDProvideCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 4] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -94653,6 +95411,7 @@ pub struct ECIDProvideCapabilitiesGroup1 {
 
 impl Codec for ECIDProvideCapabilitiesGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ue_rx_tx_sup_tdd_r13.is_some());
         if let Some(v) = &self.ue_rx_tx_sup_tdd_r13 {
             w.enter(Segment::Field("ueRxTxSupTDD-r13"));
@@ -94703,6 +95462,7 @@ pub struct ECIDProvideCapabilitiesGroup2 {
 
 impl Codec for ECIDProvideCapabilitiesGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.periodical_reporting_r14.is_some());
         w.bit(self.triggered_reporting_r14.is_some());
         w.bit(self.idle_state_for_measurements_r14.is_some());
@@ -94782,6 +95542,7 @@ pub struct ECIDProvideCapabilitiesGroup3 {
 
 impl Codec for ECIDProvideCapabilitiesGroup3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.scheduled_location_request_supported_r17.is_some());
         if let Some(v) = &self.scheduled_location_request_supported_r17 {
             w.enter(Segment::Field("scheduledLocationRequestSupported-r17"));
@@ -94826,6 +95587,7 @@ pub struct ECIDProvideCapabilitiesGroup4 {
 
 impl Codec for ECIDProvideCapabilitiesGroup4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.periodic_reporting_interval_ms_support_r18.is_some());
         if let Some(v) = &self.periodic_reporting_interval_ms_support_r18 {
             w.enter(Segment::Field("periodicReportingIntervalMsSupport-r18"));
@@ -94959,6 +95721,7 @@ pub struct ECIDRequestCapabilities {
 
 impl Codec for ECIDRequestCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -95056,6 +95819,7 @@ pub struct ECIDLocationServerErrorCauses {
 
 impl Codec for ECIDLocationServerErrorCauses {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -95141,6 +95905,7 @@ pub struct ECIDTargetDeviceErrorCauses {
 
 impl Codec for ECIDTargetDeviceErrorCauses {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -95250,6 +96015,7 @@ pub struct ECIDTargetDeviceErrorCausesGroup1 {
 
 impl Codec for ECIDTargetDeviceErrorCausesGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nrsrp_measurement_not_possible_r14.is_some());
         w.bit(self.nrsrq_measurement_not_possible_r14.is_some());
         Ok(())
@@ -95336,6 +96102,7 @@ pub struct TBSProvideLocationInformationR13 {
 
 impl Codec for TBSProvideLocationInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -95408,6 +96175,7 @@ pub struct TBSMeasurementInformationR13 {
 
 impl Codec for TBSMeasurementInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -95502,6 +96270,7 @@ pub struct MBSBeaconMeasElementR13 {
 
 impl Codec for MBSBeaconMeasElementR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -95595,6 +96364,7 @@ pub struct MBSBeaconMeasElementR13Group1 {
 
 impl Codec for MBSBeaconMeasElementR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.rssi_r14.is_some());
         if let Some(v) = &self.rssi_r14 {
             w.enter(Segment::Field("rssi-r14"));
@@ -95633,6 +96403,7 @@ pub struct TBSRequestLocationInformationR13 {
 
 impl Codec for TBSRequestLocationInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -95704,6 +96475,7 @@ pub struct TBSRequestLocationInformationR13Group1 {
 
 impl Codec for TBSRequestLocationInformationR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.mbs_assistance_availability_r14.is_some());
         w.bit(self.mbs_requested_measurements_r14.is_some());
         if let Some(v) = &self.mbs_assistance_availability_r14 {
@@ -95766,6 +96538,7 @@ pub struct TBSProvideCapabilitiesR13 {
 
 impl Codec for TBSProvideCapabilitiesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -95877,6 +96650,7 @@ pub struct TBSProvideCapabilitiesR13Group1 {
 
 impl Codec for TBSProvideCapabilitiesR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.mbs_assistance_data_support_list_r14.is_some());
         w.bit(self.periodical_reporting_supported_r14.is_some());
         w.bit(self.mbs_config_support_r14.is_some());
@@ -95974,6 +96748,7 @@ pub struct TBSProvideCapabilitiesR13Group2 {
 
 impl Codec for TBSProvideCapabilitiesR13Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.scheduled_location_request_supported_r17.is_some());
         if let Some(v) = &self.scheduled_location_request_supported_r17 {
             w.enter(Segment::Field("scheduledLocationRequestSupported-r17"));
@@ -96019,6 +96794,7 @@ pub struct TBSProvideCapabilitiesR13Group3 {
 
 impl Codec for TBSProvideCapabilitiesR13Group3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.periodic_reporting_interval_ms_support_r18.is_some());
         if let Some(v) = &self.periodic_reporting_interval_ms_support_r18 {
             w.enter(Segment::Field("periodicReportingIntervalMsSupport-r18"));
@@ -96084,6 +96860,7 @@ pub struct MBSAssistanceDataSupportListR14 {
 
 impl Codec for MBSAssistanceDataSupportListR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -96142,6 +96919,7 @@ pub struct TBSRequestCapabilitiesR13 {
 
 impl Codec for TBSRequestCapabilitiesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -96239,6 +97017,7 @@ pub struct TBSLocationServerErrorCausesR13 {
 
 impl Codec for TBSLocationServerErrorCausesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -96329,6 +97108,7 @@ pub struct TBSTargetDeviceErrorCausesR13 {
 
 impl Codec for TBSTargetDeviceErrorCausesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -96417,6 +97197,7 @@ pub struct TBSProvideAssistanceDataR14 {
 
 impl Codec for TBSProvideAssistanceDataR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -96487,6 +97268,7 @@ pub struct TBSAssistanceDataListR14 {
 
 impl Codec for TBSAssistanceDataListR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -96559,6 +97341,7 @@ pub struct MBSAssistanceDataElementR14 {
 
 impl Codec for MBSAssistanceDataElementR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -96637,6 +97420,7 @@ pub struct MBSAlmanacAssistanceR14 {
 
 impl Codec for MBSAlmanacAssistanceR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -96747,6 +97531,7 @@ pub struct MBSAcquisitionAssistanceR14 {
 
 impl Codec for MBSAcquisitionAssistanceR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -96897,6 +97682,7 @@ pub struct TBSRequestAssistanceDataR14 {
 
 impl Codec for TBSRequestAssistanceDataR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -96961,6 +97747,7 @@ pub struct SensorProvideLocationInformationR13 {
 
 impl Codec for SensorProvideLocationInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -97054,6 +97841,7 @@ pub struct SensorProvideLocationInformationR13Group1 {
 
 impl Codec for SensorProvideLocationInformationR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sensor_motion_information_r15.is_some());
         if let Some(v) = &self.sensor_motion_information_r15 {
             w.enter(Segment::Field("sensor-MotionInformation-r15"));
@@ -97098,6 +97886,7 @@ pub struct SensorMeasurementInformationR13 {
 
 impl Codec for SensorMeasurementInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -97208,6 +97997,7 @@ pub struct SensorMeasurementInformationR13Group1 {
 
 impl Codec for SensorMeasurementInformationR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.uncertainty_r14.is_some());
         if let Some(v) = &self.uncertainty_r14 {
             w.enter(Segment::Field("uncertainty-r14"));
@@ -97249,6 +98039,7 @@ pub struct SensorMeasurementInformationR13Group2 {
 
 impl Codec for SensorMeasurementInformationR13Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.adjustment_r16.is_some());
         if let Some(v) = &self.adjustment_r16 {
             w.enter(Segment::Field("adjustment-r16"));
@@ -97285,6 +98076,7 @@ pub struct SensorMeasurementInformationR13Group1UncertaintyR14 {
 
 impl Codec for SensorMeasurementInformationR13Group1UncertaintyR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.range_r14;
             w.enter(Segment::Field("range-r14"));
@@ -97333,6 +98125,7 @@ pub struct SensorMotionInformationR15 {
 
 impl Codec for SensorMotionInformationR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -97413,6 +98206,7 @@ pub struct DisplacementInfoListElementR15 {
 
 impl Codec for DisplacementInfoListElementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -97638,6 +98432,7 @@ pub struct SFNR15 {
 
 impl Codec for SFNR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -97721,6 +98516,7 @@ pub struct DisplacementR15 {
 
 impl Codec for DisplacementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -97982,6 +98778,7 @@ pub struct UTCTimeR15 {
 
 impl Codec for UTCTimeR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -98048,6 +98845,7 @@ pub struct SensorRequestLocationInformationR13 {
 
 impl Codec for SensorRequestLocationInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -98158,6 +98956,7 @@ pub struct SensorRequestLocationInformationR13Group1 {
 
 impl Codec for SensorRequestLocationInformationR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.assistance_availability_r14.is_some());
         if let Some(v) = &self.assistance_availability_r14 {
             w.enter(Segment::Field("assistanceAvailability-r14"));
@@ -98201,6 +99000,7 @@ pub struct SensorRequestLocationInformationR13Group2 {
 
 impl Codec for SensorRequestLocationInformationR13Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sensor_motion_information_req_r15.is_some());
         if let Some(v) = &self.sensor_motion_information_req_r15 {
             w.enter(Segment::Field("sensor-MotionInformationReq-r15"));
@@ -98244,6 +99044,7 @@ pub struct SensorRequestLocationInformationR13Group3 {
 
 impl Codec for SensorRequestLocationInformationR13Group3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.adjustment_req_r16.is_some());
         if let Some(v) = &self.adjustment_req_r16 {
             w.enter(Segment::Field("adjustmentReq-r16"));
@@ -98290,6 +99091,7 @@ pub struct SensorProvideCapabilitiesR13 {
 
 impl Codec for SensorProvideCapabilitiesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 5] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -98430,6 +99232,7 @@ pub struct SensorProvideCapabilitiesR13Group1 {
 
 impl Codec for SensorProvideCapabilitiesR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sensor_assistance_data_support_list_r14.is_some());
         w.bit(self.periodical_reporting_supported_r14.is_some());
         w.bit(self.idle_state_for_measurements_r14.is_some());
@@ -98511,6 +99314,7 @@ pub struct SensorProvideCapabilitiesR13Group2 {
 
 impl Codec for SensorProvideCapabilitiesR13Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sensor_motion_information_sup_r15.is_some());
         if let Some(v) = &self.sensor_motion_information_sup_r15 {
             w.enter(Segment::Field("sensor-MotionInformationSup-r15"));
@@ -98554,6 +99358,7 @@ pub struct SensorProvideCapabilitiesR13Group3 {
 
 impl Codec for SensorProvideCapabilitiesR13Group3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.adjustment_supported_r16.is_some());
         if let Some(v) = &self.adjustment_supported_r16 {
             w.enter(Segment::Field("adjustmentSupported-r16"));
@@ -98597,6 +99402,7 @@ pub struct SensorProvideCapabilitiesR13Group4 {
 
 impl Codec for SensorProvideCapabilitiesR13Group4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.scheduled_location_request_supported_r17.is_some());
         if let Some(v) = &self.scheduled_location_request_supported_r17 {
             w.enter(Segment::Field("scheduledLocationRequestSupported-r17"));
@@ -98642,6 +99448,7 @@ pub struct SensorProvideCapabilitiesR13Group5 {
 
 impl Codec for SensorProvideCapabilitiesR13Group5 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.periodic_reporting_interval_ms_support_r18.is_some());
         if let Some(v) = &self.periodic_reporting_interval_ms_support_r18 {
             w.enter(Segment::Field("periodicReportingIntervalMsSupport-r18"));
@@ -98753,6 +99560,7 @@ pub struct SensorAssistanceDataSupportListR14 {
 
 impl Codec for SensorAssistanceDataSupportListR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -98814,6 +99622,7 @@ pub struct SensorAssistanceDataSupportListR14Group1 {
 
 impl Codec for SensorAssistanceDataSupportListR14Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.validity_period_supported_v1520.is_some());
         w.bit(self.validity_area_supported_v1520.is_some());
         if let Some(v) = &self.validity_period_supported_v1520 {
@@ -98920,6 +99729,7 @@ pub struct SensorRequestCapabilitiesR13 {
 
 impl Codec for SensorRequestCapabilitiesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -99017,6 +99827,7 @@ pub struct SensorLocationServerErrorCausesR13 {
 
 impl Codec for SensorLocationServerErrorCausesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -99107,6 +99918,7 @@ pub struct SensorTargetDeviceErrorCausesR13 {
 
 impl Codec for SensorTargetDeviceErrorCausesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -99191,6 +100003,7 @@ pub struct SensorProvideAssistanceDataR14 {
 
 impl Codec for SensorProvideAssistanceDataR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -99267,6 +100080,7 @@ pub struct SensorAssistanceDataListR14 {
 
 impl Codec for SensorAssistanceDataListR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -99372,6 +100186,7 @@ pub struct SensorAssistanceDataListR14Group1 {
 
 impl Codec for SensorAssistanceDataListR14Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.period_v1520.is_some());
         w.bit(self.area_v1520.is_some());
         if let Some(v) = &self.period_v1520 {
@@ -99430,6 +100245,7 @@ pub struct SensorAssistanceDataListR14Group1PeriodV1520 {
 
 impl Codec for SensorAssistanceDataListR14Group1PeriodV1520 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -99499,6 +100315,7 @@ pub struct SensorAssistanceDataListR14Group1AreaV1520 {
 
 impl Codec for SensorAssistanceDataListR14Group1AreaV1520 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -99586,6 +100403,7 @@ pub struct PressureValidityAreaV1520 {
 
 impl Codec for PressureValidityAreaV1520 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -99663,6 +100481,7 @@ pub struct PressureValidityPeriodV1520 {
 
 impl Codec for PressureValidityPeriodV1520 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -99739,6 +100558,7 @@ pub struct SensorRequestAssistanceDataR14 {
 
 impl Codec for SensorRequestAssistanceDataR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -99773,6 +100593,7 @@ pub struct WLANProvideLocationInformationR13 {
 
 impl Codec for WLANProvideLocationInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -99845,6 +100666,7 @@ pub struct WLANMeasurementInformationR13 {
 
 impl Codec for WLANMeasurementInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -99941,6 +100763,7 @@ pub struct WLANMeasurementElementR13 {
 
 impl Codec for WLANMeasurementElementR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -100062,6 +100885,7 @@ pub struct WLANAPIdentifierR13 {
 
 impl Codec for WLANAPIdentifierR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -100131,6 +100955,7 @@ pub struct WLANRTTR13 {
 
 impl Codec for WLANRTTR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -100257,6 +101082,7 @@ pub struct WLANRequestLocationInformationR13 {
 
 impl Codec for WLANRequestLocationInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -100325,6 +101151,7 @@ pub struct WLANRequestLocationInformationR13Group1 {
 
 impl Codec for WLANRequestLocationInformationR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.assistance_availability_r14.is_some());
         if let Some(v) = &self.assistance_availability_r14 {
             w.enter(Segment::Field("assistanceAvailability-r14"));
@@ -100371,6 +101198,7 @@ pub struct WLANProvideCapabilitiesR13 {
 
 impl Codec for WLANProvideCapabilitiesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -100492,6 +101320,7 @@ pub struct WLANProvideCapabilitiesR13Group1 {
 
 impl Codec for WLANProvideCapabilitiesR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.wlan_ap_ad_supported_r14.is_some());
         w.bit(self.periodical_reporting_supported_r14.is_some());
         w.bit(self.idle_state_for_measurements_r14.is_some());
@@ -100571,6 +101400,7 @@ pub struct WLANProvideCapabilitiesR13Group2 {
 
 impl Codec for WLANProvideCapabilitiesR13Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.scheduled_location_request_supported_r17.is_some());
         if let Some(v) = &self.scheduled_location_request_supported_r17 {
             w.enter(Segment::Field("scheduledLocationRequestSupported-r17"));
@@ -100616,6 +101446,7 @@ pub struct WLANProvideCapabilitiesR13Group3 {
 
 impl Codec for WLANProvideCapabilitiesR13Group3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.periodic_reporting_interval_ms_support_r18.is_some());
         if let Some(v) = &self.periodic_reporting_interval_ms_support_r18 {
             w.enter(Segment::Field("periodicReportingIntervalMsSupport-r18"));
@@ -100677,6 +101508,7 @@ pub struct WLANRequestCapabilitiesR13 {
 
 impl Codec for WLANRequestCapabilitiesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -100776,6 +101608,7 @@ pub struct WLANLocationServerErrorCausesR13 {
 
 impl Codec for WLANLocationServerErrorCausesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -100844,6 +101677,7 @@ pub struct WLANLocationServerErrorCausesR13Group1 {
 
 impl Codec for WLANLocationServerErrorCausesR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ap_location_data_unavailable_r14.is_some());
         Ok(())
     }
@@ -100920,6 +101754,7 @@ pub struct WLANTargetDeviceErrorCausesR13 {
 
 impl Codec for WLANTargetDeviceErrorCausesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -101035,6 +101870,7 @@ pub struct WLANProvideAssistanceDataR14 {
 
 impl Codec for WLANProvideAssistanceDataR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -101124,6 +101960,7 @@ pub struct WLANDataSetR14 {
 
 impl Codec for WLANDataSetR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -101250,6 +102087,7 @@ pub struct SupportedChannels_11aR14 {
 
 impl Codec for SupportedChannels_11aR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.ch34_r14;
             w.enter(Segment::Field("ch34-r14"));
@@ -101502,6 +102340,7 @@ pub struct SupportedChannels_11bgR14 {
 
 impl Codec for SupportedChannels_11bgR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.ch1_r14;
             w.enter(Segment::Field("ch1-r14"));
@@ -101706,6 +102545,7 @@ pub struct WLANAPDataR14 {
 
 impl Codec for WLANAPDataR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -101771,6 +102611,7 @@ pub struct WLANAPLocationR14 {
 
 impl Codec for WLANAPLocationR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -101830,6 +102671,7 @@ pub struct LocationDataLCIR14 {
 
 impl Codec for LocationDataLCIR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -101969,6 +102811,7 @@ pub struct WLANRequestAssistanceDataR14 {
 
 impl Codec for WLANRequestAssistanceDataR14 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -102086,6 +102929,7 @@ pub struct BTProvideLocationInformationR13 {
 
 impl Codec for BTProvideLocationInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -102177,6 +103021,7 @@ pub struct BTProvideLocationInformationR13Group1 {
 
 impl Codec for BTProvideLocationInformationR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.bt_aoa_config_r18.is_some());
         if let Some(v) = &self.bt_aoa_config_r18 {
             w.enter(Segment::Field("bt-AoA-Config-r18"));
@@ -102227,6 +103072,7 @@ pub struct BTAoAConfigR18 {
 
 impl Codec for BTAoAConfigR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -102452,6 +103298,7 @@ pub struct BTMeasurementInformationR13 {
 
 impl Codec for BTMeasurementInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -102557,6 +103404,7 @@ pub struct BTMeasurementInformationR13Group1 {
 
 impl Codec for BTMeasurementInformationR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.bt_measurement_list_r18.is_some());
         if let Some(v) = &self.bt_measurement_list_r18 {
             w.enter(Segment::Field("bt-MeasurementList-r18"));
@@ -102615,6 +103463,7 @@ pub struct BTMeasurementElementR13 {
 
 impl Codec for BTMeasurementElementR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -102689,6 +103538,7 @@ pub struct BTMeasurementElementR18 {
 
 impl Codec for BTMeasurementElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -102787,6 +103637,7 @@ pub struct BTRequestLocationInformationR13 {
 
 impl Codec for BTRequestLocationInformationR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -102857,6 +103708,7 @@ pub struct BTRequestLocationInformationR13Group1 {
 
 impl Codec for BTRequestLocationInformationR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.bt_requested_aoa_config_r18.is_some());
         w.bit(self.bt_suggested_aoa_config_r18.is_some());
         if let Some(v) = &self.bt_requested_aoa_config_r18 {
@@ -102925,6 +103777,7 @@ pub struct BTSuggestedAoAConfigR18 {
 
 impl Codec for BTSuggestedAoAConfigR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -103145,6 +103998,7 @@ pub struct BTProvideCapabilitiesR13 {
 
 impl Codec for BTProvideCapabilitiesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -103263,6 +104117,7 @@ pub struct BTProvideCapabilitiesR13Group1 {
 
 impl Codec for BTProvideCapabilitiesR13Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.idle_state_for_measurements_r14.is_some());
         w.bit(self.periodical_reporting_supported_r14.is_some());
         if let Some(v) = &self.idle_state_for_measurements_r14 {
@@ -103324,6 +104179,7 @@ pub struct BTProvideCapabilitiesR13Group2 {
 
 impl Codec for BTProvideCapabilitiesR13Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.scheduled_location_request_supported_r17.is_some());
         if let Some(v) = &self.scheduled_location_request_supported_r17 {
             w.enter(Segment::Field("scheduledLocationRequestSupported-r17"));
@@ -103371,6 +104227,7 @@ pub struct BTProvideCapabilitiesR13Group3 {
 
 impl Codec for BTProvideCapabilitiesR13Group3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.bt_aoa_r18.is_some());
         w.bit(self.periodic_reporting_interval_ms_support_r18.is_some());
         if let Some(v) = &self.bt_aoa_r18 {
@@ -103478,6 +104335,7 @@ pub struct BTRequestCapabilitiesR13 {
 
 impl Codec for BTRequestCapabilitiesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -103575,6 +104433,7 @@ pub struct BTLocationServerErrorCausesR13 {
 
 impl Codec for BTLocationServerErrorCausesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -103671,6 +104530,7 @@ pub struct BTTargetDeviceErrorCausesR13 {
 
 impl Codec for BTTargetDeviceErrorCausesR13 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -103777,6 +104637,7 @@ pub struct BTProvideAssistanceDataR18 {
 
 impl Codec for BTProvideAssistanceDataR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -103844,6 +104705,7 @@ pub struct BTBeaconInfoR18 {
 
 impl Codec for BTBeaconInfoR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -103931,6 +104793,7 @@ pub struct BTBeaconInfoElementR18 {
 
 impl Codec for BTBeaconInfoElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -104207,6 +105070,7 @@ pub struct BTAntElementR18 {
 
 impl Codec for BTAntElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -104296,6 +105160,7 @@ pub struct BTAntSwitchElementR18 {
 
 impl Codec for BTAntSwitchElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -104407,6 +105272,7 @@ pub struct BTAoDTransmConfigR18 {
 
 impl Codec for BTAoDTransmConfigR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -104577,6 +105443,7 @@ pub struct BTUniformLinearArrayR18 {
 
 impl Codec for BTUniformLinearArrayR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.bt_no_elements_r18;
             w.enter(Segment::Field("bt-NoElements-r18"));
@@ -104627,6 +105494,7 @@ pub struct BTUniformRectangularArrayR18 {
 
 impl Codec for BTUniformRectangularArrayR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.bt_no_elements_y_r18;
             w.enter(Segment::Field("bt-NoElementsY-r18"));
@@ -104699,6 +105567,7 @@ pub struct BTUniformCircularArrayR18 {
 
 impl Codec for BTUniformCircularArrayR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.bt_no_elements_r18;
             w.enter(Segment::Field("bt-NoElements-r18"));
@@ -104750,6 +105619,7 @@ pub struct BTULAGenericAntElementR18 {
 
 impl Codec for BTULAGenericAntElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.delta_y_r18.is_some());
         w.bit(self.delta_x_r18.is_some());
         w.bit(self.delta_z_r18.is_some());
@@ -104824,6 +105694,7 @@ pub struct BTRequestAssistanceDataR18 {
 
 impl Codec for BTRequestAssistanceDataR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -104873,6 +105744,7 @@ pub struct NRULProvideCapabilitiesR16 {
 
 impl Codec for NRULProvideCapabilitiesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -104940,6 +105812,7 @@ pub struct NRULProvideCapabilitiesR16Group1 {
 
 impl Codec for NRULProvideCapabilitiesR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ue_teg_capability_r17.is_some());
         if let Some(v) = &self.nr_ue_teg_capability_r17 {
             w.enter(Segment::Field("nr-UE-TEG-Capability-r17"));
@@ -104976,6 +105849,7 @@ pub struct NRULRequestCapabilitiesR16 {
 
 impl Codec for NRULRequestCapabilitiesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -105010,6 +105884,7 @@ pub struct NRECIDProvideLocationInformationR16 {
 
 impl Codec for NRECIDProvideLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -105083,6 +105958,7 @@ pub struct NRECIDSignalMeasurementInformationR16 {
 
 impl Codec for NRECIDSignalMeasurementInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -105180,6 +106056,7 @@ pub struct NRMeasuredResultsElementR16 {
 
 impl Codec for NRMeasuredResultsElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -105426,6 +106303,7 @@ pub struct MeasQuantityResultsR16 {
 
 impl Codec for MeasQuantityResultsR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_rsrp_r16.is_some());
         w.bit(self.nr_rsrq_r16.is_some());
         if let Some(v) = &self.nr_rsrp_r16 {
@@ -105485,6 +106363,7 @@ pub struct ResultsPerSSBIndexR16 {
 
 impl Codec for ResultsPerSSBIndexR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.ssb_index_r16;
             w.enter(Segment::Field("ssb-Index-r16"));
@@ -105534,6 +106413,7 @@ pub struct ResultsPerCSIRSIndexR16 {
 
 impl Codec for ResultsPerCSIRSIndexR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.csi_rs_index_r16;
             w.enter(Segment::Field("csi-RS-Index-r16"));
@@ -105580,6 +106460,7 @@ pub struct NRECIDRequestLocationInformationR16 {
 
 impl Codec for NRECIDRequestLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -105635,6 +106516,7 @@ pub struct NRECIDProvideCapabilitiesR16 {
 
 impl Codec for NRECIDProvideCapabilitiesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -105760,6 +106642,7 @@ pub struct NRECIDProvideCapabilitiesR16Group1 {
 
 impl Codec for NRECIDProvideCapabilitiesR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ten_ms_unit_response_time_r17.is_some());
         w.bit(self.scheduled_location_request_supported_r17.is_some());
         if let Some(v) = &self.ten_ms_unit_response_time_r17 {
@@ -105822,6 +106705,7 @@ pub struct NRECIDProvideCapabilitiesR16Group2 {
 
 impl Codec for NRECIDProvideCapabilitiesR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.periodic_reporting_interval_ms_support_r18.is_some());
         if let Some(v) = &self.periodic_reporting_interval_ms_support_r18 {
             w.enter(Segment::Field("periodicReportingIntervalMsSupport-r18"));
@@ -105931,6 +106815,7 @@ pub struct NRECIDRequestCapabilitiesR16 {
 
 impl Codec for NRECIDRequestCapabilitiesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -106028,6 +106913,7 @@ pub struct NRECIDLocationServerErrorCausesR16 {
 
 impl Codec for NRECIDLocationServerErrorCausesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -106115,6 +107001,7 @@ pub struct NRECIDTargetDeviceErrorCausesR16 {
 
 impl Codec for NRECIDTargetDeviceErrorCausesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -106236,6 +107123,7 @@ pub struct NRECIDTargetDeviceErrorCausesR16Group1 {
 
 impl Codec for NRECIDTargetDeviceErrorCausesR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.remote_ue_indication_r18.is_some());
         if let Some(v) = &self.remote_ue_indication_r18 {
             w.enter(Segment::Field("remoteUE-Indication-r18"));
@@ -106346,6 +107234,7 @@ pub struct NRDLTDOAProvideAssistanceDataR16 {
 
 impl Codec for NRDLTDOAProvideAssistanceDataR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -106516,6 +107405,7 @@ pub struct NRDLTDOAProvideAssistanceDataR16Group1 {
 
 impl Codec for NRDLTDOAProvideAssistanceDataR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_on_demand_dl_prs_configurations_r17.is_some());
         w.bit(
             self.nr_on_demand_dl_prs_configurations_selected_index_list_r17
@@ -106633,6 +107523,7 @@ pub struct NRDLTDOAProvideAssistanceDataR16Group2 {
 
 impl Codec for NRDLTDOAProvideAssistanceDataR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_periodic_assist_data_r18.is_some());
         if let Some(v) = &self.nr_periodic_assist_data_r18 {
             w.enter(Segment::Field("nr-PeriodicAssistData-r18"));
@@ -106677,6 +107568,7 @@ pub struct NRDLTDOARequestAssistanceDataR16 {
 
 impl Codec for NRDLTDOARequestAssistanceDataR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -106793,6 +107685,7 @@ pub struct NRDLTDOARequestAssistanceDataR16Group1 {
 
 impl Codec for NRDLTDOARequestAssistanceDataR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_pos_calc_assistance_request_r17.is_some());
         w.bit(self.nr_on_demand_dl_prs_request_r17.is_some());
         w.bit(self.nr_dl_prs_expected_aod_or_aoa_request_r17.is_some());
@@ -106895,6 +107788,7 @@ pub struct NRDLTDOARequestAssistanceDataR16Group2 {
 
 impl Codec for NRDLTDOARequestAssistanceDataR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_periodic_assist_data_req_r18.is_some());
         w.bit(self.nr_integrity_assistance_request_r18.is_some());
         if let Some(v) = &self.nr_periodic_assist_data_req_r18 {
@@ -107010,6 +107904,7 @@ pub struct NRDLTDOAProvideLocationInformationR16 {
 
 impl Codec for NRDLTDOAProvideLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -107130,6 +108025,7 @@ pub struct NRDLTDOAProvideLocationInformationR16Group1 {
 
 impl Codec for NRDLTDOAProvideLocationInformationR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_tdoa_signal_measurement_instances_r17.is_some());
         w.bit(self.nr_dl_tdoa_location_information_instances_r17.is_some());
         if let Some(v) = &self.nr_dl_tdoa_signal_measurement_instances_r17 {
@@ -107226,6 +108122,7 @@ pub struct NRDLTDOASignalMeasurementInformationR16 {
 
 impl Codec for NRDLTDOASignalMeasurementInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -107323,6 +108220,7 @@ pub struct NRDLTDOASignalMeasurementInformationR16Group1 {
 
 impl Codec for NRDLTDOASignalMeasurementInformationR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ue_rx_teg_timing_error_margin_r17.is_some());
         if let Some(v) = &self.nr_ue_rx_teg_timing_error_margin_r17 {
             w.enter(Segment::Field("nr-UE-RxTEG-TimingErrorMargin-r17"));
@@ -107390,6 +108288,7 @@ pub struct NRDLTDOAMeasElementR16 {
 
 impl Codec for NRDLTDOAMeasElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -107700,6 +108599,7 @@ pub struct NRDLTDOAMeasElementR16Group1 {
 
 impl Codec for NRDLTDOAMeasElementR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ue_rx_teg_id_r17.is_some());
         w.bit(self.nr_dl_prs_first_path_rsrp_result_r17.is_some());
         w.bit(self.nr_los_nlos_indicator_r17.is_some());
@@ -107867,6 +108767,7 @@ pub struct NRDLTDOAMeasElementR16Group2 {
 
 impl Codec for NRDLTDOAMeasElementR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_meas_based_on_aggregated_resources_r18.is_some());
         w.bit(self.nr_aggregated_dl_prs_resource_info_list_r18.is_some());
         w.bit(self.nr_rscpd_r18.is_some());
@@ -108384,6 +109285,7 @@ pub struct NRDLTDOAAdditionalMeasurementElementR16 {
 
 impl Codec for NRDLTDOAAdditionalMeasurementElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -108595,6 +109497,7 @@ pub struct NRDLTDOAAdditionalMeasurementElementR16Group1 {
 
 impl Codec for NRDLTDOAAdditionalMeasurementElementR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ue_rx_teg_id_r17.is_some());
         w.bit(self.nr_dl_prs_first_path_rsrp_result_diff_r17.is_some());
         w.bit(self.nr_los_nlos_indicator_per_resource_r17.is_some());
@@ -108732,6 +109635,7 @@ pub struct NRDLTDOAAdditionalMeasurementElementR16Group2 {
 
 impl Codec for NRDLTDOAAdditionalMeasurementElementR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_meas_based_on_aggregated_resources_r18.is_some());
         w.bit(self.nr_aggregated_dl_prs_resource_info_list_r18.is_some());
         w.bit(self.nr_rscpd_r18.is_some());
@@ -109193,6 +110097,7 @@ pub struct NRRSCPDAdditionalMeasurementSamplesElementR18 {
 
 impl Codec for NRRSCPDAdditionalMeasurementSamplesElementR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -109284,6 +110189,7 @@ pub struct NRDLTDOALocationInformationR16 {
 
 impl Codec for NRDLTDOALocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -109359,6 +110265,7 @@ pub struct NRDLTDOALocationInformationR16Group1 {
 
 impl Codec for NRDLTDOALocationInformationR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.location_coordinates_r17.is_some());
         w.bit(self.location_source_r17.is_some());
         if let Some(v) = &self.location_coordinates_r17 {
@@ -109493,6 +110400,7 @@ pub struct NRDLTDOARequestLocationInformationR16 {
 
 impl Codec for NRDLTDOARequestLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -109669,6 +110577,7 @@ pub struct NRDLTDOARequestLocationInformationR16Group1 {
 
 impl Codec for NRDLTDOARequestLocationInformationR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ue_rx_teg_request_r17.is_some());
         w.bit(self.nr_los_nlos_indicator_request_r17.is_some());
         w.bit(self.additional_paths_ext_r17.is_some());
@@ -109792,6 +110701,7 @@ pub struct NRDLTDOARequestLocationInformationR16Group2 {
 
 impl Codec for NRDLTDOARequestLocationInformationR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_prs_joint_measurement_request_r18.is_some());
         w.bit(self.nr_dl_prs_rx_hopping_request_r18.is_some());
         if let Some(v) = &self.nr_dl_prs_joint_measurement_request_r18 {
@@ -109926,6 +110836,7 @@ pub struct NRDLTDOARequestLocationInformationR16Group1NrLosNlosIndicatorRequestR
 
 impl Codec for NRDLTDOARequestLocationInformationR16Group1NrLosNlosIndicatorRequestR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -110056,6 +110967,7 @@ pub struct NRDLTDOARequestLocationInformationR16Group2NrDLPRSJointMeasurementReq
 
 impl Codec for NRDLTDOARequestLocationInformationR16Group2NrDLPRSJointMeasurementRequestR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.nr_dl_prs_joint_measurement_requested_pfl_list_r18
                 .is_some(),
@@ -110115,6 +111027,7 @@ pub nr_dl_prs_rx_hopping_total_bandwidth_r18: Option<NRDLTDOARequestLocationInfo
 
 impl Codec for NRDLTDOARequestLocationInformationR16Group2NrDLPRSRxHoppingRequestR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_prs_rx_hopping_total_bandwidth_r18.is_some());
         if let Some(v) = &self.nr_dl_prs_rx_hopping_total_bandwidth_r18 {
             w.enter(Segment::Field("nr-DL-PRS-RxHoppingTotalBandwidth-r18"));
@@ -110279,6 +111192,7 @@ pub struct NRDLTDOAReportConfigR16 {
 
 impl Codec for NRDLTDOAReportConfigR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -110399,6 +111313,7 @@ pub struct NRDLTDOAReportConfigR16Group1 {
 
 impl Codec for NRDLTDOAReportConfigR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.measure_same_dl_prs_resource_with_different_rx_tegs_r17
                 .is_some(),
@@ -110490,6 +111405,7 @@ pub struct NRDLTDOAReportConfigR16Group2 {
 
 impl Codec for NRDLTDOAReportConfigR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.timing_reporting_granularity_factor_ext_r18.is_some());
         w.bit(self.nr_dl_prs_measurement_time_windows_config_r18.is_some());
         if let Some(v) = &self.timing_reporting_granularity_factor_ext_r18 {
@@ -110687,6 +111603,7 @@ pub struct NRDLTDOAProvideCapabilitiesR16 {
 
 impl Codec for NRDLTDOAProvideCapabilitiesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 4] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -110932,6 +111849,7 @@ pub struct NRDLTDOAProvideCapabilitiesR16Group1 {
 
 impl Codec for NRDLTDOAProvideCapabilitiesR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ten_ms_unit_response_time_r17.is_some());
         w.bit(self.nr_pos_calc_assistance_support_r17.is_some());
         w.bit(self.nr_los_nlos_assistance_data_support_r17.is_some());
@@ -111167,6 +112085,7 @@ pub struct NRDLTDOAProvideCapabilitiesR16Group2 {
 
 impl Codec for NRDLTDOAProvideCapabilitiesR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.pos_meas_gap_support_r17.is_some());
         if let Some(v) = &self.pos_meas_gap_support_r17 {
             w.enter(Segment::Field("posMeasGapSupport-r17"));
@@ -111212,6 +112131,7 @@ pub struct NRDLTDOAProvideCapabilitiesR16Group3 {
 
 impl Codec for NRDLTDOAProvideCapabilitiesR16Group3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.multi_location_estimate_in_same_meas_report_r17
                 .is_some(),
@@ -111273,6 +112193,7 @@ pub struct NRDLTDOAProvideCapabilitiesR16Group4 {
 
 impl Codec for NRDLTDOAProvideCapabilitiesR16Group4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.location_coordinate_types_r18.is_some());
         w.bit(self.periodic_assistance_data_r18.is_some());
         w.bit(self.nr_integrity_assistance_support_r18.is_some());
@@ -111411,6 +112332,7 @@ pub struct NRDLTDOAProvideCapabilitiesR16Group1NrLosNlosAssistanceDataSupportR17
 
 impl Codec for NRDLTDOAProvideCapabilitiesR16Group1NrLosNlosAssistanceDataSupportR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -111473,6 +112395,7 @@ pub struct NRDLTDOAProvideCapabilitiesR16Group1NrLosNlosIndicatorSupportR17 {
 
 impl Codec for NRDLTDOAProvideCapabilitiesR16Group1NrLosNlosIndicatorSupportR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -111565,6 +112488,7 @@ pub struct NRDLTDOAProvideCapabilitiesR16Group1NrDlPrsAssistanceDataValidityR17 
 
 impl Codec for NRDLTDOAProvideCapabilitiesR16Group1NrDlPrsAssistanceDataValidityR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -111747,6 +112671,7 @@ pub struct NRDLTDOAMeasurementCapabilityR16 {
 
 impl Codec for NRDLTDOAMeasurementCapabilityR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -111867,6 +112792,7 @@ pub struct NRDLTDOAMeasurementCapabilityR16Group1 {
 
 impl Codec for NRDLTDOAMeasurementCapabilityR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ue_teg_capability_r17.is_some());
         w.bit(self.dl_tdoa_meas_capability_band_list_r17.is_some());
         if let Some(v) = &self.nr_ue_teg_capability_r17 {
@@ -111995,6 +112921,7 @@ pub struct DLTDOAMeasCapabilityPerBandR17 {
 
 impl Codec for DLTDOAMeasCapabilityPerBandR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -112165,6 +113092,7 @@ pub struct DLTDOAMeasCapabilityPerBandR17Group1 {
 
 impl Codec for DLTDOAMeasCapabilityPerBandR17Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.support_of_dl_prs_bwa_rrc_connected_r18.is_some());
         w.bit(self.support_of_dl_prs_bwa_rrc_inactive_r18.is_some());
         w.bit(self.support_of_dl_prs_bwa_rrc_idle_r18.is_some());
@@ -112421,6 +113349,7 @@ pub struct DLTDOAMeasCapabilityPerBandR17Group2 {
 
 impl Codec for DLTDOAMeasCapabilityPerBandR17Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_prs_rscpd_rrc_inactive_r18.is_some());
         if let Some(v) = &self.nr_dl_prs_rscpd_rrc_inactive_r18 {
             w.enter(Segment::Field("nr-DL-PRS-RSCPD-RRC-Inactive-r18"));
@@ -112791,6 +113720,7 @@ pub struct NRDLTDOARequestCapabilitiesR16 {
 
 impl Codec for NRDLTDOARequestCapabilitiesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -112888,6 +113818,7 @@ pub struct NRDLTDOALocationServerErrorCausesR16 {
 
 impl Codec for NRDLTDOALocationServerErrorCausesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -112992,6 +113923,7 @@ pub struct NRDLTDOATargetDeviceErrorCausesR16 {
 
 impl Codec for NRDLTDOATargetDeviceErrorCausesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -113062,6 +113994,7 @@ pub struct NRDLTDOATargetDeviceErrorCausesR16Group1 {
 
 impl Codec for NRDLTDOATargetDeviceErrorCausesR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.remote_ue_indication_r18.is_some());
         if let Some(v) = &self.remote_ue_indication_r18 {
             w.enter(Segment::Field("remoteUE-Indication-r18"));
@@ -113184,6 +114117,7 @@ pub struct NRDLAoDProvideAssistanceDataR16 {
 
 impl Codec for NRDLAoDProvideAssistanceDataR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -113357,6 +114291,7 @@ pub struct NRDLAoDProvideAssistanceDataR16Group1 {
 
 impl Codec for NRDLAoDProvideAssistanceDataR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_prs_beam_info_r17.is_some());
         w.bit(self.nr_on_demand_dl_prs_configurations_r17.is_some());
         w.bit(
@@ -113522,6 +114457,7 @@ pub struct NRDLAoDProvideAssistanceDataR16Group2 {
 
 impl Codec for NRDLAoDProvideAssistanceDataR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_periodic_assist_data_r19.is_some());
         if let Some(v) = &self.nr_periodic_assist_data_r19 {
             w.enter(Segment::Field("nr-PeriodicAssistData-r19"));
@@ -113566,6 +114502,7 @@ pub struct NRDLAoDRequestAssistanceDataR16 {
 
 impl Codec for NRDLAoDRequestAssistanceDataR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -113689,6 +114626,7 @@ pub struct NRDLAoDRequestAssistanceDataR16Group1 {
 
 impl Codec for NRDLAoDRequestAssistanceDataR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_pos_calc_assistance_request_r17.is_some());
         w.bit(self.nr_dl_prs_expected_aod_or_aoa_request_r17.is_some());
         w.bit(self.nr_dl_prs_beam_info_request_r17.is_some());
@@ -113824,6 +114762,7 @@ pub struct NRDLAoDRequestAssistanceDataR16Group2 {
 
 impl Codec for NRDLAoDRequestAssistanceDataR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_periodic_assist_data_req_r19.is_some());
         if let Some(v) = &self.nr_periodic_assist_data_req_r19 {
             w.enter(Segment::Field("nr-PeriodicAssistDataReq-r19"));
@@ -113945,6 +114884,7 @@ pub struct NRDLAoDProvideLocationInformationR16 {
 
 impl Codec for NRDLAoDProvideLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -114061,6 +115001,7 @@ pub struct NRDLAoDProvideLocationInformationR16Group1 {
 
 impl Codec for NRDLAoDProvideLocationInformationR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_aod_signal_measurement_instances_r17.is_some());
         w.bit(self.nr_dl_aod_location_information_instances_r17.is_some());
         if let Some(v) = &self.nr_dl_aod_signal_measurement_instances_r17 {
@@ -114149,6 +115090,7 @@ pub struct NRDLAoDSignalMeasurementInformationR16 {
 
 impl Codec for NRDLAoDSignalMeasurementInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -114236,6 +115178,7 @@ pub struct NRDLAoDMeasElementR16 {
 
 impl Codec for NRDLAoDMeasElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -114494,6 +115437,7 @@ pub struct NRDLAoDMeasElementR16Group1 {
 
 impl Codec for NRDLAoDMeasElementR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_prs_first_path_rsrp_result_r17.is_some());
         w.bit(self.nr_los_nlos_indicator_r17.is_some());
         w.bit(self.nr_dl_aod_additional_measurements_ext_r17.is_some());
@@ -114591,6 +115535,7 @@ pub struct NRDLAoDMeasElementR16Group2 {
 
 impl Codec for NRDLAoDMeasElementR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.nr_report_dl_prs_meas_based_on_single_or_multi_hop_rx_r18
                 .is_some(),
@@ -114727,6 +115672,7 @@ pub struct NRDLAoDAdditionalMeasurementElementR16 {
 
 impl Codec for NRDLAoDAdditionalMeasurementElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -114855,6 +115801,7 @@ pub struct NRDLAoDAdditionalMeasurementElementR17 {
 
 impl Codec for NRDLAoDAdditionalMeasurementElementR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -115037,6 +115984,7 @@ pub struct NRDLAoDAdditionalMeasurementElementR17Group1 {
 
 impl Codec for NRDLAoDAdditionalMeasurementElementR17Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.nr_report_dl_prs_meas_based_on_single_or_multi_hop_rx_r18
                 .is_some(),
@@ -115116,6 +116064,7 @@ pub struct NRDLAoDLocationInformationR16 {
 
 impl Codec for NRDLAoDLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -115191,6 +116140,7 @@ pub struct NRDLAoDLocationInformationR16Group1 {
 
 impl Codec for NRDLAoDLocationInformationR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.location_coordinates_r17.is_some());
         w.bit(self.location_source_r17.is_some());
         if let Some(v) = &self.location_coordinates_r17 {
@@ -115318,6 +116268,7 @@ pub struct NRDLAoDRequestLocationInformationR16 {
 
 impl Codec for NRDLAoDRequestLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -115423,6 +116374,7 @@ pub struct NRDLAoDRequestLocationInformationR16Group1 {
 
 impl Codec for NRDLAoDRequestLocationInformationR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.multi_meas_in_same_report_r17.is_some());
         if let Some(v) = &self.multi_meas_in_same_report_r17 {
             w.enter(Segment::Field("multiMeasInSameReport-r17"));
@@ -115468,6 +116420,7 @@ pub struct NRDLAoDRequestLocationInformationR16Group2 {
 
 impl Codec for NRDLAoDRequestLocationInformationR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_prs_rx_hopping_request_r18.is_some());
         if let Some(v) = &self.nr_dl_prs_rx_hopping_request_r18 {
             w.enter(Segment::Field("nr-DL-PRS-RxHoppingRequest-r18"));
@@ -115531,6 +116484,7 @@ pub nr_dl_prs_rx_hopping_total_bandwidth_r18: Option<NRDLAoDRequestLocationInfor
 
 impl Codec for NRDLAoDRequestLocationInformationR16Group2NrDLPRSRxHoppingRequestR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_prs_rx_hopping_total_bandwidth_r18.is_some());
         if let Some(v) = &self.nr_dl_prs_rx_hopping_total_bandwidth_r18 {
             w.enter(Segment::Field("nr-DL-PRS-RxHoppingTotalBandwidth-r18"));
@@ -115693,6 +116647,7 @@ pub struct NRDLAoDReportConfigR16 {
 
 impl Codec for NRDLAoDReportConfigR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -115799,6 +116754,7 @@ pub struct NRDLAoDReportConfigR16Group1 {
 
 impl Codec for NRDLAoDReportConfigR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.max_dl_prs_rsrp_measurements_per_trp_r17.is_some());
         w.bit(self.max_dl_prs_rsrpp_measurements_per_trp_r17.is_some());
         w.bit(self.nr_los_nlos_indicator_request_r17.is_some());
@@ -115917,6 +116873,7 @@ pub struct NRDLAoDReportConfigR16Group2 {
 
 impl Codec for NRDLAoDReportConfigR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_prs_measurement_time_windows_config_r18.is_some());
         if let Some(v) = &self.nr_dl_prs_measurement_time_windows_config_r18 {
             w.enter(Segment::Field("nr-DL-PRS-MeasurementTimeWindowsConfig-r18"));
@@ -115973,6 +116930,7 @@ pub struct NRDLAoDReportConfigR16Group1NrLosNlosIndicatorRequestR17 {
 
 impl Codec for NRDLAoDReportConfigR16Group1NrLosNlosIndicatorRequestR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -116107,6 +117065,7 @@ pub struct NRDLAoDProvideCapabilitiesR16 {
 
 impl Codec for NRDLAoDProvideCapabilitiesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 5] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -116355,6 +117314,7 @@ pub struct NRDLAoDProvideCapabilitiesR16Group1 {
 
 impl Codec for NRDLAoDProvideCapabilitiesR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ten_ms_unit_response_time_r17.is_some());
         w.bit(self.nr_pos_calc_assistance_support_r17.is_some());
         w.bit(self.nr_los_nlos_assistance_data_support_r17.is_some());
@@ -116606,6 +117566,7 @@ pub struct NRDLAoDProvideCapabilitiesR16Group2 {
 
 impl Codec for NRDLAoDProvideCapabilitiesR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.pos_meas_gap_support_r17.is_some());
         if let Some(v) = &self.pos_meas_gap_support_r17 {
             w.enter(Segment::Field("posMeasGapSupport-r17"));
@@ -116651,6 +117612,7 @@ pub struct NRDLAoDProvideCapabilitiesR16Group3 {
 
 impl Codec for NRDLAoDProvideCapabilitiesR16Group3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.multi_location_estimate_in_same_meas_report_r17
                 .is_some(),
@@ -116705,6 +117667,7 @@ pub struct NRDLAoDProvideCapabilitiesR16Group4 {
 
 impl Codec for NRDLAoDProvideCapabilitiesR16Group4 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.location_coordinate_types_r18.is_some());
         w.bit(self.nr_integrity_assistance_support_r18.is_some());
         w.bit(self.periodic_reporting_interval_ms_support_r18.is_some());
@@ -116785,6 +117748,7 @@ pub struct NRDLAoDProvideCapabilitiesR16Group5 {
 
 impl Codec for NRDLAoDProvideCapabilitiesR16Group5 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.periodic_assistance_data_r19.is_some());
         if let Some(v) = &self.periodic_assistance_data_r19 {
             w.enter(Segment::Field("periodicAssistanceData-r19"));
@@ -116825,6 +117789,7 @@ pub struct NRDLAoDProvideCapabilitiesR16Group1NrLosNlosAssistanceDataSupportR17 
 
 impl Codec for NRDLAoDProvideCapabilitiesR16Group1NrLosNlosAssistanceDataSupportR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -116943,6 +117908,7 @@ pub struct NRDLAoDProvideCapabilitiesR16Group1NrLosNlosIndicatorSupportR17 {
 
 impl Codec for NRDLAoDProvideCapabilitiesR16Group1NrLosNlosIndicatorSupportR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -117003,6 +117969,7 @@ pub struct NRDLAoDProvideCapabilitiesR16Group1NrDlPrsAssistanceDataValidityR17 {
 
 impl Codec for NRDLAoDProvideCapabilitiesR16Group1NrDlPrsAssistanceDataValidityR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -117157,6 +118124,7 @@ pub struct NRDLAoDMeasurementCapabilityR16 {
 
 impl Codec for NRDLAoDMeasurementCapabilityR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -117271,6 +118239,7 @@ pub struct NRDLAoDMeasurementCapabilityR16Group1 {
 
 impl Codec for NRDLAoDMeasurementCapabilityR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.max_dl_prs_rsrp_measurement_fr1_v1730.is_some());
         w.bit(self.max_dl_prs_rsrp_measurement_fr2_v1730.is_some());
         if let Some(v) = &self.max_dl_prs_rsrp_measurement_fr1_v1730 {
@@ -117397,6 +118366,7 @@ pub struct DLAoDMeasCapabilityPerBandR16 {
 
 impl Codec for DLAoDMeasCapabilityPerBandR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -117525,6 +118495,7 @@ pub struct DLAoDMeasCapabilityPerBandR16Group1 {
 
 impl Codec for DLAoDMeasCapabilityPerBandR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.max_dl_prs_first_path_rsrp_meas_per_trp_r17.is_some());
         w.bit(self.dl_prs_meas_rrc_inactive_r17.is_some());
         if let Some(v) = &self.max_dl_prs_first_path_rsrp_meas_per_trp_r17 {
@@ -117591,6 +118562,7 @@ pub struct DLAoDMeasCapabilityPerBandR16Group2 {
 
 impl Codec for DLAoDMeasCapabilityPerBandR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.support_of_measurements_in_time_window_r18.is_some());
         w.bit(self.support_of_prs_measurement_rrc_idle_r18.is_some());
         if let Some(v) = &self.support_of_measurements_in_time_window_r18 {
@@ -117790,6 +118762,7 @@ pub struct NRDLAoDRequestCapabilitiesR16 {
 
 impl Codec for NRDLAoDRequestCapabilitiesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -117887,6 +118860,7 @@ pub struct NRDLAoDLocationServerErrorCausesR16 {
 
 impl Codec for NRDLAoDLocationServerErrorCausesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -117991,6 +118965,7 @@ pub struct NRDLAoDTargetDeviceErrorCausesR16 {
 
 impl Codec for NRDLAoDTargetDeviceErrorCausesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -118060,6 +119035,7 @@ pub struct NRDLAoDTargetDeviceErrorCausesR16Group1 {
 
 impl Codec for NRDLAoDTargetDeviceErrorCausesR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.remote_ue_indication_r18.is_some());
         if let Some(v) = &self.remote_ue_indication_r18 {
             w.enter(Segment::Field("remoteUE-Indication-r18"));
@@ -118178,6 +119154,7 @@ pub struct NRMultiRTTProvideAssistanceDataR16 {
 
 impl Codec for NRMultiRTTProvideAssistanceDataR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -118312,6 +119289,7 @@ pub struct NRMultiRTTProvideAssistanceDataR16Group1 {
 
 impl Codec for NRMultiRTTProvideAssistanceDataR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_on_demand_dl_prs_configurations_r17.is_some());
         w.bit(
             self.nr_on_demand_dl_prs_configurations_selected_index_list_r17
@@ -118428,6 +119406,7 @@ pub struct NRMultiRTTRequestAssistanceDataR16 {
 
 impl Codec for NRMultiRTTRequestAssistanceDataR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -118523,6 +119502,7 @@ pub struct NRMultiRTTRequestAssistanceDataR16Group1 {
 
 impl Codec for NRMultiRTTRequestAssistanceDataR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_on_demand_dl_prs_request_r17.is_some());
         w.bit(self.nr_dl_prs_expected_aod_or_aoa_request_r17.is_some());
         w.bit(self.pre_configured_assistance_data_request_r17.is_some());
@@ -118656,6 +119636,7 @@ pub struct NRMultiRTTProvideLocationInformationR16 {
 
 impl Codec for NRMultiRTTProvideLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -118757,6 +119738,7 @@ pub struct NRMultiRTTProvideLocationInformationR16Group1 {
 
 impl Codec for NRMultiRTTProvideLocationInformationR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_multi_rtt_signal_measurement_instances_r17.is_some());
         if let Some(v) = &self.nr_multi_rtt_signal_measurement_instances_r17 {
             w.enter(Segment::Field(
@@ -118821,6 +119803,7 @@ pub struct NRMultiRTTSignalMeasurementInformationR16 {
 
 impl Codec for NRMultiRTTSignalMeasurementInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -118943,6 +119926,7 @@ pub struct NRMultiRTTSignalMeasurementInformationR16Group1 {
 
 impl Codec for NRMultiRTTSignalMeasurementInformationR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_srs_tx_teg_set_r17.is_some());
         if let Some(v) = &self.nr_srs_tx_teg_set_r17 {
             w.enter(Segment::Field("nr-SRS-TxTEG-Set-r17"));
@@ -119007,6 +119991,7 @@ pub struct NRMultiRTTSignalMeasurementInformationR16Group2 {
 
 impl Codec for NRMultiRTTSignalMeasurementInformationR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ue_rx_teg_timing_error_margin_r17.is_some());
         w.bit(self.nr_ue_tx_teg_timing_error_margin_r17.is_some());
         w.bit(self.nr_ue_rx_tx_teg_timing_error_margin_r17.is_some());
@@ -119153,6 +120138,7 @@ pub struct NRMultiRTTMeasElementR16 {
 
 impl Codec for NRMultiRTTMeasElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -119465,6 +120451,7 @@ pub struct NRMultiRTTMeasElementR16Group1 {
 
 impl Codec for NRMultiRTTMeasElementR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ue_rx_tx_teg_info_r17.is_some());
         w.bit(self.nr_dl_prs_first_path_rsrp_result_r17.is_some());
         w.bit(self.nr_los_nlos_indicator_r17.is_some());
@@ -119634,6 +120621,7 @@ pub struct NRMultiRTTMeasElementR16Group2 {
 
 impl Codec for NRMultiRTTMeasElementR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_meas_based_on_aggregated_resources_r18.is_some());
         w.bit(self.nr_aggregated_dl_prs_resource_info_list_r18.is_some());
         w.bit(self.nr_rscp_r18.is_some());
@@ -120172,6 +121160,7 @@ pub struct NRMultiRTTAdditionalMeasurementElementR16 {
 
 impl Codec for NRMultiRTTAdditionalMeasurementElementR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -120384,6 +121373,7 @@ pub struct NRMultiRTTAdditionalMeasurementElementR16Group1 {
 
 impl Codec for NRMultiRTTAdditionalMeasurementElementR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ue_rx_tx_teg_info_r17.is_some());
         w.bit(self.nr_dl_prs_first_path_rsrp_result_diff_r17.is_some());
         w.bit(self.nr_los_nlos_indicator_per_resource_r17.is_some());
@@ -120519,6 +121509,7 @@ pub nr_ntn_ue_rx_tx_measurements_r18: Option<NRNTNUERxTxMeasurementsR18>,
 
 impl Codec for NRMultiRTTAdditionalMeasurementElementR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_meas_based_on_aggregated_resources_r18.is_some());
         w.bit(self.nr_aggregated_dl_prs_resource_info_list_r18.is_some());
         w.bit(self.nr_rscp_r18.is_some());
@@ -121000,6 +121991,7 @@ pub struct NRSRSTxTEGElementR17 {
 
 impl Codec for NRSRSTxTEGElementR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -121111,6 +122103,7 @@ pub struct NRSRSTxTEGElementR17CarrierFreqR17 {
 
 impl Codec for NRSRSTxTEGElementR17CarrierFreqR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.absolute_frequency_point_a_r17;
             w.enter(Segment::Field("absoluteFrequencyPointA-r17"));
@@ -121234,6 +122227,7 @@ pub struct NRUERxTxTEGInfoR17Case1R17 {
 
 impl Codec for NRUERxTxTEGInfoR17Case1R17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.nr_ue_rx_tx_teg_id_r17;
             w.enter(Segment::Field("nr-UE-RxTx-TEG-ID-r17"));
@@ -121267,6 +122261,7 @@ pub struct NRUERxTxTEGInfoR17Case2R17 {
 
 impl Codec for NRUERxTxTEGInfoR17Case2R17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.nr_ue_rx_tx_teg_id_r17;
             w.enter(Segment::Field("nr-UE-RxTx-TEG-ID-r17"));
@@ -121313,6 +122308,7 @@ pub struct NRUERxTxTEGInfoR17Case3R17 {
 
 impl Codec for NRUERxTxTEGInfoR17Case3R17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.nr_ue_rx_teg_id_r17;
             w.enter(Segment::Field("nr-UE-Rx-TEG-ID-r17"));
@@ -121363,6 +122359,7 @@ pub struct NRRSCPAdditionalMeasurementsR18 {
 
 impl Codec for NRRSCPAdditionalMeasurementsR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -121451,6 +122448,7 @@ pub struct NRNTNUERxTxMeasurementsR18 {
 
 impl Codec for NRNTNUERxTxMeasurementsR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.nr_ntn_ue_rx_tx_time_diff_subframe_offset_r18;
             w.enter(Segment::Field("nr-NTN-UE-RxTxTimeDiffSubframeOffset-r18"));
@@ -121512,6 +122510,7 @@ pub struct NRMultiRTTRequestLocationInformationR16 {
 
 impl Codec for NRMultiRTTRequestLocationInformationR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -121717,6 +122716,7 @@ pub lower_rx_beam_sweeping_factor_fr2_r17: Option<NRMultiRTTRequestLocationInfor
 
 impl Codec for NRMultiRTTRequestLocationInformationR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ue_rx_tx_teg_request_r17.is_some());
         w.bit(
             self.measure_same_dl_prs_resource_with_different_rx_tx_tegs_r17
@@ -121938,6 +122938,7 @@ pub struct NRMultiRTTRequestLocationInformationR16Group2 {
 
 impl Codec for NRMultiRTTRequestLocationInformationR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_prs_rx_hopping_request_r18.is_some());
         w.bit(self.timing_reporting_granularity_factor_ext_r18.is_some());
         w.bit(self.nr_dl_prs_joint_measurement_request_r18.is_some());
@@ -122054,6 +123055,7 @@ pub struct NRMultiRTTRequestLocationInformationR16Group3 {
 
 impl Codec for NRMultiRTTRequestLocationInformationR16Group3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ntn_ue_rx_tx_measurements_request_r18.is_some());
         if let Some(v) = &self.nr_ntn_ue_rx_tx_measurements_request_r18 {
             w.enter(Segment::Field("nr-NTN-UE-RxTxMeasurementsRequest-r18"));
@@ -122315,6 +123317,7 @@ pub struct NRMultiRTTRequestLocationInformationR16Group1NrLosNlosIndicatorReques
 
 impl Codec for NRMultiRTTRequestLocationInformationR16Group1NrLosNlosIndicatorRequestR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -122469,6 +123472,7 @@ pub nr_dl_prs_rx_hopping_total_bandwidth_r18: Option<NRMultiRTTRequestLocationIn
 
 impl Codec for NRMultiRTTRequestLocationInformationR16Group2NrDLPRSRxHoppingRequestR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_dl_prs_rx_hopping_total_bandwidth_r18.is_some());
         if let Some(v) = &self.nr_dl_prs_rx_hopping_total_bandwidth_r18 {
             w.enter(Segment::Field("nr-DL-PRS-RxHoppingTotalBandwidth-r18"));
@@ -122506,6 +123510,7 @@ pub struct NRMultiRTTRequestLocationInformationR16Group2NrDLPRSJointMeasurementR
 
 impl Codec for NRMultiRTTRequestLocationInformationR16Group2NrDLPRSJointMeasurementRequestR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.nr_dl_prs_joint_measurement_requested_pfl_list_r18
                 .is_some(),
@@ -122710,6 +123715,7 @@ pub struct NRMultiRTTReportConfigR16 {
 
 impl Codec for NRMultiRTTReportConfigR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.max_dl_prs_rx_tx_time_diff_meas_per_trp_r16.is_some());
         w.bit(self.timing_reporting_granularity_factor_r16.is_some());
         if let Some(v) = &self.max_dl_prs_rx_tx_time_diff_meas_per_trp_r16 {
@@ -122787,6 +123793,7 @@ pub struct NRMultiRTTProvideCapabilitiesR16 {
 
 impl Codec for NRMultiRTTProvideCapabilitiesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 3] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -123012,6 +124019,7 @@ pub struct NRMultiRTTProvideCapabilitiesR16Group1 {
 
 impl Codec for NRMultiRTTProvideCapabilitiesR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ten_ms_unit_response_time_r17.is_some());
         w.bit(self.nr_dl_prs_expected_aod_or_aoa_sup_r17.is_some());
         w.bit(self.nr_multi_rtt_on_demand_dl_prs_support_r17.is_some());
@@ -123227,6 +124235,7 @@ pub struct NRMultiRTTProvideCapabilitiesR16Group2 {
 
 impl Codec for NRMultiRTTProvideCapabilitiesR16Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.pos_meas_gap_support_r17.is_some());
         if let Some(v) = &self.pos_meas_gap_support_r17 {
             w.enter(Segment::Field("posMeasGapSupport-r17"));
@@ -123275,6 +124284,7 @@ pub struct NRMultiRTTProvideCapabilitiesR16Group3 {
 
 impl Codec for NRMultiRTTProvideCapabilitiesR16Group3 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(
             self.nr_multi_rtt_on_demand_prs_for_bwa_support_r18
                 .is_some(),
@@ -123410,6 +124420,7 @@ pub struct NRMultiRTTProvideCapabilitiesR16Group1NrLosNlosIndicatorSupportR17 {
 
 impl Codec for NRMultiRTTProvideCapabilitiesR16Group1NrLosNlosIndicatorSupportR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -123502,6 +124513,7 @@ pub struct NRMultiRTTProvideCapabilitiesR16Group1NrDlPrsAssistanceDataValidityR1
 
 impl Codec for NRMultiRTTProvideCapabilitiesR16Group1NrDlPrsAssistanceDataValidityR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -123666,6 +124678,7 @@ pub struct NRMultiRTTMeasurementCapabilityR16 {
 
 impl Codec for NRMultiRTTMeasurementCapabilityR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -123833,6 +124846,7 @@ pub struct NRMultiRTTMeasurementCapabilityR16Group1 {
 
 impl Codec for NRMultiRTTMeasurementCapabilityR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_ue_teg_capability_r17.is_some());
         w.bit(self.multi_rtt_meas_capability_band_list_r17.is_some());
         if let Some(v) = &self.nr_ue_teg_capability_r17 {
@@ -124009,6 +125023,7 @@ pub struct MultiRTTMeasCapabilityPerBandR17 {
 
 impl Codec for MultiRTTMeasCapabilityPerBandR17 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -124150,6 +125165,7 @@ pub struct MultiRTTMeasCapabilityPerBandR17Group1 {
 
 impl Codec for MultiRTTMeasCapabilityPerBandR17Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.support_of_dl_prs_bwa_rrc_connected_r18.is_some());
         w.bit(self.support_of_dl_prs_bwa_rrc_inactive_r18.is_some());
         w.bit(self.nr_ntn_meas_and_report_r18.is_some());
@@ -124614,6 +125630,7 @@ pub struct NRMultiRTTRequestCapabilitiesR16 {
 
 impl Codec for NRMultiRTTRequestCapabilitiesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -124711,6 +125728,7 @@ pub struct NRMultiRTTLocationServerErrorCausesR16 {
 
 impl Codec for NRMultiRTTLocationServerErrorCausesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -124811,6 +125829,7 @@ pub struct NRMultiRTTTargetDeviceErrorCausesR16 {
 
 impl Codec for NRMultiRTTTargetDeviceErrorCausesR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -124882,6 +125901,7 @@ pub struct NRMultiRTTTargetDeviceErrorCausesR16Group1 {
 
 impl Codec for NRMultiRTTTargetDeviceErrorCausesR16Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.remote_ue_indication_r18.is_some());
         if let Some(v) = &self.remote_ue_indication_r18 {
             w.enter(Segment::Field("remoteUE-Indication-r18"));
@@ -125007,6 +126027,7 @@ pub struct NRDLAIMLProvideAssistanceDataR19 {
 
 impl Codec for NRDLAIMLProvideAssistanceDataR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -125235,6 +126256,7 @@ pub struct NRDLAIMLRequestAssistanceDataR19 {
 
 impl Codec for NRDLAIMLRequestAssistanceDataR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -125477,6 +126499,7 @@ pub struct NRDLAIMLProvideLocationInformationR19 {
 
 impl Codec for NRDLAIMLProvideLocationInformationR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -125590,6 +126613,7 @@ pub struct NRDLAIMLLocationInformationR19 {
 
 impl Codec for NRDLAIMLLocationInformationR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -125746,6 +126770,7 @@ pub struct NRDLAIMLRequestLocationInformationR19 {
 
 impl Codec for NRDLAIMLRequestLocationInformationR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -125873,6 +126898,7 @@ pub struct NRDLAIMLProvideCapabilitiesR19 {
 
 impl Codec for NRDLAIMLProvideCapabilitiesR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -126280,6 +127306,7 @@ pub struct NRDLAIMLProvideCapabilitiesR19NrLosNlosAssistanceDataSupportR19 {
 
 impl Codec for NRDLAIMLProvideCapabilitiesR19NrLosNlosAssistanceDataSupportR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -126364,6 +127391,7 @@ pub struct NRDLAIMLProvideCapabilitiesR19NrDlPrsAssistanceDataValidityR19 {
 
 impl Codec for NRDLAIMLProvideCapabilitiesR19NrDlPrsAssistanceDataValidityR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -126463,6 +127491,7 @@ pub struct NRDLAIMLCapabilityPerBandR19 {
 
 impl Codec for NRDLAIMLCapabilityPerBandR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -126679,6 +127708,7 @@ pub struct NRDLAIMLCapabilityPerBandR19Group1 {
 
 impl Codec for NRDLAIMLCapabilityPerBandR19Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.inference_time_per_pfl_r19.is_some());
         w.bit(self.dummy.is_some());
         if let Some(v) = &self.inference_time_per_pfl_r19 {
@@ -126740,6 +127770,7 @@ pub struct NRDLAIMLCapabilityPerBandR19Group2 {
 
 impl Codec for NRDLAIMLCapabilityPerBandR19Group2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ue_rx_tegs_support_r19.is_some());
         if let Some(v) = &self.ue_rx_tegs_support_r19 {
             w.enter(Segment::Field("ue-RxTEGs-Support-r19"));
@@ -127070,6 +128101,7 @@ pub struct NRDLAIMLPRSProcessingCapabilityR19 {
 
 impl Codec for NRDLAIMLPRSProcessingCapabilityR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -127221,6 +128253,7 @@ pub struct NRDLAIMLPRSProcessingCapabilityPerBandR19 {
 
 impl Codec for NRDLAIMLPRSProcessingCapabilityPerBandR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -127567,6 +128600,7 @@ pub struct NRDLAIMLPRSProcessingCapabilityPerBandR19Group1 {
 
 impl Codec for NRDLAIMLPRSProcessingCapabilityPerBandR19Group1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.supported_dl_prs_processing_samples_r19.is_some());
         w.bit(
             self.supported_lower_rx_beam_sweeping_factor_fr2_r19
@@ -127819,6 +128853,7 @@ pub struct NRDLAIMLPRSProcessingCapabilityElementR19 {
 
 impl Codec for NRDLAIMLPRSProcessingCapabilityElementR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -128012,6 +129047,7 @@ pub unknown_extensions: Extensions,
 
 impl Codec for NRDLAIMLPRSProcessingCapabilityElementR19DurationOfPRSProcessingR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -128090,6 +129126,7 @@ pub struct NRDLAIMLPRSProcessingCapabilityElementR19MaxNumOfDLPRSResProcessedPer
 
 impl Codec for NRDLAIMLPRSProcessingCapabilityElementR19MaxNumOfDLPRSResProcessedPerSlotR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -128714,6 +129751,7 @@ pub struct PRSProcessingCapabilityOutsideMGinPPWperTypeR19 {
 
 impl Codec for PRSProcessingCapabilityOutsideMGinPPWperTypeR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -128910,6 +129948,7 @@ pub unknown_extensions: Extensions,
 
 impl Codec for PRSProcessingCapabilityOutsideMGinPPWperTypeR19PpwDurationOfPRSProcessing1R19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -128972,6 +130011,7 @@ pub unknown_extensions: Extensions,
 
 impl Codec for PRSProcessingCapabilityOutsideMGinPPWperTypeR19PpwDurationOfPRSProcessing2R19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -129040,6 +130080,7 @@ impl Codec
     for PRSProcessingCapabilityOutsideMGinPPWperTypeR19PpwMaxNumOfDLPRSResProcessedPerSlotR19
 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -129844,6 +130885,7 @@ pub struct PRSBWATwoContiguousIntrabandInMGR19 {
 
 impl Codec for PRSBWATwoContiguousIntrabandInMGR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -130236,6 +131278,7 @@ pub unknown_extensions: Extensions,
 
 impl Codec for PRSBWATwoContiguousIntrabandInMGR19PrsDurationOfTwoPRSBWAProcessingR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -130314,6 +131357,7 @@ pub struct PRSBWATwoContiguousIntrabandInMGR19MaxNumOfAggregatedDLPRSResourcePer
 
 impl Codec for PRSBWATwoContiguousIntrabandInMGR19MaxNumOfAggregatedDLPRSResourcePerSlotFR1R19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -130408,6 +131452,7 @@ pub struct PRSBWATwoContiguousIntrabandInMGR19MaxNumOfAggregatedDLPRSResourcePer
 
 impl Codec for PRSBWATwoContiguousIntrabandInMGR19MaxNumOfAggregatedDLPRSResourcePerSlotFR2R19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -130983,6 +132028,7 @@ pub struct PRSBWAThreeContiguousIntrabandInMGR19 {
 
 impl Codec for PRSBWAThreeContiguousIntrabandInMGR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -131419,6 +132465,7 @@ pub unknown_extensions: Extensions,
 
 impl Codec for PRSBWAThreeContiguousIntrabandInMGR19PrsDurationOfThreePRSBWAProcessingR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -131497,6 +132544,7 @@ pub struct PRSBWAThreeContiguousIntrabandInMGR19MaxNumOfAggregatedDLPRSResourceP
 
 impl Codec for PRSBWAThreeContiguousIntrabandInMGR19MaxNumOfAggregatedDLPRSResourcePerSlotFR1R19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -131591,6 +132639,7 @@ pub struct PRSBWAThreeContiguousIntrabandInMGR19MaxNumOfAggregatedDLPRSResourceP
 
 impl Codec for PRSBWAThreeContiguousIntrabandInMGR19MaxNumOfAggregatedDLPRSResourcePerSlotFR2R19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -132153,6 +133202,7 @@ pub struct NRDLAIMLPRSProcessingCapabilityRRCInactiveR19 {
 
 impl Codec for NRDLAIMLPRSProcessingCapabilityRRCInactiveR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -132269,6 +133319,7 @@ pub unknown_extensions: Extensions,
 
 impl Codec for NRDLAIMLPRSProcessingCapabilityRRCInactiveR19DurationOfPRSProcessingRRCInactiveR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -132341,6 +133392,7 @@ impl Codec
     for NRDLAIMLPRSProcessingCapabilityRRCInactiveR19MaxNumOfDLPRSResProcessedPerSlotRRCInactiveR19
 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -132859,6 +133911,7 @@ pub struct NRDLAIMLRequestCapabilitiesR19 {
 
 impl Codec for NRDLAIMLRequestCapabilitiesR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -132956,6 +134009,7 @@ pub struct NRDLAIMLLocationServerErrorCausesR19 {
 
 impl Codec for NRDLAIMLLocationServerErrorCausesR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -133055,6 +134109,7 @@ pub struct NRDLAIMLTargetDeviceErrorCausesR19 {
 
 impl Codec for NRDLAIMLTargetDeviceErrorCausesR19 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);

@@ -28,6 +28,7 @@ pub struct SLPPMessage {
 
 impl Codec for SLPPMessage {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.application_layer_id.is_some());
         w.bit(self.transaction_id.is_some());
         w.bit(self.sequence_number.is_some());
@@ -181,7 +182,8 @@ impl Codec for SLPPMessage {
 pub struct SLPPMessageNonCriticalExtension {}
 
 impl Codec for SLPPMessageNonCriticalExtension {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -207,6 +209,7 @@ pub struct Acknowledgement {
 
 impl Codec for Acknowledgement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.ack_indicator.is_some());
         {
             let v = &self.ack_requested;
@@ -480,7 +483,8 @@ impl Codec for SLPPMessageBodyC1 {
 pub struct SLPPMessageBodyMessageClassExtension {}
 
 impl Codec for SLPPMessageBodyMessageClassExtension {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -498,6 +502,7 @@ pub struct RequestCapabilities {
 
 impl Codec for RequestCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.critical_extensions;
             w.enter(Segment::Field("criticalExtensions"));
@@ -573,7 +578,8 @@ impl Codec for RequestCapabilitiesCriticalExtensions {
 pub struct RequestCapabilitiesCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for RequestCapabilitiesCriticalExtensionsCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -605,6 +611,29 @@ pub struct RequestCapabilitiesIEs {
 
 impl Codec for RequestCapabilitiesIEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
+        if let Some(v) = &self.common_ies_request_capabilities {
+            w.contained::<CommonIEsRequestCapabilities>("commonIEsRequestCapabilities", "5.4.3", v);
+        }
+        if let Some(v) = &self.common_sl_prs_methods_ies_request_capabilities {
+            w.contained::<CommonSLPRSMethodsIEsRequestCapabilities>(
+                "commonSL-PRS-MethodsIEsRequestCapabilities",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.sl_aoa_request_capabilities {
+            w.contained::<SLAoARequestCapabilities>("sl-AoA-RequestCapabilities", "5.4.3", v);
+        }
+        if let Some(v) = &self.sl_rtt_request_capabilities {
+            w.contained::<SLRTTRequestCapabilities>("sl-RTT-RequestCapabilities", "5.4.3", v);
+        }
+        if let Some(v) = &self.sl_tdoa_request_capabilities {
+            w.contained::<SLTDOARequestCapabilities>("sl-TDOA-RequestCapabilities", "5.4.3", v);
+        }
+        if let Some(v) = &self.sl_toa_request_capabilities {
+            w.contained::<SLTOARequestCapabilities>("sl-TOA-RequestCapabilities", "5.4.3", v);
+        }
         w.bit(self.common_ies_request_capabilities.is_some());
         w.bit(
             self.common_sl_prs_methods_ies_request_capabilities
@@ -823,7 +852,8 @@ impl RequestCapabilitiesIEs {
 pub struct RequestCapabilitiesIEsNonCriticalExtension {}
 
 impl Codec for RequestCapabilitiesIEsNonCriticalExtension {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -841,6 +871,7 @@ pub struct ProvideCapabilities {
 
 impl Codec for ProvideCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.critical_extensions;
             w.enter(Segment::Field("criticalExtensions"));
@@ -916,7 +947,8 @@ impl Codec for ProvideCapabilitiesCriticalExtensions {
 pub struct ProvideCapabilitiesCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for ProvideCapabilitiesCriticalExtensionsCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -948,6 +980,29 @@ pub struct ProvideCapabilitiesIEs {
 
 impl Codec for ProvideCapabilitiesIEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
+        if let Some(v) = &self.common_ies_provide_capabilities {
+            w.contained::<CommonIEsProvideCapabilities>("commonIEsProvideCapabilities", "5.4.3", v);
+        }
+        if let Some(v) = &self.common_sl_prs_methods_ies_provide_capabilities {
+            w.contained::<CommonSLPRSMethodsIEsProvideCapabilities>(
+                "commonSL-PRS-MethodsIEsProvideCapabilities",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.sl_aoa_provide_capabilities {
+            w.contained::<SLAoAProvideCapabilities>("sl-AoA-ProvideCapabilities", "5.4.3", v);
+        }
+        if let Some(v) = &self.sl_rtt_provide_capabilities {
+            w.contained::<SLRTTProvideCapabilities>("sl-RTT-ProvideCapabilities", "5.4.3", v);
+        }
+        if let Some(v) = &self.sl_tdoa_provide_capabilities {
+            w.contained::<SLTDOAProvideCapabilities>("sl-TDOA-ProvideCapabilities", "5.4.3", v);
+        }
+        if let Some(v) = &self.sl_toa_provide_capabilities {
+            w.contained::<SLTOAProvideCapabilities>("sl-TOA-ProvideCapabilities", "5.4.3", v);
+        }
         w.bit(self.common_ies_provide_capabilities.is_some());
         w.bit(
             self.common_sl_prs_methods_ies_provide_capabilities
@@ -1166,7 +1221,8 @@ impl ProvideCapabilitiesIEs {
 pub struct ProvideCapabilitiesIEsNonCriticalExtension {}
 
 impl Codec for ProvideCapabilitiesIEsNonCriticalExtension {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -1184,6 +1240,7 @@ pub struct RequestAssistanceData {
 
 impl Codec for RequestAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.critical_extensions;
             w.enter(Segment::Field("criticalExtensions"));
@@ -1259,7 +1316,8 @@ impl Codec for RequestAssistanceDataCriticalExtensions {
 pub struct RequestAssistanceDataCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for RequestAssistanceDataCriticalExtensionsCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -1291,6 +1349,33 @@ pub struct RequestAssistanceDataIEs {
 
 impl Codec for RequestAssistanceDataIEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
+        if let Some(v) = &self.common_ies_request_assistance_data {
+            w.contained::<CommonIEsRequestAssistanceData>(
+                "commonIEsRequestAssistanceData",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.common_sl_prs_methods_ies_request_assistance_data {
+            w.contained::<CommonSLPRSMethodsIEsRequestAssistanceData>(
+                "commonSL-PRS-MethodsIEsRequestAssistanceData",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.sl_aoa_request_assistance_data {
+            w.contained::<SLAoARequestAssistanceData>("sl-AoA-RequestAssistanceData", "5.4.3", v);
+        }
+        if let Some(v) = &self.sl_rtt_request_assistance_data {
+            w.contained::<SLRTTRequestAssistanceData>("sl-RTT-RequestAssistanceData", "5.4.3", v);
+        }
+        if let Some(v) = &self.sl_tdoa_request_assistance_data {
+            w.contained::<SLTDOARequestAssistanceData>("sl-TDOA-RequestAssistanceData", "5.4.3", v);
+        }
+        if let Some(v) = &self.sl_toa_request_assistance_data {
+            w.contained::<SLTOARequestAssistanceData>("sl-TOA-RequestAssistanceData", "5.4.3", v);
+        }
         w.bit(self.common_ies_request_assistance_data.is_some());
         w.bit(
             self.common_sl_prs_methods_ies_request_assistance_data
@@ -1513,7 +1598,8 @@ impl RequestAssistanceDataIEs {
 pub struct RequestAssistanceDataIEsNonCriticalExtension {}
 
 impl Codec for RequestAssistanceDataIEsNonCriticalExtension {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -1531,6 +1617,7 @@ pub struct ProvideAssistanceData {
 
 impl Codec for ProvideAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.critical_extensions;
             w.enter(Segment::Field("criticalExtensions"));
@@ -1606,7 +1693,8 @@ impl Codec for ProvideAssistanceDataCriticalExtensions {
 pub struct ProvideAssistanceDataCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for ProvideAssistanceDataCriticalExtensionsCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -1638,6 +1726,33 @@ pub struct ProvideAssistanceDataIEs {
 
 impl Codec for ProvideAssistanceDataIEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
+        if let Some(v) = &self.common_ies_provide_assistance_data {
+            w.contained::<CommonIEsProvideAssistanceData>(
+                "commonIEsProvideAssistanceData",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.common_sl_prs_methods_ies_provide_assistance_data {
+            w.contained::<CommonSLPRSMethodsIEsProvideAssistanceData>(
+                "commonSL-PRS-MethodsIEsProvideAssistanceData",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.sl_aoa_provide_assistance_data {
+            w.contained::<SLAoAProvideAssistanceData>("sl-AoA-ProvideAssistanceData", "5.4.3", v);
+        }
+        if let Some(v) = &self.sl_rtt_provide_assistance_data {
+            w.contained::<SLRTTProvideAssistanceData>("sl-RTT-ProvideAssistanceData", "5.4.3", v);
+        }
+        if let Some(v) = &self.sl_tdoa_provide_assistance_data {
+            w.contained::<SLTDOAProvideAssistanceData>("sl-TDOA-ProvideAssistanceData", "5.4.3", v);
+        }
+        if let Some(v) = &self.sl_toa_provide_assistance_data {
+            w.contained::<SLTOAProvideAssistanceData>("sl-TOA-ProvideAssistanceData", "5.4.3", v);
+        }
         w.bit(self.common_ies_provide_assistance_data.is_some());
         w.bit(
             self.common_sl_prs_methods_ies_provide_assistance_data
@@ -1860,7 +1975,8 @@ impl ProvideAssistanceDataIEs {
 pub struct ProvideAssistanceDataIEsNonCriticalExtension {}
 
 impl Codec for ProvideAssistanceDataIEsNonCriticalExtension {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -1878,6 +1994,7 @@ pub struct RequestLocationInformation {
 
 impl Codec for RequestLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.critical_extensions;
             w.enter(Segment::Field("criticalExtensions"));
@@ -1956,7 +2073,8 @@ impl Codec for RequestLocationInformationCriticalExtensions {
 pub struct RequestLocationInformationCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for RequestLocationInformationCriticalExtensionsCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -1988,6 +2106,49 @@ pub struct RequestLocationInformationIEs {
 
 impl Codec for RequestLocationInformationIEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
+        if let Some(v) = &self.common_ies_request_location_information {
+            w.contained::<CommonIEsRequestLocationInformation>(
+                "commonIEsRequestLocationInformation",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.common_sl_prs_methods_ies_request_location_information {
+            w.contained::<CommonSLPRSMethodsIEsRequestLocationInformation>(
+                "commonSL-PRS-MethodsIEsRequestLocationInformation",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.sl_aoa_request_location_information {
+            w.contained::<SLAoARequestLocationInformation>(
+                "sl-AoA-RequestLocationInformation",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.sl_rtt_request_location_information {
+            w.contained::<SLRTTRequestLocationInformation>(
+                "sl-RTT-RequestLocationInformation",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.sl_tdoa_request_location_information {
+            w.contained::<SLTDOARequestLocationInformation>(
+                "sl-TDOA-RequestLocationInformation",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.sl_toa_request_location_information {
+            w.contained::<SLTOARequestLocationInformation>(
+                "sl-TOA-RequestLocationInformation",
+                "5.4.3",
+                v,
+            );
+        }
         w.bit(self.common_ies_request_location_information.is_some());
         w.bit(
             self.common_sl_prs_methods_ies_request_location_information
@@ -2211,7 +2372,8 @@ impl RequestLocationInformationIEs {
 pub struct RequestLocationInformationIEsNonCriticalExtension {}
 
 impl Codec for RequestLocationInformationIEsNonCriticalExtension {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -2229,6 +2391,7 @@ pub struct ProvideLocationInformation {
 
 impl Codec for ProvideLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.critical_extensions;
             w.enter(Segment::Field("criticalExtensions"));
@@ -2307,7 +2470,8 @@ impl Codec for ProvideLocationInformationCriticalExtensions {
 pub struct ProvideLocationInformationCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for ProvideLocationInformationCriticalExtensionsCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -2339,6 +2503,49 @@ pub struct ProvideLocationInformationIEs {
 
 impl Codec for ProvideLocationInformationIEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
+        if let Some(v) = &self.common_ies_provide_location_information {
+            w.contained::<CommonIEsProvideLocationInformation>(
+                "commonIEsProvideLocationInformation",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.common_sl_prs_methods_ies_provide_location_information {
+            w.contained::<CommonSLPRSMethodsIEsProvideLocationInformation>(
+                "commonSL-PRS-MethodsIEsProvideLocationInformation",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.sl_aoa_provide_location_information {
+            w.contained::<SLAoAProvideLocationInformation>(
+                "sl-AoA-ProvideLocationInformation",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.sl_rtt_provide_location_information {
+            w.contained::<SLRTTProvideLocationInformation>(
+                "sl-RTT-ProvideLocationInformation",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.sl_tdoa_provide_location_information {
+            w.contained::<SLTDOAProvideLocationInformation>(
+                "sl-TDOA-ProvideLocationInformation",
+                "5.4.3",
+                v,
+            );
+        }
+        if let Some(v) = &self.sl_toa_provide_location_information {
+            w.contained::<SLTOAProvideLocationInformation>(
+                "sl-TOA-ProvideLocationInformation",
+                "5.4.3",
+                v,
+            );
+        }
         w.bit(self.common_ies_provide_location_information.is_some());
         w.bit(
             self.common_sl_prs_methods_ies_provide_location_information
@@ -2562,7 +2769,8 @@ impl ProvideLocationInformationIEs {
 pub struct ProvideLocationInformationIEsNonCriticalExtension {}
 
 impl Codec for ProvideLocationInformationIEsNonCriticalExtension {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -2580,6 +2788,7 @@ pub struct Abort {
 
 impl Codec for Abort {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.critical_extensions;
             w.enter(Segment::Field("criticalExtensions"));
@@ -2655,7 +2864,8 @@ impl Codec for AbortCriticalExtensions {
 pub struct AbortCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for AbortCriticalExtensionsCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -2677,6 +2887,7 @@ pub struct AbortIEs {
 
 impl Codec for AbortIEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.common_ies_abort.is_some());
         w.bit(self.late_non_critical_extension.is_some());
         w.bit(self.non_critical_extension.is_some());
@@ -2745,7 +2956,8 @@ impl Codec for AbortIEs {
 pub struct AbortIEsNonCriticalExtension {}
 
 impl Codec for AbortIEsNonCriticalExtension {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -2841,7 +3053,8 @@ impl Codec for ErrorCriticalExtensions {
 pub struct ErrorCriticalExtensionsCriticalExtensionsFuture {}
 
 impl Codec for ErrorCriticalExtensionsCriticalExtensionsFuture {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -2863,6 +3076,7 @@ pub struct ErrorIEs {
 
 impl Codec for ErrorIEs {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.common_ies_error.is_some());
         w.bit(self.late_non_critical_extension.is_some());
         w.bit(self.non_critical_extension.is_some());
@@ -2931,7 +3145,8 @@ impl Codec for ErrorIEs {
 pub struct ErrorIEsNonCriticalExtension {}
 
 impl Codec for ErrorIEsNonCriticalExtension {
-    fn encode(&self, _: &mut Writer) -> uper::Result<()> {
+    fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         Ok(())
     }
 
@@ -2952,6 +3167,7 @@ pub struct CommonIEsAbort {
 
 impl Codec for CommonIEsAbort {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.abort_cause;
             w.enter(Segment::Field("abortCause"));
@@ -3009,6 +3225,7 @@ pub struct CommonIEsError {
 
 impl Codec for CommonIEsError {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.error_cause;
             w.enter(Segment::Field("errorCause"));
@@ -3081,6 +3298,7 @@ pub struct LCSGCSTranslation {
 
 impl Codec for LCSGCSTranslation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.alpha;
             w.enter(Segment::Field("alpha"));
@@ -3134,6 +3352,7 @@ pub struct LOSNLOSIndicator {
 
 impl Codec for LOSNLOSIndicator {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.indicator;
             w.enter(Segment::Field("indicator"));
@@ -3215,6 +3434,7 @@ pub struct NCGI {
 
 impl Codec for NCGI {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.mcc;
             w.enter(Segment::Field("mcc"));
@@ -3319,6 +3539,7 @@ pub struct RTDInfoListPerAnchorUE {
 
 impl Codec for RTDInfoListPerAnchorUE {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.reference_rtd_info.is_some());
         w.bit(self.rtd_between_anchor_ues.is_some());
         w.bit(self.rtd_quality.is_some());
@@ -3506,6 +3727,7 @@ pub struct ReferenceRTDInfo {
 
 impl Codec for ReferenceRTDInfo {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.application_layer_id.is_some());
         w.bit(self.nr_cell_identify.is_some());
         {
@@ -3609,6 +3831,7 @@ pub struct ReferenceRTDInfoNrCellIdentify {
 
 impl Codec for ReferenceRTDInfoNrCellIdentify {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_phys_cell_id.is_some());
         w.bit(self.nr_arfcn.is_some());
         w.bit(self.nr_cell_global_id.is_some());
@@ -3735,6 +3958,7 @@ pub struct SLTimeStampDfnTime {
 
 impl Codec for SLTimeStampDfnTime {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sync_source_type.is_some());
         w.bit(self.application_layer_id.is_some());
         if let Some(v) = &self.sync_source_type {
@@ -3823,6 +4047,7 @@ pub struct SLTimeStampSfnTime {
 
 impl Codec for SLTimeStampSfnTime {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.nr_phys_cell_id.is_some());
         w.bit(self.nr_arfcn.is_some());
         w.bit(self.nr_cell_global_id.is_some());
@@ -4103,6 +4328,7 @@ pub struct SLTimingQuality {
 
 impl Codec for SLTimingQuality {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.timing_quality_value;
             w.enter(Segment::Field("timingQualityValue"));
@@ -4189,6 +4415,7 @@ pub struct ScheduledLocationTimeSupportPerMode {
 
 impl Codec for ScheduledLocationTimeSupportPerMode {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.utc_time.is_some());
         w.bit(self.gnss_time.is_some());
         w.bit(self.nr_time.is_some());
@@ -4281,6 +4508,7 @@ pub struct ScheduledLocationTimeSupportPerModeGnssTime {
 
 impl Codec for ScheduledLocationTimeSupportPerModeGnssTime {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.pos_modes;
             w.enter(Segment::Field("posModes"));

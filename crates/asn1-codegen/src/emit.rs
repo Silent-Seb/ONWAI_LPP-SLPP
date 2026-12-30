@@ -59,6 +59,11 @@ fn doc(text: &str) -> String {
     format!("/// `{}`\n", text.replace('`', "'"))
 }
 
+/// The type named by the `-- Containing X` comment of a component.
+fn contained_type(m: &Member) -> Option<&str> {
+    Some(m.comment.as_deref()?.strip_prefix("Containing ")?.trim())
+}
+
 impl<'a> Emitter<'a> {
     fn claim(&mut self, name: &str) -> Result<()> {
         ensure!(
@@ -475,16 +480,36 @@ impl<'a> Emitter<'a> {
             names.push("unknown_extensions".to_owned());
         }
 
+        // what a rule wants to see: every struct, then what its octet strings carry
+        let mut visit = String::from("w.visit(self);\n");
+        for member in root_members {
+            if let Some(contained) = contained_type(member) {
+                let (field, ty) = (field_name(&member.name), type_name(contained));
+                let label = &member.name;
+                if member.optional {
+                    writeln!(
+                        visit,
+                        "if let Some(v) = &self.{field} {{\nw.contained::<{ty}>(\"{label}\", \"5.4.3\", v);\n}}"
+                    )?;
+                } else {
+                    writeln!(
+                        visit,
+                        "w.contained::<{ty}>(\"{label}\", \"5.4.3\", &self.{field});"
+                    )?;
+                }
+            }
+        }
+        enc.insert_str(0, &visit);
+
         write!(
             self.out,
             "{}#[derive(Debug, Clone, PartialEq, Eq)]\npub struct {name} {{\n{fields}}}\n\n",
             doc(asn)
         )?;
-        let w = if enc.is_empty() { "_" } else { "w" };
         let r = if dec.is_empty() { "_" } else { "r" };
         write!(
             self.out,
-            "impl Codec for {name} {{\nfn encode(&self, {w}: &mut Writer) -> uper::Result<()> {{\n{enc}Ok(())\n}}\n\nfn decode({r}: &mut Reader<'_>) -> uper::Result<Self> {{\n{dec}Ok(Self {{ {} }})\n}}\n}}\n\n",
+            "impl Codec for {name} {{\nfn encode(&self, w: &mut Writer) -> uper::Result<()> {{\n{enc}Ok(())\n}}\n\nfn decode({r}: &mut Reader<'_>) -> uper::Result<Self> {{\n{dec}Ok(Self {{ {} }})\n}}\n}}\n\n",
             names.join(", ")
         )?;
 
@@ -512,11 +537,7 @@ impl<'a> Emitter<'a> {
     fn contents(&mut self, name: &str, root: &'a [Member]) -> Result<()> {
         let mut methods = String::new();
         for m in root {
-            let Some(contained) = m
-                .comment
-                .as_deref()
-                .and_then(|c| c.strip_prefix("Containing "))
-            else {
+            let Some(contained) = contained_type(m) else {
                 continue;
             };
             ensure!(
@@ -524,7 +545,6 @@ impl<'a> Emitter<'a> {
                 "{}: only an OCTET STRING can contain a type",
                 m.name
             );
-            let contained = contained.trim();
             ensure!(
                 matches!(self.family.get(contained), Some(Definition::Type(t)) if is_constructed(t)),
                 "{}: unknown contained type {contained}",

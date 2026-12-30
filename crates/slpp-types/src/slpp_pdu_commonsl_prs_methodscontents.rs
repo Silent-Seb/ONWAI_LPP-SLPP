@@ -14,6 +14,7 @@ pub struct CommonSLPRSMethodsIEsRequestCapabilities {
 
 impl Codec for CommonSLPRSMethodsIEsRequestCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -48,6 +49,7 @@ pub struct CommonSLPRSMethodsIEsProvideCapabilities {
 
 impl Codec for CommonSLPRSMethodsIEsProvideCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -169,6 +171,7 @@ pub struct SLPRSCapabilityPerBand {
 
 impl Codec for SLPRSCapabilityPerBand {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 1] = [self.group1.as_ref().is_some_and(|g| !g.is_empty())];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -544,6 +547,7 @@ pub struct SLPRSCapabilityPerBandGroup1 {
 
 impl Codec for SLPRSCapabilityPerBandGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sl_prs_report_tx_arp_id.is_some());
         if let Some(v) = &self.sl_prs_report_tx_arp_id {
             w.enter(Segment::Field("sl-PRS-ReportTxARP-ID"));
@@ -996,6 +1000,7 @@ pub struct SLPRSCommonProcCapabilityPerUE {
 
 impl Codec for SLPRSCommonProcCapabilityPerUE {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.max_num_of_active_sl_prs_resources;
             w.enter(Segment::Field("maxNumOfActiveSL-PRS-Resources"));
@@ -1042,6 +1047,7 @@ pub struct SLPRSCommonProcCapabilityPerUEMaxNumOfActiveSLPRSResources {
 
 impl Codec for SLPRSCommonProcCapabilityPerUEMaxNumOfActiveSLPRSResources {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.fr1.is_some());
         w.bit(self.fr2.is_some());
         if let Some(v) = &self.fr1 {
@@ -1095,6 +1101,7 @@ pub struct SLPRSCommonProcCapabilityPerUEMaxNumOfSlotswithActiveSLPRSResources {
 
 impl Codec for SLPRSCommonProcCapabilityPerUEMaxNumOfSlotswithActiveSLPRSResources {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.fr1.is_some());
         w.bit(self.fr2.is_some());
         if let Some(v) = &self.fr1 {
@@ -1385,6 +1392,7 @@ pub struct SLPRSCommonProcCapabilityPerBand {
 
 impl Codec for SLPRSCommonProcCapabilityPerBand {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.max_sl_prs_bandwidth;
             w.enter(Segment::Field("maxSL-PRS-Bandwidth"));
@@ -1964,6 +1972,7 @@ pub struct SLPRSRxInDedicatedResourcePool {
 
 impl Codec for SLPRSRxInDedicatedResourcePool {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.num_of_supported_rx_pscch_per_slot;
             w.enter(Segment::Field("numOfSupportedRxPSCCH-PerSlot"));
@@ -2066,6 +2075,7 @@ pub struct CommonSLPRSMethodsIEsRequestAssistanceData {
 
 impl Codec for CommonSLPRSMethodsIEsRequestAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -2120,6 +2130,7 @@ pub struct CommonSLPRSMethodsIEsProvideAssistanceData {
 
 impl Codec for CommonSLPRSMethodsIEsProvideAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -2215,6 +2226,7 @@ pub struct SLPRSAssistanceData {
 
 impl Codec for SLPRSAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -2449,6 +2461,7 @@ pub struct ARPLocationInfo {
 
 impl Codec for ARPLocationInfo {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.reference_point.is_some());
         if let Some(v) = &self.reference_point {
             w.enter(Segment::Field("referencePoint"));
@@ -2563,6 +2576,7 @@ pub struct ARPLocationInfoElement {
 
 impl Codec for ARPLocationInfoElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.sl_prs_arp_id;
             w.enter(Segment::Field("sl-PRS-ARP-ID"));
@@ -2617,6 +2631,7 @@ pub struct RelativeLocation {
 
 impl Codec for RelativeLocation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.location_unc.is_some());
         {
             let v = &self.milli_arc_second_units;
@@ -2792,6 +2807,7 @@ pub struct DeltaLatitude {
 
 impl Codec for DeltaLatitude {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.coarse_delta_latitude.is_some());
         {
             let v = &self.delta_latitude;
@@ -2843,6 +2859,7 @@ pub struct DeltaLongitude {
 
 impl Codec for DeltaLongitude {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.coarse_delta_longitude.is_some());
         {
             let v = &self.delta_longitude;
@@ -2894,6 +2911,7 @@ pub struct DeltaHeight {
 
 impl Codec for DeltaHeight {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.coarse_delta_height.is_some());
         {
             let v = &self.delta_height;
@@ -2949,6 +2967,7 @@ pub struct LocationUncertainty {
 
 impl Codec for LocationUncertainty {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.horizontal_uncertainty;
             w.enter(Segment::Field("horizontalUncertainty"));
@@ -3061,6 +3080,7 @@ pub struct SLPRSTxInfo {
 
 impl Codec for SLPRSTxInfo {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sl_prs_priority.is_some());
         w.bit(self.sl_prs_delay_budget.is_some());
         w.bit(self.sl_prs_bandwidth.is_some());
@@ -3428,6 +3448,7 @@ pub struct CommonSLPRSMethodsIEsRequestLocationInformation {
 
 impl Codec for CommonSLPRSMethodsIEsRequestLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -3506,6 +3527,7 @@ pub struct CommonSLPRSMethodsIEsProvideLocationInformation {
 
 impl Codec for CommonSLPRSMethodsIEsProvideLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -3594,6 +3616,7 @@ pub struct SLPOSARPIDTxInfo {
 
 impl Codec for SLPOSARPIDTxInfo {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.sl_pos_arp_id;
             w.enter(Segment::Field("sl-POS-ARP-ID"));
@@ -3685,6 +3708,7 @@ pub struct SLPRSResourceIdTx {
 
 impl Codec for SLPRSResourceIdTx {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.sl_prs_resource_id.is_some());
         if let Some(v) = &self.sl_prs_resource_id {
             w.enter(Segment::Field("sl-PRS-ResourceId"));

@@ -17,11 +17,13 @@
 #![forbid(unsafe_code)]
 
 mod codec;
+mod inspect;
 mod read;
 mod types;
 mod write;
 
 pub use codec::{Codec, Extensions, Fault, Segment};
+pub use inspect::{Finding, Findings, Rule, Severity};
 pub use read::Reader;
 pub use types::{Alphabet, BitString, Error, Index, Result, Size};
 pub use write::Writer;

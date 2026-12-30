@@ -8,6 +8,7 @@ pub struct Writer {
     bytes: Vec<u8>,
     bits: usize,
     pub(crate) path: Vec<Segment>,
+    pub(crate) inspection: Option<crate::inspect::Inspection>,
 }
 
 impl Writer {
@@ -261,8 +262,10 @@ impl Writer {
         let mut inner = Self::new();
         // the path continues inside, and is kept if the value fails
         inner.path = std::mem::take(&mut self.path);
+        inner.inspection = self.inspection.take();
         let result = value(&mut inner);
         self.path = std::mem::take(&mut inner.path);
+        self.inspection = inner.inspection.take();
         result?;
         self.open_type_octets(&inner.finish())
     }

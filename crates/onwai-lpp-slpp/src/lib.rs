@@ -11,6 +11,9 @@
 //! # Ok::<(), onwai_lpp_slpp::Fault>(())
 //! ```
 //!
+//! [`lpp::check`] and [`slpp::check`] report what the encoding rules cannot express: header rules and presence
+//! conditions that can be decided from one message. `error_reply` builds the Error message of clause 5.4.3.
+//!
 //! A decoding error names the field it happened in ([`Fault`]). What a later version of a specification adds is kept in the
 //! value (`unknown_extensions`, `Unrecognized`) and written back by `encode`.
 //!
@@ -18,7 +21,9 @@
 //! method for each, such as `RequestCapabilitiesIEs::sl_rtt_request_capabilities_contents`.
 #![forbid(unsafe_code)]
 
-pub use uper::{BitString, Codec, Error, Extensions, Fault, Segment};
+mod check;
+
+pub use uper::{BitString, Codec, Error, Extensions, Fault, Finding, Segment, Severity};
 
 /// The entry points of one protocol.
 macro_rules! protocol {
@@ -45,6 +50,8 @@ pub mod lpp {
     pub use lpp_types::*;
     use uper::{Codec, Fault, Segment};
 
+    pub use crate::check::lpp::{check, check_value, error_reply};
+
     protocol!(LPPMessage);
 }
 
@@ -52,6 +59,8 @@ pub mod lpp {
 pub mod slpp {
     pub use slpp_types::*;
     use uper::{Codec, Fault, Segment};
+
+    pub use crate::check::slpp::{check, check_value, error_reply};
 
     protocol!(SLPPMessage);
 }

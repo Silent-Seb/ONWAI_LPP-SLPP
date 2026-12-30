@@ -14,6 +14,7 @@ pub struct SLAoARequestCapabilities {
 
 impl Codec for SLAoARequestCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -58,6 +59,7 @@ pub struct SLAoAProvideCapabilities {
 
 impl Codec for SLAoAProvideCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -229,6 +231,7 @@ pub struct SLAoACapabilityPerBand {
 
 impl Codec for SLAoACapabilityPerBand {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -338,6 +341,7 @@ pub struct SLAoACapabilityPerBandGroup1 {
 
 impl Codec for SLAoACapabilityPerBandGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.measurements_for_multiple_arp_ids_rx.is_some());
         if let Some(v) = &self.measurements_for_multiple_arp_ids_rx {
             w.enter(Segment::Field("measurementsForMultipleARP-IDs-Rx"));
@@ -381,6 +385,7 @@ pub struct SLAoACapabilityPerBandGroup2 {
 
 impl Codec for SLAoACapabilityPerBandGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.freq_band_indicator_nr.is_some());
         if let Some(v) = &self.freq_band_indicator_nr {
             w.enter(Segment::Field("freqBandIndicatorNR"));
@@ -476,6 +481,7 @@ pub struct SLAoARequestAssistanceData {
 
 impl Codec for SLAoARequestAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -556,6 +562,7 @@ pub struct SLAoAProvideAssistanceData {
 
 impl Codec for SLAoAProvideAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -645,6 +652,7 @@ pub struct SLAoAAssistanceData {
 
 impl Codec for SLAoAAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -727,6 +735,7 @@ pub struct SLAoAAssistanceDataExpectedSLAoA {
 
 impl Codec for SLAoAAssistanceDataExpectedSLAoA {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.expected_sl_azimuth_aoa_uncertainty.is_some());
         w.bit(self.expected_sl_elevation_aoa.is_some());
         w.bit(self.expected_sl_elevation_aoa_uncertainty.is_some());
@@ -865,6 +874,7 @@ pub struct SLAoARequestLocationInformation {
 
 impl Codec for SLAoARequestLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1100,6 +1110,7 @@ pub struct SLAoARequestLocationInformationMeasurementsForMultipleARPIDsRx {
 
 impl Codec for SLAoARequestLocationInformationMeasurementsForMultipleARPIDsRx {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.requested_arp_ids_rx.is_some());
         if let Some(v) = &self.requested_arp_ids_rx {
             w.enter(Segment::Field("requestedARP-IDs-Rx"));
@@ -1260,6 +1271,7 @@ pub struct SLAoAProvideLocationInformation {
 
 impl Codec for SLAoAProvideLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1330,6 +1342,7 @@ pub struct SLAoASignalMeasurementInformation {
 
 impl Codec for SLAoASignalMeasurementInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1432,6 +1445,7 @@ pub struct SLAoAMeasElement {
 
 impl Codec for SLAoAMeasElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1706,6 +1720,7 @@ pub struct SLAoAAdditionalPath {
 
 impl Codec for SLAoAAdditionalPath {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1813,6 +1828,7 @@ pub struct MeasurementAngleQuality {
 
 impl Codec for MeasurementAngleQuality {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.elevation_quality.is_some());
         {
             let v = &self.azimuth_quality;

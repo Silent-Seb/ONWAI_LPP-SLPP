@@ -24,16 +24,23 @@ pub struct Fault {
 impl fmt::Display for Fault {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "{}", self.error)?;
-        for (i, segment) in self.path.iter().enumerate() {
-            f.write_str(if i == 0 { " at " } else { "" })?;
-            match segment {
-                Segment::Field(name) if i == 0 => f.write_str(name)?,
-                Segment::Field(name) => write!(f, ".{name}")?,
-                Segment::Item(n) => write!(f, "[{n}]")?,
-            }
+        if !self.path.is_empty() {
+            f.write_str(" at ")?;
         }
-        Ok(())
+        write_path(f, &self.path)
     }
+}
+
+/// `a.b[0]`.
+pub(crate) fn write_path(f: &mut fmt::Formatter<'_>, path: &[Segment]) -> fmt::Result {
+    for (i, segment) in path.iter().enumerate() {
+        match segment {
+            Segment::Field(name) if i == 0 => f.write_str(name)?,
+            Segment::Field(name) => write!(f, ".{name}")?,
+            Segment::Item(n) => write!(f, "[{n}]")?,
+        }
+    }
+    Ok(())
 }
 
 impl std::error::Error for Fault {}

@@ -24,6 +24,7 @@ pub struct AssistanceDataSIBelementR15 {
 
 impl Codec for AssistanceDataSIBelementR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -145,6 +146,7 @@ pub struct CipheringKeyDataR15 {
 
 impl Codec for CipheringKeyDataR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -209,6 +211,7 @@ pub struct SegmentationInfoR15 {
 
 impl Codec for SegmentationInfoR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -340,6 +343,7 @@ pub struct OTDOAUEAssistedR15 {
 
 impl Codec for OTDOAUEAssistedR15 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -432,6 +436,7 @@ pub struct NRUEBTRPLocationDataR16 {
 
 impl Codec for NRUEBTRPLocationDataR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -542,6 +547,7 @@ pub struct NRUEBTRPRTDInfoR16 {
 
 impl Codec for NRUEBTRPRTDInfoR16 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -597,6 +603,7 @@ pub struct NRIntegrityParametersR18 {
 
 impl Codec for NRIntegrityParametersR18 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);

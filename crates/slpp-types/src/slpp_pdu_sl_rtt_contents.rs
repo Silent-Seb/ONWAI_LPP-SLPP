@@ -14,6 +14,7 @@ pub struct SLRTTRequestCapabilities {
 
 impl Codec for SLRTTRequestCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -58,6 +59,7 @@ pub struct SLRTTProvideCapabilities {
 
 impl Codec for SLRTTProvideCapabilities {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -233,6 +235,7 @@ pub struct SLRTTCapabilityPerBand {
 
 impl Codec for SLRTTCapabilityPerBand {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 2] = [
             self.group1.as_ref().is_some_and(|g| !g.is_empty()),
             self.group2.as_ref().is_some_and(|g| !g.is_empty()),
@@ -362,6 +365,7 @@ pub struct SLRTTCapabilityPerBandGroup1 {
 
 impl Codec for SLRTTCapabilityPerBandGroup1 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.measurements_for_multiple_arp_ids_rx.is_some());
         if let Some(v) = &self.measurements_for_multiple_arp_ids_rx {
             w.enter(Segment::Field("measurementsForMultipleARP-IDs-Rx"));
@@ -405,6 +409,7 @@ pub struct SLRTTCapabilityPerBandGroup2 {
 
 impl Codec for SLRTTCapabilityPerBandGroup2 {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.freq_band_indicator_nr.is_some());
         if let Some(v) = &self.freq_band_indicator_nr {
             w.enter(Segment::Field("freqBandIndicatorNR"));
@@ -481,6 +486,7 @@ pub struct SLRTTCapabilityPerBandSlPRSRxTxTimeDiffWithTxTimeStamp {
 
 impl Codec for SLRTTCapabilityPerBandSlPRSRxTxTimeDiffWithTxTimeStamp {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         {
             let v = &self.num_of_meas_for_same_sl_prs;
             w.enter(Segment::Field("numOfMeasForSameSL-PRS"));
@@ -653,6 +659,7 @@ pub struct SLRTTRequestAssistanceData {
 
 impl Codec for SLRTTRequestAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -683,6 +690,7 @@ pub struct SLRTTProvideAssistanceData {
 
 impl Codec for SLRTTProvideAssistanceData {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -736,6 +744,7 @@ pub struct SLRTTRequestLocationInformation {
 
 impl Codec for SLRTTRequestLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1082,6 +1091,7 @@ pub struct SLRTTRequestLocationInformationMultipleSLPRSRxTxTimeDiffRequest {
 
 impl Codec for SLRTTRequestLocationInformationMultipleSLPRSRxTxTimeDiffRequest {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.diff_sl_prs_receptions.is_some());
         w.bit(self.diff_sl_prs_transmissions.is_some());
         if let Some(v) = &self.diff_sl_prs_receptions {
@@ -1136,6 +1146,7 @@ pub struct SLRTTRequestLocationInformationMeasurementsForMultipleARPIDsRx {
 
 impl Codec for SLRTTRequestLocationInformationMeasurementsForMultipleARPIDsRx {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.requested_arp_ids_rx.is_some());
         if let Some(v) = &self.requested_arp_ids_rx {
             w.enter(Segment::Field("requestedARP-IDs-Rx"));
@@ -1266,6 +1277,7 @@ pub struct SLRTTProvideLocationInformation {
 
 impl Codec for SLRTTProvideLocationInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1339,6 +1351,7 @@ pub struct SLRTTSignalMeasurementInformation {
 
 impl Codec for SLRTTSignalMeasurementInformation {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1422,6 +1435,7 @@ pub struct SLRTTMeasElement {
 
 impl Codec for SLRTTMeasElement {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1588,6 +1602,7 @@ pub struct SLPRSRxTxTimeDiffMeasResultMultipleSLPRSRxTxTimeDiff {
 
 impl Codec for SLPRSRxTxTimeDiffMeasResultMultipleSLPRSRxTxTimeDiff {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         w.bit(self.same_sl_prs_tx_and_diff_sl_prs_rx.is_some());
         w.bit(self.same_sl_prs_rx_and_diff_sl_prs_tx.is_some());
         if let Some(v) = &self.same_sl_prs_tx_and_diff_sl_prs_rx {
@@ -1688,6 +1703,7 @@ pub struct SLPRSRxTxTimeDiffResult {
 
 impl Codec for SLPRSRxTxTimeDiffResult {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
@@ -1993,6 +2009,7 @@ pub struct SLRTTAdditionalPath {
 
 impl Codec for SLRTTAdditionalPath {
     fn encode(&self, w: &mut Writer) -> uper::Result<()> {
+        w.visit(self);
         let present: [bool; 0] = [];
         let extended = present.contains(&true) || !self.unknown_extensions.unknown.is_empty();
         w.bit(extended);
