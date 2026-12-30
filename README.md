@@ -49,7 +49,7 @@ ONWAI_LPP-SLPP/
   docs/  fuzz/  testdata/
 ```
 
-Today there are `specs/asn1`, `codegen/`, `tools/`, `uper`, `asn1-codegen` (extraction and parser), `xtask` (`extract-asn` only) and
+Today there are `specs/asn1`, `codegen/`, `tools/`, `uper`, `asn1-codegen` (extraction and parser), `lpp-types`, `xtask` and
 `onwai-lpp-slpp` (empty).
 
 ## Planned use
@@ -94,7 +94,7 @@ One commit each; nothing is pushed unless asked.
 - [x] 1 `tools/` and `cargo xtask extract-asn`: ASN.1 into `specs/asn1`, hashes pinned, count of definitions checked.
 - [x] 2 `uper`: the encoding rules, with vectors worked from X.691.
 - [x] 3 `asn1-codegen`: parser and model; every definition of both specifications parses.
-- [ ] 4 Emitter and `lpp-types`.
+- [x] 4 Emitter and `lpp-types`.
 - [ ] 5 `slpp-types`.
 - [ ] 6 Comparison with `asn1tools` and `tshark`; committed vectors.
 - [ ] 7 Facade: decode and encode with field paths in errors; unknown extensions kept.

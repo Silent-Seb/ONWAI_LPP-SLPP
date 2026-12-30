@@ -1,10 +1,13 @@
 //! `cargo xtask <command>` — developer tasks for ONWAI_LPP-SLPP.
 #![forbid(unsafe_code)]
 
+use std::io::Write as _;
 use std::path::{Path, PathBuf};
+use std::process::{Command as Process, Stdio};
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, anyhow, ensure};
 use asn1_codegen::spec::{self, SpecSource};
+use asn1_codegen::{Family, emit};
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
@@ -25,6 +28,10 @@ enum Cmd {
         #[arg(long)]
         no_verify: bool,
     },
+    /// Regenerate the types crates from `specs/asn1/`.
+    Gen,
+    /// Regenerate in memory and compare with what is committed; fails on any difference.
+    Check,
 }
 
 /// Repository root: the directory holding the workspace `Cargo.toml`.
@@ -39,15 +46,14 @@ fn repo_root() -> PathBuf {
 fn main() -> Result<()> {
     match Cli::parse().cmd {
         Cmd::ExtractAsn { specs, no_verify } => extract_asn(specs, no_verify),
+        Cmd::Gen => generate(false),
+        Cmd::Check => generate(true),
     }
 }
 
 fn extract_asn(specs: Option<PathBuf>, no_verify: bool) -> Result<()> {
     let root = repo_root();
-    let pins = root.join("codegen/spec-source.toml");
-    let sources = SpecSource::parse_all(
-        &std::fs::read_to_string(&pins).with_context(|| format!("read {}", pins.display()))?,
-    )?;
+    let sources = sources(&root)?;
     let specs = specs
         .or_else(|| std::env::var_os("LPP_SPEC_DIR").map(PathBuf::from))
         .unwrap_or_else(|| root.join("specs"));
@@ -74,5 +80,90 @@ fn extract_asn(specs: Option<PathBuf>, no_verify: bool) -> Result<()> {
             m.file_name()
         );
     }
+    Ok(())
+}
+
+/// Specification key in `spec-source.toml`, types crate, and name in the documentation.
+const TARGETS: [(&str, &str, &str); 1] = [("lpp", "lpp-types", "TS 37.355 (LPP)")];
+
+fn sources(root: &Path) -> Result<Vec<SpecSource>> {
+    let pins = root.join("codegen/spec-source.toml");
+    SpecSource::parse_all(
+        &std::fs::read_to_string(&pins).with_context(|| format!("read {}", pins.display()))?,
+    )
+}
+
+fn family(root: &Path, source: &SpecSource) -> Result<Family> {
+    let texts = source
+        .modules
+        .iter()
+        .map(|(name, _)| {
+            let path = root.join(format!("specs/asn1/{name}.asn"));
+            std::fs::read_to_string(&path).with_context(|| format!("read {}", path.display()))
+        })
+        .collect::<Result<Vec<_>>>()?;
+    Family::parse(&texts)
+}
+
+/// Format with the toolchain's rustfmt, so that `cargo fmt --check` holds for generated code too.
+fn rustfmt(root: &Path, code: &str) -> Result<String> {
+    let mut child = Process::new("rustfmt")
+        .current_dir(root)
+        .args(["--edition", "2024", "--emit", "stdout", "--quiet"])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .context("cannot run rustfmt")?;
+    let mut stdin = child.stdin.take().context("no stdin")?;
+    let input = code.to_owned();
+    let writer = std::thread::spawn(move || stdin.write_all(input.as_bytes()));
+    let out = child.wait_with_output()?;
+    writer.join().map_err(|_| anyhow!("writer thread"))??;
+    ensure!(out.status.success(), "rustfmt failed on generated code");
+    Ok(String::from_utf8(out.stdout)?)
+}
+
+fn generate(check: bool) -> Result<()> {
+    let root = repo_root();
+    let sources = sources(&root)?;
+    let mut problems = Vec::new();
+    for (key, krate, spec) in TARGETS {
+        let source = sources
+            .iter()
+            .find(|s| s.key == key)
+            .with_context(|| format!("no [{key}] in spec-source.toml"))?;
+        let dir = root.join("crates").join(krate).join("src");
+        let files = emit::emit(&family(&root, source)?, spec)?;
+        std::fs::create_dir_all(&dir)?;
+        for f in &files {
+            let path = dir.join(&f.path);
+            // `lib.rs` declares the other files as modules: rustfmt must not follow them from stdin, which it does not
+            let content = rustfmt(&root, &f.content)?;
+            if !check {
+                std::fs::write(&path, content)?;
+                println!("wrote {}", path.display());
+            } else if std::fs::read_to_string(&path).ok() != Some(content) {
+                problems.push(format!("differs: {}", path.display()));
+            }
+        }
+        // files of an earlier generation that are no longer produced
+        for entry in std::fs::read_dir(&dir)? {
+            let path = entry?.path();
+            let generated =
+                std::fs::read_to_string(&path).is_ok_and(|t| t.starts_with(emit::GENERATED_MARKER));
+            if generated && !files.iter().any(|f| dir.join(&f.path) == path) {
+                if check {
+                    problems.push(format!("stale: {}", path.display()));
+                } else {
+                    std::fs::remove_file(&path)?;
+                }
+            }
+        }
+    }
+    ensure!(
+        problems.is_empty(),
+        "generated code is out of date, run `cargo xtask gen`: {}",
+        problems.join(", ")
+    );
     Ok(())
 }

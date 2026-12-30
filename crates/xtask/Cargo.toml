@@ -1,6 +1,6 @@
 [package]
 name = "xtask"
-description = "Developer tasks: `cargo xtask extract-asn`"
+description = "Developer tasks: `cargo xtask extract-asn | gen | check`"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

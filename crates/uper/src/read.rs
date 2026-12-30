@@ -1,16 +1,21 @@
-use crate::{Alphabet, BitString, Error, Index, K16, K64, Result, Size, width};
+use crate::{Alphabet, BitString, Error, Index, K16, K64, Result, Segment, Size, width};
 
 /// Reads an encoding bit by bit.
 #[derive(Debug, Clone)]
 pub struct Reader<'a> {
     data: &'a [u8],
     pos: usize,
+    pub(crate) path: Vec<Segment>,
 }
 
 impl<'a> Reader<'a> {
     /// Read `data` from its first bit.
     pub fn new(data: &'a [u8]) -> Self {
-        Self { data, pos: 0 }
+        Self {
+            data,
+            pos: 0,
+            path: Vec::new(),
+        }
     }
 
     /// Bits not yet read.
@@ -253,7 +258,10 @@ impl<'a> Reader<'a> {
     pub fn open_type<T>(&mut self, value: impl FnOnce(&mut Reader<'_>) -> Result<T>) -> Result<T> {
         let data = self.open_type_octets()?;
         let mut inner = Reader::new(&data);
-        let v = value(&mut inner)?;
+        inner.path = std::mem::take(&mut self.path);
+        let result = value(&mut inner);
+        self.path = std::mem::take(&mut inner.path);
+        let v = result?;
         inner.finish()?;
         Ok(v)
     }

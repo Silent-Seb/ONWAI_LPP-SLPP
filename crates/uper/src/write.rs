@@ -1,4 +1,4 @@
-use crate::{Alphabet, BitString, Error, Index, K16, K64, Result, Size, width};
+use crate::{Alphabet, BitString, Error, Index, K16, K64, Result, Segment, Size, width};
 
 /// Builds an encoding, bit by bit, without padding (11.1.3).
 ///
@@ -7,6 +7,7 @@ use crate::{Alphabet, BitString, Error, Index, K16, K64, Result, Size, width};
 pub struct Writer {
     bytes: Vec<u8>,
     bits: usize,
+    pub(crate) path: Vec<Segment>,
 }
 
 impl Writer {
@@ -258,7 +259,11 @@ impl Writer {
     /// An open type: `value` is encoded on its own, padded to octets and preceded by its length (11.2).
     pub fn open_type(&mut self, value: impl FnOnce(&mut Self) -> Result<()>) -> Result<()> {
         let mut inner = Self::new();
-        value(&mut inner)?;
+        // the path continues inside, and is kept if the value fails
+        inner.path = std::mem::take(&mut self.path);
+        let result = value(&mut inner);
+        self.path = std::mem::take(&mut inner.path);
+        result?;
         self.open_type_octets(&inner.finish())
     }
 }

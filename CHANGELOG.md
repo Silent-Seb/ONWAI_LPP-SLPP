@@ -5,3 +5,4 @@
 - `cargo xtask extract-asn`: the ten ASN.1 modules of TS 37.355 and TS 38.355 in `specs/asn1`, pinned by hash (step 1).
 - `uper`: unaligned PER (X.691), checked against the examples of its Annex A (step 2).
 - `asn1-codegen`: parser and model; every definition of both specifications parses and resolves (step 3).
+- `lpp-types`: every LPP type generated, with its encoding; `cargo xtask gen | check` (step 4).
